@@ -7,6 +7,7 @@ import { getExamSpec } from '../../content/examSpecs';
 import type { Attempt } from '../../data/attempts';
 import { useRepositories } from '../../data/RepositoryProvider';
 import type { ObjectiveActivity } from '../../domain/types';
+import { unlockAudio } from '../listening/sharedAudio';
 import { abandoned, resumePath } from '../practice/attemptHelpers';
 import { ListeningSection } from './ListeningSection';
 import { ReadingSection } from './ReadingSection';
@@ -155,7 +156,10 @@ function SectionFlow({ activity }: { activity: ObjectiveActivity }) {
       return (
         <IdleScreen
           activity={activity}
-          onStart={() => void start()}
+          onStart={() => {
+            if (activity === 'listening') unlockAudio();
+            void start();
+          }}
           starting={starting}
           problem={problem}
         />

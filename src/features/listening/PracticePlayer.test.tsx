@@ -68,3 +68,25 @@ it('pre-warms the audio cache with a plain GET when it mounts', () => {
   expect(new Headers(init?.headers).has('Range')).toBe(false);
   vi.unstubAllGlobals();
 });
+
+it('does not report "Audio unavailable" when play() is aborted', async () => {
+  const play = vi
+    .spyOn(HTMLMediaElement.prototype, 'play')
+    .mockRejectedValue(new DOMException('interrupted', 'AbortError'));
+  setup();
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  await Promise.resolve();
+  await Promise.resolve();
+  expect(screen.queryByText('Audio unavailable')).not.toBeInTheDocument();
+  play.mockRestore();
+});
+
+it('reports "Audio unavailable" when play() fails for another reason', async () => {
+  const play = vi
+    .spyOn(HTMLMediaElement.prototype, 'play')
+    .mockRejectedValue(new DOMException('no', 'NotAllowedError'));
+  setup();
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  expect(await screen.findByText('Audio unavailable')).toBeInTheDocument();
+  play.mockRestore();
+});

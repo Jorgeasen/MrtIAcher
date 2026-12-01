@@ -28,19 +28,27 @@ interface PlayCall {
 }
 let playCalls: PlayCall[];
 let pauseCalls: number;
+// play()/pause() of the silent unlock (data: URI) and of recordings, in call order.
+let log: string[];
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval'] });
   vi.setSystemTime(T0);
   playCalls = [];
   pauseCalls = 0;
+  log = [];
   vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(function (
     this: HTMLMediaElement,
   ) {
-    playCalls.push({ src: this.getAttribute('src') ?? '', currentTime: this.currentTime });
+    const src = this.getAttribute('src') ?? '';
+    log.push(src.startsWith('data:') ? 'unlock-play' : 'play');
+    if (!src.startsWith('data:')) playCalls.push({ src, currentTime: this.currentTime });
     return Promise.resolve();
   });
-  vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {
+  vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(function (
+    this: HTMLMediaElement,
+  ) {
+    log.push((this.getAttribute('src') ?? '').startsWith('data:') ? 'unlock-pause' : 'pause');
     pauseCalls += 1;
   });
   vi.stubGlobal(
@@ -156,4 +164,26 @@ it('shows the audio problem when the check cannot reach the network', async () =
   await userEvent.click(await screen.findByRole('button', { name: 'Start section' }));
   expect(await screen.findByRole('alert')).toBeInTheDocument();
   expect(await repos.attempts.getInProgress('listening')).toBeUndefined();
+});
+
+it('unlocks the shared audio element inside the Start click (play then pause, synchronously)', async () => {
+  await startListening();
+  expect(log.slice(0, 2)).toEqual(['unlock-play', 'unlock-pause']);
+  expect(playCalls).toHaveLength(0);
+});
+
+it('unlocks the shared audio element inside the Resume click too', async () => {
+  const repos = createMemoryRepositories();
+  const first = await startListening(repos);
+  first.unmount();
+  log.length = 0;
+  vi.setSystemTime(T0 + (READING + PLAY + PAUSE + 2) * 1000);
+  window.location.hash = '#/listening/section';
+  renderApp({ catalog, repos });
+  await userEvent.click(await screen.findByRole('button', { name: 'Continue' }));
+  await userEvent.click(await screen.findByRole('button', { name: 'Resume' }));
+  const firstPlay = log.indexOf('play');
+  expect(log.indexOf('unlock-play')).toBeGreaterThanOrEqual(0);
+  expect(log.indexOf('unlock-pause')).toBe(log.indexOf('unlock-play') + 1);
+  expect(log.indexOf('unlock-play')).toBeLessThan(firstPlay);
 });

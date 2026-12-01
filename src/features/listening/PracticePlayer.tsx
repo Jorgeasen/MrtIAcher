@@ -42,7 +42,10 @@ export function PracticePlayer({
     if (playing) {
       el.pause();
     } else {
-      Promise.resolve(el.play()).catch(() => setFailed(true));
+      Promise.resolve(el.play()).catch((error: unknown) => {
+        // A play() interrupted by pause() or a new load() is not a failure.
+        if ((error as { name?: string } | null)?.name !== 'AbortError') setFailed(true);
+      });
     }
   }
 

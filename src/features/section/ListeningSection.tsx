@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { Attempt } from '../../data/attempts';
 import { phaseAt, type Phase } from '../../domain/listeningTimeline';
 import { audioUrl } from '../listening/audioUrl';
+import { sharedAudio, unlockAudio } from '../listening/sharedAudio';
 import { TaskView } from '../tasks/TaskView';
 import { AnswerSaveWarning, ClockBadge, SubmitProblem } from './SectionChrome';
 import { guidedTimeline, type SectionTask } from './sectionHelpers';
@@ -40,7 +41,6 @@ export function ListeningSection({
   );
   const clock = useSectionClock(attempt);
   const [timeline] = useState(() => guidedTimeline(tasks));
-  const audioRef = useRef<HTMLAudioElement>(null);
   const [unlocked, setUnlocked] = useState(fresh);
   const [blocked, setBlocked] = useState(false);
   const [audioFailed, setAudioFailed] = useState(false);
@@ -60,8 +60,7 @@ export function ListeningSection({
   const active = unlocked && !submitting && !finished;
 
   function playFromOffset() {
-    const el = audioRef.current;
-    if (!el) return;
+    const el = sharedAudio();
     el.currentTime = offsetRef.current;
     Promise.resolve(el.play()).then(
       () => setBlocked(false),
@@ -70,8 +69,24 @@ export function ListeningSection({
   }
 
   useEffect(() => {
+    const el = sharedAudio();
+    el.preload = 'auto';
+    el.onerror = () => setAudioFailed(true);
+    return () => {
+      el.onerror = null;
+      el.pause();
+    };
+  }, []);
+
+  useEffect(() => {
+    const el = sharedAudio();
+    if (src && el.getAttribute('src') !== src) el.setAttribute('src', src);
+    // `unlocked`: the Resume click's unlock leaves a silent source behind.
+  }, [src, unlocked]);
+
+  useEffect(() => {
     if (active && playKey !== null) playFromOffset();
-    else audioRef.current?.pause();
+    else sharedAudio().pause();
     // The offset is read from a ref: only entering or leaving a play phase moves the audio.
   }, [active, playKey]);
 
@@ -88,12 +103,6 @@ export function ListeningSection({
 
   return (
     <div className="space-y-4">
-      <audio
-        ref={audioRef}
-        src={src || undefined}
-        preload="auto"
-        onError={() => setAudioFailed(true)}
-      />
       <div className="sticky top-0 space-y-2 border-b border-slate-200 bg-white py-2">
         <ClockBadge clock={clock} />
         {phase && (
@@ -114,7 +123,14 @@ export function ListeningSection({
         {!unlocked && (
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-sm">{t('section.resumeHint')}</p>
-            <button type="button" className={button} onClick={() => setUnlocked(true)}>
+            <button
+              type="button"
+              className={button}
+              onClick={() => {
+                unlockAudio();
+                setUnlocked(true);
+              }}
+            >
               {t('section.resume')}
             </button>
           </div>
