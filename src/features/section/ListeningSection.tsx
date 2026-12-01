@@ -18,19 +18,19 @@ function recordingOf({ task }: SectionTask): string {
  * Guided listening: the app plays the recordings; the user has no audio controls. Every clock
  * tick, `phaseAt(elapsed)` decides the phase, so reopening the app resumes where the clock is.
  *
- * Browsers only allow audio after a user gesture. A fresh section starts from the "Start
- * section" click; a resumed one asks for a "Resume" click. If `play()` is rejected later, the
- * same button is shown again.
+ * Browsers only allow audio after a user gesture. `audioUnlocked` says a click (Start section, or
+ * Continue on the resume screen) already unlocked the shared audio element; without it a "Resume"
+ * click is asked for. If `play()` is rejected later, the same button is shown again.
  */
 export function ListeningSection({
   initial,
   tasks,
-  fresh,
+  audioUnlocked,
   onFinished,
 }: {
   initial: Attempt;
   tasks: SectionTask[];
-  fresh: boolean;
+  audioUnlocked: boolean;
   onFinished: (attempt: Attempt) => void;
 }) {
   const { t } = useTranslation();
@@ -41,7 +41,7 @@ export function ListeningSection({
   );
   const clock = useSectionClock(attempt);
   const [timeline] = useState(() => guidedTimeline(tasks));
-  const [unlocked, setUnlocked] = useState(fresh);
+  const [unlocked, setUnlocked] = useState(audioUnlocked);
   const [blocked, setBlocked] = useState(false);
   const [audioFailed, setAudioFailed] = useState(false);
   const autoSubmitted = useRef(false);

@@ -1,10 +1,14 @@
-import { act, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { createContentCatalog } from '../../content/contentCatalog';
+import type { Attempt } from '../../data/attempts';
 import { createMemoryRepositories } from '../../data/memory/createMemoryRepositories';
+import { RepositoryProvider } from '../../data/RepositoryProvider';
 import { fixtureFiles } from '../../test/fixtures/content';
 import { renderApp } from '../../test/renderApp';
+import { ListeningSection } from './ListeningSection';
+import { resolveSectionTasks, type SectionTask } from './sectionHelpers';
 
 // The fixture recordings are 4 s long; use 20 s ones so offsets inside a listening are testable.
 const files = structuredClone(fixtureFiles) as Record<
@@ -104,7 +108,6 @@ it('resumes inside the second listening at its offset, without going back to the
   window.location.hash = '#/listening/section';
   renderApp({ catalog, repos });
   await userEvent.click(await screen.findByRole('button', { name: 'Continue' }));
-  await userEvent.click(await screen.findByRole('button', { name: 'Resume' }));
   expect(playCalls).toHaveLength(1);
   expect(playCalls[0]?.src).toContain('b1-listening-matching-0002.opus');
   expect(playCalls[0]?.currentTime).toBeCloseTo(2, 0);
@@ -172,15 +175,25 @@ it('unlocks the shared audio element inside the Start click (play then pause, sy
   expect(playCalls).toHaveLength(0);
 });
 
-it('unlocks the shared audio element inside the Resume click too', async () => {
+it('unlocks the shared audio element inside the Resume click when no gesture came before', async () => {
   const repos = createMemoryRepositories();
   const first = await startListening(repos);
   first.unmount();
   log.length = 0;
   vi.setSystemTime(T0 + (READING + PLAY + PAUSE + 2) * 1000);
-  window.location.hash = '#/listening/section';
-  renderApp({ catalog, repos });
-  await userEvent.click(await screen.findByRole('button', { name: 'Continue' }));
+  const attempt = await repos.attempts.getInProgress('listening');
+  const tasks = resolveSectionTasks(attempt as Attempt, catalog);
+  render(
+    <RepositoryProvider repos={repos}>
+      <ListeningSection
+        initial={attempt as Attempt}
+        tasks={tasks as SectionTask[]}
+        audioUnlocked={false}
+        onFinished={() => undefined}
+      />
+    </RepositoryProvider>,
+  );
+  expect(playCalls).toHaveLength(0);
   await userEvent.click(await screen.findByRole('button', { name: 'Resume' }));
   const firstPlay = log.indexOf('play');
   expect(log.indexOf('unlock-play')).toBeGreaterThanOrEqual(0);
@@ -198,4 +211,16 @@ it('unlocks the shared audio element inside the Continue click too', async () =>
   renderApp({ catalog, repos });
   await userEvent.click(await screen.findByRole('button', { name: 'Continue' }));
   expect(log.slice(0, 2)).toEqual(['unlock-play', 'unlock-pause']);
+});
+
+it('Continue on the resume screen starts the listening without an internal Resume button', async () => {
+  const repos = createMemoryRepositories();
+  const first = await startListening(repos);
+  first.unmount();
+  vi.setSystemTime(T0 + (READING + PLAY + PAUSE + 2) * 1000);
+  window.location.hash = '#/listening/section';
+  renderApp({ catalog, repos });
+  await userEvent.click(await screen.findByRole('button', { name: 'Continue' }));
+  expect(screen.getByText(/Listening 2 of 2/)).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Resume' })).not.toBeInTheDocument();
 });

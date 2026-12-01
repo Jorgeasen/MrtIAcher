@@ -20,7 +20,7 @@ type View =
   | { phase: 'idle' }
   | { phase: 'conflict'; existing: Attempt }
   | { phase: 'resume'; existing: Attempt }
-  | { phase: 'run'; attempt: Attempt; fresh: boolean };
+  | { phase: 'run'; attempt: Attempt; audioUnlocked: boolean };
 
 function Message({ text, activity }: { text: string; activity?: ObjectiveActivity }) {
   const { t } = useTranslation();
@@ -52,7 +52,7 @@ function SectionFlow({ activity }: { activity: ObjectiveActivity }) {
   const { attempts } = useRepositories();
   const [view, setView] = useState<View>({ phase: 'loading' });
   const { start, starting, problem } = useSectionStart(activity, (attempt) =>
-    setView({ phase: 'run', attempt, fresh: true }),
+    setView({ phase: 'run', attempt, audioUnlocked: true }),
   );
 
   useEffect(() => {
@@ -64,7 +64,7 @@ function SectionFlow({ activity }: { activity: ObjectiveActivity }) {
         else if (existing.mode === 'task') setView({ phase: 'conflict', existing });
         else if ((existing.deadlineAt ?? 0) <= Date.now()) {
           // Time ran out while the app was closed: go straight in; it hands in with "Time's up".
-          setView({ phase: 'run', attempt: existing, fresh: false });
+          setView({ phase: 'run', attempt: existing, audioUnlocked: false });
         } else setView({ phase: 'resume', existing });
       },
       (error: unknown) => {
@@ -120,8 +120,9 @@ function SectionFlow({ activity }: { activity: ObjectiveActivity }) {
                 type="button"
                 className={primary}
                 onClick={() => {
-                  if (view.existing.activity === 'listening') unlockAudio();
-                  setView({ phase: 'run', attempt: view.existing, fresh: false });
+                  const listening = view.existing.activity === 'listening';
+                  if (listening) unlockAudio();
+                  setView({ phase: 'run', attempt: view.existing, audioUnlocked: listening });
                 }}
               >
                 {t('section.continue')}
@@ -143,7 +144,7 @@ function SectionFlow({ activity }: { activity: ObjectiveActivity }) {
           key={view.attempt.id}
           initial={view.attempt}
           tasks={tasks}
-          fresh={view.fresh}
+          audioUnlocked={view.audioUnlocked}
           onFinished={finished}
         />
       ) : (
