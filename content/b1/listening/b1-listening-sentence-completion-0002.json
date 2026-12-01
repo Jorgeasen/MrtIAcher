@@ -20,8 +20,8 @@
     },
     {
       "id": "2",
-      "prompt": "Before Mike can take a dog home, a ___ from the centre will come to see his house.",
-      "answers": ["volunteer"],
+      "prompt": "Before Mike can take a dog home, one of the centre's ___ will come to see his house.",
+      "answers": ["volunteers"],
       "explanation": "\"One of our volunteers will come to your house before you take a dog home.\""
     },
     {

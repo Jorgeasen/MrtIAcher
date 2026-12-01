@@ -13,110 +13,77 @@
   "type": "matching",
   "reusableOptions": false,
   "options": [
-    {
-      "id": "A",
-      "text": "Students can borrow what they need."
-    },
-    {
-      "id": "B",
-      "text": "People can try a class before they pay."
-    },
-    {
-      "id": "C",
-      "text": "The lessons do not take place indoors."
-    },
-    {
-      "id": "D",
-      "text": "Students do not have to leave home."
-    },
-    {
-      "id": "E",
-      "text": "Very few people can join it."
-    },
-    {
-      "id": "F",
-      "text": "Students eat what they make in class."
-    },
-    {
-      "id": "G",
-      "text": "Students must bring something of their own."
-    },
-    {
-      "id": "H",
-      "text": "Students get a document at the end."
-    },
-    {
-      "id": "I",
-      "text": "It is planned for people who have stopped working."
-    },
-    {
-      "id": "J",
-      "text": "Adults and children do it together."
-    },
-    {
-      "id": "K",
-      "text": "It is cheaper for people without a job."
-    }
+    { "id": "A", "text": "The lessons do not take place indoors." },
+    { "id": "B", "text": "Students get a document at the end." },
+    { "id": "C", "text": "Very few people can join it." },
+    { "id": "D", "text": "Adults and children do it together." },
+    { "id": "E", "text": "Students must bring something of their own." },
+    { "id": "F", "text": "Students can borrow what they need." },
+    { "id": "G", "text": "It is planned for people who have stopped working." },
+    { "id": "H", "text": "Students do not have to leave home." },
+    { "id": "I", "text": "It is cheaper for people without a job." },
+    { "id": "J", "text": "People can try a class before they pay." },
+    { "id": "K", "text": "Students eat what they make in class." }
   ],
   "items": [
     {
       "id": "1",
       "prompt": "Digital photography",
-      "answer": "A",
+      "answer": "F",
       "explanation": "\"If you haven't got a good camera, don't worry. The centre has twelve that students can use during the course.\""
     },
     {
       "id": "2",
       "prompt": "Spanish conversation",
-      "answer": "B",
+      "answer": "J",
       "explanation": "\"The first class is free, so you can come along and see if you like it. You only pay if you decide to stay.\""
     },
     {
       "id": "3",
       "prompt": "Gardening",
-      "answer": "C",
+      "answer": "A",
       "explanation": "\"Every class happens in the garden behind the centre, never in a classroom, even in winter.\""
     },
     {
       "id": "4",
       "prompt": "Creative writing",
-      "answer": "D",
+      "answer": "H",
       "explanation": "\"The whole course is online. You join the group by video call from your own kitchen table.\""
     },
     {
       "id": "5",
       "prompt": "Looking after your car",
-      "answer": "E",
+      "answer": "C",
       "explanation": "\"There is only room for eight people in the workshop, so call us soon if you're interested.\""
     },
     {
       "id": "6",
       "prompt": "Cooking on a budget",
-      "answer": "F",
-      "explanation": "\"At the end of every class, everybody sits down together and has the meal they've just cooked.\" K is wrong: \"the price is the same for everyone\"."
+      "answer": "K",
+      "explanation": "\"At the end of every class, everybody sits down together and has the meal they've just cooked.\" I is wrong: \"the price is the same for everyone\"."
     },
     {
       "id": "7",
       "prompt": "Guitar for beginners",
-      "answer": "G",
-      "explanation": "\"You will need your own guitar, because we don't have any to lend.\" A is wrong for the same reason."
+      "answer": "E",
+      "explanation": "\"You will need your own guitar, because we don't have any to lend.\" F is wrong for the same reason."
     },
     {
       "id": "8",
       "prompt": "First aid",
-      "answer": "H",
+      "answer": "B",
       "explanation": "\"Everyone who finishes the course gets a certificate, which can be useful when you apply for jobs.\""
     },
     {
       "id": "9",
       "prompt": "Family history",
-      "answer": "I",
+      "answer": "G",
       "explanation": "\"This one is for people who have retired\", and it is in the mornings, \"when the library is quiet\"."
     },
     {
       "id": "10",
       "prompt": "Yoga",
-      "answer": "J",
+      "answer": "D",
       "explanation": "\"Mums, dads or grandparents come with a child between five and ten, and you do all the exercises as a pair.\""
     }
   ],

@@ -31,7 +31,7 @@
         "text": "Not all of my tasks were at the desk. Twice a week I helped with the activities for children, which I loved. {{gap:6}} I had never done anything like that before, but by the end of the summer I could keep twenty excited eight-year-olds busy for a whole afternoon."
       },
       {
-        "text": "My English also improved a lot. The campsite was full of visitors from Germany, the Netherlands and the UK, {{gap:7}} At first I was embarrassed about my accent, but nobody seemed to care. {{gap:8}}"
+        "text": "My English also improved a lot. The campsite was full of visitors from Germany, the Netherlands and the UK. {{gap:7}} At first I was embarrassed about my accent, but nobody seemed to care. {{gap:8}}"
       },
       {
         "text": "Of course, there were things I didn't like. {{gap:9}} And when it rained, which happened more often than you might think, everybody came to reception to complain, as if the weather was our fault."
@@ -61,7 +61,7 @@
     },
     { "id": "I", "text": "The children, however, were the most difficult guests of all." },
     { "id": "J", "text": "I usually had the early one, which meant getting up at half past six." },
-    { "id": "K", "text": "and English was the language that everyone used." },
+    { "id": "K", "text": "English was the only language that we all had in common." },
     { "id": "L", "text": "That evening, Rosa told me she had seen everything and was proud of me." }
   ],
   "items": [
@@ -83,7 +83,7 @@
     {
       "id": "4",
       "answer": "F",
-      "explanation": "The gap follows \"some days were difficult\" and comes before an example of a rude guest: \"a man shouted at me for twenty minutes\". I does not fit: the writer says the activities for children were something \"which I loved\"."
+      "explanation": "The gap follows \"some days were difficult\" and comes before an example of a rude guest: \"a man shouted at me for twenty minutes\". Option I does not fit: the writer says the activities for children were something \"which I loved\"."
     },
     {
       "id": "5",
@@ -98,7 +98,7 @@
     {
       "id": "7",
       "answer": "K",
-      "explanation": "The sentence before the gap ends with a comma, so the gap needs the second part of a sentence. Visitors from several countries explains why \"English was the language that everyone used\" and why the writer's English improved."
+      "explanation": "The visitors came from several different countries, so English was the language they shared; this explains why the writer's English improved."
     },
     {
       "id": "8",

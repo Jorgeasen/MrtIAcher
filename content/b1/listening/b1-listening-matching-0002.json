@@ -13,38 +13,14 @@
   "type": "matching",
   "reusableOptions": false,
   "options": [
-    {
-      "id": "A",
-      "text": "Shoppers can get something without paying for it."
-    },
-    {
-      "id": "B",
-      "text": "Part of the building cannot be used at the moment."
-    },
-    {
-      "id": "C",
-      "text": "Someone is waiting to be collected."
-    },
-    {
-      "id": "D",
-      "text": "A driver has to do something about a vehicle."
-    },
-    {
-      "id": "E",
-      "text": "Something is going to start very soon."
-    },
-    {
-      "id": "F",
-      "text": "Staff can help shoppers to carry heavy things."
-    },
-    {
-      "id": "G",
-      "text": "Someone can get back something they have lost."
-    },
-    {
-      "id": "H",
-      "text": "The mall will close earlier than usual today."
-    }
+    { "id": "A", "text": "Shoppers can get something without paying for it." },
+    { "id": "B", "text": "Part of the building cannot be used at the moment." },
+    { "id": "C", "text": "Someone is waiting to be collected." },
+    { "id": "D", "text": "A driver has to do something about a vehicle." },
+    { "id": "E", "text": "Something is going to start very soon." },
+    { "id": "F", "text": "Staff can help shoppers to carry heavy things." },
+    { "id": "G", "text": "Someone can get back something they have lost." },
+    { "id": "H", "text": "The mall will close earlier than usual today." }
   ],
   "items": [
     {
@@ -69,7 +45,7 @@
       "id": "4",
       "prompt": "Announcement 4",
       "answer": "B",
-      "explanation": "\"The moving stairs between the first and second floors are not working this afternoon\", so shoppers must use the elevators. H is wrong: \"we are still open until nine tonight, as usual.\""
+      "explanation": "\"the escalators between the first and second floors are not working this afternoon\", so shoppers must use the elevators. H is wrong: \"we are still open until nine tonight, as usual.\""
     },
     {
       "id": "5",
@@ -96,7 +72,7 @@
       {
         "speaker": "Announcer 2",
         "voice": "en_US-libritts_r-medium:101",
-        "text": "Announcement two. Would the driver of a white van parked in the delivery area at the back of the building please move it right away? Delivery trucks can't get in, and the stores are waiting for their goods. If you need help finding a space, there is plenty of parking on level three. Thank you."
+        "text": "Announcement two. Would the driver of a white van parked in the delivery area at the back of the building please move it right away? Delivery trucks can't get in, and staff in the stores are waiting to carry in their goods. If you need help finding a space, there is plenty of parking on level three. Thank you."
       },
       {
         "speaker": "Announcer 1",
@@ -106,7 +82,7 @@
       {
         "speaker": "Announcer 2",
         "voice": "en_US-libritts_r-medium:101",
-        "text": "Announcement four. We are sorry to say that the moving stairs between the first and second floors are not working this afternoon. Our engineers are repairing them now. Please use the elevators at either end of the mall. Don't worry, this does not change our opening hours. We are still open until nine tonight, as usual."
+        "text": "Announcement four. We are sorry to say that the escalators between the first and second floors are not working this afternoon. Our engineers are repairing them now. Please use the elevators at either end of the mall. Don't worry, this does not change our opening hours. We are still open until nine tonight, as usual."
       },
       {
         "speaker": "Announcer 1",

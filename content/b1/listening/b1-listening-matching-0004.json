@@ -13,111 +13,78 @@
   "type": "matching",
   "reusableOptions": false,
   "options": [
-    {
-      "id": "A",
-      "text": "You can still see signs of what the building was used for."
-    },
-    {
-      "id": "B",
-      "text": "One of the objects here was found by a child."
-    },
-    {
-      "id": "C",
-      "text": "Some of the objects here are not the real ones."
-    },
-    {
-      "id": "D",
-      "text": "Visitors are allowed to pick up the objects."
-    },
-    {
-      "id": "E",
-      "text": "It is kept quite dark here to protect the objects."
-    },
-    {
-      "id": "F",
-      "text": "There is a short film to watch here."
-    },
-    {
-      "id": "G",
-      "text": "Visitors can buy something here."
-    },
-    {
-      "id": "H",
-      "text": "Parents may prefer their children to miss this part."
-    },
-    {
-      "id": "I",
-      "text": "Visitors can be part of a lesson from the past."
-    },
-    {
-      "id": "J",
-      "text": "This part is closed when the weather is bad."
-    },
-    {
-      "id": "K",
-      "text": "This part of the museum opened this year."
-    }
+    { "id": "A", "text": "Visitors are allowed to pick up the objects." },
+    { "id": "B", "text": "Visitors can be part of a lesson from the past." },
+    { "id": "C", "text": "There is a short film to watch here." },
+    { "id": "D", "text": "You can still see signs of what the building was used for." },
+    { "id": "E", "text": "Parents may prefer their children to miss this part." },
+    { "id": "F", "text": "This part is closed when the weather is bad." },
+    { "id": "G", "text": "It is kept quite dark here to protect the objects." },
+    { "id": "H", "text": "One of the objects here was found by a child." },
+    { "id": "I", "text": "This part of the museum opened this year." },
+    { "id": "J", "text": "Visitors can buy something here." },
+    { "id": "K", "text": "Some of the objects here are not the real ones." }
   ],
   "items": [
     {
       "id": "1",
       "prompt": "Stop 1: the main hall",
-      "answer": "A",
+      "answer": "D",
       "explanation": "The building was a factory that made rope for ships, and \"you can still see the big metal hooks that the workers used\" in the ceiling."
     },
     {
       "id": "2",
       "prompt": "Stop 2: the first people",
-      "answer": "B",
+      "answer": "H",
       "explanation": "The stone axe \"was found by a ten-year-old boy who was playing by the river with his dog.\""
     },
     {
       "id": "3",
       "prompt": "Stop 3: the Roman coins",
-      "answer": "C",
+      "answer": "K",
       "explanation": "\"The coins in this case are copies. The real ones are worth so much that they're kept in a bank.\""
     },
     {
       "id": "4",
       "prompt": "Stop 4: the Hands On room",
-      "answer": "D",
+      "answer": "A",
       "explanation": "\"Everything on these tables can be picked up and held.\""
     },
     {
       "id": "5",
       "prompt": "Stop 5: clothes and fashion",
-      "answer": "E",
-      "explanation": "\"The lights in this room are low on purpose. Strong light slowly destroys old cloth.\""
+      "answer": "G",
+      "explanation": "\"The lights here are low on purpose. Strong light slowly destroys old cloth.\""
     },
     {
       "id": "6",
       "prompt": "Stop 6: building ships",
-      "answer": "F",
-      "explanation": "\"On the screen in the corner there's an eight-minute film\" about the last ship built in the town. K is wrong: the film was made \"forty years ago\"."
+      "answer": "C",
+      "explanation": "\"On the screen in the corner there's an eight-minute film\" about the last ship built in the town. I is wrong: the film was made \"forty years ago\"."
     },
     {
       "id": "7",
       "prompt": "Stop 7: the old street",
-      "answer": "G",
+      "answer": "J",
       "explanation": "In the sweet shop \"a member of staff will sell you a small bag of sweets\" made with an old recipe."
     },
     {
       "id": "8",
       "prompt": "Stop 8: the town at war",
-      "answer": "H",
+      "answer": "E",
       "explanation": "\"Some of the photographs may upset young children. If you would rather not go through, there is a door on your left\" that goes past this room."
     },
     {
       "id": "9",
       "prompt": "Stop 9: the school room",
-      "answer": "I",
+      "answer": "B",
       "explanation": "Every hour an actor plays a strict teacher and \"everybody in the room becomes her class\" for ten minutes."
     },
     {
       "id": "10",
       "prompt": "Stop 10: the roof",
-      "answer": "J",
-      "explanation": "\"If it's raining or very windy, the door to the roof is locked.\" K is wrong: the only new thing mentioned is a cafe that may open \"next year\"."
+      "answer": "F",
+      "explanation": "\"If it's raining or very windy, the door to the roof is locked.\" I is wrong: the only new thing mentioned is a cafe that may open \"next year\"."
     }
   ],
   "properNouns": ["Riverside", "Roman"],
@@ -152,12 +119,12 @@
       {
         "speaker": "Guide",
         "voice": "en_GB-vctk-medium:p243",
-        "text": "Stop five. Clothes and fashion. You may need a moment to get used to this room. The lights in this room are low on purpose. Strong light slowly destroys old cloth, and some of these dresses are more than a hundred and fifty years old."
+        "text": "Stop five. Clothes and fashion. You may need a moment to get used to this room. The lights here are low on purpose. Strong light slowly destroys old cloth, and some of these dresses are more than a hundred and fifty years old."
       },
       {
         "speaker": "Guide",
         "voice": "en_GB-vctk-medium:p243",
-        "text": "Stop six. Building ships. For a hundred years, ships were built just down the road from here. On the screen in the corner there's an eight-minute film about the last ship built in the town. It was made forty years ago, and it shows the workers saying goodbye."
+        "text": "Stop six. Building ships. For a hundred years, ships were built just down the road from here. On the screen in the corner there's an eight-minute film about the last ship built in the town. The film was made forty years ago, and it shows the workers saying goodbye."
       },
       {
         "speaker": "Guide",

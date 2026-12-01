@@ -13,38 +13,14 @@
   "type": "matching",
   "reusableOptions": false,
   "options": [
-    {
-      "id": "A",
-      "text": "It is not in its usual place this year."
-    },
-    {
-      "id": "B",
-      "text": "People should take their own food."
-    },
-    {
-      "id": "C",
-      "text": "Children do not have to pay."
-    },
-    {
-      "id": "D",
-      "text": "People need to ask for a place before they go."
-    },
-    {
-      "id": "E",
-      "text": "It has been moved to another day because of the weather."
-    },
-    {
-      "id": "F",
-      "text": "The money it makes will help other people."
-    },
-    {
-      "id": "G",
-      "text": "People will learn how to make something."
-    },
-    {
-      "id": "H",
-      "text": "People are asked not to come by car."
-    }
+    { "id": "A", "text": "It is not in its usual place this year." },
+    { "id": "B", "text": "People should take their own food." },
+    { "id": "C", "text": "Children pay less than adults." },
+    { "id": "D", "text": "People need to ask for a place before they go." },
+    { "id": "E", "text": "It has been moved to another day because of the weather." },
+    { "id": "F", "text": "The money it makes will help other people." },
+    { "id": "G", "text": "People will learn how to make something." },
+    { "id": "H", "text": "People are asked not to come by car." }
   ],
   "items": [
     {
@@ -57,7 +33,7 @@
       "id": "2",
       "prompt": "The street market",
       "answer": "H",
-      "explanation": "Tom says the car parks will be closed, \"so the organisers are asking everyone to come by bus or on foot\". C is wrong: the face painting \"isn't free; it's two pounds a go\"."
+      "explanation": "Tom says the car parks will be closed, \"so the organisers are asking everyone to come by bus or on foot\". A is wrong: the market \"is back on River Street\", its usual place."
     },
     {
       "id": "3",

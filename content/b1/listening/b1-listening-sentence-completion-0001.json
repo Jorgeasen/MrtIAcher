@@ -34,7 +34,7 @@
       "id": "4",
       "prompt": "When a home is too small, the group eats in a ___ that the city lends them.",
       "answers": ["garden"],
-      "explanation": "\"We use the garden behind the library, which the city lets us borrow for free.\" The library is only where the garden is, not where they eat."
+      "explanation": "\"We use the garden behind the library. The city lets us borrow it for free.\" The library is only where the garden is, not where they eat."
     },
     {
       "id": "5",
@@ -95,7 +95,7 @@
       {
         "speaker": "Emma",
         "voice": "en_US-libritts_r-medium:278",
-        "text": "We take turns to be the host. At first, people were worried that their homes were too small, but we soon found out that it doesn't matter. When there isn't enough space, we use the garden behind the library, which the city lets us borrow for free."
+        "text": "We take turns to be the host. At first, people were worried that their homes were too small, but we soon found out that it doesn't matter. When there isn't enough space, we use the garden behind the library. The city lets us borrow it for free."
       },
       {
         "speaker": "Emma",

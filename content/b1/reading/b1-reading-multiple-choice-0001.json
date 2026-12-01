@@ -66,11 +66,11 @@
       "prompt": "What happened when the writer got lost?",
       "options": [
         { "id": "A", "text": "The writer took a taxi to the meeting." },
-        { "id": "B", "text": "The writer used an old paper map." },
+        { "id": "B", "text": "The writer used the old phone to call for directions." },
         { "id": "C", "text": "A stranger was more helpful than the writer expected." }
       ],
       "answer": "C",
-      "explanation": "\"To my surprise, the people I asked were very kind, and one woman even walked with me all the way to the right street.\" There is no taxi or paper map in the text."
+      "explanation": "\"To my surprise, the people I asked were very kind, and one woman even walked with me all the way to the right street.\" B is wrong: the writer \"had to stop and ask for directions\"; the old phone is not used. There is no taxi in the text."
     },
     {
       "id": "4",
@@ -111,10 +111,10 @@
       "options": [
         { "id": "A", "text": "said the experiment was a great idea." },
         { "id": "B", "text": "were not happy about the slow replies." },
-        { "id": "C", "text": "decided to do the same thing." }
+        { "id": "C", "text": "did not notice any difference in the writer's work." }
       ],
       "answer": "B",
-      "explanation": "\"some colleagues were clearly annoyed when I took a whole afternoon to reply to an email.\""
+      "explanation": "\"some colleagues were clearly annoyed when I took a whole afternoon to reply to an email.\" C is wrong: they clearly noticed the slow replies."
     },
     {
       "id": "8",

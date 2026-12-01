@@ -67,7 +67,7 @@
         { "id": "C", "text": "got lost and missed dinner." }
       ],
       "answer": "A",
-      "explanation": "\"I met two women from Canada who were also travelling on their own. We had dinner together that night\". The writer left from Manchester, so the women were not from her country."
+      "explanation": "\"I met two women from Canada who were also travelling on their own. We had dinner together that night\". The two women were \"from Canada\", and the writer started her trip in Manchester, so B is wrong."
     },
     {
       "id": "4",
@@ -75,7 +75,7 @@
       "options": [
         { "id": "A", "text": "You have to do it on every train in Europe." },
         { "id": "B", "text": "It is cheaper if you do it early." },
-        { "id": "C", "text": "It was a good idea on some of the fast trains." }
+        { "id": "C", "text": "She was glad she did it for the fast trains." }
       ],
       "answer": "C",
       "explanation": "\"you should book seats on fast trains, and I'm glad I did, because several of them were completely full.\" A is wrong because on local trains \"you can just get on and sit anywhere\"; prices are not mentioned."
@@ -104,7 +104,7 @@
     },
     {
       "id": "7",
-      "prompt": "How does the writer feel now about the problems on her trip?",
+      "prompt": "What does the writer say now about the problems on her trip?",
       "options": [
         { "id": "A", "text": "She wishes they had never happened." },
         { "id": "B", "text": "She thinks better planning could have avoided them." },
