@@ -7,6 +7,14 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # Majors pinned on purpose; review manually before upgrading.
+      # typescript 7: typescript-eslint peer range is <6.1.0.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
+      # jsdom 31: requires Node >=24.15 (local dev runs 24.14).
+      - dependency-name: jsdom
+        update-types: [version-update:semver-major]
   - package-ecosystem: github-actions
     directory: /
     schedule:
