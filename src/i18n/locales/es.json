@@ -47,6 +47,8 @@
     "surprise": "Sorpréndeme",
     "fullSection": "Sección completa ({{minutes}} min)",
     "fullSectionBlocked": "Aún no disponible: todavía no hay tareas para {{slots}}",
+    "slotLabel": "tarea {{n}} ({{type}})",
+    "discardError": "No se pudo descartar el intento. Inténtalo de nuevo.",
     "noContent": "El contenido de {{level}} está en camino",
     "recent": "Últimos resultados",
     "noRecent": "Aún no hay resultados",

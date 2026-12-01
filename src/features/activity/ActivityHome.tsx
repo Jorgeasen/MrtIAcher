@@ -12,6 +12,8 @@ import {
   type ObjectiveActivity,
   type ObjectiveTaskType,
 } from '../../domain/types';
+import { formatMark } from '../../ui/formatMark';
+import { resultsPath } from '../section/sectionHelpers';
 import { abandoned, resumePath, reviewPath } from '../practice/attemptHelpers';
 
 const RECENT_RESULTS = 5;
@@ -28,6 +30,7 @@ export function ActivityHome({ activity }: { activity: ObjectiveActivity }) {
   const [recent, setRecent] = useState<Attempt[]>([]);
   const [recentIds, setRecentIds] = useState<string[]>([]);
   const [inProgress, setInProgress] = useState<Attempt | undefined>();
+  const [discardFailed, setDiscardFailed] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -51,7 +54,10 @@ export function ActivityHome({ activity }: { activity: ObjectiveActivity }) {
   const slots = spec.tasks.map((s) => s.id);
   const types = OBJECTIVE_TASK_TYPES.filter((type) => refs.some((r) => r.type === type));
   const sectionPossible = composeSection(slots, refs, recentIds, () => 0) !== null;
-  const missingSlots = slots.filter((s) => !refs.some((r) => r.slot === s));
+  const missingSlots = spec.tasks
+    .map((s, i) => ({ slot: s, n: i + 1 }))
+    .filter(({ slot }) => !refs.some((r) => r.slot === slot.id))
+    .map(({ slot, n }) => t('activity.slotLabel', { n, type: t(`taskType.${slot.type}`) }));
 
   function start(type?: ObjectiveTaskType) {
     const picked = selectPracticeTask(refs, type ? { type } : {}, recentIds, Math.random);
@@ -60,8 +66,14 @@ export function ActivityHome({ activity }: { activity: ObjectiveActivity }) {
 
   async function discard() {
     if (!inProgress) return;
-    await attempts.save(abandoned(inProgress));
-    setInProgress(undefined);
+    setDiscardFailed(false);
+    try {
+      await attempts.save(abandoned(inProgress));
+      setInProgress(undefined);
+    } catch (error) {
+      console.error('Could not discard the attempt', error);
+      setDiscardFailed(true);
+    }
   }
 
   const button = 'rounded border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-100';
@@ -84,6 +96,11 @@ export function ActivityHome({ activity }: { activity: ObjectiveActivity }) {
               {t('activity.discard')}
             </button>
           </div>
+          {discardFailed && (
+            <p role="alert" className="text-sm text-red-700">
+              {t('activity.discardError')}
+            </p>
+          )}
         </section>
       )}
 
@@ -158,7 +175,15 @@ export function ActivityHome({ activity }: { activity: ObjectiveActivity }) {
               }
               return (
                 <li key={a.id}>
-                  {t('activity.recentSection', { mark: a.sectionMark ?? '-' })} · {date}
+                  <Link to={resultsPath(a)} className="text-indigo-700 underline">
+                    {t('activity.recentSection', {
+                      mark:
+                        a.sectionMark === undefined
+                          ? '-'
+                          : formatMark(i18n.language, a.sectionMark),
+                    })}
+                  </Link>{' '}
+                  · {date}
                 </li>
               );
             })}

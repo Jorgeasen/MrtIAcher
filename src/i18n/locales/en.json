@@ -47,6 +47,8 @@
     "surprise": "Surprise me",
     "fullSection": "Full section ({{minutes}} min)",
     "fullSectionBlocked": "Not available yet: no tasks yet for {{slots}}",
+    "slotLabel": "task {{n}} ({{type}})",
+    "discardError": "Could not discard the attempt. Try again.",
     "noContent": "{{level}} content is on its way",
     "recent": "Latest results",
     "noRecent": "No results yet",

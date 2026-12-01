@@ -5,6 +5,7 @@ import { useContent } from '../../content/ContentProvider';
 import { getExamSpec } from '../../content/examSpecs';
 import type { Attempt } from '../../data/attempts';
 import { useRepositories } from '../../data/RepositoryProvider';
+import { formatMark } from '../../ui/formatMark';
 import { TaskReview } from '../tasks/TaskReview';
 
 function isObjective(value: string | undefined): value is 'reading' | 'listening' {
@@ -12,7 +13,7 @@ function isObjective(value: string | undefined): value is 'reading' | 'listening
 }
 
 export function SectionResultsPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const content = useContent();
   const { attempts } = useRepositories();
   const { activity, attemptId } = useParams();
@@ -71,7 +72,9 @@ export function SectionResultsPage() {
       <section className="space-y-1">
         <p className="text-4xl font-bold">{t('section.results.total', { points, max })}</p>
         <p>{t('section.results.breakdown', { correct, penalty })}</p>
-        <p>{t('section.results.mark', { mark: attempt.sectionMark ?? 0 })}</p>
+        <p>
+          {t('section.results.mark', { mark: formatMark(i18n.language, attempt.sectionMark ?? 0) })}
+        </p>
         <p className={passed ? 'font-semibold text-green-700' : 'font-semibold text-red-700'}>
           {t(passed ? 'section.results.passed' : 'section.results.failed', { min: minimum })}
         </p>
