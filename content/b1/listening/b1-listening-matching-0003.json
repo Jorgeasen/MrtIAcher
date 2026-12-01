@@ -13,17 +13,50 @@
   "type": "matching",
   "reusableOptions": false,
   "options": [
-    { "id": "A", "text": "The lessons do not take place indoors." },
-    { "id": "B", "text": "Students get a document at the end." },
-    { "id": "C", "text": "Very few people can join it." },
-    { "id": "D", "text": "Adults and children do it together." },
-    { "id": "E", "text": "Students must bring something of their own." },
-    { "id": "F", "text": "Students can borrow what they need." },
-    { "id": "G", "text": "It is planned for people who have stopped working." },
-    { "id": "H", "text": "Students do not have to leave home." },
-    { "id": "I", "text": "It is cheaper for people without a job." },
-    { "id": "J", "text": "People can try a class before they pay." },
-    { "id": "K", "text": "Students eat what they make in class." }
+    {
+      "id": "A",
+      "text": "The lessons do not take place indoors."
+    },
+    {
+      "id": "B",
+      "text": "Students get a document at the end."
+    },
+    {
+      "id": "C",
+      "text": "Very few people can join it."
+    },
+    {
+      "id": "D",
+      "text": "Adults and children do it together."
+    },
+    {
+      "id": "E",
+      "text": "Students must bring something of their own."
+    },
+    {
+      "id": "F",
+      "text": "Students can borrow what they need."
+    },
+    {
+      "id": "G",
+      "text": "It is planned for people who have stopped working."
+    },
+    {
+      "id": "H",
+      "text": "Students do not have to leave home."
+    },
+    {
+      "id": "I",
+      "text": "It is cheaper for people without a job."
+    },
+    {
+      "id": "J",
+      "text": "People can try a class before they pay."
+    },
+    {
+      "id": "K",
+      "text": "Students eat what they make in class."
+    }
   ],
   "items": [
     {
@@ -153,7 +186,7 @@
       }
     ],
     "audio": "content-audio/b1/b1-listening-matching-0003.opus",
-    "durationSeconds": 211.1,
-    "scriptHash": "a1dd6460d83bb7226b97d58951bd8ded83455e668ff099ae5e753fffb1b737ae"
+    "durationSeconds": 211.7,
+    "scriptHash": "41fae781bde9216cd1df5859d399699fb1128585c9bcb6d414ac9f4a46056e08"
   }
 }

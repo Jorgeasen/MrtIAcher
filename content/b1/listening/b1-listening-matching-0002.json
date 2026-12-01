@@ -13,14 +13,38 @@
   "type": "matching",
   "reusableOptions": false,
   "options": [
-    { "id": "A", "text": "Shoppers can get something without paying for it." },
-    { "id": "B", "text": "Part of the building cannot be used at the moment." },
-    { "id": "C", "text": "Someone is waiting to be collected." },
-    { "id": "D", "text": "A driver has to do something about a vehicle." },
-    { "id": "E", "text": "Something is going to start very soon." },
-    { "id": "F", "text": "Staff can help shoppers to carry heavy things." },
-    { "id": "G", "text": "Someone can get back something they have lost." },
-    { "id": "H", "text": "The mall will close earlier than usual today." }
+    {
+      "id": "A",
+      "text": "Shoppers can get something without paying for it."
+    },
+    {
+      "id": "B",
+      "text": "Part of the building cannot be used at the moment."
+    },
+    {
+      "id": "C",
+      "text": "Someone is waiting to be collected."
+    },
+    {
+      "id": "D",
+      "text": "A driver has to do something about a vehicle."
+    },
+    {
+      "id": "E",
+      "text": "Something is going to start very soon."
+    },
+    {
+      "id": "F",
+      "text": "Staff can help shoppers to carry heavy things."
+    },
+    {
+      "id": "G",
+      "text": "Someone can get back something they have lost."
+    },
+    {
+      "id": "H",
+      "text": "The mall will close earlier than usual today."
+    }
   ],
   "items": [
     {
@@ -96,7 +120,7 @@
       }
     ],
     "audio": "content-audio/b1/b1-listening-matching-0002.opus",
-    "durationSeconds": 137.3,
-    "scriptHash": "67f0152ca767125c23fa927fac8b30ee5b0c0b1c0ac07a95d4b471d27175c6f4"
+    "durationSeconds": 139.9,
+    "scriptHash": "63810edfa053a3e2b88e3ba70b4bb86db5e1ed75bc810b3ec92d732056e63f24"
   }
 }

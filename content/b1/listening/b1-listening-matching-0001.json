@@ -13,14 +13,38 @@
   "type": "matching",
   "reusableOptions": false,
   "options": [
-    { "id": "A", "text": "It is not in its usual place this year." },
-    { "id": "B", "text": "People should take their own food." },
-    { "id": "C", "text": "Children pay less than adults." },
-    { "id": "D", "text": "People need to ask for a place before they go." },
-    { "id": "E", "text": "It has been moved to another day because of the weather." },
-    { "id": "F", "text": "The money it makes will help other people." },
-    { "id": "G", "text": "People will learn how to make something." },
-    { "id": "H", "text": "People are asked not to come by car." }
+    {
+      "id": "A",
+      "text": "It is not in its usual place this year."
+    },
+    {
+      "id": "B",
+      "text": "People should take their own food."
+    },
+    {
+      "id": "C",
+      "text": "Children pay less than adults."
+    },
+    {
+      "id": "D",
+      "text": "People need to ask for a place before they go."
+    },
+    {
+      "id": "E",
+      "text": "It has been moved to another day because of the weather."
+    },
+    {
+      "id": "F",
+      "text": "The money it makes will help other people."
+    },
+    {
+      "id": "G",
+      "text": "People will learn how to make something."
+    },
+    {
+      "id": "H",
+      "text": "People are asked not to come by car."
+    }
   ],
   "items": [
     {
@@ -111,7 +135,7 @@
       }
     ],
     "audio": "content-audio/b1/b1-listening-matching-0001.opus",
-    "durationSeconds": 184,
-    "scriptHash": "aab84f376ea91794db1e70bb1ffe8ff08eb672f936ceb8075c885f513c0d7a58"
+    "durationSeconds": 184.9,
+    "scriptHash": "f860207a02cf76ba0a246524729ec23477c44af8a705a89a723a2b12397c3d8e"
   }
 }

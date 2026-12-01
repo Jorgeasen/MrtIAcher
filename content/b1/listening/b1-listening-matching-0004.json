@@ -13,17 +13,50 @@
   "type": "matching",
   "reusableOptions": false,
   "options": [
-    { "id": "A", "text": "Visitors are allowed to pick up the objects." },
-    { "id": "B", "text": "Visitors can be part of a lesson from the past." },
-    { "id": "C", "text": "There is a short film to watch here." },
-    { "id": "D", "text": "You can still see signs of what the building was used for." },
-    { "id": "E", "text": "Parents may prefer their children to miss this part." },
-    { "id": "F", "text": "This part is closed when the weather is bad." },
-    { "id": "G", "text": "It is kept quite dark here to protect the objects." },
-    { "id": "H", "text": "One of the objects here was found by a child." },
-    { "id": "I", "text": "This part of the museum opened this year." },
-    { "id": "J", "text": "Visitors can buy something here." },
-    { "id": "K", "text": "Some of the objects here are not the real ones." }
+    {
+      "id": "A",
+      "text": "Visitors are allowed to pick up the objects."
+    },
+    {
+      "id": "B",
+      "text": "Visitors can be part of a lesson from the past."
+    },
+    {
+      "id": "C",
+      "text": "There is a short film to watch here."
+    },
+    {
+      "id": "D",
+      "text": "You can still see signs of what the building was used for."
+    },
+    {
+      "id": "E",
+      "text": "Parents may prefer their children to miss this part."
+    },
+    {
+      "id": "F",
+      "text": "This part is closed when the weather is bad."
+    },
+    {
+      "id": "G",
+      "text": "It is kept quite dark here to protect the objects."
+    },
+    {
+      "id": "H",
+      "text": "One of the objects here was found by a child."
+    },
+    {
+      "id": "I",
+      "text": "This part of the museum opened this year."
+    },
+    {
+      "id": "J",
+      "text": "Visitors can buy something here."
+    },
+    {
+      "id": "K",
+      "text": "Some of the objects here are not the real ones."
+    }
   ],
   "items": [
     {
@@ -148,7 +181,7 @@
       }
     ],
     "audio": "content-audio/b1/b1-listening-matching-0004.opus",
-    "durationSeconds": 197.8,
-    "scriptHash": "5e5cbb0f077e838788afc4ea03f08b6f2026102d2e0f2834e75cd2ca01af3473"
+    "durationSeconds": 198.7,
+    "scriptHash": "d1bde319b51995b3ca22f399d05d3fb8c934474b7a2889102eda53021bdb30ef"
   }
 }
