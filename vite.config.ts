@@ -43,7 +43,9 @@ export default defineConfig({
             options: {
               cacheName: 'audio',
               expiration: { maxEntries: 200 },
-              cacheableResponse: { statuses: [0, 200] },
+              // <audio> sends Range requests: serve them from the cached full (200) file.
+              rangeRequests: true,
+              cacheableResponse: { statuses: [200] },
             },
           },
         ],

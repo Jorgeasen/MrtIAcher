@@ -1,5 +1,6 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { fetchAudio } from './audioUrl';
 
 function clock(seconds: number): string {
   const total = Math.max(0, Math.floor(seconds));
@@ -29,6 +30,11 @@ export function PracticePlayer({
   const [failed, setFailed] = useState(false);
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(durationSeconds);
+
+  // Pre-warm the offline cache: the <audio> element only sends Range requests.
+  useEffect(() => {
+    fetchAudio(src).catch(() => undefined);
+  }, [src]);
 
   function toggle() {
     const el = audioRef.current;

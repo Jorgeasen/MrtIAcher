@@ -8,7 +8,7 @@ import { toScaleMark } from '../../domain/scoring';
 import { scoreTask } from '../../domain/taskScoring';
 import { buildTimeline, type GuidedTaskTiming, type Phase } from '../../domain/listeningTimeline';
 import type { Level, ObjectiveActivity } from '../../domain/types';
-import { audioUrl } from '../listening/audioUrl';
+import { audioUrl, fetchAudio } from '../listening/audioUrl';
 
 export interface SectionTask {
   task: TaskContent;
@@ -102,8 +102,7 @@ export async function unavailableRecordings(tasks: readonly TaskContent[]): Prom
     tasks.map(async (task) => {
       if (task.stimulus?.kind !== 'audio') return null;
       try {
-        const response = await fetch(audioUrl(task.stimulus.audio), { method: 'HEAD' });
-        return response.ok ? null : task;
+        return (await fetchAudio(audioUrl(task.stimulus.audio))) ? null : task;
       } catch {
         return task;
       }

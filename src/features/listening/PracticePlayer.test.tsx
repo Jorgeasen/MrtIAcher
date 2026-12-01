@@ -56,3 +56,15 @@ it('omits the exam comparison when there is no exam limit', () => {
   setup({ examPlays: undefined, plays: 3 });
   expect(screen.getByText('Played 3 times')).toBeInTheDocument();
 });
+
+it('pre-warms the audio cache with a plain GET when it mounts', () => {
+  const fetchMock = vi.fn(() => Promise.resolve({ ok: true, status: 200 }));
+  vi.stubGlobal('fetch', fetchMock);
+  setup({ src: '/prewarm.opus' });
+  expect(fetchMock).toHaveBeenCalledTimes(1);
+  const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit | undefined];
+  expect(url).toBe('/prewarm.opus');
+  expect(init?.method ?? 'GET').toBe('GET');
+  expect(new Headers(init?.headers).has('Range')).toBe(false);
+  vi.unstubAllGlobals();
+});
