@@ -1,0 +1,104 @@
+import { describe, expect, it } from 'vitest';
+import { scriptHash } from '../../src/content/scriptHash.ts';
+import {
+  applyGenerated,
+  audioPathFor,
+  buildTurnPlan,
+  concatPcm,
+  makeWav,
+  needsGeneration,
+  parseVoice,
+  parseWav,
+  pcmDurationSeconds,
+  silencePcm,
+} from './audioPlan.ts';
+
+const script = [
+  { speaker: 'Ann', voice: 'en_GB-vctk-medium:p239', text: 'Hello.' },
+  { speaker: 'Bob', voice: 'en_US-libritts_r-medium:3922', text: 'Hi there.' },
+  { speaker: 'Ann', voice: 'en_GB-vctk-medium:p239', text: 'Bye.' },
+];
+
+describe('parseVoice', () => {
+  it('splits model and speaker', () => {
+    expect(parseVoice('en_GB-vctk-medium:p239')).toEqual({
+      model: 'en_GB-vctk-medium',
+      speaker: 'p239',
+    });
+    expect(parseVoice('en_GB-cori-medium')).toEqual({ model: 'en_GB-cori-medium' });
+  });
+  it('rejects malformed ids', () => {
+    expect(() => parseVoice('')).toThrow();
+    expect(() => parseVoice('a:b:c')).toThrow();
+    expect(() => parseVoice('../evil')).toThrow();
+  });
+});
+
+describe('buildTurnPlan', () => {
+  it('puts silence between turns only, 0.6 s by default', () => {
+    const plan = buildTurnPlan(script);
+    expect(plan.map((s) => s.kind)).toEqual(['speech', 'silence', 'speech', 'silence', 'speech']);
+    expect(plan[1]).toEqual({ kind: 'silence', seconds: 0.6 });
+    expect(plan[2]).toMatchObject({ kind: 'speech', index: 1, text: 'Hi there.' });
+  });
+  it('honours a custom pause and a single turn', () => {
+    expect(buildTurnPlan(script.slice(0, 1), 1)).toHaveLength(1);
+    expect(buildTurnPlan(script, 1.2)[1]).toEqual({ kind: 'silence', seconds: 1.2 });
+  });
+});
+
+describe('needsGeneration', () => {
+  const hash = scriptHash(script);
+  it('is false when audio exists and hash matches', () => {
+    expect(needsGeneration({ script, scriptHash: hash }, true, false)).toBe(false);
+  });
+  it('is true when audio is missing, hash differs or force is set', () => {
+    expect(needsGeneration({ script, scriptHash: hash }, false, false)).toBe(true);
+    expect(needsGeneration({ script, scriptHash: 'x' }, true, false)).toBe(true);
+    expect(needsGeneration({ script, scriptHash: hash }, true, true)).toBe(true);
+  });
+});
+
+describe('applyGenerated', () => {
+  it('updates audio, durationSeconds and scriptHash without touching the rest', () => {
+    const task = {
+      id: 'b1-listening-matching-0002',
+      level: 'B1',
+      title: 'T',
+      stimulus: {
+        kind: 'audio' as const,
+        script,
+        audio: 'old.opus',
+        durationSeconds: 1,
+        scriptHash: 'x',
+      },
+    };
+    const updated = applyGenerated(task, 12.34);
+    expect(updated.stimulus).toEqual({
+      kind: 'audio',
+      script,
+      audio: 'content-audio/b1/b1-listening-matching-0002.opus',
+      durationSeconds: 12.4,
+      scriptHash: scriptHash(script),
+    });
+    expect(updated.title).toBe('T');
+    expect(task.stimulus.audio).toBe('old.opus');
+  });
+  it('audioPathFor lowercases the level', () => {
+    expect(audioPathFor('B2', 'x-1')).toBe('content-audio/b2/x-1.opus');
+  });
+});
+
+describe('wav helpers', () => {
+  it('round-trips PCM and computes duration', () => {
+    const pcm = concatPcm([silencePcm(0.5, 22050), silencePcm(0.25, 22050)]);
+    const wav = makeWav(pcm, 22050);
+    const parsed = parseWav(wav);
+    expect(parsed.sampleRate).toBe(22050);
+    expect(parsed.pcm.length).toBe(pcm.length);
+    expect(pcmDurationSeconds(parsed.pcm, parsed.sampleRate)).toBeCloseTo(0.75, 3);
+  });
+  it('rejects non-WAV input', () => {
+    expect(() => parseWav(Buffer.from('nope'))).toThrow(/WAV/);
+  });
+});

@@ -14,7 +14,9 @@ PWA (React 19 + TypeScript + Vite) to practise the EOI Andalucía B1/B2 English 
 - Package manager: pnpm (`packageManager` in `package.json`), Node >= 24.
 - Unit tests next to the code (`*.test.ts(x)`); end-to-end tests in `e2e/`.
 - MIT licence. No email addresses in the repo.
-- Content lives in `content/` as JSON validated with Zod (`pnpm validate:content`; currently `content/exam-specs/`, more in later milestones); never embed content in `src/`.
+- Content lives in `content/` as JSON validated with Zod (`pnpm validate:content`); never embed content in `src/`.
+- Content layout: `content/exam-specs/<level>.json` and tasks in `content/<level>/<activity>/<id>.json` (e.g. `content/b1/reading/b1-reading-matching-0001.json`); listening audio in `public/content-audio/<level>/<id>.opus`.
+- Task ids are unique across the whole repo and follow `<level>-<activity>-<type>-NNNN` (e.g. `b1-reading-matching-0001`, `b2-listening-sentence-completion-0003`); the file name is `<id>.json`. The content catalog keys tasks by bare id and `validate:content` rejects a duplicate naming both files.
 
 ## Workflow
 
@@ -38,6 +40,7 @@ pnpm format:check && pnpm lint && pnpm typecheck && pnpm validate:content && pnp
 ```
 src/
   app/          # App, layout, routes, bootstrap
+  content/      # Zod schemas and the content catalog (types, validation, lookup; no content)
   data/         # repository interfaces, memory/ and dexie/ implementations
   domain/       # pure types and logic
   features/     # one folder per screen/module
@@ -49,7 +52,14 @@ scripts/        # build/check scripts (check-pwa-build.mjs)
 docs/           # spec, plans, exam-format research
 ```
 
-Present: `content/exam-specs/` (B1/B2 JSON), `src/content/` (Zod schema), `scripts/validate-content.ts`. Planned, created when needed: more `content/` folders (b1/, b2/, rubrics), `src/speech/`, `src/conversation/`, `src/prompts/`.
+Content JSON lives in the top-level `content/` folder (`content/exam-specs/`, `content/<level>/<activity>/`); the validator is `scripts/validate-content.ts` (logic in `scripts/lib/validateContent.ts`). Planned, created when needed: `content/` rubrics, `src/speech/`, `src/conversation/`, `src/prompts/`.
+
+## Content and audio workflow
+
+- Listening audio is generated locally (never in CI) with Piper + ffmpeg, installed once by `pnpm setup:piper` into `tools/` (gitignored; Windows only; SHA-256 pinned). Voices and licences: `docs/content/voices.md`; a turn's `voice` is `<model>:<speaker>` (e.g. `en_GB-vctk-medium:p239`).
+- After writing or editing a listening script run `pnpm generate:audio` (only tasks whose `scriptHash` no longer matches or whose audio is missing; `--force` redoes all; `--silence <s>` changes the 0.6 s pause). It writes `public/content-audio/<level>/<id>.opus` and updates `audio`, `durationSeconds` and `scriptHash` in the JSON. Commit both.
+- `pnpm validate:content` also runs `checkCefrLevel` (`scripts/lib/cefrLevel.ts`) on reading texts and listening scripts, blocking when the text is too hard for its level (method and licence of the word list: `docs/content/level-check.md`).
+- Credits for the voices (CC BY 4.0) and CEFR-J must stay in `README.md`, the docs above and the Settings page.
 
 ## Data layer
 
@@ -61,5 +71,5 @@ Adding a repository:
 
 Dexie rules:
 
-- Never edit an existing `version(N)` in `src/data/dexie/db.ts`. Add `version(N+1)` with `.upgrade()` and a migration test.
+- Never edit an existing `version(N)` in `src/data/dexie/db.ts`. Add `version(N+1)` (with `.upgrade()` when existing data must change) and a migration test.
 - Read-modify-write operations must run inside `db.transaction('rw', ...)`.

@@ -12,15 +12,142 @@
     "progress": "Progress",
     "settings": "Settings"
   },
-  "placeholder": { "comingSoon": "Coming soon" },
+  "placeholder": {
+    "comingSoon": "Coming soon"
+  },
   "storage": {
     "warning": "Your browser is not saving data on this device. Your progress will be lost when you close the app."
+  },
+  "update": {
+    "newVersion": "New version",
+    "action": "Update"
   },
   "settings": {
     "language": "Language",
     "languageAuto": "Automatic",
     "languageEn": "English",
     "languageEs": "Español",
-    "targetLevel": "Target level"
+    "targetLevel": "Target level",
+    "creditsTitle": "Credits",
+    "creditsVoices": "Synthetic voices generated with Piper using the VCTK and LibriTTS-R models (CC BY 4.0).",
+    "creditsVocabulary": "Vocabulary level data: CEFR-J Vocabulary Profile (Tono Lab, TUFS).",
+    "creditsPiper": "Piper",
+    "creditsVctk": "VCTK",
+    "creditsLibritts": "LibriTTS-R",
+    "creditsCefrj": "CEFR-J"
+  },
+  "taskType": {
+    "matching": "Matching",
+    "gapped-text": "Gapped text",
+    "multiple-choice": "Multiple choice",
+    "sentence-completion": "Sentence completion"
+  },
+  "activity": {
+    "practiseOne": "Practise one task",
+    "surprise": "Surprise me",
+    "fullSection": "Full section ({{minutes}} min)",
+    "fullSectionBlocked": "Not available yet: no tasks yet for {{slots}}",
+    "slotLabel": "task {{n}} ({{type}})",
+    "discardError": "Could not discard the attempt. Try again.",
+    "noContent": "{{level}} content is on its way",
+    "recent": "Latest results",
+    "noRecent": "No results yet",
+    "recentTask": "{{title}} · {{correct}}/{{max}}",
+    "recentSection": "Section {{mark}}",
+    "inProgress": "You have an attempt in progress",
+    "continue": "Continue",
+    "discard": "Discard",
+    "notFound": "This activity was not found"
+  },
+  "practice": {
+    "checkAnswers": "Check answers",
+    "notFound": "This task was not found",
+    "back": "Back",
+    "conflict": "You already have a task in progress. Continue it or discard it to start this one.",
+    "continueCurrent": "Continue it",
+    "discardAndStart": "Discard and start new",
+    "another": "Practise another",
+    "reviewTitle": "Review",
+    "saveError": "Your last change could not be saved",
+    "loading": "Loading…",
+    "loadError": "Could not load your data"
+  },
+  "task": {
+    "item": "Item {{id}}",
+    "gap": "Gap {{id}}",
+    "answer": "Answer {{id}}",
+    "choose": "Choose…",
+    "options": "Options",
+    "candidates": "Phrases",
+    "overused_one": "Option {{option}} is used more than once — in the exam this costs {{count}} point",
+    "overused_other": "Option {{option}} is used more than once — in the exam this costs {{count}} points"
+  },
+  "review": {
+    "summary": "{{correct}} of {{max}} correct",
+    "extra": "Extra answers: {{n}}",
+    "points": "Points: {{points}} of {{max}}",
+    "yourAnswer": "Your answer: {{answer}}",
+    "correctAnswer": "Correct answer: {{answer}}",
+    "noAnswer": "No answer",
+    "transcript": "Transcript",
+    "correct": "Correct",
+    "incorrect": "Incorrect",
+    "unanswered": "Unanswered"
+  },
+  "player": {
+    "play": "Play",
+    "pause": "Pause",
+    "position": "Position",
+    "unavailable": "Audio unavailable",
+    "retry": "Try again",
+    "played_one": "Played {{count}} time · in the exam: {{exam}}",
+    "played_other": "Played {{count}} times · in the exam: {{exam}}",
+    "playedNoExam_one": "Played {{count}} time",
+    "playedNoExam_other": "Played {{count}} times",
+    "audio": "Recording"
+  },
+  "section": {
+    "intro": "{{minutes}} minutes, 3 tasks. The clock keeps running if you close the app.",
+    "introListening": "Guided audio: you cannot pause, go back or replay. Keep the sound on.",
+    "start": "Start section",
+    "starting": "Starting…",
+    "inProgress": "You have a section in progress. The clock is still running.",
+    "continue": "Continue",
+    "discard": "Discard",
+    "resume": "Resume",
+    "resumeHint": "Tap Resume to continue with the audio.",
+    "noContent": "There are not enough tasks to build this section yet",
+    "audioMissing": "These recordings could not be loaded, so the section cannot start: {{titles}}. Check your connection and try again.",
+    "startError": "The section could not be started. Try again.",
+    "unavailableTasks": "Some tasks of this section are no longer available. Discard it to start a new one.",
+    "timeLeft": "Time left: {{time}}",
+    "taskOf": "Task {{n}} of {{total}}",
+    "previous": "Previous",
+    "next": "Next",
+    "submit": "Submit section",
+    "confirm": "Submit now? You will not be able to change your answers.",
+    "confirmYes": "Yes, submit",
+    "confirmNo": "Keep working",
+    "submitting": "Submitting…",
+    "retrySubmit": "Try again",
+    "timeUp": "Time's up",
+    "timeUpHint": "The section was submitted with the answers you had so far.",
+    "phase": {
+      "reading": "Reading time",
+      "play": "Listening {{n}} of {{total}}",
+      "pause": "Pause before the second listening",
+      "review": "Review your answers"
+    },
+    "audioError": "The recording could not be played",
+    "results": {
+      "title": "Section result",
+      "total": "{{points}}/{{max}}",
+      "breakdown": "Correct answers: {{correct}} · Penalties: {{penalty}}",
+      "mark": "Mark: {{mark}} / 10",
+      "passed": "Pass mark reached (≥ {{min}})",
+      "failed": "Below {{min}}",
+      "back": "Back to the activity"
+    },
+    "submitError": "Your answers could not be handed in"
   }
 }

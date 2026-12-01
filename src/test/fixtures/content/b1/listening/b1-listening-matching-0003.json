@@ -1,0 +1,117 @@
+{
+  "id": "b1-listening-matching-0003",
+  "level": "B1",
+  "activity": "listening",
+  "slot": "listening-2",
+  "topic": "travel",
+  "title": "Listen and match",
+  "instructions": "You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Ann",
+        "voice": "en_GB-fixture",
+        "text": "Hello, are you ready for the trip?"
+      },
+      {
+        "speaker": "Bob",
+        "voice": "en_US-fixture",
+        "text": "Yes, I packed my bag last night."
+      }
+    ],
+    "audio": "content-audio/b1/b1-listening-matching-0003.opus",
+    "durationSeconds": 4,
+    "scriptHash": "c22d6b062e15964f159b77a1c0741bc1a758cb24c1892e7db66580a6edf41aa3"
+  },
+  "type": "matching",
+  "reusableOptions": true,
+  "options": [
+    {
+      "id": "A",
+      "text": "Speaker A"
+    },
+    {
+      "id": "B",
+      "text": "Speaker B"
+    },
+    {
+      "id": "C",
+      "text": "Speaker C"
+    },
+    {
+      "id": "D",
+      "text": "Speaker D"
+    },
+    {
+      "id": "E",
+      "text": "Speaker E"
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Statement 1",
+      "answer": "A",
+      "explanation": "Statement 1 is what Speaker A says."
+    },
+    {
+      "id": "2",
+      "prompt": "Statement 2",
+      "answer": "B",
+      "explanation": "Statement 2 is what Speaker B says."
+    },
+    {
+      "id": "3",
+      "prompt": "Statement 3",
+      "answer": "C",
+      "explanation": "Statement 3 is what Speaker C says."
+    },
+    {
+      "id": "4",
+      "prompt": "Statement 4",
+      "answer": "D",
+      "explanation": "Statement 4 is what Speaker D says."
+    },
+    {
+      "id": "5",
+      "prompt": "Statement 5",
+      "answer": "E",
+      "explanation": "Statement 5 is what Speaker E says."
+    },
+    {
+      "id": "6",
+      "prompt": "Statement 6",
+      "answer": "A",
+      "explanation": "Statement 6 is what Speaker A says."
+    },
+    {
+      "id": "7",
+      "prompt": "Statement 7",
+      "answer": "B",
+      "explanation": "Statement 7 is what Speaker B says."
+    },
+    {
+      "id": "8",
+      "prompt": "Statement 8",
+      "answer": "C",
+      "explanation": "Statement 8 is what Speaker C says."
+    },
+    {
+      "id": "9",
+      "prompt": "Statement 9",
+      "answer": "D",
+      "explanation": "Statement 9 is what Speaker D says."
+    },
+    {
+      "id": "10",
+      "prompt": "Statement 10",
+      "answer": "E",
+      "explanation": "Statement 10 is what Speaker E says."
+    }
+  ]
+}

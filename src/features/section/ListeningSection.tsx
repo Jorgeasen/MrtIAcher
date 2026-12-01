@@ -1,0 +1,172 @@
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { Attempt } from '../../data/attempts';
+import { phaseAt, type Phase } from '../../domain/listeningTimeline';
+import { audioUrl } from '../listening/audioUrl';
+import { sharedAudio, unlockAudio } from '../listening/sharedAudio';
+import { TaskView } from '../tasks/TaskView';
+import { AnswerSaveWarning, ClockBadge, SubmitProblem } from './SectionChrome';
+import { guidedTimeline, type SectionTask } from './sectionHelpers';
+import { useSectionAttempt } from './useSectionAttempt';
+import { formatClock, useSectionClock } from './useSectionClock';
+
+function recordingOf({ task }: SectionTask): string {
+  return task.stimulus?.kind === 'audio' ? audioUrl(task.stimulus.audio) : '';
+}
+
+/**
+ * Guided listening: the app plays the recordings; the user has no audio controls. Every clock
+ * tick, `phaseAt(elapsed)` decides the phase, so reopening the app resumes where the clock is.
+ *
+ * Browsers only allow audio after a user gesture. A fresh section starts from the "Start
+ * section" click; a resumed one asks for a "Resume" click. If `play()` is rejected later, the
+ * same button is shown again.
+ */
+export function ListeningSection({
+  initial,
+  tasks,
+  fresh,
+  onFinished,
+}: {
+  initial: Attempt;
+  tasks: SectionTask[];
+  fresh: boolean;
+  onFinished: (attempt: Attempt) => void;
+}) {
+  const { t } = useTranslation();
+  const { attempt, submitting, answerSaveFailed, submitFailed, change, submit } = useSectionAttempt(
+    initial,
+    tasks,
+    onFinished,
+  );
+  const clock = useSectionClock(attempt);
+  const [timeline] = useState(() => guidedTimeline(tasks));
+  const [unlocked, setUnlocked] = useState(fresh);
+  const [blocked, setBlocked] = useState(false);
+  const [audioFailed, setAudioFailed] = useState(false);
+  const autoSubmitted = useRef(false);
+
+  const position = phaseAt(timeline, clock.elapsedMs / 1000);
+  const phase: Phase | undefined = 'done' in position ? undefined : position.phase;
+  const offset = 'done' in position ? 0 : position.offsetSeconds;
+  const offsetRef = useRef(offset);
+  useEffect(() => {
+    offsetRef.current = offset;
+  });
+  const finished = 'done' in position || clock.expired;
+  const taskIndex = phase?.taskIndex ?? tasks.length - 1;
+  const playKey = phase?.kind === 'play' ? `${phase.taskIndex}:${phase.playNumber}` : null;
+  const src = tasks[taskIndex] ? recordingOf(tasks[taskIndex]) : '';
+  const active = unlocked && !submitting && !finished;
+
+  function playFromOffset() {
+    const el = sharedAudio();
+    el.currentTime = offsetRef.current;
+    Promise.resolve(el.play()).then(
+      () => setBlocked(false),
+      () => setBlocked(true),
+    );
+  }
+
+  useEffect(() => {
+    const el = sharedAudio();
+    el.preload = 'auto';
+    el.onerror = () => setAudioFailed(true);
+    return () => {
+      el.onerror = null;
+      el.pause();
+    };
+  }, []);
+
+  useEffect(() => {
+    const el = sharedAudio();
+    if (src && el.getAttribute('src') !== src) el.setAttribute('src', src);
+    // `unlocked`: the Resume click's unlock leaves a silent source behind.
+  }, [src, unlocked]);
+
+  useEffect(() => {
+    if (active && playKey !== null) playFromOffset();
+    else sharedAudio().pause();
+    // The offset is read from a ref: only entering or leaving a play phase moves the audio.
+  }, [active, playKey]);
+
+  useEffect(() => {
+    if (finished && !autoSubmitted.current) {
+      autoSubmitted.current = true;
+      void submit(clock.expired);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [finished]);
+
+  const started = tasks.slice(0, taskIndex + 1);
+  const button = 'rounded bg-indigo-600 px-3 py-2 text-sm text-white';
+
+  return (
+    <div className="space-y-4">
+      <div className="sticky top-0 space-y-2 border-b border-slate-200 bg-white py-2">
+        <ClockBadge clock={clock} />
+        {phase && (
+          <p className="flex flex-wrap items-baseline gap-2">
+            <span className="font-medium">
+              {phase.kind === 'play'
+                ? t('section.phase.play', {
+                    n: phase.playNumber,
+                    total: tasks[taskIndex]?.spec.playCount ?? 1,
+                  })
+                : t(`section.phase.${phase.kind}`)}
+            </span>
+            <span className="text-lg tabular-nums">
+              {formatClock((phase.endsAt - clock.elapsedMs / 1000) * 1000)}
+            </span>
+          </p>
+        )}
+        {!unlocked && (
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="text-sm">{t('section.resumeHint')}</p>
+            <button
+              type="button"
+              className={button}
+              onClick={() => {
+                unlockAudio();
+                setUnlocked(true);
+              }}
+            >
+              {t('section.resume')}
+            </button>
+          </div>
+        )}
+        {unlocked && blocked && playKey !== null && (
+          <button type="button" className={button} onClick={playFromOffset}>
+            {t('section.resume')}
+          </button>
+        )}
+        {audioFailed && (
+          <p role="alert" className="text-sm text-red-700">
+            {t('section.audioError')}
+          </p>
+        )}
+      </div>
+      {started.map(({ task, spec }, i) => (
+        <section key={task.id} className="space-y-3">
+          <h2 className="text-lg font-semibold">
+            {t('section.taskOf', { n: i + 1, total: tasks.length })}: {task.title}
+          </h2>
+          <p>{task.instructions}</p>
+          <TaskView
+            task={task}
+            taskSpec={spec}
+            answers={attempt.tasks[i]?.answers ?? {}}
+            onChange={(itemId, value) => change(task.id, itemId, value)}
+            disabled={submitting}
+          />
+        </section>
+      ))}
+      <AnswerSaveWarning visible={answerSaveFailed} />
+      <SubmitProblem
+        visible={submitFailed}
+        disabled={submitting}
+        onRetry={() => void submit(clock.expired)}
+      />
+    </div>
+  );
+}

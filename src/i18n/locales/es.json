@@ -12,15 +12,142 @@
     "progress": "Progreso",
     "settings": "Ajustes"
   },
-  "placeholder": { "comingSoon": "Próximamente" },
+  "placeholder": {
+    "comingSoon": "Próximamente"
+  },
   "storage": {
     "warning": "Tu navegador no está guardando datos en este dispositivo. Perderás tu progreso al cerrar la aplicación."
+  },
+  "update": {
+    "newVersion": "Nueva versión",
+    "action": "Actualizar"
   },
   "settings": {
     "language": "Idioma",
     "languageAuto": "Automático",
     "languageEn": "English",
     "languageEs": "Español",
-    "targetLevel": "Nivel objetivo"
+    "targetLevel": "Nivel objetivo",
+    "creditsTitle": "Créditos",
+    "creditsVoices": "Voces sintéticas generadas con Piper a partir de los modelos VCTK y LibriTTS-R (CC BY 4.0).",
+    "creditsVocabulary": "Datos de nivel de vocabulario: CEFR-J Vocabulary Profile (Tono Lab, TUFS).",
+    "creditsPiper": "Piper",
+    "creditsVctk": "VCTK",
+    "creditsLibritts": "LibriTTS-R",
+    "creditsCefrj": "CEFR-J"
+  },
+  "taskType": {
+    "matching": "Emparejar",
+    "gapped-text": "Huecos",
+    "multiple-choice": "Opción múltiple",
+    "sentence-completion": "Completar frases"
+  },
+  "activity": {
+    "practiseOne": "Practicar una tarea",
+    "surprise": "Sorpréndeme",
+    "fullSection": "Sección completa ({{minutes}} min)",
+    "fullSectionBlocked": "Aún no disponible: todavía no hay tareas para {{slots}}",
+    "slotLabel": "tarea {{n}} ({{type}})",
+    "discardError": "No se pudo descartar el intento. Inténtalo de nuevo.",
+    "noContent": "El contenido de {{level}} está en camino",
+    "recent": "Últimos resultados",
+    "noRecent": "Aún no hay resultados",
+    "recentTask": "{{title}} · {{correct}}/{{max}}",
+    "recentSection": "Sección {{mark}}",
+    "inProgress": "Tienes un intento en curso",
+    "continue": "Continuar",
+    "discard": "Descartar",
+    "notFound": "No se encontró esta actividad"
+  },
+  "practice": {
+    "checkAnswers": "Comprobar respuestas",
+    "notFound": "No se encontró esta tarea",
+    "back": "Volver",
+    "conflict": "Ya tienes una tarea en curso. Continúala o descártala para empezar esta.",
+    "continueCurrent": "Continuarla",
+    "discardAndStart": "Descartar y empezar de nuevo",
+    "another": "Practicar otra",
+    "reviewTitle": "Revisión",
+    "saveError": "No se pudo guardar tu último cambio",
+    "loading": "Cargando…",
+    "loadError": "No se pudieron cargar tus datos"
+  },
+  "task": {
+    "item": "Ítem {{id}}",
+    "gap": "Hueco {{id}}",
+    "answer": "Respuesta {{id}}",
+    "choose": "Elige…",
+    "options": "Opciones",
+    "candidates": "Frases",
+    "overused_one": "La opción {{option}} se usa más de una vez — en el examen esto cuesta {{count}} punto",
+    "overused_other": "La opción {{option}} se usa más de una vez — en el examen esto cuesta {{count}} puntos"
+  },
+  "review": {
+    "summary": "{{correct}} de {{max}} correctas",
+    "extra": "Respuestas de más: {{n}}",
+    "points": "Puntos: {{points}} de {{max}}",
+    "yourAnswer": "Tu respuesta: {{answer}}",
+    "correctAnswer": "Respuesta correcta: {{answer}}",
+    "noAnswer": "Sin respuesta",
+    "transcript": "Transcripción",
+    "correct": "Correcta",
+    "incorrect": "Incorrecta",
+    "unanswered": "Sin responder"
+  },
+  "player": {
+    "play": "Reproducir",
+    "pause": "Pausar",
+    "position": "Posición",
+    "unavailable": "Audio no disponible",
+    "retry": "Reintentar",
+    "played_one": "Escuchado {{count}} vez · en el examen: {{exam}}",
+    "played_other": "Escuchado {{count}} veces · en el examen: {{exam}}",
+    "playedNoExam_one": "Escuchado {{count}} vez",
+    "playedNoExam_other": "Escuchado {{count}} veces",
+    "audio": "Grabación"
+  },
+  "section": {
+    "intro": "{{minutes}} minutos, 3 tareas. El reloj sigue corriendo si cierras la app.",
+    "introListening": "Audio guiado: no se puede pausar, retroceder ni repetir. Mantén el sonido activado.",
+    "start": "Empezar sección",
+    "starting": "Empezando…",
+    "inProgress": "Tienes una sección en curso. El reloj sigue corriendo.",
+    "continue": "Continuar",
+    "discard": "Descartar",
+    "resume": "Reanudar",
+    "resumeHint": "Pulsa Reanudar para continuar con el audio.",
+    "noContent": "Todavía no hay tareas suficientes para montar esta sección",
+    "audioMissing": "No se han podido cargar estas grabaciones, así que la sección no puede empezar: {{titles}}. Revisa tu conexión e inténtalo de nuevo.",
+    "startError": "No se ha podido empezar la sección. Inténtalo de nuevo.",
+    "unavailableTasks": "Algunas tareas de esta sección ya no están disponibles. Descártala para empezar otra.",
+    "timeLeft": "Tiempo restante: {{time}}",
+    "taskOf": "Tarea {{n}} de {{total}}",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "submit": "Entregar sección",
+    "confirm": "¿Entregar ahora? No podrás cambiar tus respuestas.",
+    "confirmYes": "Sí, entregar",
+    "confirmNo": "Seguir trabajando",
+    "submitting": "Entregando…",
+    "retrySubmit": "Reintentar",
+    "timeUp": "Se acabó el tiempo",
+    "timeUpHint": "La sección se ha entregado con las respuestas que tenías.",
+    "phase": {
+      "reading": "Tiempo de lectura",
+      "play": "Escucha {{n}} de {{total}}",
+      "pause": "Pausa antes de la segunda escucha",
+      "review": "Repasa tus respuestas"
+    },
+    "audioError": "No se ha podido reproducir la grabación",
+    "results": {
+      "title": "Resultado de la sección",
+      "total": "{{points}}/{{max}}",
+      "breakdown": "Aciertos: {{correct}} · Penalizaciones: {{penalty}}",
+      "mark": "Nota: {{mark}} / 10",
+      "passed": "Nota mínima alcanzada (≥ {{min}})",
+      "failed": "Por debajo de {{min}}",
+      "back": "Volver a la actividad"
+    },
+    "submitError": "No se han podido entregar tus respuestas"
   }
 }

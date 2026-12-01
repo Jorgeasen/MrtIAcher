@@ -1,45 +1,22 @@
-import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useRepositories } from '../../data/RepositoryProvider';
-import {
-  DEFAULT_SETTINGS,
-  UI_LANGUAGES,
-  type Settings,
-  type UiLanguage,
-} from '../../data/settings';
+import { useSettings } from '../../app/settings/SettingsProvider';
+import { UI_LANGUAGES, type UiLanguage } from '../../data/settings';
 import { LEVELS } from '../../domain/types';
 import { initI18n } from '../../i18n';
 import { resolveInitialLanguage } from '../../i18n/resolveInitialLanguage';
 
 const AUTO = 'auto';
 
+const CREDIT_LINKS = [
+  { key: 'settings.creditsPiper', href: 'https://github.com/rhasspy/piper' },
+  { key: 'settings.creditsVctk', href: 'https://datashare.ed.ac.uk/handle/10283/3443' },
+  { key: 'settings.creditsLibritts', href: 'https://www.openslr.org/141/' },
+  { key: 'settings.creditsCefrj', href: 'https://github.com/openlanguageprofiles/olp-en-cefrj' },
+] as const;
+
 export function SettingsPage() {
   const { t } = useTranslation();
-  const { settings: repo } = useRepositories();
-  const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
-
-  useEffect(() => {
-    let active = true;
-    void repo.get().then((s) => {
-      if (active) setSettings(s);
-    });
-    return () => {
-      active = false;
-    };
-  }, [repo]);
-
-  async function persist(patch: Partial<Settings>): Promise<boolean> {
-    const previous = settings;
-    setSettings({ ...previous, ...patch });
-    try {
-      setSettings(await repo.update(patch));
-      return true;
-    } catch (error) {
-      console.error('Could not save settings', error);
-      setSettings(previous);
-      return false;
-    }
-  }
+  const { settings, update: persist } = useSettings();
 
   async function changeLanguage(value: string) {
     const uiLanguage = UI_LANGUAGES.find((l) => l === value) ?? null;
@@ -96,6 +73,22 @@ export function SettingsPage() {
           ))}
         </select>
       </div>
+      <section aria-labelledby="credits-title" className="space-y-1 text-sm text-slate-600">
+        <h2 id="credits-title" className="text-base font-semibold text-slate-900">
+          {t('settings.creditsTitle')}
+        </h2>
+        <p>{t('settings.creditsVoices')}</p>
+        <p>{t('settings.creditsVocabulary')}</p>
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 underline">
+          {CREDIT_LINKS.map(({ key, href }) => (
+            <li key={key}>
+              <a href={href} target="_blank" rel="noreferrer">
+                {t(key)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

@@ -1,31 +1,86 @@
+import { lazy, Suspense } from 'react';
+import { useTranslation } from 'react-i18next';
 import { HashRouter, Navigate, Route, Routes } from 'react-router';
+import { ContentProvider } from '../content/ContentProvider';
+import { defaultCatalog, type ContentCatalog } from '../content/contentCatalog';
 import type { Repositories } from '../data/repositories';
 import { RepositoryProvider } from '../data/RepositoryProvider';
+import { ActivityHome } from '../features/activity/ActivityHome';
 import { HomePage } from '../features/home/HomePage';
 import { ComingSoon } from '../features/placeholder/ComingSoon';
 import { SettingsPage } from '../features/settings/SettingsPage';
 import { StorageWarning } from '../ui/StorageWarning';
+import { UpdatePrompt } from '../ui/UpdatePrompt';
 import { AppLayout } from './AppLayout';
 import { NAV_ITEMS } from './routes';
+import { SettingsProvider } from './settings/SettingsProvider';
 
-const COMING_SOON_ITEMS = NAV_ITEMS.filter((i) => i.path !== '/' && i.path !== '/settings');
+// Heavy routes load on demand to keep the first load small.
+const PracticePage = lazy(() =>
+  import('../features/practice/PracticePage').then((m) => ({ default: m.PracticePage })),
+);
+const PracticeReviewPage = lazy(() =>
+  import('../features/practice/PracticePage').then((m) => ({ default: m.PracticeReviewPage })),
+);
+const SectionPage = lazy(() =>
+  import('../features/section/SectionPage').then((m) => ({ default: m.SectionPage })),
+);
+const SectionResultsPage = lazy(() =>
+  import('../features/section/SectionResults').then((m) => ({ default: m.SectionResultsPage })),
+);
 
-export function App({ repos, persistent }: { repos: Repositories; persistent: boolean }) {
+function RouteFallback() {
+  const { t } = useTranslation();
+  return <p>{t('practice.loading')}</p>;
+}
+
+const COMING_SOON_ITEMS = NAV_ITEMS.filter(
+  (i) => !['/', '/settings', '/reading', '/listening'].includes(i.path),
+);
+
+export function App({
+  repos,
+  persistent,
+  catalog = defaultCatalog,
+}: {
+  repos: Repositories;
+  persistent: boolean;
+  catalog?: ContentCatalog;
+}) {
   return (
     <RepositoryProvider repos={repos}>
-      <HashRouter>
-        {!persistent && <StorageWarning />}
-        <Routes>
-          <Route element={<AppLayout />}>
-            <Route index element={<HomePage />} />
-            <Route path="settings" element={<SettingsPage />} />
-            {COMING_SOON_ITEMS.map((item) => (
-              <Route key={item.path} path={item.path.slice(1)} element={<ComingSoon />} />
-            ))}
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Route>
-        </Routes>
-      </HashRouter>
+      <ContentProvider catalog={catalog}>
+        <SettingsProvider>
+          <HashRouter>
+            <UpdatePrompt />
+            {!persistent && <StorageWarning />}
+            <Suspense fallback={<RouteFallback />}>
+              <Routes>
+                <Route element={<AppLayout />}>
+                  <Route index element={<HomePage />} />
+                  <Route path="settings" element={<SettingsPage />} />
+                  <Route path="reading" element={<ActivityHome activity="reading" />} />
+                  <Route path="listening" element={<ActivityHome activity="listening" />} />
+                  <Route path=":activity/practice/:taskId" element={<PracticePage />} />
+                  <Route
+                    path=":activity/practice/:taskId/review/:attemptId"
+                    element={<PracticeReviewPage />}
+                  />
+                  <Route path=":activity/section" element={<SectionPage />} />
+                  <Route
+                    path=":activity/section/results/:attemptId"
+                    element={<SectionResultsPage />}
+                  />
+                  {COMING_SOON_ITEMS.map((item) => (
+                    <Route key={item.path} path={item.path.slice(1)} element={<ComingSoon />} />
+                  ))}
+                  <Route path="*" element={<Navigate to="/" replace />} />
+                </Route>
+              </Routes>
+            </Suspense>
+          </HashRouter>
+        </SettingsProvider>
+      </ContentProvider>
     </RepositoryProvider>
   );
 }

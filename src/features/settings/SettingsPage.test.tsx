@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 import { createMemoryRepositories } from '../../data/memory/createMemoryRepositories';
+import { SettingsProvider } from '../../app/settings/SettingsProvider';
 import { RepositoryProvider } from '../../data/RepositoryProvider';
 import { SettingsPage } from './SettingsPage';
 
@@ -9,7 +10,9 @@ function setup() {
   const repos = createMemoryRepositories();
   render(
     <RepositoryProvider repos={repos}>
-      <SettingsPage />
+      <SettingsProvider>
+        <SettingsPage />
+      </SettingsProvider>
     </RepositoryProvider>,
   );
   return repos;
@@ -22,6 +25,18 @@ it('switches the UI language and persists it', async () => {
   await user.selectOptions(screen.getByLabelText('Language'), 'Español');
   expect(await screen.findByRole('heading', { level: 1, name: 'Ajustes' })).toBeInTheDocument();
   expect((await repos.settings.get()).uiLanguage).toBe('es');
+});
+
+it('shows the credits for the voices and the vocabulary data, with links', () => {
+  setup();
+  expect(screen.getByRole('heading', { level: 2, name: 'Credits' })).toBeInTheDocument();
+  expect(screen.getByText(/VCTK and LibriTTS-R models \(CC BY 4\.0\)/)).toBeInTheDocument();
+  expect(screen.getByText(/CEFR-J Vocabulary Profile \(Tono Lab, TUFS\)/)).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'LibriTTS-R' })).toHaveAttribute(
+    'href',
+    'https://www.openslr.org/141/',
+  );
+  expect(screen.getAllByRole('link')).toHaveLength(4);
 });
 
 it('persists the target level', async () => {
@@ -53,7 +68,9 @@ it('shows the new value immediately, before the write resolves', async () => {
   };
   render(
     <RepositoryProvider repos={repos}>
-      <SettingsPage />
+      <SettingsProvider>
+        <SettingsPage />
+      </SettingsProvider>
     </RepositoryProvider>,
   );
   await user.selectOptions(screen.getByLabelText('Target level'), 'B2');
@@ -69,7 +86,9 @@ it('rolls back the select and keeps the UI language when the write fails', async
   repos.settings.update = () => Promise.reject(new Error('quota'));
   render(
     <RepositoryProvider repos={repos}>
-      <SettingsPage />
+      <SettingsProvider>
+        <SettingsPage />
+      </SettingsProvider>
     </RepositoryProvider>,
   );
   await user.selectOptions(screen.getByLabelText('Language'), 'Español');

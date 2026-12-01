@@ -1,0 +1,94 @@
+{
+  "id": "b1-listening-sentence-completion-0001",
+  "level": "B1",
+  "activity": "listening",
+  "slot": "listening-3",
+  "topic": "travel",
+  "title": "Listen and match",
+  "instructions": "You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Ann",
+        "voice": "en_GB-fixture",
+        "text": "Hello, are you ready for the trip?"
+      },
+      {
+        "speaker": "Bob",
+        "voice": "en_US-fixture",
+        "text": "Yes, I packed my bag last night."
+      }
+    ],
+    "audio": "content-audio/b1/b1-listening-sentence-completion-0001.opus",
+    "durationSeconds": 4,
+    "scriptHash": "c22d6b062e15964f159b77a1c0741bc1a758cb24c1892e7db66580a6edf41aa3"
+  },
+  "type": "sentence-completion",
+  "items": [
+    {
+      "id": "1",
+      "prompt": "The traveller packed a ___ (1).",
+      "answers": ["bag", "suitcase"],
+      "explanation": "Bob says: \"I packed my bag last night.\""
+    },
+    {
+      "id": "2",
+      "prompt": "The traveller packed a ___ (2).",
+      "answers": ["bag", "suitcase"],
+      "explanation": "Bob says: \"I packed my bag last night.\""
+    },
+    {
+      "id": "3",
+      "prompt": "The traveller packed a ___ (3).",
+      "answers": ["bag", "suitcase"],
+      "explanation": "Bob says: \"I packed my bag last night.\""
+    },
+    {
+      "id": "4",
+      "prompt": "The traveller packed a ___ (4).",
+      "answers": ["bag", "suitcase"],
+      "explanation": "Bob says: \"I packed my bag last night.\""
+    },
+    {
+      "id": "5",
+      "prompt": "The traveller packed a ___ (5).",
+      "answers": ["bag", "suitcase"],
+      "explanation": "Bob says: \"I packed my bag last night.\""
+    },
+    {
+      "id": "6",
+      "prompt": "The traveller packed a ___ (6).",
+      "answers": ["bag", "suitcase"],
+      "explanation": "Bob says: \"I packed my bag last night.\""
+    },
+    {
+      "id": "7",
+      "prompt": "The traveller packed a ___ (7).",
+      "answers": ["bag", "suitcase"],
+      "explanation": "Bob says: \"I packed my bag last night.\""
+    },
+    {
+      "id": "8",
+      "prompt": "The traveller packed a ___ (8).",
+      "answers": ["bag", "suitcase"],
+      "explanation": "Bob says: \"I packed my bag last night.\""
+    },
+    {
+      "id": "9",
+      "prompt": "The traveller packed a ___ (9).",
+      "answers": ["bag", "suitcase"],
+      "explanation": "Bob says: \"I packed my bag last night.\""
+    },
+    {
+      "id": "10",
+      "prompt": "The traveller packed a ___ (10).",
+      "answers": ["bag", "suitcase"],
+      "explanation": "Bob says: \"I packed my bag last night.\""
+    }
+  ]
+}

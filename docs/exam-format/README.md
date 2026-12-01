@@ -62,6 +62,12 @@ Máximos brutos por actividad, idénticos en B1 y B2 [S6, tabla de puntuación d
 - Cada actividad se califica de 0 a 10 con un decimal [S1, art. 21.2] y pesa lo mismo (20 %) [S6].
 - Ítems de comprensión: 1 punto por acierto y 0 por error o en blanco [S2, apdo. 7.1].
 - **Penalización:** en las tareas de emparejar se resta 1 punto por cada opción de más usada ("se restará un punto por cada respuesta de más dada") [S5, portada de los exámenes 2025/26].
+- **Semántica de la penalización** (decisión de implementación; la portada solo dice "un punto por cada respuesta de más"):
+  - Una "respuesta de más" es dar más de una respuesta en un ítem o, en matching y gapped-text con opciones no reutilizables, usar una misma opción en más ítems de los que admite la clave.
+  - Si una opción no reutilizable aparece en k ítems, son k − 1 respuestas de más y cada una resta `penaltyPerExtraAnswer` (1). El ítem cuya clave es esa opción sigue puntuando.
+  - La puntuación de una tarea nunca baja de 0. Con opciones reutilizables (p. ej. elegir el hablante A-E de B2 reading-2) no hay respuestas de más por repetir opción.
+  - La nota de la sección usa la suma de los puntos ya penalizados de las 3 tareas (cada una con mínimo 0) sobre 26.
+  - El modelo de B1 reading-2 usa 12 frases para 10 huecos (2 distractores, modelos de 2026; el de 2019/20 tenía 1) y B2 reading-2 usa 5 opciones reutilizables: ambos están marcados como `assumption` en la configuración.
 - Producción oral: la nota es la suma de las calificaciones de los dos examinadores [S2, apdo. 7.1; S3, décimo 5].
 - **Suposición:** la conversión de la puntuación bruta a la escala de 0-10 es lineal (`bruta / máximo × 10`) con 1 decimal. La GEC dice que se consigna "la equivalencia en una escala de diez puntos con un decimal" y el 50 % equivale a 5,0 y el 65 % a 6,5, pero la fórmula no está publicada; la linealidad está implícita [S6].
 - **Suposición:** no se ha encontrado una guía de las personas candidatas del curso 2025/26; se asume que sigue vigente la de 2024/25 (S2), corroborada por los modelos de 2026 [S5] y BOJA 2026/46 [S3].

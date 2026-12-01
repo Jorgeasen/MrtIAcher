@@ -41,3 +41,33 @@ describe('getExamSpec', () => {
     expect(getExamSpec(level).rubricBands).toEqual([10, 9, 8, 7, 6.5, 5, 4, 2.5, 1, 0]);
   });
 });
+
+describe('getExamSpec (milestone 3 fields)', () => {
+  const task = (level: 'B1' | 'B2', activity: 'reading' | 'listening', id: string) =>
+    getExamSpec(level).activities[activity].tasks.find((t) => t.id === id);
+
+  it('B1 reading-2 has 2 distractors and a penalty of 1', () => {
+    expect(task('B1', 'reading', 'reading-2')?.distractors).toBe(2);
+    expect(task('B1', 'reading', 'reading-2')?.penaltyPerExtraAnswer).toBe(1);
+    expect(task('B1', 'reading', 'reading-2')?.assumption).toEqual(expect.any(String));
+  });
+
+  it('B2 reading-2 has 5 options', () => {
+    expect(task('B2', 'reading', 'reading-2')?.options).toBe(5);
+  });
+
+  it.each(LEVELS)('listening tasks of %s have the guided-flow timings', (level) => {
+    for (const t of getExamSpec(level).activities.listening.tasks) {
+      expect(t.readingTimeSeconds).toBe(120);
+      expect(t.reviewTimeSeconds).toBe(60);
+      expect(t.maxTaskMinutes).toBe(15);
+      expect(t.pauseBetweenPlaysSeconds).toBeGreaterThan(0);
+      expect(t.assumption).toEqual(expect.any(String));
+    }
+  });
+
+  it('has the official maximum number of words of the reading section', () => {
+    expect(getExamSpec('B1').activities.reading.maxWords).toBe(1800);
+    expect(getExamSpec('B2').activities.reading.maxWords).toBe(2250);
+  });
+});

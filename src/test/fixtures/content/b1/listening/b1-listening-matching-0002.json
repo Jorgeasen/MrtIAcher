@@ -1,0 +1,105 @@
+{
+  "id": "b1-listening-matching-0002",
+  "level": "B1",
+  "activity": "listening",
+  "slot": "listening-1",
+  "topic": "travel",
+  "title": "Listen and match",
+  "instructions": "You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Ann",
+        "voice": "en_GB-fixture",
+        "text": "Hello, are you ready for the trip?"
+      },
+      {
+        "speaker": "Bob",
+        "voice": "en_US-fixture",
+        "text": "Yes, I packed my bag last night."
+      }
+    ],
+    "audio": "content-audio/b1/b1-listening-matching-0002.opus",
+    "durationSeconds": 4,
+    "scriptHash": "c22d6b062e15964f159b77a1c0741bc1a758cb24c1892e7db66580a6edf41aa3"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    {
+      "id": "A",
+      "text": "A shop"
+    },
+    {
+      "id": "B",
+      "text": "A station"
+    },
+    {
+      "id": "C",
+      "text": "A school"
+    },
+    {
+      "id": "D",
+      "text": "A hotel"
+    },
+    {
+      "id": "E",
+      "text": "A park"
+    },
+    {
+      "id": "F",
+      "text": "A bank"
+    },
+    {
+      "id": "G",
+      "text": "A museum"
+    },
+    {
+      "id": "H",
+      "text": "A cinema"
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Speaker 1",
+      "answer": "A",
+      "explanation": "Speaker 1 says the place is \"a shop\"."
+    },
+    {
+      "id": "2",
+      "prompt": "Speaker 2",
+      "answer": "B",
+      "explanation": "Speaker 2 says the place is \"a station\"."
+    },
+    {
+      "id": "3",
+      "prompt": "Speaker 3",
+      "answer": "C",
+      "explanation": "Speaker 3 says the place is \"a school\"."
+    },
+    {
+      "id": "4",
+      "prompt": "Speaker 4",
+      "answer": "D",
+      "explanation": "Speaker 4 says the place is \"a hotel\"."
+    },
+    {
+      "id": "5",
+      "prompt": "Speaker 5",
+      "answer": "E",
+      "explanation": "Speaker 5 says the place is \"a park\"."
+    },
+    {
+      "id": "6",
+      "prompt": "Speaker 6",
+      "answer": "F",
+      "explanation": "Speaker 6 says the place is \"a bank\"."
+    }
+  ]
+}

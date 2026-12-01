@@ -23,3 +23,20 @@ it('every nav labelKey exists in both locales', () => {
     expect(esKeys).toContain(item.labelKey);
   }
 });
+
+function values(obj: Record<string, unknown>): string[] {
+  return Object.values(obj).flatMap((v) =>
+    typeof v === 'object' && v !== null ? values(v as Record<string, unknown>) : [String(v)],
+  );
+}
+
+it('no locale value contains the U+FFFD replacement character', () => {
+  for (const [name, locale] of Object.entries({ en, es })) {
+    const broken = values(locale).filter((v) => v.includes('\uFFFD'));
+    expect(broken, `${name} has corrupted strings`).toEqual([]);
+  }
+});
+
+it('the Spanish update string is spelled correctly', () => {
+  expect(es.update.newVersion).toBe('Nueva versión');
+});

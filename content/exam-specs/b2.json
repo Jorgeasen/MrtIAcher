@@ -39,6 +39,7 @@
     "reading": {
       "maxRawScore": 26,
       "durationMinutes": 75,
+      "maxWords": 2250,
       "tasks": [
         {
           "id": "reading-1",
@@ -53,7 +54,9 @@
           "type": "matching",
           "maxScore": 10,
           "items": 10,
-          "penaltyPerExtraAnswer": 1
+          "penaltyPerExtraAnswer": 1,
+          "options": 5,
+          "assumption": "Se modela como elegir hablante (A-E): 10 ítems con 5 opciones reutilizables, sin respuestas de más por repetir opción."
         },
         {
           "id": "reading-3",
@@ -75,7 +78,12 @@
           "items": 6,
           "distractors": 2,
           "penaltyPerExtraAnswer": 1,
-          "playCount": 2
+          "playCount": 2,
+          "readingTimeSeconds": 120,
+          "reviewTimeSeconds": 60,
+          "pauseBetweenPlaysSeconds": 30,
+          "maxTaskMinutes": 15,
+          "assumption": "Asunción: la guía no publica la pausa entre las dos escuchas; se codifica 30 s como valor razonable. Lectura previa (120 s), repaso (60 s) y máximo por tarea (15 min) vienen de la guía del candidato."
         },
         {
           "id": "listening-2",
@@ -83,7 +91,12 @@
           "maxScore": 10,
           "items": 10,
           "options": 3,
-          "playCount": 2
+          "playCount": 2,
+          "readingTimeSeconds": 120,
+          "reviewTimeSeconds": 60,
+          "pauseBetweenPlaysSeconds": 30,
+          "maxTaskMinutes": 15,
+          "assumption": "Asunción: la guía no publica la pausa entre las dos escuchas; se codifica 30 s como valor razonable. Lectura previa (120 s), repaso (60 s) y máximo por tarea (15 min) vienen de la guía del candidato."
         },
         {
           "id": "listening-3",
@@ -91,7 +104,12 @@
           "maxScore": 10,
           "items": 10,
           "maxWordsPerAnswer": 1,
-          "playCount": 2
+          "playCount": 2,
+          "readingTimeSeconds": 120,
+          "reviewTimeSeconds": 60,
+          "pauseBetweenPlaysSeconds": 30,
+          "maxTaskMinutes": 15,
+          "assumption": "Asunción: la guía no publica la pausa entre las dos escuchas; se codifica 30 s como valor razonable. Lectura previa (120 s), repaso (60 s) y máximo por tarea (15 min) vienen de la guía del candidato."
         }
       ]
     },
