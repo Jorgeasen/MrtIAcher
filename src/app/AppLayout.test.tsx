@@ -1,6 +1,7 @@
-import { screen, within } from '@testing-library/react';
+import { act, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
+import { initI18n } from '../i18n';
 import { renderApp } from '../test/renderApp';
 import { NAV_ITEMS } from './routes';
 
@@ -29,9 +30,13 @@ describe('AppLayout', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'MrtIAcher' })).toBeInTheDocument();
   });
 
-  it('sets the html lang attribute', () => {
+  it('sets the html lang attribute and follows language changes', async () => {
     renderApp();
     expect(document.documentElement.lang).toBe('en');
+    await act(async () => {
+      await initI18n('es');
+    });
+    expect(document.documentElement.lang).toBe('es');
   });
 
   it('shows the storage warning only when storage is not persistent', () => {
