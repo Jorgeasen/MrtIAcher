@@ -21,7 +21,9 @@ export function toScaleMark(raw: number, max: number, rule: PassRule): number {
   if (raw < 0 || raw > max) {
     throw new RangeError(`Puntuación fuera de rango: ${raw} (máximo ${max})`);
   }
-  return roundTo((raw / max) * rule.scale, rule.decimals);
+  // Multiplicar antes de dividir evita errores binarios en los empates (p. ej. 119/200).
+  const factor = 10 ** rule.decimals;
+  return Math.round((raw * rule.scale * factor) / max) / factor;
 }
 
 export type ActivityMark = number | 'absent' | 'pending'; // número ya en escala 0–10
