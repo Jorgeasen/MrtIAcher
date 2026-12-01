@@ -1,0 +1,123 @@
+{
+  "id": "b1-reading-gapped-text-0002",
+  "level": "B1",
+  "activity": "reading",
+  "slot": "reading-2",
+  "topic": "environment",
+  "title": "A small town with a big idea",
+  "instructions": "Read the article from a local newspaper. Complete gaps 1-10 with the sentences (A-L). There are two sentences that you do not need. Use each sentence only once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "properNouns": ["Valdemora"],
+  "type": "gapped-text",
+  "stimulus": {
+    "kind": "text",
+    "title": "A small town with a big idea",
+    "paragraphs": [
+      {
+        "text": "Five years ago, Valdemora, a town of about 9,000 people, produced as much rubbish as any other town of its size, and very few families separated it for recycling. {{gap:1}} Today, the amount of rubbish that the town throws away has fallen by almost half, and other towns are starting to copy its ideas."
+      },
+      {
+        "text": "The first step was simple. Every family received free bins in four different colours: for paper, plastic, glass and food. {{gap:2}} \"At the beginning, people complained that there was no room for them in their kitchens,\" says Marta Gil, who is in charge of the project. \"Now nobody even thinks about it.\""
+      },
+      {
+        "text": "Food waste turned out to be the most important part. {{gap:3}} It is taken to a site just outside the town, where it is turned into rich soil. Local farmers can collect this soil for free, and many of them now use it on their fields instead of chemical products."
+      },
+      {
+        "text": "The second idea was a repair cafe, which opens every Saturday morning in the old school building. {{gap:4}} Volunteers, many of them retired, repair these things for free, and they also teach visitors how to do simple repairs themselves."
+      },
+      {
+        "text": "Last year the cafe fixed more than 1,200 objects. {{gap:5}} \"People come for a coffee and a chat as much as for the repairs,\" says Antonio, 72, who used to work as a mechanic."
+      },
+      {
+        "text": "Shops have also played their part. {{gap:6}} In return, the town council gives them a sticker for their window that says \"Green Shop\", and they appear on a list on the town's website. Several shop owners say this has brought them new customers."
+      },
+      {
+        "text": "Not everything has been easy. {{gap:7}} For example, some people living in flats said that the new bins took up too much space in the street, and the council had to move them several times. {{gap:8}}"
+      },
+      {
+        "text": "So what is the secret of Valdemora's success? {{gap:9}} \"We didn't just tell people what to do,\" explains Marta Gil. \"We asked them for ideas, and many of the best ones came from schoolchildren.\" {{gap:10}}"
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "id": "A",
+      "text": "In fact, it made up almost forty per cent of everything that families threw away."
+    },
+    { "id": "B", "text": "As a result, the repair cafe closed after only a few months." },
+    {
+      "id": "C",
+      "text": "According to the people who organised it, the answer is to involve everyone."
+    },
+    { "id": "D", "text": "More than sixty of them have agreed to stop giving out plastic bags." },
+    { "id": "E", "text": "Then the town council decided that something had to change." },
+    {
+      "id": "F",
+      "text": "Next year, the town hopes to reduce its rubbish by another twenty per cent."
+    },
+    {
+      "id": "G",
+      "text": "Anyone can bring a broken lamp, a radio or a pair of trousers with a hole in them."
+    },
+    { "id": "H", "text": "Farmers, however, have to pay quite a high price for it." },
+    { "id": "I", "text": "There were some angry meetings in the first few months." },
+    { "id": "J", "text": "Small stickers on each lid explained clearly what could go inside." },
+    { "id": "K", "text": "The solution in the end was to put them under the ground." },
+    { "id": "L", "text": "But for many visitors, it has become more than a place to fix things." }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "answer": "E",
+      "explanation": "The paragraph moves from \"Five years ago\" to \"Today\". The gap needs the moment of change between them: \"Then the town council decided that something had to change.\""
+    },
+    {
+      "id": "2",
+      "answer": "J",
+      "explanation": "The sentence before talks about the new bins \"in four different colours\"; \"each lid\" refers to these bins, and the stickers explain what goes in each colour."
+    },
+    {
+      "id": "3",
+      "answer": "A",
+      "explanation": "\"it\" refers to food waste, the \"most important part\", and \"In fact\" explains why it was so important. The next sentence (\"It is taken to a site...\") continues talking about food waste."
+    },
+    {
+      "id": "4",
+      "answer": "G",
+      "explanation": "The next sentence says volunteers \"repair these things\"; \"these things\" must refer to the lamp, radio and trousers in G."
+    },
+    {
+      "id": "5",
+      "answer": "L",
+      "explanation": "Antonio's words that follow, \"People come for a coffee and a chat as much as for the repairs\", show that the cafe is \"more than a place to fix things\". B is wrong because the cafe fixed objects \"Last year\" and is still open."
+    },
+    {
+      "id": "6",
+      "answer": "D",
+      "explanation": "\"them\" refers to the shops, and \"In return\" in the next sentence shows that the shops did something first: they agreed to stop giving out plastic bags."
+    },
+    {
+      "id": "7",
+      "answer": "I",
+      "explanation": "After \"Not everything has been easy\" the writer mentions a problem, and \"For example\" then gives a specific complaint from people living in flats."
+    },
+    {
+      "id": "8",
+      "answer": "K",
+      "explanation": "\"them\" refers to the bins that \"took up too much space in the street\". After moving them \"several times\", the final solution was to put them under the ground."
+    },
+    {
+      "id": "9",
+      "answer": "C",
+      "explanation": "The gap answers the question \"what is the secret of Valdemora's success?\", and Marta Gil's words that follow explain how they involved everyone, even schoolchildren."
+    },
+    {
+      "id": "10",
+      "answer": "F",
+      "explanation": "The last sentence of the article looks to the future: after cutting rubbish by almost half, the town now wants to reduce it \"by another twenty per cent\". H is wrong because the text says farmers get the soil \"for free\"."
+    }
+  ]
+}

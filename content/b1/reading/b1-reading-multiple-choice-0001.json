@@ -1,0 +1,153 @@
+{
+  "id": "b1-reading-multiple-choice-0001",
+  "level": "B1",
+  "activity": "reading",
+  "slot": "reading-3",
+  "topic": "technology",
+  "title": "Thirty days without a smartphone",
+  "instructions": "Read the article written by a journalist. For questions 1-10, choose the correct answer (A, B or C).",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "multiple-choice",
+  "stimulus": {
+    "kind": "text",
+    "title": "Thirty days without a smartphone",
+    "paragraphs": [
+      {
+        "text": "When my editor suggested that I should spend a month without my smartphone, I laughed. I use my phone for almost everything: my bank, my train tickets, my music, even my shopping lists. But I also knew that I was spending far too much time looking at it. An app told me that I picked it up more than ninety times a day. So, on the first of March, I put it in a drawer and went back to an old phone that could only make calls and send texts."
+      },
+      {
+        "text": "The first week was the hardest. I kept putting my hand in my pocket to check messages that were not there. Without a map on my phone I got lost twice on the way to meetings, and I had to stop and ask for directions, something I had not done for years. To my surprise, the people I asked were very kind, and one woman even walked with me all the way to the right street."
+      },
+      {
+        "text": "Some practical problems were more serious. My bank sends a code to its app every time I want to pay online, so I could not buy anything on the internet for a month. I also missed my friend Carla's birthday party, because the invitation was sent in a group chat that I could no longer see. She was a bit hurt until I explained the situation. After that, she phoned me with any important news."
+      },
+      {
+        "text": "In the second week, things started to change. I noticed that I was reading again: I finished two novels in two weeks, after months of not opening a book. On the train I looked out of the window or talked to the person next to me. I also slept better. Before the experiment I used to check social media in bed until midnight; now I was asleep by half past eleven."
+      },
+      {
+        "text": "Not everything was positive, though. My work depends on answering quickly, and some colleagues were clearly annoyed when I took a whole afternoon to reply to an email. I realised that the problem was not only my own habits but also what other people expect from me. If everybody thinks you are always available, it is very difficult to switch off."
+      },
+      {
+        "text": "When the thirty days were over, I took my smartphone out of the drawer. I did not throw it away, because I am not that brave, but I made some rules. I deleted the social media apps and now only check them on my laptop at home. The phone stays in the kitchen at night, and I have turned off almost all of its alerts. I pick it up about thirty times a day now. That is still a lot, but it is a third of what it used to be."
+      },
+      {
+        "text": "Would I recommend the experiment? Yes, but with one piece of advice: tell people before you start. Most of my problems came from friends and colleagues who did not know what I was doing. A month is long enough to break some habits, and short enough that you do not lose touch with the world."
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Why did the writer decide to try the experiment?",
+      "options": [
+        { "id": "A", "text": "The editor said there was no choice." },
+        { "id": "B", "text": "The writer's phone had stopped working properly." },
+        { "id": "C", "text": "The writer felt the phone was taking up too much time." }
+      ],
+      "answer": "C",
+      "explanation": "The writer says: \"I also knew that I was spending far too much time looking at it.\" The editor only \"suggested\" the idea, so A is wrong, and nothing says the phone was broken."
+    },
+    {
+      "id": "2",
+      "prompt": "During the month, the writer used",
+      "options": [
+        { "id": "A", "text": "a simple phone for calls and messages." },
+        { "id": "B", "text": "no phone at all." },
+        { "id": "C", "text": "the smartphone, but only for work." }
+      ],
+      "answer": "A",
+      "explanation": "The writer \"went back to an old phone that could only make calls and send texts.\" The smartphone stayed \"in a drawer\"."
+    },
+    {
+      "id": "3",
+      "prompt": "What happened when the writer got lost?",
+      "options": [
+        { "id": "A", "text": "The writer took a taxi to the meeting." },
+        { "id": "B", "text": "The writer used an old paper map." },
+        { "id": "C", "text": "A stranger was more helpful than the writer expected." }
+      ],
+      "answer": "C",
+      "explanation": "\"To my surprise, the people I asked were very kind, and one woman even walked with me all the way to the right street.\" There is no taxi or paper map in the text."
+    },
+    {
+      "id": "4",
+      "prompt": "Why could the writer not buy things online?",
+      "options": [
+        { "id": "A", "text": "The writer had decided not to spend money that month." },
+        { "id": "B", "text": "Paying needed a code that arrived on the smartphone." },
+        { "id": "C", "text": "The writer's laptop was not working." }
+      ],
+      "answer": "B",
+      "explanation": "\"My bank sends a code to its app every time I want to pay online, so I could not buy anything on the internet for a month.\" The app is on the smartphone, which was in a drawer."
+    },
+    {
+      "id": "5",
+      "prompt": "Why was Carla upset at first?",
+      "options": [
+        { "id": "A", "text": "The writer did not come to her birthday party." },
+        { "id": "B", "text": "The writer forgot to send her a birthday message." },
+        { "id": "C", "text": "The writer had left the group chat on purpose." }
+      ],
+      "answer": "A",
+      "explanation": "\"I also missed my friend Carla's birthday party... She was a bit hurt until I explained the situation.\" The writer did not leave the chat on purpose; it simply could not be seen on the old phone."
+    },
+    {
+      "id": "6",
+      "prompt": "In the second week, the writer",
+      "options": [
+        { "id": "A", "text": "spent more time on the laptop instead." },
+        { "id": "B", "text": "found it harder to get to sleep." },
+        { "id": "C", "text": "went back to an old free-time activity." }
+      ],
+      "answer": "C",
+      "explanation": "\"I noticed that I was reading again: I finished two novels in two weeks, after months of not opening a book.\" B is wrong because the writer \"also slept better\"."
+    },
+    {
+      "id": "7",
+      "prompt": "Some of the writer's colleagues",
+      "options": [
+        { "id": "A", "text": "said the experiment was a great idea." },
+        { "id": "B", "text": "were not happy about the slow replies." },
+        { "id": "C", "text": "decided to do the same thing." }
+      ],
+      "answer": "B",
+      "explanation": "\"some colleagues were clearly annoyed when I took a whole afternoon to reply to an email.\""
+    },
+    {
+      "id": "8",
+      "prompt": "According to the writer, why is it difficult to switch off?",
+      "options": [
+        { "id": "A", "text": "Most jobs cannot be done without a smartphone." },
+        { "id": "B", "text": "Apps are made to be very attractive." },
+        { "id": "C", "text": "Other people expect you to answer at any time." }
+      ],
+      "answer": "C",
+      "explanation": "\"If everybody thinks you are always available, it is very difficult to switch off.\" The writer says only that their own work \"depends on answering quickly\", not that most jobs need a smartphone, so A is wrong."
+    },
+    {
+      "id": "9",
+      "prompt": "Since the end of the experiment, the writer",
+      "options": [
+        { "id": "A", "text": "picks up the phone much less often than before." },
+        { "id": "B", "text": "has stopped using social media completely." },
+        { "id": "C", "text": "has given the smartphone away." }
+      ],
+      "answer": "A",
+      "explanation": "\"I pick it up about thirty times a day now... it is a third of what it used to be.\" B is wrong because the writer still checks social media \"on my laptop at home\", and C is wrong because \"I did not throw it away\"."
+    },
+    {
+      "id": "10",
+      "prompt": "What is the writer's main advice to readers?",
+      "options": [
+        { "id": "A", "text": "Try the experiment for longer than a month." },
+        { "id": "B", "text": "Let other people know about the experiment first." },
+        { "id": "C", "text": "Only try the experiment during the holidays." }
+      ],
+      "answer": "B",
+      "explanation": "\"Yes, but with one piece of advice: tell people before you start.\" The writer thinks a month is \"long enough\", so A is wrong."
+    }
+  ]
+}
