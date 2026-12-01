@@ -35,6 +35,7 @@ interface TaskContentBase {
   title: string;
   instructions: string;
   source: { origin: 'original'; author: string; reviewedBy?: string };
+  allowedWords?: string[]; // palabras que la tarea necesita y la lista CEFR-J no tiene (no cuentan como difíciles)
   properNouns?: string[]; // nombres propios del texto o guion (no cuentan como vocabulario difícil)
   stimulus?: Stimulus; // obligatorio salvo en reading matching cuyos ítems son los párrafos
 }
@@ -111,6 +112,7 @@ const base = {
     reviewedBy: z.string().min(1).optional(),
   }),
   properNouns: z.array(z.string().min(1)).optional(),
+  allowedWords: z.array(z.string().min(1)).optional(),
   stimulus: stimulusSchema.optional(),
 };
 

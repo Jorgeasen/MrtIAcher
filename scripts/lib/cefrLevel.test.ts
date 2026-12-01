@@ -120,3 +120,34 @@ describe('dialogue false positives', () => {
     expect(checkCefrLevel(text, 'B1').ok).toBe(true);
   });
 });
+
+it('tokenize keeps accented letters inside the word', () => {
+  expect(tokenize('We met at the café. Then we left.').words).toEqual([
+    'we',
+    'met',
+    'at',
+    'the',
+    'café',
+    'then',
+    'we',
+    'left',
+  ]);
+  expect(tokenize('Los niños comen.').sentences).toBe(1);
+});
+
+it('does not treat a capitalised accented mid-sentence word as plain vocabulary', () => {
+  expect(tokenize('We saw Émile today.').words).toEqual(['we', 'saw', 'today']);
+});
+
+it('words of the repo supplement count as B1, so they pass B1 but not A-level words', () => {
+  const text =
+    'My brother bought a new smartphone and a laptop. He uses an app to listen to a podcast online.';
+  expect(checkCefrLevel(text, 'B1').ok).toBe(true);
+});
+
+it('allowedWords of a task are never above-level', () => {
+  const text =
+    'The zeppelin and the dirigible were near the beach. The zeppelin was big, and we saw a dirigible.';
+  expect(checkCefrLevel(text, 'B1').ok).toBe(false);
+  expect(checkCefrLevel(text, 'B1', { allowedWords: ['zeppelin', 'dirigible'] }).ok).toBe(true);
+});

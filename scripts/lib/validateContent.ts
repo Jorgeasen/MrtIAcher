@@ -37,11 +37,26 @@ const readingWords = (task: TaskContent): number => {
   }
   return task.type === 'matching' ? task.items.reduce((sum, i) => sum + wordCount(i.prompt), 0) : 0;
 };
-const levelText = (task: TaskContent): string => {
+/** Everything a candidate reads or hears in the task, one sentence per line, for the level check. */
+export const levelText = (task: TaskContent): string => {
   const { stimulus } = task;
-  if (stimulus?.kind === 'text') return joinTurns(stimulus.paragraphs.map((p) => p.text));
-  if (stimulus?.kind === 'audio') return joinTurns(stimulus.script.map((turn) => turn.text));
-  return task.type === 'matching' ? joinTurns(task.items.map((item) => item.prompt)) : '';
+  const parts: string[] = [];
+  if (stimulus?.kind === 'text') parts.push(...stimulus.paragraphs.map((p) => p.text));
+  if (stimulus?.kind === 'audio') parts.push(...stimulus.script.map((turn) => turn.text));
+  switch (task.type) {
+    case 'matching':
+      parts.push(...task.options.map((o) => o.text), ...task.items.map((i) => i.prompt));
+      break;
+    case 'multiple-choice':
+      for (const item of task.items) parts.push(item.prompt, ...item.options.map((o) => o.text));
+      break;
+    case 'sentence-completion':
+      parts.push(...task.items.map((i) => i.prompt));
+      break;
+    case 'gapped-text':
+      break;
+  }
+  return joinTurns(parts);
 };
 const listeningSeconds = (task: TaskContent, spec: ExamSpec): number | undefined => {
   const slot = spec.activities.listening.tasks.find((t) => t.id === task.slot);
@@ -147,6 +162,7 @@ export function validateContent(options: ValidateOptions): ValidateResult {
         for (const message of checkAgainstExamSpec(task, spec)) fail(message);
         const levelCheck = checkCefrLevel(levelText(task), level, {
           properNouns: task.properNouns,
+          allowedWords: task.allowedWords,
         });
         if (!levelCheck.ok) fail(`level — text too hard for ${level}: ${levelCheck.details}`);
 

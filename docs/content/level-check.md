@@ -6,8 +6,11 @@
 
 1. **Vocabulario.** Cada palabra (en minúsculas, sin números, marcadores de hueco ni nombres propios a mitad de frase) se busca en el CEFR-J Vocabulary Profile v1.5 (A1 a B2), probando formas base (plurales, -ed, -ing, comparativos, adverbios en -ly, verbos irregulares y pronombres frecuentes). Una palabra por encima del nivel objetivo, o ausente de la lista (C1 o superior), cuenta como «above-level».
    **Nombres propios.** Una palabra con mayúscula a mitad de frase se ignora siempre. Una palabra con mayúscula al inicio de frase y desconocida para la lista (por ejemplo `Notwithstanding`) cuenta como above-level, salvo que haya evidencia de que es un nombre: aparece también con mayúscula a mitad de frase en el mismo texto, o figura en el campo opcional `properNouns` de la tarea (lista de nombres de personajes o lugares). Cada turno de un diálogo y cada párrafo se tratan como frases distintas.
-2. **Legibilidad.** Longitud media de frase en palabras.
-3. **Límites** (B1 / B2): máximo 8 % de palabras above-level en ambos niveles; longitud media de frase máxima 22 / 28 palabras.
+   **Letras con tilde.** El tokenizador conserva las letras acentuadas dentro de la palabra (`café` es una palabra, no `caf`).
+   **Palabras permitidas.** Dos mecanismos para vocabulario moderno o específico que la lista CEFR-J no recoge: (a) el campo opcional `allowedWords` de la tarea (lista de palabras que esa tarea necesita; nunca cuentan como above-level) y (b) el suplemento del repositorio `scripts/data/cefr-supplement.json`, con palabras cotidianas (`smartphone`, `app`, `wifi`, `podcast`, `laptop`, `online`, `email`…) que se tratan como B1; cada palabra lleva una breve justificación. Una palabra nueva se añade al suplemento solo si cualquier tarea B1 puede necesitarla.
+2. **Texto comprobado.** Todo lo que el candidato lee u oye: los párrafos del texto o los turnos del guion, y además las opciones y enunciados de matching, los enunciados y opciones de multiple-choice y los enunciados de sentence-completion (cada enunciado u opción es su propia frase, unidos con `joinTurns`). Los candidatos de gapped-text no se comprueban.
+3. **Legibilidad.** Longitud media de frase en palabras.
+4. **Límites** (B1 / B2): máximo 8 % de palabras above-level en ambos niveles; longitud media de frase máxima 22 / 28 palabras.
 
 Los mensajes de error indican el porcentaje y ejemplos de palabras, por ejemplo `text too hard for B1: 40.0% above-level words (max 8%): ramifications, ...`.
 

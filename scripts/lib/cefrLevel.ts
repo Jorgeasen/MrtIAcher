@@ -2,6 +2,7 @@
 // according to the CEFR-J Vocabulary Profile v1.5, plus average sentence length. See
 // docs/content/level-check.md. It flags obviously over-hard text; it does not certify a level.
 import wordlist from '../data/cefrj-wordlist.json' with { type: 'json' };
+import supplement from '../data/cefr-supplement.json' with { type: 'json' };
 import type { Level } from '../../src/domain/types.ts';
 import { WORDLIST_LEVELS } from './cefrWordlist.ts';
 
@@ -10,6 +11,11 @@ const rankOf = new Map<string, number>();
 WORDLIST_LEVELS.forEach((level, rank) => {
   for (const word of wordlist[level].split(' ')) rankOf.set(word, rank);
 });
+
+// Repo-level supplement (scripts/data/cefr-supplement.json): modern everyday words treated as B1.
+for (const word of Object.keys(supplement.words)) {
+  rankOf.set(word, Math.min(rankOf.get(word) ?? Infinity, 2));
+}
 
 // Common A1 words the CEFR-J list stores in a form the tokenizer does not produce.
 for (const word of ["o'clock"]) rankOf.set(word, 0);
@@ -171,6 +177,8 @@ export interface Tokens {
 export interface CheckOptions {
   /** Names (characters, places) the task uses; never counted as above-level. */
   properNouns?: readonly string[];
+  /** Words the task needs that the list lacks; never counted as above-level. */
+  allowedWords?: readonly string[];
 }
 
 const baseForm = (token: string): string => {
@@ -190,13 +198,13 @@ export function tokenize(text: string, options: CheckOptions = {}): Tokens {
     .replace(/[\u2018\u2019]/g, "'")
     .replace(/\b(Mr|Mrs|Ms|Dr|Prof|St|Sr|Jr)\./g, '$1');
   // Sentence breaks: terminal punctuation or a newline (turns of a dialogue are joined by one).
-  const sentences = clean.split(/[.!?]+(?:\s+|$)|\n+/).filter((s) => /[A-Za-z]/.test(s));
-  const tokensOf = (sentence: string) => sentence.match(/[A-Za-z]+(?:'[A-Za-z]+)*/g) ?? [];
+  const sentences = clean.split(/[.!?]+(?:\s+|$)|\n+/).filter((s) => /\p{L}/u.test(s));
+  const tokensOf = (sentence: string) => sentence.match(/\p{L}+(?:'\p{L}+)*/gu) ?? [];
 
   const names = new Set((options.properNouns ?? []).map(baseForm));
   for (const sentence of sentences) {
     tokensOf(sentence).forEach((token, index) => {
-      if (index > 0 && /^[A-Z]/.test(token)) names.add(baseForm(token));
+      if (index > 0 && /^\p{Lu}/u.test(token)) names.add(baseForm(token));
     });
   }
 
@@ -204,7 +212,7 @@ export function tokenize(text: string, options: CheckOptions = {}): Tokens {
   for (const sentence of sentences) {
     tokensOf(sentence).forEach((token, index) => {
       const word = baseForm(token);
-      if (/^[A-Z]/.test(token) && token !== 'I') {
+      if (/^\p{Lu}/u.test(token) && token !== 'I') {
         if (index > 0) return; // capitalised mid-sentence: a name
         if (names.has(word) && wordRank(word) === Infinity) return;
       }
@@ -235,7 +243,8 @@ export function checkCefrLevel(
   const { words, sentences } = tokenize(text, options);
   if (words.length === 0) return { ok: true, details: 'no words to check' };
   const limit = LIMITS[level];
-  const above = words.filter((w) => wordRank(w) > limit.rank);
+  const allowed = new Set((options.allowedWords ?? []).map(baseForm));
+  const above = words.filter((w) => !allowed.has(w) && wordRank(w) > limit.rank);
   const ratio = above.length / words.length;
   const avg = words.length / Math.max(sentences, 1);
   const problems: string[] = [];
