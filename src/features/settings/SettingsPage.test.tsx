@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { createMemoryRepositories } from '../../data/memory/createMemoryRepositories';
 import { RepositoryProvider } from '../../data/RepositoryProvider';
 import { SettingsPage } from './SettingsPage';
@@ -37,4 +37,44 @@ it('stores null for automatic language', async () => {
   await user.selectOptions(screen.getByLabelText('Language'), 'English');
   await user.selectOptions(screen.getByLabelText('Language'), 'Automatic');
   expect((await repos.settings.get()).uiLanguage).toBeNull();
+});
+
+it('shows the new value immediately, before the write resolves', async () => {
+  const user = userEvent.setup();
+  const repos = createMemoryRepositories();
+  let release: () => void = () => undefined;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const update = repos.settings.update.bind(repos.settings);
+  repos.settings.update = async (patch) => {
+    await gate;
+    return update(patch);
+  };
+  render(
+    <RepositoryProvider repos={repos}>
+      <SettingsPage />
+    </RepositoryProvider>,
+  );
+  await user.selectOptions(screen.getByLabelText('Target level'), 'B2');
+  expect(screen.getByLabelText('Target level')).toHaveValue('B2');
+  release();
+  await vi.waitFor(async () => expect((await repos.settings.get()).targetLevel).toBe('B2'));
+});
+
+it('rolls back the select and keeps the UI language when the write fails', async () => {
+  const user = userEvent.setup();
+  const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  const repos = createMemoryRepositories();
+  repos.settings.update = () => Promise.reject(new Error('quota'));
+  render(
+    <RepositoryProvider repos={repos}>
+      <SettingsPage />
+    </RepositoryProvider>,
+  );
+  await user.selectOptions(screen.getByLabelText('Language'), 'Español');
+  await vi.waitFor(() => expect(error).toHaveBeenCalled());
+  expect(screen.getByLabelText('Language')).toHaveValue('auto');
+  expect(screen.getByRole('heading', { level: 1, name: 'Settings' })).toBeInTheDocument();
+  error.mockRestore();
 });

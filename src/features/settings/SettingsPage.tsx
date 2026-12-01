@@ -28,15 +28,29 @@ export function SettingsPage() {
     };
   }, [repo]);
 
+  async function persist(patch: Partial<Settings>): Promise<boolean> {
+    const previous = settings;
+    setSettings({ ...previous, ...patch });
+    try {
+      setSettings(await repo.update(patch));
+      return true;
+    } catch (error) {
+      console.error('Could not save settings', error);
+      setSettings(previous);
+      return false;
+    }
+  }
+
   async function changeLanguage(value: string) {
     const uiLanguage = UI_LANGUAGES.find((l) => l === value) ?? null;
-    await initI18n(resolveInitialLanguage(uiLanguage, navigator.languages));
-    setSettings(await repo.update({ uiLanguage }));
+    if (await persist({ uiLanguage })) {
+      await initI18n(resolveInitialLanguage(uiLanguage, navigator.languages));
+    }
   }
 
   async function changeLevel(value: string) {
     const targetLevel = LEVELS.find((l) => l === value);
-    if (targetLevel) setSettings(await repo.update({ targetLevel }));
+    if (targetLevel) await persist({ targetLevel });
   }
 
   const labels: Record<UiLanguage, string> = {

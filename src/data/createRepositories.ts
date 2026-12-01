@@ -10,7 +10,8 @@ export async function createRepositories(): Promise<{ repos: Repositories; persi
     const db = new MrtIAcherDB();
     await db.open();
     return { repos: createDexieRepositories(db), persistent: true };
-  } catch {
+  } catch (error) {
+    console.warn('Falling back to in-memory storage', error);
     return { repos: createMemoryRepositories(), persistent: false };
   }
 }

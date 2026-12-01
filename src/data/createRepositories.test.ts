@@ -11,16 +11,20 @@ afterEach(() => {
 
 describe('createRepositories', () => {
   it('falls back to memory when indexedDB is missing', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     vi.stubGlobal('indexedDB', undefined);
     const { repos, persistent } = await createRepositories();
     expect(persistent).toBe(false);
+    expect(warn).toHaveBeenCalledWith('Falling back to in-memory storage', expect.anything());
     expect(await repos.settings.get()).toEqual(DEFAULT_SETTINGS);
   });
 
   it('falls back to memory when opening Dexie fails', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     vi.spyOn(Dexie.prototype, 'open').mockRejectedValue(new Error('blocked'));
     const { repos, persistent } = await createRepositories();
     expect(persistent).toBe(false);
+    expect(warn).toHaveBeenCalledWith('Falling back to in-memory storage', expect.anything());
     expect(await repos.settings.get()).toEqual(DEFAULT_SETTINGS);
   });
 

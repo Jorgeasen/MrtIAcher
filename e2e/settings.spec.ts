@@ -4,6 +4,7 @@ test('language choice persists across reload', async ({ page }) => {
   await page.goto('#/settings');
   await page.getByLabel('Language').selectOption({ label: 'Español' });
   await expect(page.getByRole('heading', { level: 1, name: 'Ajustes' })).toBeVisible();
+  await expect(page.getByLabel('Idioma')).toHaveValue('es');
 
   await page.reload();
 

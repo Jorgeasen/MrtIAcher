@@ -7,11 +7,12 @@ export function createDexieRepositories(db: MrtIAcherDB): Repositories {
   return {
     settings: {
       get: read,
-      update: async (patch) => {
-        const next = sanitizeSettings({ ...(await read()), ...patch });
-        await db.settings.put({ id: SETTINGS_ID, ...next });
-        return next;
-      },
+      update: (patch) =>
+        db.transaction('rw', db.settings, async () => {
+          const next = sanitizeSettings({ ...(await read()), ...patch });
+          await db.settings.put({ id: SETTINGS_ID, ...next });
+          return next;
+        }),
     },
   };
 }
