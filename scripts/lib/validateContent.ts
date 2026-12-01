@@ -4,7 +4,7 @@ import { examSpecSchema } from '../../src/content/examSpec.ts';
 import type { ExamSpec } from '../../src/content/examSpec.ts';
 import { scriptHash } from '../../src/content/scriptHash.ts';
 import { checkAgainstExamSpec, taskContentSchema } from '../../src/content/taskContent.ts';
-import type { TaskContent } from '../../src/content/taskContent.ts';
+import type { MatchingContent, TaskContent } from '../../src/content/taskContent.ts';
 import { checkCefrLevel, joinTurns } from './cefrLevel.ts';
 import { LEVELS } from '../../src/domain/types.ts';
 import type { Level, ObjectiveActivity } from '../../src/domain/types.ts';
@@ -57,6 +57,14 @@ export const levelText = (task: TaskContent): string => {
       break;
   }
   return joinTurns(parts);
+};
+/**
+ * True when the keys, taken in item order, are in strictly ascending option order (1-A, 2-B, 3-D…):
+ * a pattern a candidate can spot and use without reading or listening. Needs at least 3 items.
+ */
+export const keysInOptionOrder = (task: MatchingContent): boolean => {
+  const positions = task.items.map((item) => task.options.findIndex((o) => o.id === item.answer));
+  return positions.length >= 3 && positions.every((p, i) => i === 0 || p > positions[i - 1]);
 };
 const listeningSeconds = (task: TaskContent, spec: ExamSpec): number | undefined => {
   const slot = spec.activities.listening.tasks.find((t) => t.id === task.slot);
@@ -160,6 +168,11 @@ export function validateContent(options: ValidateOptions): ValidateResult {
           fail(`activity — '${task.activity}' does not match the folder '${activity}'`);
         if (!spec) continue;
         for (const message of checkAgainstExamSpec(task, spec)) fail(message);
+        if (task.type === 'matching' && keysInOptionOrder(task)) {
+          fail(
+            `items — keys of '${task.id}' are in option order (e.g. 1-A, 2-B…), so they can be guessed without the text; reorder the options`,
+          );
+        }
         const levelCheck = checkCefrLevel(levelText(task), level, {
           properNouns: task.properNouns,
           allowedWords: task.allowedWords,

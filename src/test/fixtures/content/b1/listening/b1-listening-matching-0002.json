@@ -33,11 +33,11 @@
   "options": [
     {
       "id": "A",
-      "text": "A shop"
+      "text": "A station"
     },
     {
       "id": "B",
-      "text": "A station"
+      "text": "A shop"
     },
     {
       "id": "C",
@@ -68,13 +68,13 @@
     {
       "id": "1",
       "prompt": "Speaker 1",
-      "answer": "A",
+      "answer": "B",
       "explanation": "Speaker 1 says the place is \"a shop\"."
     },
     {
       "id": "2",
       "prompt": "Speaker 2",
-      "answer": "B",
+      "answer": "A",
       "explanation": "Speaker 2 says the place is \"a station\"."
     },
     {
