@@ -29,6 +29,23 @@ export default tseslint.config(
     },
   },
   {
+    files: ['src/{app,features,ui}/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [{ name: 'dexie', message: 'UI code must use repositories, not Dexie.' }],
+          patterns: [
+            {
+              group: ['**/data/dexie/**'],
+              message: 'UI code must use repositories, not the Dexie backend.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ['**/*.js'],
     extends: [js.configs.recommended, prettier],
     languageOptions: { globals: globals.node },
