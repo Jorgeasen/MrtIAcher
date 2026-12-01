@@ -19,6 +19,8 @@ export function parseVoice(voice: string): VoiceRef {
  * Speech rate per Piper model, passed as `--length_scale` (higher = slower). The models' own
  * defaults (VCTK 1.4, LibriTTS-R 1.0) give about 175-210 words per minute, too fast for B1; these
  * values aim at roughly 140-165 wpm. A model without an entry keeps its own default.
+ * The value is part of the task's scriptHash (see audioScriptHash), so changing it here makes
+ * `pnpm generate:audio` regenerate every task that uses the model, without --force.
  */
 export const LENGTH_SCALE: Readonly<Record<string, number>> = {
   'en_GB-vctk-medium': 1.9,
@@ -45,6 +47,15 @@ export function piperArgs(options: {
   ];
 }
 
+/**
+ * scriptHash of a listening script including each turn's model length scale. The pause between
+ * turns (--silence) is not included: it is a command-line option, not stored in the task, so the
+ * validator could not recompute the hash of audio generated with a non-default pause.
+ */
+export function audioScriptHash(script: readonly HashableTurn[]): string {
+  return scriptHash(script, (voice) => LENGTH_SCALE[voice.split(':')[0] ?? '']);
+}
+
 export type PlanStep =
   | { kind: 'speech'; index: number; voice: string; text: string }
   | { kind: 'silence'; seconds: number };
@@ -66,7 +77,7 @@ export function needsGeneration(
   audioExists: boolean,
   force: boolean,
 ): boolean {
-  return force || !audioExists || scriptHash(stimulus.script) !== stimulus.scriptHash;
+  return force || !audioExists || audioScriptHash(stimulus.script) !== stimulus.scriptHash;
 }
 
 export const audioPathFor = (level: string, id: string) =>
@@ -92,7 +103,7 @@ export function applyGenerated<T extends AudioTaskLike>(task: T, durationSeconds
       ...task.stimulus,
       audio: audioPathFor(task.level, task.id),
       durationSeconds: Math.ceil(durationSeconds * 10 - 1e-9) / 10,
-      scriptHash: scriptHash(task.stimulus.script),
+      scriptHash: audioScriptHash(task.stimulus.script),
     },
   };
 }

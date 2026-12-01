@@ -2,9 +2,9 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { examSpecSchema } from '../../src/content/examSpec.ts';
 import type { ExamSpec } from '../../src/content/examSpec.ts';
-import { scriptHash } from '../../src/content/scriptHash.ts';
 import { checkAgainstExamSpec, taskContentSchema } from '../../src/content/taskContent.ts';
 import type { MatchingContent, TaskContent } from '../../src/content/taskContent.ts';
+import { audioScriptHash } from './audioPlan.ts';
 import { checkCefrLevel, joinTurns } from './cefrLevel.ts';
 import { LEVELS } from '../../src/domain/types.ts';
 import type { Level, ObjectiveActivity } from '../../src/domain/types.ts';
@@ -187,7 +187,7 @@ export function validateContent(options: ValidateOptions): ValidateResult {
           if (!existsSync(join(publicDir, audio))) {
             fail(`stimulus.audio — audio file '${audio}' not found in ${publicDir}`);
           }
-          if (scriptHash(script) !== hash) {
+          if (audioScriptHash(script) !== hash) {
             fail('stimulus.scriptHash — does not match the script (regenerate the audio)');
           }
           const slot = spec.activities.listening.tasks.find((t) => t.id === task.slot);

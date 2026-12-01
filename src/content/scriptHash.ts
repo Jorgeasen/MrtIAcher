@@ -70,10 +70,22 @@ export interface HashableTurn {
   text: string;
 }
 
-/** Hash del guion de un listening: SHA-256 hex del JSON canónico (orden de claves fijo) de sus turnos. */
-export function scriptHash(turns: readonly HashableTurn[]): string {
+/**
+ * Hash del guion de un listening: SHA-256 hex del JSON canónico (orden de claves fijo) de sus turnos.
+ * `lengthScaleOf` (opcional) añade a cada turno la velocidad de habla con la que se genera su voz,
+ * para que un cambio de velocidad también cambie el hash; si no da valor, el turno se hashea igual.
+ */
+export function scriptHash(
+  turns: readonly HashableTurn[],
+  lengthScaleOf?: (voice: string) => number | undefined,
+): string {
   const canonical = JSON.stringify(
-    turns.map(({ speaker, voice, text }) => ({ speaker, voice, text })),
+    turns.map(({ speaker, voice, text }) => {
+      const lengthScale = lengthScaleOf?.(voice);
+      return lengthScale === undefined
+        ? { speaker, voice, text }
+        : { speaker, voice, text, lengthScale };
+    }),
   );
   return sha256Hex(canonical);
 }

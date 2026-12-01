@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { scriptHash } from '../../src/content/scriptHash.ts';
 import {
   applyGenerated,
+  audioScriptHash,
   audioPathFor,
   buildTurnPlan,
   concatPcm,
@@ -50,7 +51,7 @@ describe('buildTurnPlan', () => {
 });
 
 describe('needsGeneration', () => {
-  const hash = scriptHash(script);
+  const hash = audioScriptHash(script);
   it('is false when audio exists and hash matches', () => {
     expect(needsGeneration({ script, scriptHash: hash }, true, false)).toBe(false);
   });
@@ -58,6 +59,9 @@ describe('needsGeneration', () => {
     expect(needsGeneration({ script, scriptHash: hash }, false, false)).toBe(true);
     expect(needsGeneration({ script, scriptHash: 'x' }, true, false)).toBe(true);
     expect(needsGeneration({ script, scriptHash: hash }, true, true)).toBe(true);
+  });
+  it('is true when the stored hash was made without the current length scales', () => {
+    expect(needsGeneration({ script, scriptHash: scriptHash(script) }, true, false)).toBe(true);
   });
 });
 
@@ -81,7 +85,7 @@ describe('applyGenerated', () => {
       script,
       audio: 'content-audio/b1/b1-listening-matching-0002.opus',
       durationSeconds: 12.4,
-      scriptHash: scriptHash(script),
+      scriptHash: audioScriptHash(script),
     });
     expect(updated.title).toBe('T');
     expect(task.stimulus.audio).toBe('old.opus');
@@ -149,5 +153,14 @@ describe('piperArgs', () => {
       'o.wav',
       '-q',
     ]);
+  });
+});
+
+describe('audioScriptHash', () => {
+  it('hashes the script together with the length scale of each turn model', () => {
+    expect(audioScriptHash(script)).toBe(
+      scriptHash(script, (voice) => LENGTH_SCALE[parseVoice(voice).model]),
+    );
+    expect(audioScriptHash(script)).not.toBe(scriptHash(script));
   });
 });
