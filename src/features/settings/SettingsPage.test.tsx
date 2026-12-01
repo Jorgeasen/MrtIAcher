@@ -27,6 +27,18 @@ it('switches the UI language and persists it', async () => {
   expect((await repos.settings.get()).uiLanguage).toBe('es');
 });
 
+it('shows the credits for the voices and the vocabulary data, with links', () => {
+  setup();
+  expect(screen.getByRole('heading', { level: 2, name: 'Credits' })).toBeInTheDocument();
+  expect(screen.getByText(/VCTK and LibriTTS-R models \(CC BY 4\.0\)/)).toBeInTheDocument();
+  expect(screen.getByText(/CEFR-J Vocabulary Profile \(Tono Lab, TUFS\)/)).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'LibriTTS-R' })).toHaveAttribute(
+    'href',
+    'https://www.openslr.org/141/',
+  );
+  expect(screen.getAllByRole('link')).toHaveLength(4);
+});
+
 it('persists the target level', async () => {
   const user = userEvent.setup();
   const repos = setup();

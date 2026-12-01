@@ -27,7 +27,14 @@
     "languageAuto": "Automatic",
     "languageEn": "English",
     "languageEs": "Español",
-    "targetLevel": "Target level"
+    "targetLevel": "Target level",
+    "creditsTitle": "Credits",
+    "creditsVoices": "Synthetic voices generated with Piper using the VCTK and LibriTTS-R models (CC BY 4.0).",
+    "creditsVocabulary": "Vocabulary level data: CEFR-J Vocabulary Profile (Tono Lab, TUFS).",
+    "creditsPiper": "Piper",
+    "creditsVctk": "VCTK",
+    "creditsLibritts": "LibriTTS-R",
+    "creditsCefrj": "CEFR-J"
   },
   "taskType": {
     "matching": "Matching",

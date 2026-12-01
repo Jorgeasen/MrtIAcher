@@ -27,7 +27,14 @@
     "languageAuto": "Automático",
     "languageEn": "English",
     "languageEs": "Español",
-    "targetLevel": "Nivel objetivo"
+    "targetLevel": "Nivel objetivo",
+    "creditsTitle": "Créditos",
+    "creditsVoices": "Voces sintéticas generadas con Piper a partir de los modelos VCTK y LibriTTS-R (CC BY 4.0).",
+    "creditsVocabulary": "Datos de nivel de vocabulario: CEFR-J Vocabulary Profile (Tono Lab, TUFS).",
+    "creditsPiper": "Piper",
+    "creditsVctk": "VCTK",
+    "creditsLibritts": "LibriTTS-R",
+    "creditsCefrj": "CEFR-J"
   },
   "taskType": {
     "matching": "Emparejar",

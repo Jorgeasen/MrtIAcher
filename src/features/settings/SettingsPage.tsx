@@ -7,6 +7,13 @@ import { resolveInitialLanguage } from '../../i18n/resolveInitialLanguage';
 
 const AUTO = 'auto';
 
+const CREDIT_LINKS = [
+  { key: 'settings.creditsPiper', href: 'https://github.com/rhasspy/piper' },
+  { key: 'settings.creditsVctk', href: 'https://datashare.ed.ac.uk/handle/10283/3443' },
+  { key: 'settings.creditsLibritts', href: 'https://www.openslr.org/141/' },
+  { key: 'settings.creditsCefrj', href: 'https://github.com/openlanguageprofiles/olp-en-cefrj' },
+] as const;
+
 export function SettingsPage() {
   const { t } = useTranslation();
   const { settings, update: persist } = useSettings();
@@ -66,6 +73,22 @@ export function SettingsPage() {
           ))}
         </select>
       </div>
+      <section aria-labelledby="credits-title" className="space-y-1 text-sm text-slate-600">
+        <h2 id="credits-title" className="text-base font-semibold text-slate-900">
+          {t('settings.creditsTitle')}
+        </h2>
+        <p>{t('settings.creditsVoices')}</p>
+        <p>{t('settings.creditsVocabulary')}</p>
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 underline">
+          {CREDIT_LINKS.map(({ key, href }) => (
+            <li key={key}>
+              <a href={href} target="_blank" rel="noreferrer">
+                {t(key)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }
