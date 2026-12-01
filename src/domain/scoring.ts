@@ -103,6 +103,7 @@ export function mergeExtraordinary(
 ): ExamResult {
   const plan = planExtraordinary(ordinary, rule);
   const merged = {} as Record<Activity, ActivityMark>;
+  const optionalPending: Activity[] = [];
   for (const activity of ACTIVITIES) {
     const before = ordinary.activities[activity].mark;
     const after = extraordinary[activity];
@@ -112,9 +113,18 @@ export function mergeExtraordinary(
       merged[activity] = after ?? 'absent';
     } else if (typeof after === 'number' && typeof before === 'number') {
       merged[activity] = Math.max(before, after);
+    } else if (after === 'pending') {
+      optionalPending.push(activity);
+      merged[activity] = before;
     } else {
       merged[activity] = before;
     }
   }
-  return computeExamResult(merged, rule);
+  const result = computeExamResult(merged, rule);
+  if (optionalPending.length === 0 || result.outcome === 'apto') return result;
+  // Un retake opcional pendiente no puede bajar la nota: si ya es Apto con junio se mantiene;
+  // si no, esas actividades quedan pendientes y el resultado no es definitivo.
+  const pendingMarks = { ...merged };
+  for (const activity of optionalPending) pendingMarks[activity] = 'pending';
+  return computeExamResult(pendingMarks, rule);
 }
