@@ -27,7 +27,7 @@ PWA (React 19 + TypeScript + Vite) to practise the EOI Andalucía B1/B2 English 
 Same steps as CI. Run before committing (one-time browser install first: `pnpm exec playwright install chromium`):
 
 ```sh
-pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm check:pwa && pnpm e2e
+pnpm format:check && pnpm lint && pnpm typecheck && pnpm validate:content && pnpm test && pnpm build && pnpm check:pwa && pnpm e2e
 ```
 
 ## Folder map (spec 7.3)
@@ -46,7 +46,7 @@ scripts/        # build/check scripts (check-pwa-build.mjs)
 docs/           # spec, plans, exam-format research
 ```
 
-Planned, created when needed (not yet present): `content/` (exam-specs, b1/, b2/, rubrics), `src/content/`, `src/speech/`, `src/conversation/`, `src/prompts/`, `scripts/validate-content.ts`.
+Present: `content/exam-specs/` (B1/B2 JSON), `src/content/` (Zod schema), `scripts/validate-content.ts`. Planned, created when needed: `content/` (b1/, b2/, rubrics), `src/speech/`, `src/conversation/`, `src/prompts/`.
 
 ## Data layer
 
