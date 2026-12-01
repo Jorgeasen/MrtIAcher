@@ -27,6 +27,7 @@ import {
   parseVoice,
   parseWav,
   pcmDurationSeconds,
+  piperArgs,
   silencePcm,
 } from './lib/audioPlan.ts';
 import { findFfmpeg, piperExe, root, voicesDir } from './lib/tools.ts';
@@ -50,17 +51,17 @@ if (!existsSync(piperExe) || !ffmpeg) {
   process.exit(1);
 }
 
-function speakerId(model: string, speaker: string | undefined): string[] {
+function speakerId(model: string, speaker: string | undefined): number | undefined {
   const config = JSON.parse(readFileSync(join(voicesDir, `${model}.onnx.json`), 'utf8')) as {
     num_speakers?: number;
     speaker_id_map?: Record<string, number>;
   };
-  if (!config.num_speakers || config.num_speakers <= 1) return [];
+  if (!config.num_speakers || config.num_speakers <= 1) return undefined;
   const id = speaker === undefined ? undefined : config.speaker_id_map?.[speaker];
   if (id === undefined) {
     throw new Error(`voice '${model}' is multi-speaker: use '${model}:<speaker>' (known speaker)`);
   }
-  return ['-s', String(id)];
+  return id;
 }
 
 function synthesise(voice: string, text: string, tmp: string): { sampleRate: number; pcm: Buffer } {
@@ -70,7 +71,7 @@ function synthesise(voice: string, text: string, tmp: string): { sampleRate: num
   const out = join(tmp, 'turn.wav');
   const result = spawnSync(
     piperExe,
-    ['-m', modelPath, ...speakerId(model, speaker), '-f', out, '-q'],
+    piperArgs({ model, modelPath, speakerId: speakerId(model, speaker), outFile: out }),
     { input: text, encoding: 'utf8' },
   );
   if (result.status !== 0) throw new Error(`piper failed for '${text}': ${result.stderr}`);

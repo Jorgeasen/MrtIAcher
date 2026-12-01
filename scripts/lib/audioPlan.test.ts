@@ -6,9 +6,11 @@ import {
   buildTurnPlan,
   concatPcm,
   makeWav,
+  LENGTH_SCALE,
   needsGeneration,
   parseVoice,
   parseWav,
+  piperArgs,
   pcmDurationSeconds,
   silencePcm,
 } from './audioPlan.ts';
@@ -100,5 +102,52 @@ describe('wav helpers', () => {
   });
   it('rejects non-WAV input', () => {
     expect(() => parseWav(Buffer.from('nope'))).toThrow(/WAV/);
+  });
+});
+
+describe('piperArgs', () => {
+  it('passes the per-model length scale from LENGTH_SCALE', () => {
+    expect(
+      piperArgs({
+        model: 'en_GB-vctk-medium',
+        modelPath: 'm.onnx',
+        speakerId: 3,
+        outFile: 'o.wav',
+      }),
+    ).toEqual([
+      '-m',
+      'm.onnx',
+      '-s',
+      '3',
+      '--length_scale',
+      String(LENGTH_SCALE['en_GB-vctk-medium']),
+      '-f',
+      'o.wav',
+      '-q',
+    ]);
+    expect(
+      piperArgs({ model: 'en_US-libritts_r-medium', modelPath: 'u.onnx', outFile: 'o.wav' }),
+    ).toEqual([
+      '-m',
+      'u.onnx',
+      '--length_scale',
+      String(LENGTH_SCALE['en_US-libritts_r-medium']),
+      '-f',
+      'o.wav',
+      '-q',
+    ]);
+  });
+  it('slows both installed models down compared with their Piper defaults', () => {
+    expect(LENGTH_SCALE['en_GB-vctk-medium']).toBeGreaterThan(1.4);
+    expect(LENGTH_SCALE['en_US-libritts_r-medium']).toBeGreaterThan(1);
+  });
+  it('keeps the model default for a model without an entry', () => {
+    expect(piperArgs({ model: 'other', modelPath: 'x.onnx', outFile: 'o.wav' })).toEqual([
+      '-m',
+      'x.onnx',
+      '-f',
+      'o.wav',
+      '-q',
+    ]);
   });
 });

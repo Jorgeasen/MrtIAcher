@@ -37,4 +37,5 @@ La atribución aparece en: este documento, la sección «Credits» del `README.m
 
 - Piper para Windows 2023.11.14-2 (MIT). Incluye espeak-ng (GPL) como herramienta local; no se distribuye con el repositorio ni afecta al audio generado.
 - ffmpeg 9.1 «essentials» de gyan.dev (build GPL) en `tools/ffmpeg/`; solo se usa para codificar a Opus mono (~24 kbps). Tampoco se distribuye.
+- Velocidad del habla: la tabla `LENGTH_SCALE` de `scripts/lib/audioPlan.ts` fija el `--length_scale` de Piper por modelo (VCTK 1.9, LibriTTS-R 1.6; más alto = más lento) para que el audio B1 quede en unas 140-165 palabras por minuto; un modelo sin entrada usa su valor por defecto. Tras cambiarla, `pnpm generate:audio --force`.
 - Flujo: `pnpm setup:piper` (una vez) y `pnpm generate:audio [--force]`; ver `CLAUDE.md`.
