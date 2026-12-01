@@ -168,23 +168,45 @@ export interface Tokens {
   sentences: number;
 }
 
-/** Lowercased words (no numbers, gap markers or mid-sentence proper names) and sentence count. */
-export function tokenize(text: string): Tokens {
+export interface CheckOptions {
+  /** Names (characters, places) the task uses; never counted as above-level. */
+  properNouns?: readonly string[];
+}
+
+const baseForm = (token: string): string => {
+  const word = token.toLowerCase();
+  return CONTRACTIONS[word] ?? word.replace(/n't$/, '').replace(/'(s|re|ve|ll|d|m)$/, '');
+};
+
+/**
+ * Lowercased words (no numbers or gap markers) and sentence count. Proper names are dropped: any
+ * capitalised word in mid-sentence, and a capitalised sentence-initial word that is unknown to the
+ * list only with positive evidence (it also appears capitalised mid-sentence in the text, or it is
+ * in `options.properNouns`). Any other unknown sentence-initial word counts as above-level.
+ */
+export function tokenize(text: string, options: CheckOptions = {}): Tokens {
   const clean = text
     .replace(/\{\{gap:[^}]*\}\}/g, ' ')
-    .replace(/[‘’]/g, "'")
+    .replace(/[\u2018\u2019]/g, "'")
     .replace(/\b(Mr|Mrs|Ms|Dr|Prof|St|Sr|Jr)\./g, '$1');
   // Sentence breaks: terminal punctuation or a newline (turns of a dialogue are joined by one).
   const sentences = clean.split(/[.!?]+(?:\s+|$)|\n+/).filter((s) => /[A-Za-z]/.test(s));
+  const tokensOf = (sentence: string) => sentence.match(/[A-Za-z]+(?:'[A-Za-z]+)*/g) ?? [];
+
+  const names = new Set((options.properNouns ?? []).map(baseForm));
+  for (const sentence of sentences) {
+    tokensOf(sentence).forEach((token, index) => {
+      if (index > 0 && /^[A-Z]/.test(token)) names.add(baseForm(token));
+    });
+  }
+
   const words: string[] = [];
   for (const sentence of sentences) {
-    const raw = sentence.match(/[A-Za-z]+(?:'[A-Za-z]+)*/g) ?? [];
-    raw.forEach((token, index) => {
-      let word = token.toLowerCase();
-      word = CONTRACTIONS[word] ?? word.replace(/n't$/, '').replace(/'(s|re|ve|ll|d|m)$/, '');
+    tokensOf(sentence).forEach((token, index) => {
+      const word = baseForm(token);
       if (/^[A-Z]/.test(token) && token !== 'I') {
-        // Proper name: capitalised mid-sentence, or sentence-initial and not an English word.
-        if (index > 0 || wordRank(word) === Infinity) return;
+        if (index > 0) return; // capitalised mid-sentence: a name
+        if (names.has(word) && wordRank(word) === Infinity) return;
       }
       if (word) words.push(word);
     });
@@ -205,8 +227,12 @@ function wordRank(word: string): number {
   return best;
 }
 
-export function checkCefrLevel(text: string, level: Level): { ok: boolean; details: string } {
-  const { words, sentences } = tokenize(text);
+export function checkCefrLevel(
+  text: string,
+  level: Level,
+  options: CheckOptions = {},
+): { ok: boolean; details: string } {
+  const { words, sentences } = tokenize(text, options);
   if (words.length === 0) return { ok: true, details: 'no words to check' };
   const limit = LIMITS[level];
   const above = words.filter((w) => wordRank(w) > limit.rank);

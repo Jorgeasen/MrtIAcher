@@ -5,6 +5,7 @@
 ## Método
 
 1. **Vocabulario.** Cada palabra (en minúsculas, sin números, marcadores de hueco ni nombres propios a mitad de frase) se busca en el CEFR-J Vocabulary Profile v1.5 (A1 a B2), probando formas base (plurales, -ed, -ing, comparativos, adverbios en -ly, verbos irregulares y pronombres frecuentes). Una palabra por encima del nivel objetivo, o ausente de la lista (C1 o superior), cuenta como «above-level».
+   **Nombres propios.** Una palabra con mayúscula a mitad de frase se ignora siempre. Una palabra con mayúscula al inicio de frase y desconocida para la lista (por ejemplo `Notwithstanding`) cuenta como above-level, salvo que haya evidencia de que es un nombre: aparece también con mayúscula a mitad de frase en el mismo texto, o figura en el campo opcional `properNouns` de la tarea (lista de nombres de personajes o lugares). Cada turno de un diálogo y cada párrafo se tratan como frases distintas.
 2. **Legibilidad.** Longitud media de frase en palabras.
 3. **Límites** (B1 / B2): máximo 8 % de palabras above-level en ambos niveles; longitud media de frase máxima 22 / 28 palabras.
 

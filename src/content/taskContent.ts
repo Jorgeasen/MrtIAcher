@@ -34,6 +34,7 @@ interface TaskContentBase {
   title: string;
   instructions: string;
   source: { origin: 'original'; author: string; reviewedBy?: string };
+  properNouns?: string[]; // nombres propios del texto o guion (no cuentan como vocabulario difícil)
   stimulus?: Stimulus; // obligatorio salvo en reading matching cuyos ítems son los párrafos
 }
 
@@ -108,6 +109,7 @@ const base = {
     author: z.string().min(1),
     reviewedBy: z.string().min(1).optional(),
   }),
+  properNouns: z.array(z.string().min(1)).optional(),
   stimulus: stimulusSchema.optional(),
 };
 

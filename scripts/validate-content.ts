@@ -128,7 +128,9 @@ for (const level of LEVELS) {
         fail(`activity — '${task.activity}' does not match the folder '${activity}'`);
       if (!spec) continue;
       for (const message of checkAgainstExamSpec(task, spec)) fail(message);
-      const levelCheck = checkCefrLevel(levelText(task), level);
+      const levelCheck = checkCefrLevel(levelText(task), level, {
+        properNouns: task.properNouns,
+      });
       if (!levelCheck.ok) fail(`level — text too hard for ${level}: ${levelCheck.details}`);
 
       if (task.stimulus?.kind === 'audio') {

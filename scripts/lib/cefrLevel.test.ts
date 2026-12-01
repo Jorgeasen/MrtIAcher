@@ -16,9 +16,9 @@ fundamental reconceptualisation of volitional agency. Notwithstanding methodolog
 aforementioned interdisciplinary discourse substantiates multifaceted hypotheses regarding
 socioeconomic stratification and its concomitant ramifications for institutional legitimacy.`;
 
-it('tokenize drops numbers and proper names, keeps sentence-initial English words', () => {
-  const tokens = tokenize('Maria met John in 2020. Then they left.');
-  expect(tokens.words).toEqual(['met', 'in', 'then', 'they', 'left']);
+it('tokenize drops numbers and names, keeps sentence-initial English words', () => {
+  const tokens = tokenize('Maria met John in 2020. Then they saw Maria.');
+  expect(tokens.words).toEqual(['met', 'in', 'then', 'they', 'saw']);
   expect(tokens.sentences).toBe(2);
 });
 
@@ -71,11 +71,13 @@ describe('dialogue false positives', () => {
     expect(result.details).toMatch(/0\.0% above/);
   });
 
-  it('does not count sentence-initial proper names', () => {
+  it('does not count sentence-initial names that are listed in properNouns', () => {
     const text =
       'Maria is here. Smith is late. Carlota can drive. Olivia likes tea. Bernardo has a car.';
-    expect(tokenize(text).words).not.toEqual(expect.arrayContaining(['maria', 'smith']));
-    expect(checkCefrLevel(text, 'B1').ok).toBe(true);
+    const properNouns = ['Maria', 'Smith', 'Carlota', 'Olivia', 'Bernardo'];
+    expect(tokenize(text, { properNouns }).words).not.toContain('maria');
+    expect(checkCefrLevel(text, 'B1', { properNouns }).ok).toBe(true);
+    expect(checkCefrLevel(text, 'B1').ok).toBe(false);
   });
 
   it('does not count a name after an abbreviation such as Dr. or Mr.', () => {
@@ -87,10 +89,28 @@ describe('dialogue false positives', () => {
     expect(checkCefrLevel(text, 'B1').ok).toBe(true);
   });
 
-  it('keeps counting a sentence-initial word that is a real hard word', () => {
-    expect(
-      checkCefrLevel('Epistemological paradigms necessitate reconceptualisation.', 'B1').ok,
-    ).toBe(false);
+  it('keeps counting an unknown sentence-initial word that is not a name', () => {
+    // 10 words, only the first is above B1 (C1+): 10% > 8%.
+    const text = 'Notwithstanding we went home. I like tea. We eat fish.';
+    expect(tokenize(text).words[0]).toBe('notwithstanding');
+    const result = checkCefrLevel(text, 'B1');
+    expect(result.ok).toBe(false);
+    expect(result.details).toMatch(/notwithstanding/);
+    expect(checkCefrLevel(text, 'B1', { properNouns: ['Notwithstanding'] }).ok).toBe(true);
+  });
+
+  it('skips a sentence-initial name that also appears capitalised mid-sentence', () => {
+    const text = joinTurns(['Maria: Hello. Tom: Hi, Maria.', 'Maria is here']);
+    expect(tokenize(text).words).not.toContain('maria');
+    expect(tokenize(joinTurns(['Maria is here', 'Where is Maria'])).words).not.toContain('maria');
+  });
+
+  it('skips a name only at sentence start when listed in properNouns, else counts it', () => {
+    const text = 'Maria is here. Maria can swim. Maria likes tea. Maria has a car.';
+    expect(tokenize(text).words).toContain('maria');
+    expect(tokenize(text, { properNouns: ['Maria'] }).words).not.toContain('maria');
+    expect(checkCefrLevel(text, 'B1').ok).toBe(false);
+    expect(checkCefrLevel(text, 'B1', { properNouns: ['maria'] }).ok).toBe(true);
   });
 
   it('treats turns without terminal punctuation as separate sentences', () => {

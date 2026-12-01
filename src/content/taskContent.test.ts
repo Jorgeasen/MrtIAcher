@@ -129,6 +129,16 @@ describe('taskContentSchema', () => {
     expect(messages(t)).toMatch(/id/);
   });
 
+  it('accepts an optional properNouns list and rejects a malformed one', () => {
+    const t = fixtureTask('matching-0002');
+    t.properNouns = ['Maria', 'Smith'];
+    expect(messages(t)).toBe('');
+    t.properNouns = [''];
+    expect(messages(t)).toMatch(/properNouns/);
+    t.properNouns = 'Maria';
+    expect(messages(t)).toMatch(/properNouns/);
+  });
+
   it('rejects a bad scriptHash and a non-original source', () => {
     const t = fixtureTask('matching-0002');
     (t.stimulus as Record<string, unknown>).scriptHash = 'abc';
