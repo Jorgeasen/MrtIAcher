@@ -19,7 +19,7 @@ _Pendiente._
 
 ## Stack
 
-React 19, TypeScript (strict), Vite, Vitest + Testing Library, ESLint, Prettier, pnpm.
+React 19, TypeScript (strict), Vite, Tailwind CSS, React Router, Dexie/IndexedDB, i18next, vite-plugin-pwa, Vitest + Testing Library, Playwright, ESLint, Prettier, pnpm, GitHub Actions/Pages.
 
 ## Desarrollo
 
@@ -27,8 +27,12 @@ Requiere Node 24 o superior y pnpm.
 
 ```sh
 pnpm install
-pnpm dev
-pnpm test
+pnpm dev        # servidor de desarrollo
+pnpm test      # tests unitarios
+pnpm exec playwright install chromium   # solo la primera vez
+pnpm e2e       # tests extremo a extremo
+pnpm build     # compilación de producción
+pnpm preview   # sirve la compilación
 ```
 
 ## Documentación

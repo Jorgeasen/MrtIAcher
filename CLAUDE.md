@@ -1,55 +1,62 @@
-# MrtIAcher: convenciones del repo
+# MrtIAcher: repo conventions
 
-PWA (React 19 + TypeScript + Vite) para practicar los exámenes B1/B2 de la EOI de Andalucía. Diseño completo en `docs/superpowers/specs/2026-12-01-mrtiacher-design.md`.
+PWA (React 19 + TypeScript + Vite) to practise the EOI Andalucía B1/B2 English exams. Full design: `docs/superpowers/specs/2026-12-01-mrtiacher-design.md`.
 
-## Convenciones
+## Global constraints
 
-- TypeScript en modo strict; `@typescript-eslint/no-explicit-any` es `error`.
-- Vite con `base: '/MrtIAcher/'`. Diseño mobile-first.
-- Gestor de paquetes: pnpm (campo `packageManager` en `package.json`). Node >= 24.
-- Tests unitarios junto al código (`*.test.ts(x)`); tests e2e en `e2e/`.
-- Licencia MIT.
-- Sin direcciones de correo en el repo.
+- Zero cost: no paid services and no AI calls at runtime.
+- TypeScript `strict`; `@typescript-eslint/no-explicit-any` is `error`.
+- UI code (`src/features`, `src/app`, `src/ui`) never imports `dexie` or `src/data/dexie/*`; it only uses `useRepositories()`. Enforced by the ESLint `no-restricted-imports` rule.
+- `src/domain/` is pure TypeScript: no React, Dexie or browser APIs.
+- No visible text outside i18n. UI languages: `en` (default) and `es`; every key must exist in both `src/i18n/locales/*.json` files.
+- Router is `HashRouter`; Vite `base` is `/MrtIAcher/`.
+- Mobile-first; no horizontal scroll at 360 px width.
+- Package manager: pnpm (`packageManager` in `package.json`), Node >= 24.
+- Unit tests next to the code (`*.test.ts(x)`); end-to-end tests in `e2e/`.
+- MIT licence. No email addresses in the repo.
+- Content lives in `content/` as JSON validated with Zod (milestone 3); never embed content in `src/`.
 
-## Estructura de carpetas (spec 7.3)
+## Workflow
 
-```
-content/                 # contenido como código (JSON), validado por Zod
-  exam-specs/            # formato oficial por nivel
-  b1/{reading,listening,writing,speaking,mediation,vocab}/
-  b2/...
-  rubrics/
-docs/
-  exam-format/           # investigación del formato andaluz
-  superpowers/specs/     # documentos de diseño
-src/
-  domain/                # tipos, corrección, puntuación, FSRS (sin React)
-  content/               # carga y validación del contenido
-  data/                  # interfaces de repositorio e implementación Dexie
-  speech/                # Web Speech API y MediaRecorder
-  conversation/          # interfaz ConversationPartner e implementaciones
-  prompts/               # paquetes de corrección y pases de examinador
-  features/              # pantallas por módulo
-  ui/                    # componentes compartidos
-scripts/validate-content.ts
-```
-
-Estas carpetas se crean según se necesitan, no por adelantado.
-
-## Contenido
-
-El contenido de los ejercicios vive en `content/` como JSON y se valida con esquemas Zod (hito 3). No se incrusta contenido en el código de `src/`.
-
-## Ramas y commits
-
-- Trabajo en ramas (`feat/...`, `content/<lote>`, `chore/...`); no se trabaja directamente en `main`.
+- Work on branches (`feat/...`, `content/<batch>`, `chore/...`); never commit to `main`.
+- Open a PR and squash-merge. `main` is protected; the required check is `ci`.
 - Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `test:`, `refactor:`).
 
-## Verificación
+## Verification
 
-Antes de commitear:
+Same steps as CI. Run before committing (one-time browser install first: `pnpm exec playwright install chromium`):
 
 ```sh
-pnpm lint && pnpm typecheck && pnpm test && pnpm build
-pnpm format:check
+pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm check:pwa && pnpm e2e
 ```
+
+## Folder map (spec 7.3)
+
+```
+src/
+  app/          # App, layout, routes, bootstrap
+  data/         # repository interfaces, memory/ and dexie/ implementations
+  domain/       # pure types and logic
+  features/     # one folder per screen/module
+  i18n/         # i18next setup and locales/{en,es}.json
+  test/         # test setup and helpers
+  ui/           # shared components
+e2e/            # Playwright specs
+scripts/        # build/check scripts (check-pwa-build.mjs)
+docs/           # spec, plans, exam-format research
+```
+
+Planned, created when needed (not yet present): `content/` (exam-specs, b1/, b2/, rubrics), `src/content/`, `src/speech/`, `src/conversation/`, `src/prompts/`, `scripts/validate-content.ts`.
+
+## Data layer
+
+Adding a repository:
+
+1. Define the interface in `src/data/` and add it to `Repositories` (`src/data/repositories.ts`).
+2. Implement it twice: `src/data/memory/` and `src/data/dexie/`.
+3. Write a shared contract test (like `settingsRepository.contract.ts`) and run it against both implementations.
+
+Dexie rules:
+
+- Never edit an existing `version(N)` in `src/data/dexie/db.ts`. Add `version(N+1)` with `.upgrade()` and a migration test.
+- Read-modify-write operations must run inside `db.transaction('rw', ...)`.
