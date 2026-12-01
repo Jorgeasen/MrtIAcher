@@ -1,0 +1,125 @@
+{
+  "id": "b1-listening-sentence-completion-0001",
+  "level": "B1",
+  "activity": "listening",
+  "slot": "listening-3",
+  "topic": "food",
+  "title": "Soup night on our street",
+  "instructions": "You will hear a woman on a podcast talking about the monthly dinners she started with her neighbours. Complete the sentences (1-10) with ONE word from the recording. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "sentence-completion",
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Before the dinners started, the speaker did not know the ___ of most people on her street.",
+      "answers": ["names"],
+      "explanation": "\"I didn't know the names of most of my neighbours. We said hello in the street, but that was all.\""
+    },
+    {
+      "id": "2",
+      "prompt": "At the first dinner, some guests sat on the ___ because there were not enough chairs.",
+      "answers": ["floor"],
+      "explanation": "\"We sat on the floor of my living room because I only had four chairs.\""
+    },
+    {
+      "id": "3",
+      "prompt": "It was important that the dinners were cheap, as some people in the street do not have much ___.",
+      "answers": ["money"],
+      "explanation": "\"That was really important to us, because some people on our street don't have much money.\""
+    },
+    {
+      "id": "4",
+      "prompt": "When a home is too small, the group eats in a ___ that the city lends them.",
+      "answers": ["garden"],
+      "explanation": "\"We use the garden behind the library, which the city lets us borrow for free.\" The library is only where the garden is, not where they eat."
+    },
+    {
+      "id": "5",
+      "prompt": "Mr Patel cooks his lentil soup the way his ___ used to make it.",
+      "answers": ["grandmother"],
+      "explanation": "Mr Patel \"makes a wonderful lentil soup with a recipe from his grandmother.\""
+    },
+    {
+      "id": "6",
+      "prompt": "The neighbours collected all their soup recipes and made a small ___.",
+      "answers": ["book"],
+      "explanation": "\"We've collected all the recipes, and last spring we printed them in a little book.\""
+    },
+    {
+      "id": "7",
+      "prompt": "They sold copies at an event organised by the ___.",
+      "answers": ["school"],
+      "explanation": "\"We sold copies at the school fair\"."
+    },
+    {
+      "id": "8",
+      "prompt": "One month, the host forgot about the dinner and went to the ___.",
+      "answers": ["cinema"],
+      "explanation": "\"Once, the host forgot it was her turn and went to the cinema.\""
+    },
+    {
+      "id": "9",
+      "prompt": "Now people can look at a ___ in a local shop to see who is cooking next.",
+      "answers": ["calendar"],
+      "explanation": "\"Now we have a calendar on the wall of the corner shop, so everyone can check whose turn it is.\""
+    },
+    {
+      "id": "10",
+      "prompt": "After an older neighbour hurt her ___, other people offered to do her shopping.",
+      "answers": ["arm"],
+      "explanation": "\"When old Mrs Green broke her arm last year, there was a list of neighbours to do her shopping within a day.\""
+    }
+  ],
+  "properNouns": ["Patel", "Green", "Brazil"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Emma",
+        "voice": "en_US-libritts_r-medium:278",
+        "text": "Hi everyone, and welcome back to Good Food, Good Company. Today I want to tell you how a simple idea changed my street."
+      },
+      {
+        "speaker": "Emma",
+        "voice": "en_US-libritts_r-medium:278",
+        "text": "About three years ago, I noticed that I didn't know the names of most of my neighbours. We said hello in the street, but that was all. Then one cold winter evening I made far too much soup. And instead of putting it in the freezer, I knocked on the doors of the houses next to mine and invited people to come and eat it. Seven people came. We sat on the floor of my living room because I only had four chairs, and we talked until midnight."
+      },
+      {
+        "speaker": "Emma",
+        "voice": "en_US-libritts_r-medium:278",
+        "text": "After that, we decided to do it every month. The rule is simple. The host makes one big pot of soup, and everyone else brings something small, like bread, cheese or fruit. Nobody has to cook anything difficult, and nobody has to spend a lot. That was really important to us, because some people on our street don't have much money."
+      },
+      {
+        "speaker": "Emma",
+        "voice": "en_US-libritts_r-medium:278",
+        "text": "We take turns to be the host. At first, people were worried that their homes were too small, but we soon found out that it doesn't matter. When there isn't enough space, we use the garden behind the library, which the city lets us borrow for free."
+      },
+      {
+        "speaker": "Emma",
+        "voice": "en_US-libritts_r-medium:278",
+        "text": "Over time, the soups have become more and more interesting. Mr Patel, who lives at number fifteen, makes a wonderful lentil soup with a recipe from his grandmother. A young couple from Brazil made a black bean soup that everybody still talks about. In fact, we've collected all the recipes, and last spring we printed them in a little book. We sold copies at the school fair and gave the money to a local charity."
+      },
+      {
+        "speaker": "Emma",
+        "voice": "en_US-libritts_r-medium:278",
+        "text": "Of course, not everything has gone perfectly. Once, the host forgot it was her turn and went to the cinema. We all stood outside her door with our bread and cheese, feeling quite silly! Now we have a calendar on the wall of the corner shop, so everyone can check whose turn it is."
+      },
+      {
+        "speaker": "Emma",
+        "voice": "en_US-libritts_r-medium:278",
+        "text": "The best thing, though, isn't the food. It's that people now help each other. When old Mrs Green broke her arm last year, there was a list of neighbours to do her shopping within a day. That wouldn't have happened before."
+      },
+      {
+        "speaker": "Emma",
+        "voice": "en_US-libritts_r-medium:278",
+        "text": "So, my advice? Make too much soup, and knock on a door. You never know what might happen."
+      }
+    ],
+    "audio": "content-audio/b1/b1-listening-sentence-completion-0001.opus",
+    "durationSeconds": 116.1,
+    "scriptHash": "4eb2bac376af8e052e4f49765a20133e997c6e4040158e098f7a7ac0d925ccf3"
+  }
+}

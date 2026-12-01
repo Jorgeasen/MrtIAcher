@@ -1,0 +1,237 @@
+{
+  "id": "b1-listening-matching-0003",
+  "level": "B1",
+  "activity": "listening",
+  "slot": "listening-2",
+  "topic": "education",
+  "title": "Back to the classroom at forty-six",
+  "instructions": "You will hear a radio interview with a woman who went back to studying as an adult. Complete each sentence (1-10) with the correct ending (A-K). There is one ending you do not need. Use each ending only once. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    {
+      "id": "A",
+      "text": "her family needed her to earn money."
+    },
+    {
+      "id": "B",
+      "text": "she was not able to help one of her children."
+    },
+    {
+      "id": "C",
+      "text": "found that she was not the only older student."
+    },
+    {
+      "id": "D",
+      "text": "before the rest of the family got up."
+    },
+    {
+      "id": "E",
+      "text": "began to make some of the meals."
+    },
+    {
+      "id": "F",
+      "text": "were patient with students who did not understand."
+    },
+    {
+      "id": "G",
+      "text": "on a day that was already special for her."
+    },
+    {
+      "id": "H",
+      "text": "it was the subject she had always liked best."
+    },
+    {
+      "id": "I",
+      "text": "has regular online meetings with other students."
+    },
+    {
+      "id": "J",
+      "text": "start with a little and add more later."
+    },
+    {
+      "id": "K",
+      "text": "was the oldest person in her class."
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Julie left school at sixteen because",
+      "answer": "A",
+      "explanation": "Julie says \"my family needed money, so I got a job in a shoe shop.\""
+    },
+    {
+      "id": "2",
+      "prompt": "Julie decided to go back to studying after",
+      "answer": "B",
+      "explanation": "Her youngest daughter \"asked me for help, and I couldn't do it.\" That same night she looked for courses for adults."
+    },
+    {
+      "id": "3",
+      "prompt": "When she walked into the classroom on the first day, Julie",
+      "answer": "C",
+      "explanation": "She expected young students, but \"most of the people were my age or older.\" K is wrong: \"One man was seventy-two\", so she was not the oldest."
+    },
+    {
+      "id": "4",
+      "prompt": "Julie did most of her studying",
+      "answer": "D",
+      "explanation": "\"I studied early in the morning, before anybody else was up. It was the only time the house was quiet.\""
+    },
+    {
+      "id": "5",
+      "prompt": "To help Julie, her husband",
+      "answer": "E",
+      "explanation": "\"He started doing the cooking twice a week, which he'd never done before.\""
+    },
+    {
+      "id": "6",
+      "prompt": "Julie says that her teachers at the centre",
+      "answer": "F",
+      "explanation": "\"If you didn't understand something, they explained it again in a different way, as many times as you needed.\""
+    },
+    {
+      "id": "7",
+      "prompt": "Julie got her exam results",
+      "answer": "G",
+      "explanation": "\"I got the results on my birthday, which was a nice present!\""
+    },
+    {
+      "id": "8",
+      "prompt": "Julie chose to do a degree in history because",
+      "answer": "H",
+      "explanation": "\"History was always my favourite subject, so I applied\"."
+    },
+    {
+      "id": "9",
+      "prompt": "To feel less lonely as an online student, Julie",
+      "answer": "I",
+      "explanation": "\"Our group has a weekly video call where we talk about what we're reading, and that helps a lot.\""
+    },
+    {
+      "id": "10",
+      "prompt": "Julie's advice to other adults is to",
+      "answer": "J",
+      "explanation": "\"Start with something small, maybe one evening a week, and see how you feel. You can always do more later.\""
+    }
+  ],
+  "properNouns": ["Julie", "Hart", "Ben"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Ben",
+        "voice": "en_US-libritts_r-medium:439",
+        "text": "Good afternoon. My guest today is Julie Hart, who left school at sixteen and went back to the classroom thirty years later. Julie, welcome to the programme."
+      },
+      {
+        "speaker": "Julie",
+        "voice": "en_GB-vctk-medium:p228",
+        "text": "Thank you, it's nice to be here."
+      },
+      {
+        "speaker": "Ben",
+        "voice": "en_US-libritts_r-medium:439",
+        "text": "So, why did you leave school so young?"
+      },
+      {
+        "speaker": "Julie",
+        "voice": "en_GB-vctk-medium:p228",
+        "text": "Well, I wasn't a bad student, but my family needed money, so I got a job in a shoe shop. I always thought I'd go back one day. But then I got married, had three children, and somehow thirty years went past."
+      },
+      {
+        "speaker": "Ben",
+        "voice": "en_US-libritts_r-medium:439",
+        "text": "What finally made you do it?"
+      },
+      {
+        "speaker": "Julie",
+        "voice": "en_GB-vctk-medium:p228",
+        "text": "My youngest daughter, actually. She was doing her maths homework one evening, and she asked me for help, and I couldn't do it. I felt terrible. I didn't want her to think that school wasn't important. That night I looked on the internet for courses for adults, and I found one at the community centre two streets away."
+      },
+      {
+        "speaker": "Ben",
+        "voice": "en_US-libritts_r-medium:439",
+        "text": "How did you feel on the first day?"
+      },
+      {
+        "speaker": "Julie",
+        "voice": "en_GB-vctk-medium:p228",
+        "text": "Oh, I nearly didn't go in! I stood outside the door for ten minutes. I was sure everyone else would be young and clever. But when I walked in, most of the people were my age or older. One man was seventy-two. We all laughed about how nervous we were, and after that I felt much better."
+      },
+      {
+        "speaker": "Ben",
+        "voice": "en_US-libritts_r-medium:439",
+        "text": "Was it difficult to find time to study?"
+      },
+      {
+        "speaker": "Julie",
+        "voice": "en_GB-vctk-medium:p228",
+        "text": "Very. I was working part-time and looking after the house. I studied early in the morning, before anybody else was up. It was the only time the house was quiet. My husband was great, though. He started doing the cooking twice a week, which he'd never done before."
+      },
+      {
+        "speaker": "Ben",
+        "voice": "en_US-libritts_r-medium:439",
+        "text": "And what about the teachers?"
+      },
+      {
+        "speaker": "Julie",
+        "voice": "en_GB-vctk-medium:p228",
+        "text": "They were wonderful. What I remember most is that they never made you feel stupid. If you didn't understand something, they explained it again in a different way, as many times as you needed. That's very different from my school days, when the teacher just moved on to the next thing."
+      },
+      {
+        "speaker": "Ben",
+        "voice": "en_US-libritts_r-medium:439",
+        "text": "You passed your exams in English and maths. What happened next?"
+      },
+      {
+        "speaker": "Julie",
+        "voice": "en_GB-vctk-medium:p228",
+        "text": "Well, I got the results on my birthday, which was a nice present! And then my teacher told me about a history degree that you can do online. History was always my favourite subject, so I applied, and to my surprise they accepted me. I'm in my second year now."
+      },
+      {
+        "speaker": "Ben",
+        "voice": "en_US-libritts_r-medium:439",
+        "text": "Studying online must be quite different."
+      },
+      {
+        "speaker": "Julie",
+        "voice": "en_GB-vctk-medium:p228",
+        "text": "It is. You don't have a classroom, so it can feel lonely. But our group has a weekly video call where we talk about what we're reading, and that helps a lot. And I've met two other students who live near me, so we meet in a cafe once a month."
+      },
+      {
+        "speaker": "Ben",
+        "voice": "en_US-libritts_r-medium:439",
+        "text": "What do your children think about it all?"
+      },
+      {
+        "speaker": "Julie",
+        "voice": "en_GB-vctk-medium:p228",
+        "text": "They're very proud, I think, although they laugh at me when I ask them how to use the computer. The best moment was when my daughter, the one with the maths homework, told me that she wants to study history too."
+      },
+      {
+        "speaker": "Ben",
+        "voice": "en_US-libritts_r-medium:439",
+        "text": "Finally, what would you say to someone who's thinking of going back to education?"
+      },
+      {
+        "speaker": "Julie",
+        "voice": "en_GB-vctk-medium:p228",
+        "text": "Don't wait for the perfect moment, because it never comes. Start with something small, maybe one evening a week, and see how you feel. You can always do more later."
+      },
+      {
+        "speaker": "Ben",
+        "voice": "en_US-libritts_r-medium:439",
+        "text": "Julie Hart, thank you very much."
+      }
+    ],
+    "audio": "content-audio/b1/b1-listening-matching-0003.opus",
+    "durationSeconds": 186.2,
+    "scriptHash": "31633e1700899359a2c69630052d2f10a25a4f9f38a24de70649fc29028dd40d"
+  }
+}
