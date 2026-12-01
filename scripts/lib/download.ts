@@ -12,12 +12,18 @@ export interface Download {
 export const sha256OfFile = (path: string): string =>
   createHash('sha256').update(readFileSync(path)).digest('hex');
 
+/** Throws unless `url` is https: downloads are only trusted over TLS plus the pinned checksum. */
+export function assertHttps(url: string): void {
+  if (new URL(url).protocol !== 'https:') throw new Error(`refusing non-https download: ${url}`);
+}
+
 /** Downloads `item` unless `dest` already exists with the pinned checksum. */
 export async function fetchVerified(item: Download): Promise<void> {
   if (existsSync(item.dest) && sha256OfFile(item.dest) === item.sha256) {
     console.log(`ok (cached)  ${item.dest}`);
     return;
   }
+  assertHttps(item.url);
   console.log(`downloading  ${item.url}`);
   const response = await fetch(item.url);
   if (!response.ok) throw new Error(`${item.url}: HTTP ${response.status}`);

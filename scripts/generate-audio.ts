@@ -104,6 +104,19 @@ function encode(wav: Buffer, dest: string, tmp: string) {
   if (result.status !== 0) throw new Error(`ffmpeg failed: ${result.stderr}`);
 }
 
+function formatJson(file: string) {
+  const result = spawnSync(
+    process.execPath,
+    [join(root, 'node_modules', 'prettier', 'bin', 'prettier.cjs'), '--write', file],
+    { encoding: 'utf8' },
+  );
+  if (result.status !== 0) {
+    throw new Error(
+      `prettier failed on ${file} (exit ${result.status}): ${result.stderr || result.error}`,
+    );
+  }
+}
+
 let generated = 0;
 let checked = 0;
 for (const level of LEVELS) {
@@ -144,11 +157,7 @@ for (const level of LEVELS) {
         pcmDurationSeconds(pcm, sampleRate),
       );
       writeFileSync(file, `${JSON.stringify(updated, null, 2)}\n`);
-      spawnSync(process.execPath, [
-        join(root, 'node_modules', 'prettier', 'bin', 'prettier.cjs'),
-        '--write',
-        file,
-      ]);
+      formatJson(file);
       generated += 1;
       console.log(
         `generated ${level.toLowerCase()}/listening/${name} (${updated.stimulus.durationSeconds}s)`,

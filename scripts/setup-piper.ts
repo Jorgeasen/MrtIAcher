@@ -2,7 +2,7 @@
 // and a static ffmpeg. Every download is verified against a SHA-256 pinned here.
 // Voices and licences: docs/content/voices.md.
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fetchVerified } from './lib/download.ts';
 import type { Download } from './lib/download.ts';
@@ -49,13 +49,23 @@ const FFMPEG: Download = {
 };
 
 // Windows ships bsdtar (understands .zip); Git Bash's GNU tar does not, so use the system one.
-function unzip(zip: string, into: string) {
+// A marker file is written only after a successful extraction, so an interrupted install is retried.
+const marker = (into: string) => join(into, '.extracted');
+const isExtracted = (into: string) => existsSync(marker(into));
+
+function unzip(zip: string, into: string, created: string) {
+  rmSync(created, { recursive: true, force: true });
   mkdirSync(into, { recursive: true });
   const tar = join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe');
   const result = spawnSync(existsSync(tar) ? tar : 'tar', ['-xf', zip, '-C', into], {
     stdio: 'inherit',
   });
   if (result.status !== 0) throw new Error(`could not extract ${zip}`);
+  writeFileSync(
+    marker(created),
+    `${zip}
+`,
+  );
 }
 
 if (process.platform !== 'win32') {
@@ -64,11 +74,14 @@ if (process.platform !== 'win32') {
 }
 
 await fetchVerified(PIPER);
-if (!existsSync(piperExe)) unzip(PIPER.dest, piperDir);
+// The Piper zip contains a top-level `piper/` folder (tools/piper/piper/piper.exe).
+const piperFolder = join(piperDir, 'piper');
+if (!isExtracted(piperFolder) || !existsSync(piperExe)) unzip(PIPER.dest, piperDir, piperFolder);
 for (const voice of VOICES) await fetchVerified(voice);
-if (!findFfmpeg()) {
+const ffmpegDir = join(toolsDir, 'ffmpeg');
+if (!isExtracted(ffmpegDir) || !findFfmpeg()) {
   await fetchVerified(FFMPEG);
-  unzip(FFMPEG.dest, join(toolsDir, 'ffmpeg'));
+  unzip(FFMPEG.dest, ffmpegDir, ffmpegDir);
 }
 
 const ffmpeg = findFfmpeg();
