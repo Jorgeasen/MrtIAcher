@@ -102,7 +102,28 @@ it('says time is up and submits when coming back after the deadline', async () =
   expect(done?.timedOut).toBe(true);
 });
 
-it('stays and shows an error when the submit cannot be saved, and keeps the attempt in progress', async () => {
+it('only warns when an answer cannot be saved: no submit, still in progress, next change saves all', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {});
+  const { repos } = await startReading();
+  await userEvent.selectOptions(screen.getByLabelText('Item 1'), 'A');
+  const realSave = repos.attempts.save.bind(repos.attempts);
+  repos.attempts.save = () => {
+    repos.attempts.save = realSave;
+    return Promise.reject(new Error('quota'));
+  };
+  await userEvent.selectOptions(screen.getByLabelText('Item 2'), 'C');
+  expect(await screen.findByText('Your last change could not be saved')).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Try again' })).not.toBeInTheDocument();
+  expect((await repos.attempts.getInProgress('reading'))?.status).toBe('in-progress');
+  expect(await repos.attempts.listRecent('reading', 1)).toHaveLength(0);
+
+  await userEvent.selectOptions(screen.getByLabelText('Item 3'), 'F');
+  const stored = await repos.attempts.getInProgress('reading');
+  expect(stored?.tasks[0]?.answers).toEqual({ '1': 'A', '2': 'C', '3': 'F' });
+  expect(screen.queryByText('Your last change could not be saved')).not.toBeInTheDocument();
+});
+
+it('shows a submit-specific error when handing in fails, and retry submits', async () => {
   vi.spyOn(console, 'error').mockImplementation(() => {});
   const { repos } = await startReading();
   await userEvent.selectOptions(screen.getByLabelText('Item 1'), 'A');
@@ -113,12 +134,16 @@ it('stays and shows an error when the submit cannot be saved, and keeps the atte
   };
   await userEvent.click(screen.getByRole('button', { name: 'Submit section' }));
   await userEvent.click(screen.getByRole('button', { name: 'Yes, submit' }));
-  expect(await screen.findByText('Your last change could not be saved')).toBeInTheDocument();
+  expect(await screen.findByText('Your answers could not be handed in')).toBeInTheDocument();
   await userEvent.selectOptions(screen.getByLabelText('Item 2'), 'C');
   const stored = await repos.attempts.getInProgress('reading');
   expect(stored?.status).toBe('in-progress');
   expect(stored?.sectionMark).toBeUndefined();
   expect(stored?.tasks[0]?.answers).toEqual({ '1': 'A', '2': 'C' });
+
+  await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
+  expect(await screen.findByText(/\/26/)).toBeInTheDocument();
+  expect((await repos.attempts.listRecent('reading', 1))[0]?.status).toBe('completed');
 });
 
 it('navigates between the three tasks', async () => {

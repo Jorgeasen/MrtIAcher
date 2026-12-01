@@ -4,7 +4,7 @@ import type { Attempt } from '../../data/attempts';
 import { phaseAt, type Phase } from '../../domain/listeningTimeline';
 import { audioUrl } from '../listening/audioUrl';
 import { TaskView } from '../tasks/TaskView';
-import { ClockBadge, SubmitProblem } from './SectionChrome';
+import { AnswerSaveWarning, ClockBadge, SubmitProblem } from './SectionChrome';
 import { guidedTimeline, type SectionTask } from './sectionHelpers';
 import { useSectionAttempt } from './useSectionAttempt';
 import { formatClock, useSectionClock } from './useSectionClock';
@@ -33,7 +33,7 @@ export function ListeningSection({
   onFinished: (attempt: Attempt) => void;
 }) {
   const { t } = useTranslation();
-  const { attempt, submitting, saveFailed, change, submit } = useSectionAttempt(
+  const { attempt, submitting, answerSaveFailed, submitFailed, change, submit } = useSectionAttempt(
     initial,
     tasks,
     onFinished,
@@ -145,8 +145,9 @@ export function ListeningSection({
           />
         </section>
       ))}
+      <AnswerSaveWarning visible={answerSaveFailed} />
       <SubmitProblem
-        visible={saveFailed}
+        visible={submitFailed}
         disabled={submitting}
         onRetry={() => void submit(clock.expired)}
       />

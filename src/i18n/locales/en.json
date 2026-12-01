@@ -138,6 +138,7 @@
       "passed": "Pass mark reached (≥ {{min}})",
       "failed": "Below {{min}}",
       "back": "Back to the activity"
-    }
+    },
+    "submitError": "Your answers could not be handed in"
   }
 }

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Attempt } from '../../data/attempts';
 import { TaskView } from '../tasks/TaskView';
-import { ClockBadge, SubmitProblem } from './SectionChrome';
+import { AnswerSaveWarning, ClockBadge, SubmitProblem } from './SectionChrome';
 import type { SectionTask } from './sectionHelpers';
 import { useSectionAttempt } from './useSectionAttempt';
 import { useSectionClock } from './useSectionClock';
@@ -18,7 +18,7 @@ export function ReadingSection({
   onFinished: (attempt: Attempt) => void;
 }) {
   const { t } = useTranslation();
-  const { attempt, submitting, saveFailed, change, submit } = useSectionAttempt(
+  const { attempt, submitting, answerSaveFailed, submitFailed, change, submit } = useSectionAttempt(
     initial,
     tasks,
     onFinished,
@@ -59,8 +59,9 @@ export function ReadingSection({
         onChange={(itemId, value) => change(current.task.id, itemId, value)}
         disabled={submitting}
       />
+      <AnswerSaveWarning visible={answerSaveFailed} />
       <SubmitProblem
-        visible={saveFailed}
+        visible={submitFailed}
         disabled={submitting}
         onRetry={() => void submit(clock.expired)}
       />

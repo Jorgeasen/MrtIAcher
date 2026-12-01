@@ -138,6 +138,7 @@
       "passed": "Nota mínima alcanzada (≥ {{min}})",
       "failed": "Por debajo de {{min}}",
       "back": "Volver a la actividad"
-    }
+    },
+    "submitError": "No se han podido entregar tus respuestas"
   }
 }

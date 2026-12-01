@@ -18,18 +18,19 @@ export function useSectionAttempt(
   const latest = useRef(initial);
   const submittingRef = useRef(false);
   const [submitting, setSubmitting] = useState(false);
-  const [saveFailed, setSaveFailed] = useState(false);
+  const [answerSaveFailed, setAnswerSaveFailed] = useState(false);
+  const [submitFailed, setSubmitFailed] = useState(false);
 
-  async function persist(next: Attempt): Promise<boolean> {
+  async function persist(next: Attempt, onResult: (failed: boolean) => void): Promise<boolean> {
     latest.current = next;
     setAttempt(next);
     try {
       await attempts.save(next);
-      setSaveFailed(false);
+      onResult(false);
       return true;
     } catch (error) {
       console.error('Could not save the attempt', error);
-      setSaveFailed(true);
+      onResult(true);
       return false;
     }
   }
@@ -37,12 +38,15 @@ export function useSectionAttempt(
   function change(taskId: string, itemId: string, value: string) {
     if (submittingRef.current) return;
     const current = latest.current;
-    void persist({
-      ...current,
-      tasks: current.tasks.map((t) =>
-        t.taskId === taskId ? { ...t, answers: { ...t.answers, [itemId]: value } } : t,
-      ),
-    });
+    void persist(
+      {
+        ...current,
+        tasks: current.tasks.map((t) =>
+          t.taskId === taskId ? { ...t, answers: { ...t.answers, [itemId]: value } } : t,
+        ),
+      },
+      setAnswerSaveFailed,
+    );
   }
 
   async function submit(timedOut: boolean): Promise<void> {
@@ -51,7 +55,7 @@ export function useSectionAttempt(
     setSubmitting(true);
     const before = latest.current;
     const done = finalizeSection(before, tasks, timedOut, Date.now());
-    if (await persist(done)) {
+    if (await persist(done, setSubmitFailed)) {
       onFinished(done);
       return;
     }
@@ -61,5 +65,5 @@ export function useSectionAttempt(
     setSubmitting(false);
   }
 
-  return { attempt, submitting, saveFailed, change, submit };
+  return { attempt, submitting, answerSaveFailed, submitFailed, change, submit };
 }
