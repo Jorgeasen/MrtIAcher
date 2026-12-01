@@ -21,6 +21,15 @@ export function GappedTextTask({
   const paragraphs = task.stimulus?.kind === 'text' ? task.stimulus.paragraphs : [];
   return (
     <div className="grid gap-4 md:grid-cols-2">
+      <div className="min-w-0 space-y-3 md:order-last">
+        <OptionList title={t('task.candidates')} options={task.candidates} />
+        {[...warnings].map(([itemId, warning]) => (
+          <div key={itemId} className="space-y-0.5">
+            <p className="text-xs text-slate-600">{t('task.gap', { id: itemId })}</p>
+            <OveruseNotice warning={warning} />
+          </div>
+        ))}
+      </div>
       <div className="min-w-0 space-y-3 leading-8">
         {paragraphs.map((p, i) => (
           <p key={p.id ?? i} className="break-words">
@@ -33,6 +42,7 @@ export function GappedTextTask({
                   <OptionSelect
                     key={j}
                     inline
+                    describe
                     label={t('task.gap', { id: part })}
                     value={answers[part]}
                     options={task.candidates}
@@ -42,15 +52,6 @@ export function GappedTextTask({
                 ),
               )}
           </p>
-        ))}
-      </div>
-      <div className="min-w-0 space-y-3">
-        <OptionList title={t('task.candidates')} options={task.candidates} />
-        {[...warnings].map(([itemId, warning]) => (
-          <div key={itemId} className="space-y-0.5">
-            <p className="text-xs text-slate-600">{t('task.gap', { id: itemId })}</p>
-            <OveruseNotice warning={warning} />
-          </div>
         ))}
       </div>
     </div>

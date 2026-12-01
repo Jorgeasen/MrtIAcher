@@ -10,6 +10,7 @@ export function OptionSelect({
   onChange,
   disabled,
   inline,
+  describe,
 }: {
   label: string;
   value: string | undefined;
@@ -17,6 +18,8 @@ export function OptionSelect({
   onChange: (value: string) => void;
   disabled?: boolean;
   inline?: boolean;
+  /** Label the options `A — text` (native pickers on phones show the text); the control stays compact. */
+  describe?: boolean;
 }) {
   const { t } = useTranslation();
   const id = useId();
@@ -24,7 +27,7 @@ export function OptionSelect({
     <select
       id={id}
       aria-label={inline ? label : undefined}
-      className="max-w-full rounded border border-slate-300 bg-white px-2 py-1"
+      className={`rounded border border-slate-300 bg-white px-2 py-1 ${describe ? 'w-24 max-w-full' : 'max-w-full'}`}
       value={value ?? ''}
       disabled={disabled}
       onChange={(e) => onChange(e.target.value)}
@@ -32,7 +35,7 @@ export function OptionSelect({
       <option value="">{t('task.choose')}</option>
       {options.map((o) => (
         <option key={o.id} value={o.id}>
-          {o.id}
+          {describe ? `${o.id} — ${o.text}` : o.id}
         </option>
       ))}
     </select>
