@@ -59,7 +59,9 @@
     "discardAndStart": "Discard and start new",
     "another": "Practise another",
     "reviewTitle": "Review",
-    "saveError": "Your last change could not be saved"
+    "saveError": "Your last change could not be saved",
+    "loading": "Loading…",
+    "loadError": "Could not load your data"
   },
   "task": {
     "item": "Item {{id}}",

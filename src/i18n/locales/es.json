@@ -59,7 +59,9 @@
     "discardAndStart": "Descartar y empezar de nuevo",
     "another": "Practicar otra",
     "reviewTitle": "Revisión",
-    "saveError": "No se pudo guardar tu último cambio"
+    "saveError": "No se pudo guardar tu último cambio",
+    "loading": "Cargando…",
+    "loadError": "No se pudieron cargar tus datos"
   },
   "task": {
     "item": "Ítem {{id}}",

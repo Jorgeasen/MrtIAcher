@@ -1,6 +1,6 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { App } from '../../app/App';
 import { createContentCatalog } from '../../content/contentCatalog';
 import { createMemoryRepositories } from '../../data/memory/createMemoryRepositories';
@@ -113,4 +113,78 @@ it('shows a clear message for an unknown task', async () => {
   window.location.hash = '#/reading/practice/nope-0001';
   renderApp({ catalog });
   expect(await screen.findByText('This task was not found')).toBeInTheDocument();
+});
+
+it('stays on the task and shows the save error when checking cannot be saved', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {});
+  window.location.hash = '#/reading/practice/matching-0001';
+  const { repos } = renderApp({ catalog });
+  await screen.findByLabelText('Item 1');
+  repos.attempts.save = () => Promise.reject(new Error('quota'));
+  await userEvent.click(screen.getByRole('button', { name: 'Check answers' }));
+  expect(await screen.findByText('Your last change could not be saved')).toBeInTheDocument();
+  expect(screen.queryByText(/of 6 correct/)).not.toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Check answers' })).toBeEnabled();
+});
+
+it('shows an error with a way back when the attempt cannot be loaded', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {});
+  window.location.hash = '#/reading/practice/matching-0001';
+  const repos = createMemoryRepositories();
+  repos.attempts.getInProgress = () => Promise.reject(new Error('idb'));
+  renderApp({ catalog, repos });
+  expect(await screen.findByText('Could not load your data')).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Back' })).toHaveAttribute('href', '#/reading');
+});
+
+it('shows an error with a way back when the review cannot be loaded', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {});
+  window.location.hash = '#/reading/practice/matching-0001/review/zzz';
+  const repos = createMemoryRepositories();
+  repos.attempts.get = () => Promise.reject(new Error('idb'));
+  renderApp({ catalog, repos });
+  expect(await screen.findByText('Could not load your data')).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Back' })).toBeInTheDocument();
+});
+
+async function inProgressReading() {
+  const repos = createMemoryRepositories();
+  await repos.attempts.save({
+    id: 'old',
+    mode: 'task',
+    level: 'B1',
+    activity: 'reading',
+    status: 'in-progress',
+    startedAt: 1,
+    tasks: [{ taskId: 'matching-0001', answers: {}, plays: 0 }],
+  });
+  return repos;
+}
+
+it('a topic button with an attempt in progress asks before replacing it', async () => {
+  window.location.hash = '#/reading';
+  const repos = await inProgressReading();
+  renderApp({ catalog, repos });
+  await userEvent.click(await screen.findByRole('button', { name: 'Gapped text' }));
+  expect(await screen.findByText(/already have a task in progress/i)).toBeInTheDocument();
+  expect((await repos.attempts.getInProgress('reading'))?.id).toBe('old');
+});
+
+it('"Surprise me" with an attempt in progress never leaves two in progress', async () => {
+  window.location.hash = '#/reading';
+  const repos = await inProgressReading();
+  renderApp({ catalog, repos });
+  await userEvent.click(await screen.findByRole('button', { name: 'Surprise me' }));
+  await screen.findByText(/already have a task in progress|Check answers/);
+  expect((await repos.attempts.getInProgress('reading'))?.id).toBe('old');
+  expect((await repos.attempts.get('old'))?.status).toBe('in-progress');
+});
+
+it('persists listening plays through the practice page', async () => {
+  window.location.hash = '#/listening/practice/matching-0002';
+  const { repos, container } = renderApp({ catalog });
+  await screen.findByLabelText('Item 1');
+  fireEvent.ended(container.querySelector('audio') as HTMLAudioElement);
+  await screen.findByText('Played 1 time · in the exam: 2');
+  expect((await repos.attempts.getInProgress('listening'))?.tasks[0]?.plays).toBe(1);
 });

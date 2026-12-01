@@ -57,7 +57,10 @@ export function PracticePage() {
   return <PracticeRunner key={task.id} task={task} taskSpec={taskSpec} />;
 }
 
-type Start = { phase: 'conflict'; existing: Attempt } | { phase: 'ready'; attempt: Attempt };
+type Start =
+  | { phase: 'conflict'; existing: Attempt }
+  | { phase: 'ready'; attempt: Attempt }
+  | { phase: 'error' };
 
 function PracticeRunner({ task, taskSpec }: { task: TaskContent; taskSpec: TaskSpec }) {
   const { t } = useTranslation();
@@ -67,12 +70,17 @@ function PracticeRunner({ task, taskSpec }: { task: TaskContent; taskSpec: TaskS
   const begun = useRef<Promise<Start> | null>(null);
 
   async function begin(): Promise<Start> {
-    const existing = await attempts.getInProgress(task.activity);
-    if (existing) {
-      const same = existing.mode === 'task' && existing.tasks[0]?.taskId === task.id;
-      return same ? { phase: 'ready', attempt: existing } : { phase: 'conflict', existing };
+    try {
+      const existing = await attempts.getInProgress(task.activity);
+      if (existing) {
+        const same = existing.mode === 'task' && existing.tasks[0]?.taskId === task.id;
+        return same ? { phase: 'ready', attempt: existing } : { phase: 'conflict', existing };
+      }
+      return { phase: 'ready', attempt: await create() };
+    } catch (error) {
+      console.error('Could not start the practice', error);
+      return { phase: 'error' };
     }
-    return { phase: 'ready', attempt: await create() };
   }
 
   async function create(): Promise<Attempt> {
@@ -96,11 +104,18 @@ function PracticeRunner({ task, taskSpec }: { task: TaskContent; taskSpec: TaskS
   }, []);
 
   async function discardAndStart(existing: Attempt) {
-    await attempts.save(abandoned(existing));
-    setStart({ phase: 'ready', attempt: await create() });
+    try {
+      await attempts.save(abandoned(existing));
+      setStart({ phase: 'ready', attempt: await create() });
+    } catch (error) {
+      console.error('Could not replace the attempt', error);
+      setStart({ phase: 'error' });
+    }
   }
 
-  if (!start) return null;
+  if (!start) return <p>{t('practice.loading')}</p>;
+  if (start.phase === 'error')
+    return <Message text={t('practice.loadError')} activity={task.activity} />;
   if (start.phase === 'conflict') {
     const { existing } = start;
     return (
@@ -152,15 +167,17 @@ function PracticeBody({
   const [saveFailed, setSaveFailed] = useState(false);
   const [checking, setChecking] = useState(false);
 
-  async function persist(next: Attempt) {
+  async function persist(next: Attempt): Promise<boolean> {
     latest.current = next;
     setAttempt(next);
     try {
       await attempts.save(next);
       setSaveFailed(false);
+      return true;
     } catch (error) {
       console.error('Could not save the attempt', error);
       setSaveFailed(true);
+      return false;
     }
   }
 
@@ -186,8 +203,8 @@ function PracticeBody({
       status: 'completed',
       finishedAt: Date.now(),
     };
-    await persist(done);
-    onDone(done);
+    if (await persist(done)) onDone(done);
+    else setChecking(false);
   }
 
   const stimulus = task.stimulus;
@@ -233,20 +250,34 @@ export function PracticeReviewPage() {
   const content = useContent();
   const { attempts } = useRepositories();
   const { activity, taskId, attemptId } = useParams();
-  const [attempt, setAttempt] = useState<Attempt | null | undefined>();
+  const [attempt, setAttempt] = useState<Attempt | null | undefined | 'error'>();
 
   useEffect(() => {
     let active = true;
-    void (attemptId ? attempts.get(attemptId) : Promise.resolve(undefined)).then((a) => {
-      if (active) setAttempt(a ?? null);
-    });
+    void (attemptId ? attempts.get(attemptId) : Promise.resolve(undefined))
+      .then((a) => a ?? null)
+      .catch((error: unknown) => {
+        console.error('Could not load the attempt', error);
+        return 'error' as const;
+      })
+      .then((a) => {
+        if (active) setAttempt(a);
+      });
     return () => {
       active = false;
     };
   }, [attempts, attemptId]);
 
   const task = taskId ? content.get(taskId) : undefined;
-  if (attempt === undefined) return null;
+  if (attempt === undefined) return <p>{t('practice.loading')}</p>;
+  if (attempt === 'error') {
+    return (
+      <Message
+        text={t('practice.loadError')}
+        activity={isObjectiveActivity(activity) ? activity : undefined}
+      />
+    );
+  }
   const score = attempt?.tasks.find((a) => a.taskId === taskId)?.score;
   if (!attempt || !task || !score || !isObjectiveActivity(activity)) {
     return (
