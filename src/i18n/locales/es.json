@@ -1,0 +1,26 @@
+{
+  "nav": {
+    "label": "Navegación principal",
+    "home": "Inicio",
+    "reading": "Lectura",
+    "listening": "Comprensión oral",
+    "writing": "Escritura",
+    "speaking": "Expresión oral",
+    "mediation": "Mediación",
+    "vocabulary": "Vocabulario",
+    "mockExam": "Simulacro",
+    "progress": "Progreso",
+    "settings": "Ajustes"
+  },
+  "placeholder": { "comingSoon": "Próximamente" },
+  "storage": {
+    "warning": "Tu navegador no está guardando datos en este dispositivo. Perderás tu progreso al cerrar la aplicación."
+  },
+  "settings": {
+    "language": "Idioma",
+    "languageAuto": "Automático",
+    "languageEn": "English",
+    "languageEs": "Español",
+    "targetLevel": "Nivel objetivo"
+  }
+}

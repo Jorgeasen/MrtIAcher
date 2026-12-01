@@ -1,0 +1,26 @@
+{
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "reading": "Reading",
+    "listening": "Listening",
+    "writing": "Writing",
+    "speaking": "Speaking",
+    "mediation": "Mediation",
+    "vocabulary": "Vocabulary",
+    "mockExam": "Mock exam",
+    "progress": "Progress",
+    "settings": "Settings"
+  },
+  "placeholder": { "comingSoon": "Coming soon" },
+  "storage": {
+    "warning": "Your browser is not saving data on this device. Your progress will be lost when you close the app."
+  },
+  "settings": {
+    "language": "Language",
+    "languageAuto": "Automatic",
+    "languageEn": "English",
+    "languageEs": "Español",
+    "targetLevel": "Target level"
+  }
+}

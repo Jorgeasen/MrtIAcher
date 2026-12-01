@@ -1,8 +1,8 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
-import { App } from './App';
+import { renderApp } from '../test/renderApp';
 
 it('renders the app title', () => {
-  render(<App />);
+  renderApp();
   expect(screen.getByRole('heading', { level: 1, name: 'MrtIAcher' })).toBeInTheDocument();
 });

@@ -1,23 +1,23 @@
-import { render, screen, within } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
-import { App } from './App';
+import { renderApp } from '../test/renderApp';
 import { NAV_ITEMS } from './routes';
 
 describe('AppLayout', () => {
   it('shows one nav link per NAV_ITEMS entry', () => {
-    render(<App />);
-    const nav = screen.getByRole('navigation');
+    renderApp();
+    const nav = screen.getByRole('navigation', { name: 'Main navigation' });
     expect(within(nav).getAllByRole('link')).toHaveLength(NAV_ITEMS.length);
   });
 
   it('navigates to a coming-soon page', async () => {
     const user = userEvent.setup();
-    render(<App />);
+    renderApp();
     const nav = screen.getByRole('navigation');
-    await user.click(within(nav).getByRole('link', { name: 'nav.reading' }));
+    await user.click(within(nav).getByRole('link', { name: 'Reading' }));
     expect(screen.getByText('Coming soon')).toBeInTheDocument();
-    expect(within(nav).getByRole('link', { name: 'nav.reading' })).toHaveAttribute(
+    expect(within(nav).getByRole('link', { name: 'Reading' })).toHaveAttribute(
       'aria-current',
       'page',
     );
@@ -25,7 +25,20 @@ describe('AppLayout', () => {
 
   it('redirects unknown routes to home', () => {
     window.location.hash = '#/nope';
-    render(<App />);
+    renderApp();
     expect(screen.getByRole('heading', { level: 1, name: 'MrtIAcher' })).toBeInTheDocument();
+  });
+
+  it('sets the html lang attribute', () => {
+    renderApp();
+    expect(document.documentElement.lang).toBe('en');
+  });
+
+  it('shows the storage warning only when storage is not persistent', () => {
+    const { unmount } = renderApp({ persistent: true });
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    unmount();
+    renderApp({ persistent: false });
+    expect(screen.getByRole('status')).toBeInTheDocument();
   });
 });
