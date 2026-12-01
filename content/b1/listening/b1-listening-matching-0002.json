@@ -57,7 +57,7 @@
       "id": "2",
       "prompt": "Announcement 2",
       "answer": "D",
-      "explanation": "\"Would the driver of a white van parked in the delivery area please move it right away\", because the delivery trucks \"can't get in\"."
+      "explanation": "\"Would the driver of a white van parked in the delivery area ... please move it right away\", because the delivery trucks \"can't get in\"."
     },
     {
       "id": "3",
