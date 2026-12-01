@@ -14,7 +14,7 @@ const spec = (over: Partial<TaskSpec>): TaskSpec => ({
 
 describe('toScorableTask', () => {
   it('matching: keys, reusable flag and penalty', () => {
-    const c = parse('matching-0001');
+    const c = parse('b1-reading-matching-0001');
     const s = toScorableTask(c, spec({ penaltyPerExtraAnswer: 1 }));
     if (c.type !== 'matching') throw new Error('fixture');
     expect(s.type).toBe('matching');
@@ -23,7 +23,7 @@ describe('toScorableTask', () => {
     expect(s.items).toEqual(c.items.map((i) => ({ id: i.id, accepted: [i.answer] })));
   });
   it('gapped-text: keys, not reusable', () => {
-    const c = parse('gapped-text-0001');
+    const c = parse('b1-reading-gapped-text-0001');
     const s = toScorableTask(c, spec({}));
     if (c.type !== 'gapped-text') throw new Error('fixture');
     expect(s.reusableOptions).toBe(false);
@@ -31,14 +31,14 @@ describe('toScorableTask', () => {
     expect(s.items).toEqual(c.items.map((i) => ({ id: i.id, accepted: [i.answer] })));
   });
   it('multiple-choice: keys', () => {
-    const c = parse('multiple-choice-0001');
+    const c = parse('b1-reading-multiple-choice-0001');
     const s = toScorableTask(c, spec({}));
     if (c.type !== 'multiple-choice') throw new Error('fixture');
     expect(s.reusableOptions).toBe(false);
     expect(s.items).toEqual(c.items.map((i) => ({ id: i.id, accepted: [i.answer] })));
   });
   it('sentence-completion: variants and max words', () => {
-    const c = parse('sentence-completion-0001');
+    const c = parse('b1-listening-sentence-completion-0001');
     const s = toScorableTask(c, spec({ maxWordsPerAnswer: 2 }));
     if (c.type !== 'sentence-completion') throw new Error('fixture');
     expect(s.maxWordsPerAnswer).toBe(2);

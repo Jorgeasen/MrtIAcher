@@ -187,8 +187,10 @@ export const taskContentSchema: z.ZodType<TaskContent> = z
     const fail = (path: (string | number)[], message: string) =>
       ctx.addIssue({ code: 'custom', path, message });
 
-    if (!new RegExp(`^${task.type}-\\d{4}$`).test(task.id)) {
-      fail(['id'], `id must look like '${task.type}-NNNN'`);
+    // Ids are unique across the whole repo: <level>-<activity>-<type>-NNNN.
+    const idPrefix = `${task.level.toLowerCase()}-${task.activity}-${task.type}`;
+    if (!new RegExp(`^${idPrefix}-\\d{4}$`).test(task.id)) {
+      fail(['id'], `id must look like '${idPrefix}-NNNN'`);
     }
     for (const id of duplicates(task.items.map((i) => i.id))) {
       fail(['items'], `duplicate item id '${id}'`);

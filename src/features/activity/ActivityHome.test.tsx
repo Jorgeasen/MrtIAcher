@@ -65,13 +65,13 @@ it('offers to continue or discard an attempt in progress', async () => {
     activity: 'reading',
     status: 'in-progress',
     startedAt: 1,
-    tasks: [{ taskId: 'matching-0001', answers: { '1': 'A' }, plays: 0 }],
+    tasks: [{ taskId: 'b1-reading-matching-0001', answers: { '1': 'A' }, plays: 0 }],
   };
   await repos.attempts.save(attempt);
   renderApp({ catalog, repos });
   expect(await screen.findByRole('link', { name: 'Continue' })).toHaveAttribute(
     'href',
-    '#/reading/practice/matching-0001',
+    '#/reading/practice/b1-reading-matching-0001',
   );
   await userEvent.click(screen.getByRole('button', { name: 'Discard' }));
   expect(screen.queryByRole('link', { name: 'Continue' })).not.toBeInTheDocument();

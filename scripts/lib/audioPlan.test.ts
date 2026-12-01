@@ -62,7 +62,7 @@ describe('needsGeneration', () => {
 describe('applyGenerated', () => {
   it('updates audio, durationSeconds and scriptHash without touching the rest', () => {
     const task = {
-      id: 'matching-0002',
+      id: 'b1-listening-matching-0002',
       level: 'B1',
       title: 'T',
       stimulus: {
@@ -77,7 +77,7 @@ describe('applyGenerated', () => {
     expect(updated.stimulus).toEqual({
       kind: 'audio',
       script,
-      audio: 'content-audio/b1/matching-0002.opus',
+      audio: 'content-audio/b1/b1-listening-matching-0002.opus',
       durationSeconds: 12.4,
       scriptHash: scriptHash(script),
     });

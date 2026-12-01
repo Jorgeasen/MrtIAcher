@@ -159,7 +159,7 @@ it('navigates between the three tasks', async () => {
 
 it('asks before replacing a practice attempt in progress and abandons it on discard', async () => {
   const repos = createMemoryRepositories();
-  window.location.hash = '#/reading/practice/matching-0001';
+  window.location.hash = '#/reading/practice/b1-reading-matching-0001';
   const first = renderApp({ catalog, repos });
   await screen.findByLabelText('Item 1');
   const old = await repos.attempts.getInProgress('reading');
@@ -177,7 +177,11 @@ it('asks before replacing a practice attempt in progress and abandons it on disc
 
 it('does not repeat tasks across two consecutive sections when alternatives exist', async () => {
   const files = structuredClone(fixtureFiles) as Record<string, Record<string, unknown>>;
-  for (const id of ['matching-0001', 'gapped-text-0001', 'multiple-choice-0001']) {
+  for (const id of [
+    'b1-reading-matching-0001',
+    'b1-reading-gapped-text-0001',
+    'b1-reading-multiple-choice-0001',
+  ]) {
     const base = files[`/content/b1/reading/${id}.json`] as Record<string, unknown>;
     const copy = id.replace('0001', '0009');
     files[`/content/b1/reading/${copy}.json`] = { ...structuredClone(base), id: copy };

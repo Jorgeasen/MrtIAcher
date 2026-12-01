@@ -80,7 +80,7 @@ it('orders the play at offset 5 s once the reading time and 5 s have passed', as
   await startListening();
   advance(READING + 5);
   const last = playCalls.at(-1);
-  expect(last?.src).toContain('content-audio/b1/matching-0002.opus');
+  expect(last?.src).toContain('content-audio/b1/b1-listening-matching-0002.opus');
   expect(last?.currentTime).toBeCloseTo(5, 0);
   expect(screen.getByText(/Listening 1 of 2/)).toBeInTheDocument();
 });
@@ -98,7 +98,7 @@ it('resumes inside the second listening at its offset, without going back to the
   await userEvent.click(await screen.findByRole('button', { name: 'Continue' }));
   await userEvent.click(await screen.findByRole('button', { name: 'Resume' }));
   expect(playCalls).toHaveLength(1);
-  expect(playCalls[0]?.src).toContain('matching-0002.opus');
+  expect(playCalls[0]?.src).toContain('b1-listening-matching-0002.opus');
   expect(playCalls[0]?.currentTime).toBeCloseTo(2, 0);
   expect(screen.getByText(/Listening 2 of 2/)).toBeInTheDocument();
 });
@@ -130,7 +130,9 @@ it('does not let the section start when an audio file cannot be loaded, and says
     'fetch',
     vi.fn((url: string) =>
       Promise.resolve(
-        url.includes('matching-0003') ? { ok: false, status: 404 } : { ok: true, status: 200 },
+        url.includes('b1-listening-matching-0003')
+          ? { ok: false, status: 404 }
+          : { ok: true, status: 200 },
       ),
     ),
   );

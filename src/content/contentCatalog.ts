@@ -13,7 +13,7 @@ export interface ContentCatalog {
 
 const PATH = /^\/content\/(b1|b2)\/(reading|listening)\/([^/]+)\.json$/;
 
-/** `files`: ruta (`/content/b1/reading/matching-0001.json`) → JSON ya parseado. */
+/** `files`: ruta (`/content/b1/reading/b1-reading-matching-0001.json`) → JSON ya parseado. */
 export function createContentCatalog(files: Record<string, unknown>): ContentCatalog {
   const byId = new Map<string, TaskContent>();
   const paths = new Map<string, string>();

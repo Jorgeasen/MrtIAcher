@@ -14,7 +14,7 @@ async function pick(label: string, value: string) {
 }
 
 it('scores a matching task and shows the review; the attempt is completed', async () => {
-  window.location.hash = '#/reading/practice/matching-0001';
+  window.location.hash = '#/reading/practice/b1-reading-matching-0001';
   const { repos } = renderApp({ catalog });
   await screen.findByLabelText('Item 1');
   const keys = { '1': 'A', '2': 'C', '3': 'F', '4': 'D', '5': 'E', '6': 'B' };
@@ -30,7 +30,7 @@ it('scores a matching task and shows the review; the attempt is completed', asyn
 });
 
 it('warns about an option used twice and reflects the penalty in the review', async () => {
-  window.location.hash = '#/reading/practice/matching-0001';
+  window.location.hash = '#/reading/practice/b1-reading-matching-0001';
   renderApp({ catalog });
   await screen.findByLabelText('Item 1');
   await pick('Item 1', 'A'); // correct
@@ -47,7 +47,7 @@ it('warns about an option used twice and reflects the penalty in the review', as
 });
 
 it('accepts a variant in a sentence-completion task', async () => {
-  window.location.hash = '#/listening/practice/sentence-completion-0001';
+  window.location.hash = '#/listening/practice/b1-listening-sentence-completion-0001';
   renderApp({ catalog });
   const input = await screen.findByLabelText('Answer 1');
   await userEvent.type(input, ' Suitcase. ');
@@ -56,7 +56,7 @@ it('accepts a variant in a sentence-completion task', async () => {
 });
 
 it('fills gaps in place with focusable selects', async () => {
-  window.location.hash = '#/reading/practice/gapped-text-0001';
+  window.location.hash = '#/reading/practice/b1-reading-gapped-text-0001';
   renderApp({ catalog });
   const gap = await screen.findByLabelText('Gap 1');
   expect(gap.tagName).toBe('SELECT');
@@ -65,7 +65,7 @@ it('fills gaps in place with focusable selects', async () => {
 });
 
 it('answers a multiple-choice task with radios', async () => {
-  window.location.hash = '#/reading/practice/multiple-choice-0001';
+  window.location.hash = '#/reading/practice/b1-reading-multiple-choice-0001';
   const { repos } = renderApp({ catalog });
   const group = (await screen.findAllByRole('radiogroup'))[0] as HTMLElement;
   await userEvent.click(within(group).getAllByRole('radio')[0] as HTMLElement);
@@ -75,7 +75,7 @@ it('answers a multiple-choice task with radios', async () => {
 });
 
 it('keeps answers across a reload and offers to continue', async () => {
-  window.location.hash = '#/reading/practice/matching-0001';
+  window.location.hash = '#/reading/practice/b1-reading-matching-0001';
   const repos = createMemoryRepositories();
   const first = renderApp({ catalog, repos });
   await screen.findByLabelText('Item 1');
@@ -91,21 +91,21 @@ it('keeps answers across a reload and offers to continue', async () => {
 });
 
 it('asks before replacing an attempt in progress and abandons the discarded one', async () => {
-  window.location.hash = '#/reading/practice/matching-0001';
+  window.location.hash = '#/reading/practice/b1-reading-matching-0001';
   const repos = createMemoryRepositories();
   const first = renderApp({ catalog, repos });
   await screen.findByLabelText('Item 1');
   const old = await repos.attempts.getInProgress('reading');
   first.unmount();
 
-  window.location.hash = '#/reading/practice/gapped-text-0001';
+  window.location.hash = '#/reading/practice/b1-reading-gapped-text-0001';
   render(<App repos={repos} persistent catalog={catalog} />);
   expect(await screen.findByText(/already have a task in progress/i)).toBeInTheDocument();
   await userEvent.click(screen.getByRole('button', { name: 'Discard and start new' }));
   await screen.findByLabelText('Gap 1');
   expect((await repos.attempts.get(old!.id))?.status).toBe('abandoned');
   expect((await repos.attempts.getInProgress('reading'))?.tasks[0]?.taskId).toBe(
-    'gapped-text-0001',
+    'b1-reading-gapped-text-0001',
   );
 });
 
@@ -117,7 +117,7 @@ it('shows a clear message for an unknown task', async () => {
 
 it('stays on the task and shows the save error when checking cannot be saved', async () => {
   vi.spyOn(console, 'error').mockImplementation(() => {});
-  window.location.hash = '#/reading/practice/matching-0001';
+  window.location.hash = '#/reading/practice/b1-reading-matching-0001';
   const { repos } = renderApp({ catalog });
   await screen.findByLabelText('Item 1');
   repos.attempts.save = () => Promise.reject(new Error('quota'));
@@ -129,7 +129,7 @@ it('stays on the task and shows the save error when checking cannot be saved', a
 
 it('shows an error with a way back when the attempt cannot be loaded', async () => {
   vi.spyOn(console, 'error').mockImplementation(() => {});
-  window.location.hash = '#/reading/practice/matching-0001';
+  window.location.hash = '#/reading/practice/b1-reading-matching-0001';
   const repos = createMemoryRepositories();
   repos.attempts.getInProgress = () => Promise.reject(new Error('idb'));
   renderApp({ catalog, repos });
@@ -139,7 +139,7 @@ it('shows an error with a way back when the attempt cannot be loaded', async () 
 
 it('shows an error with a way back when the review cannot be loaded', async () => {
   vi.spyOn(console, 'error').mockImplementation(() => {});
-  window.location.hash = '#/reading/practice/matching-0001/review/zzz';
+  window.location.hash = '#/reading/practice/b1-reading-matching-0001/review/zzz';
   const repos = createMemoryRepositories();
   repos.attempts.get = () => Promise.reject(new Error('idb'));
   renderApp({ catalog, repos });
@@ -156,7 +156,7 @@ async function inProgressReading() {
     activity: 'reading',
     status: 'in-progress',
     startedAt: 1,
-    tasks: [{ taskId: 'matching-0001', answers: {}, plays: 0 }],
+    tasks: [{ taskId: 'b1-reading-matching-0001', answers: {}, plays: 0 }],
   });
   return repos;
 }
@@ -181,7 +181,7 @@ it('"Surprise me" with an attempt in progress never leaves two in progress', asy
 });
 
 it('persists listening plays through the practice page', async () => {
-  window.location.hash = '#/listening/practice/matching-0002';
+  window.location.hash = '#/listening/practice/b1-listening-matching-0002';
   const { repos, container } = renderApp({ catalog });
   await screen.findByLabelText('Item 1');
   fireEvent.ended(container.querySelector('audio') as HTMLAudioElement);
@@ -191,7 +191,7 @@ it('persists listening plays through the practice page', async () => {
 
 it('keeps the attempt in progress after a failed check, and a later check completes it', async () => {
   vi.spyOn(console, 'error').mockImplementation(() => {});
-  window.location.hash = '#/reading/practice/matching-0001';
+  window.location.hash = '#/reading/practice/b1-reading-matching-0001';
   const { repos } = renderApp({ catalog });
   await screen.findByLabelText('Item 1');
   await pick('Item 1', 'A');

@@ -7,12 +7,12 @@ export const fixtureFiles: Record<string, unknown> = Object.fromEntries(
 );
 
 export const FIXTURE_IDS = [
-  'matching-0001',
-  'gapped-text-0001',
-  'multiple-choice-0001',
-  'matching-0002',
-  'matching-0003',
-  'sentence-completion-0001',
+  'b1-reading-matching-0001',
+  'b1-reading-gapped-text-0001',
+  'b1-reading-multiple-choice-0001',
+  'b1-listening-matching-0002',
+  'b1-listening-matching-0003',
+  'b1-listening-sentence-completion-0001',
 ] as const;
 
 /** A deep copy of a fixture, ready to be mutated by a test. */

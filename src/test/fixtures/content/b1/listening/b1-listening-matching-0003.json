@@ -1,5 +1,5 @@
 {
-  "id": "matching-0003",
+  "id": "b1-listening-matching-0003",
   "level": "B1",
   "activity": "listening",
   "slot": "listening-2",
@@ -24,7 +24,7 @@
         "text": "Yes, I packed my bag last night."
       }
     ],
-    "audio": "content-audio/b1/matching-0003.opus",
+    "audio": "content-audio/b1/b1-listening-matching-0003.opus",
     "durationSeconds": 4,
     "scriptHash": "c22d6b062e15964f159b77a1c0741bc1a758cb24c1892e7db66580a6edf41aa3"
   },
