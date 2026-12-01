@@ -188,3 +188,28 @@ it('persists listening plays through the practice page', async () => {
   await screen.findByText('Played 1 time · in the exam: 2');
   expect((await repos.attempts.getInProgress('listening'))?.tasks[0]?.plays).toBe(1);
 });
+
+it('keeps the attempt in progress after a failed check, and a later check completes it', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {});
+  window.location.hash = '#/reading/practice/matching-0001';
+  const { repos } = renderApp({ catalog });
+  await screen.findByLabelText('Item 1');
+  await pick('Item 1', 'A');
+  const realSave = repos.attempts.save.bind(repos.attempts);
+  repos.attempts.save = () => {
+    repos.attempts.save = realSave;
+    return Promise.reject(new Error('quota'));
+  };
+  await userEvent.click(screen.getByRole('button', { name: 'Check answers' }));
+  await screen.findByText('Your last change could not be saved');
+
+  await pick('Item 2', 'C');
+  const stored = await repos.attempts.getInProgress('reading');
+  expect(stored?.status).toBe('in-progress');
+  expect(stored?.tasks[0]?.score).toBeUndefined();
+  expect(stored?.tasks[0]?.answers).toEqual({ '1': 'A', '2': 'C' });
+
+  await userEvent.click(screen.getByRole('button', { name: 'Check answers' }));
+  expect(await screen.findByText('2 of 6 correct')).toBeInTheDocument();
+  expect((await repos.attempts.listRecent('reading', 1))[0]?.status).toBe('completed');
+});

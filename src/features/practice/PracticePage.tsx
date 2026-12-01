@@ -197,6 +197,7 @@ function PracticeBody({
 
   async function check() {
     setChecking(true);
+    const before = latest.current;
     const score = scoreTask(toScorableTask(task, taskSpec), latest.current.tasks[0]?.answers ?? {});
     const done: Attempt = {
       ...patchTask({ score }),
@@ -204,7 +205,12 @@ function PracticeBody({
       finishedAt: Date.now(),
     };
     if (await persist(done)) onDone(done);
-    else setChecking(false);
+    else {
+      // The completed version never reached storage: go back to the in-progress one.
+      latest.current = before;
+      setAttempt(before);
+      setChecking(false);
+    }
   }
 
   const stimulus = task.stimulus;
