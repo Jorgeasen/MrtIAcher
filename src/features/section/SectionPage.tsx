@@ -119,7 +119,10 @@ function SectionFlow({ activity }: { activity: ObjectiveActivity }) {
               <button
                 type="button"
                 className={primary}
-                onClick={() => setView({ phase: 'run', attempt: view.existing, fresh: false })}
+                onClick={() => {
+                  if (view.existing.activity === 'listening') unlockAudio();
+                  setView({ phase: 'run', attempt: view.existing, fresh: false });
+                }}
               >
                 {t('section.continue')}
               </button>

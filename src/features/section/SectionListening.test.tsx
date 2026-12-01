@@ -187,3 +187,15 @@ it('unlocks the shared audio element inside the Resume click too', async () => {
   expect(log.indexOf('unlock-pause')).toBe(log.indexOf('unlock-play') + 1);
   expect(log.indexOf('unlock-play')).toBeLessThan(firstPlay);
 });
+
+it('unlocks the shared audio element inside the Continue click too', async () => {
+  const repos = createMemoryRepositories();
+  const first = await startListening(repos);
+  first.unmount();
+  log.length = 0;
+  vi.setSystemTime(T0 + (READING + PLAY + PAUSE + 2) * 1000);
+  window.location.hash = '#/listening/section';
+  renderApp({ catalog, repos });
+  await userEvent.click(await screen.findByRole('button', { name: 'Continue' }));
+  expect(log.slice(0, 2)).toEqual(['unlock-play', 'unlock-pause']);
+});
