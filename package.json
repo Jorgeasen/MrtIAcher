@@ -19,6 +19,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check:pwa": "node scripts/check-pwa-build.mjs",
+    "setup:piper": "tsx scripts/setup-piper.ts",
+    "generate:audio": "tsx scripts/generate-audio.ts",
     "generate:icons": "pwa-assets-generator"
   },
   "dependencies": {
