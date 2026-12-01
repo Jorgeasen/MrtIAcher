@@ -7,6 +7,8 @@ import { ActivityHome } from '../features/activity/ActivityHome';
 import { HomePage } from '../features/home/HomePage';
 import { PracticePage, PracticeReviewPage } from '../features/practice/PracticePage';
 import { ComingSoon } from '../features/placeholder/ComingSoon';
+import { SectionPage } from '../features/section/SectionPage';
+import { SectionResultsPage } from '../features/section/SectionResults';
 import { SettingsPage } from '../features/settings/SettingsPage';
 import { StorageWarning } from '../ui/StorageWarning';
 import { UpdatePrompt } from '../ui/UpdatePrompt';
@@ -45,7 +47,11 @@ export function App({
                   path=":activity/practice/:taskId/review/:attemptId"
                   element={<PracticeReviewPage />}
                 />
-                <Route path=":activity/section" element={<ComingSoon />} />
+                <Route path=":activity/section" element={<SectionPage />} />
+                <Route
+                  path=":activity/section/results/:attemptId"
+                  element={<SectionResultsPage />}
+                />
                 {COMING_SOON_ITEMS.map((item) => (
                   <Route key={item.path} path={item.path.slice(1)} element={<ComingSoon />} />
                 ))}

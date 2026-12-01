@@ -96,5 +96,48 @@
     "playedNoExam_one": "Escuchado {{count}} vez",
     "playedNoExam_other": "Escuchado {{count}} veces",
     "audio": "Grabación"
+  },
+  "section": {
+    "intro": "{{minutes}} minutos, 3 tareas. El reloj sigue corriendo si cierras la app.",
+    "introListening": "Audio guiado: no se puede pausar, retroceder ni repetir. Mantén el sonido activado.",
+    "start": "Empezar sección",
+    "starting": "Empezando…",
+    "inProgress": "Tienes una sección en curso. El reloj sigue corriendo.",
+    "continue": "Continuar",
+    "discard": "Descartar",
+    "resume": "Reanudar",
+    "resumeHint": "Pulsa Reanudar para continuar con el audio.",
+    "noContent": "Todavía no hay tareas suficientes para montar esta sección",
+    "audioMissing": "No se han podido cargar estas grabaciones, así que la sección no puede empezar: {{titles}}. Revisa tu conexión e inténtalo de nuevo.",
+    "startError": "No se ha podido empezar la sección. Inténtalo de nuevo.",
+    "unavailableTasks": "Algunas tareas de esta sección ya no están disponibles. Descártala para empezar otra.",
+    "timeLeft": "Tiempo restante: {{time}}",
+    "taskOf": "Tarea {{n}} de {{total}}",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "submit": "Entregar sección",
+    "confirm": "¿Entregar ahora? No podrás cambiar tus respuestas.",
+    "confirmYes": "Sí, entregar",
+    "confirmNo": "Seguir trabajando",
+    "submitting": "Entregando…",
+    "retrySubmit": "Reintentar",
+    "timeUp": "Se acabó el tiempo",
+    "timeUpHint": "La sección se ha entregado con las respuestas que tenías.",
+    "phase": {
+      "reading": "Tiempo de lectura",
+      "play": "Escucha {{n}} de {{total}}",
+      "pause": "Pausa antes de la segunda escucha",
+      "review": "Repasa tus respuestas"
+    },
+    "audioError": "No se ha podido reproducir la grabación",
+    "results": {
+      "title": "Resultado de la sección",
+      "total": "{{points}}/{{max}}",
+      "breakdown": "Aciertos: {{correct}} · Penalizaciones: {{penalty}}",
+      "mark": "Nota: {{mark}} / 10",
+      "passed": "Nota mínima alcanzada (≥ {{min}})",
+      "failed": "Por debajo de {{min}}",
+      "back": "Volver a la actividad"
+    }
   }
 }

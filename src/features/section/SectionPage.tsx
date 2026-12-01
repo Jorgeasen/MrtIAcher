@@ -1,0 +1,203 @@
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Link, useNavigate, useParams } from 'react-router';
+import { useSettings } from '../../app/settings/SettingsProvider';
+import { useContent } from '../../content/ContentProvider';
+import { getExamSpec } from '../../content/examSpecs';
+import type { Attempt } from '../../data/attempts';
+import { useRepositories } from '../../data/RepositoryProvider';
+import type { ObjectiveActivity } from '../../domain/types';
+import { abandoned, resumePath } from '../practice/attemptHelpers';
+import { ListeningSection } from './ListeningSection';
+import { ReadingSection } from './ReadingSection';
+import { resolveSectionTasks, resultsPath } from './sectionHelpers';
+import { useSectionStart } from './useSectionStart';
+
+type View =
+  | { phase: 'loading' }
+  | { phase: 'error' }
+  | { phase: 'idle' }
+  | { phase: 'conflict'; existing: Attempt }
+  | { phase: 'resume'; existing: Attempt }
+  | { phase: 'run'; attempt: Attempt; fresh: boolean };
+
+function Message({ text, activity }: { text: string; activity?: ObjectiveActivity }) {
+  const { t } = useTranslation();
+  return (
+    <div className="space-y-3">
+      <p>{text}</p>
+      {activity && (
+        <Link to={`/${activity}`} className="text-indigo-700 underline">
+          {t('practice.back')}
+        </Link>
+      )}
+    </div>
+  );
+}
+
+export function SectionPage() {
+  const { t } = useTranslation();
+  const { activity } = useParams();
+  if (activity !== 'reading' && activity !== 'listening') {
+    return <Message text={t('activity.notFound')} />;
+  }
+  return <SectionFlow key={activity} activity={activity} />;
+}
+
+function SectionFlow({ activity }: { activity: ObjectiveActivity }) {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const content = useContent();
+  const { attempts } = useRepositories();
+  const [view, setView] = useState<View>({ phase: 'loading' });
+  const { start, starting, problem } = useSectionStart(activity, (attempt) =>
+    setView({ phase: 'run', attempt, fresh: true }),
+  );
+
+  useEffect(() => {
+    let active = true;
+    attempts.getInProgress(activity).then(
+      (existing) => {
+        if (!active) return;
+        if (!existing) setView({ phase: 'idle' });
+        else if (existing.mode === 'task') setView({ phase: 'conflict', existing });
+        else if ((existing.deadlineAt ?? 0) <= Date.now()) {
+          // Time ran out while the app was closed: go straight in; it hands in with "Time's up".
+          setView({ phase: 'run', attempt: existing, fresh: false });
+        } else setView({ phase: 'resume', existing });
+      },
+      (error: unknown) => {
+        console.error('Could not load the attempt in progress', error);
+        if (active) setView({ phase: 'error' });
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, [attempts, activity]);
+
+  async function discard(existing: Attempt) {
+    try {
+      await attempts.save(abandoned(existing));
+      setView({ phase: 'idle' });
+    } catch (error) {
+      console.error('Could not discard the attempt', error);
+      setView({ phase: 'error' });
+    }
+  }
+
+  const button = 'rounded border border-slate-300 bg-white px-3 py-2 text-sm';
+  const primary = 'rounded bg-indigo-600 px-3 py-2 text-sm text-white disabled:opacity-60';
+
+  switch (view.phase) {
+    case 'loading':
+      return <p>{t('practice.loading')}</p>;
+    case 'error':
+      return <Message text={t('practice.loadError')} activity={activity} />;
+    case 'conflict':
+      return (
+        <div className="space-y-3">
+          <p>{t('practice.conflict')}</p>
+          <div className="flex flex-wrap gap-2">
+            <Link to={resumePath(view.existing)} className={button}>
+              {t('practice.continueCurrent')}
+            </Link>
+            <button type="button" className={primary} onClick={() => void discard(view.existing)}>
+              {t('practice.discardAndStart')}
+            </button>
+          </div>
+        </div>
+      );
+    case 'resume': {
+      const playable = resolveSectionTasks(view.existing, content) !== null;
+      return (
+        <div className="space-y-3">
+          <p>{t(playable ? 'section.inProgress' : 'section.unavailableTasks')}</p>
+          <div className="flex flex-wrap gap-2">
+            {playable && (
+              <button
+                type="button"
+                className={primary}
+                onClick={() => setView({ phase: 'run', attempt: view.existing, fresh: false })}
+              >
+                {t('section.continue')}
+              </button>
+            )}
+            <button type="button" className={button} onClick={() => void discard(view.existing)}>
+              {t('section.discard')}
+            </button>
+          </div>
+        </div>
+      );
+    }
+    case 'run': {
+      const tasks = resolveSectionTasks(view.attempt, content);
+      if (!tasks) return <Message text={t('section.unavailableTasks')} activity={activity} />;
+      const finished = (done: Attempt) => void navigate(resultsPath(done), { replace: true });
+      return view.attempt.activity === 'listening' ? (
+        <ListeningSection
+          key={view.attempt.id}
+          initial={view.attempt}
+          tasks={tasks}
+          fresh={view.fresh}
+          onFinished={finished}
+        />
+      ) : (
+        <ReadingSection
+          key={view.attempt.id}
+          initial={view.attempt}
+          tasks={tasks}
+          onFinished={finished}
+        />
+      );
+    }
+    case 'idle':
+      return (
+        <IdleScreen
+          activity={activity}
+          onStart={() => void start()}
+          starting={starting}
+          problem={problem}
+        />
+      );
+  }
+}
+
+function IdleScreen({
+  activity,
+  onStart,
+  starting,
+  problem,
+}: {
+  activity: ObjectiveActivity;
+  onStart: () => void;
+  starting: boolean;
+  problem: ReturnType<typeof useSectionStart>['problem'];
+}) {
+  const { t } = useTranslation();
+  const { settings } = useSettings();
+  const minutes = getExamSpec(settings.targetLevel).activities[activity].durationMinutes ?? 0;
+  return (
+    <div className="space-y-4">
+      <h1 className="text-2xl font-bold">{t(`nav.${activity}`)}</h1>
+      <p>{t('section.intro', { minutes })}</p>
+      {activity === 'listening' && <p>{t('section.introListening')}</p>}
+      {problem && (
+        <p role="alert" className="text-sm text-red-700">
+          {problem.kind === 'noContent' && t('section.noContent')}
+          {problem.kind === 'audio' &&
+            t('section.audioMissing', { titles: problem.titles.join(', ') })}
+          {problem.kind === 'error' && t('section.startError')}
+        </p>
+      )}
+      <button
+        type="button"
+        disabled={starting}
+        onClick={onStart}
+        className="rounded bg-indigo-600 px-4 py-2 text-white disabled:opacity-60"
+      >
+        {starting ? t('section.starting') : t('section.start')}
+      </button>
+    </div>
+  );
+}
