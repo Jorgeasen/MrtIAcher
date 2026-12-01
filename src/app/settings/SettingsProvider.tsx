@@ -1,0 +1,55 @@
+/* eslint-disable react-refresh/only-export-components */
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useRepositories } from '../../data/RepositoryProvider';
+import { DEFAULT_SETTINGS, type Settings } from '../../data/settings';
+
+interface SettingsContextValue {
+  settings: Settings;
+  /** Optimistic: shows the patch, persists, and rolls back (returning false) on failure. */
+  update: (patch: Partial<Settings>) => Promise<boolean>;
+}
+
+const SettingsContext = createContext<SettingsContextValue | null>(null);
+
+export function SettingsProvider({ children }: { children: ReactNode }) {
+  const { settings: repo } = useRepositories();
+  const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
+  const latest = useRef(settings);
+
+  useEffect(() => {
+    latest.current = settings;
+  }, [settings]);
+
+  useEffect(() => {
+    let active = true;
+    void repo.get().then((s) => {
+      if (active) setSettings(s);
+    });
+    return () => {
+      active = false;
+    };
+  }, [repo]);
+
+  async function update(patch: Partial<Settings>): Promise<boolean> {
+    const previous = latest.current;
+    setSettings({ ...previous, ...patch });
+    try {
+      setSettings(await repo.update(patch));
+      return true;
+    } catch (error) {
+      console.error('Could not save settings', error);
+      setSettings(previous);
+      return false;
+    }
+  }
+
+  return (
+    <SettingsContext.Provider value={{ settings, update }}>{children}</SettingsContext.Provider>
+  );
+}
+
+export function useSettings(): SettingsContextValue {
+  const value = useContext(SettingsContext);
+  if (!value) throw new Error('useSettings must be used within a SettingsProvider');
+  return value;
+}

@@ -1,0 +1,62 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { expect, it, vi } from 'vitest';
+import { createMemoryRepositories } from '../../data/memory/createMemoryRepositories';
+import { RepositoryProvider } from '../../data/RepositoryProvider';
+import type { Repositories } from '../../data/repositories';
+import { SettingsProvider, useSettings } from './SettingsProvider';
+
+function Changer() {
+  const { settings, update } = useSettings();
+  return (
+    <div>
+      <output aria-label="changer-level">{settings.targetLevel}</output>
+      <button onClick={() => void update({ targetLevel: 'B2' })}>to B2</button>
+    </div>
+  );
+}
+
+function Reader() {
+  const { settings } = useSettings();
+  return <output aria-label="reader-level">{settings.targetLevel}</output>;
+}
+
+function setup(repos: Repositories) {
+  render(
+    <RepositoryProvider repos={repos}>
+      <SettingsProvider>
+        <Changer />
+        <Reader />
+      </SettingsProvider>
+    </RepositoryProvider>,
+  );
+}
+
+it('persists the level and reflects it in another consumer', async () => {
+  const user = userEvent.setup();
+  const repos = createMemoryRepositories();
+  setup(repos);
+  await user.click(screen.getByRole('button', { name: 'to B2' }));
+  expect(screen.getByLabelText('reader-level')).toHaveTextContent('B2');
+  expect((await repos.settings.get()).targetLevel).toBe('B2');
+});
+
+it('loads the stored settings on mount', async () => {
+  const repos = createMemoryRepositories();
+  await repos.settings.update({ targetLevel: 'B2' });
+  setup(repos);
+  expect(await screen.findByLabelText('reader-level')).toHaveTextContent('B2');
+});
+
+it('rolls back when persisting fails', async () => {
+  const user = userEvent.setup();
+  const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  const repos = createMemoryRepositories();
+  repos.settings.update = () => Promise.reject(new Error('quota'));
+  setup(repos);
+  await user.click(screen.getByRole('button', { name: 'to B2' }));
+  await vi.waitFor(() => expect(error).toHaveBeenCalled());
+  expect(screen.getByLabelText('reader-level')).toHaveTextContent('B1');
+  expect(screen.getByLabelText('changer-level')).toHaveTextContent('B1');
+  error.mockRestore();
+});

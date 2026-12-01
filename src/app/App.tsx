@@ -1,31 +1,48 @@
 import { HashRouter, Navigate, Route, Routes } from 'react-router';
+import { ContentProvider } from '../content/ContentProvider';
+import { defaultCatalog, type ContentCatalog } from '../content/contentCatalog';
 import type { Repositories } from '../data/repositories';
 import { RepositoryProvider } from '../data/RepositoryProvider';
 import { HomePage } from '../features/home/HomePage';
 import { ComingSoon } from '../features/placeholder/ComingSoon';
 import { SettingsPage } from '../features/settings/SettingsPage';
 import { StorageWarning } from '../ui/StorageWarning';
+import { UpdatePrompt } from '../ui/UpdatePrompt';
 import { AppLayout } from './AppLayout';
 import { NAV_ITEMS } from './routes';
+import { SettingsProvider } from './settings/SettingsProvider';
 
 const COMING_SOON_ITEMS = NAV_ITEMS.filter((i) => i.path !== '/' && i.path !== '/settings');
 
-export function App({ repos, persistent }: { repos: Repositories; persistent: boolean }) {
+export function App({
+  repos,
+  persistent,
+  catalog = defaultCatalog,
+}: {
+  repos: Repositories;
+  persistent: boolean;
+  catalog?: ContentCatalog;
+}) {
   return (
     <RepositoryProvider repos={repos}>
-      <HashRouter>
-        {!persistent && <StorageWarning />}
-        <Routes>
-          <Route element={<AppLayout />}>
-            <Route index element={<HomePage />} />
-            <Route path="settings" element={<SettingsPage />} />
-            {COMING_SOON_ITEMS.map((item) => (
-              <Route key={item.path} path={item.path.slice(1)} element={<ComingSoon />} />
-            ))}
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Route>
-        </Routes>
-      </HashRouter>
+      <ContentProvider catalog={catalog}>
+        <SettingsProvider>
+          <HashRouter>
+            <UpdatePrompt />
+            {!persistent && <StorageWarning />}
+            <Routes>
+              <Route element={<AppLayout />}>
+                <Route index element={<HomePage />} />
+                <Route path="settings" element={<SettingsPage />} />
+                {COMING_SOON_ITEMS.map((item) => (
+                  <Route key={item.path} path={item.path.slice(1)} element={<ComingSoon />} />
+                ))}
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Route>
+            </Routes>
+          </HashRouter>
+        </SettingsProvider>
+      </ContentProvider>
     </RepositoryProvider>
   );
 }

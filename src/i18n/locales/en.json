@@ -16,6 +16,7 @@
   "storage": {
     "warning": "Your browser is not saving data on this device. Your progress will be lost when you close the app."
   },
+  "update": { "newVersion": "New version", "action": "Update" },
   "settings": {
     "language": "Language",
     "languageAuto": "Automatic",

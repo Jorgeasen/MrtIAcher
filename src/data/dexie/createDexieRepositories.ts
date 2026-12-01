@@ -1,9 +1,17 @@
+import { newestCompleted, sanitizeAttempt, taskIdsNewestFirst, type Attempt } from '../attempts';
 import type { Repositories } from '../repositories';
 import { sanitizeSettings } from '../settings';
 import { SETTINGS_ID, type MrtIAcherDB } from './db';
 
 export function createDexieRepositories(db: MrtIAcherDB): Repositories {
   const read = async () => sanitizeSettings(await db.settings.get(SETTINGS_ID));
+  const completedOf = async (activity: string): Promise<Attempt[]> => {
+    const rows = await db.attempts
+      .where('[activity+status]')
+      .equals([activity, 'completed'])
+      .toArray();
+    return rows.flatMap((row) => sanitizeAttempt(row) ?? []);
+  };
   return {
     settings: {
       get: read,
@@ -13,6 +21,29 @@ export function createDexieRepositories(db: MrtIAcherDB): Repositories {
           await db.settings.put({ id: SETTINGS_ID, ...next });
           return next;
         }),
+    },
+    attempts: {
+      save: async (attempt) => {
+        await db.attempts.put(attempt);
+      },
+      get: async (id) => sanitizeAttempt(await db.attempts.get(id)),
+      getInProgress: async (activity) => {
+        const rows = await db.attempts
+          .where('[activity+status]')
+          .equals([activity, 'in-progress'])
+          .toArray();
+        for (const row of rows) {
+          const attempt = sanitizeAttempt(row);
+          if (attempt) return attempt;
+        }
+        return undefined;
+      },
+      listRecent: async (activity, limit) => newestCompleted(await completedOf(activity), limit),
+      recentTaskIds: async (activity, limit) =>
+        taskIdsNewestFirst(
+          newestCompleted(await completedOf(activity), Number.POSITIVE_INFINITY),
+          limit,
+        ),
     },
   };
 }

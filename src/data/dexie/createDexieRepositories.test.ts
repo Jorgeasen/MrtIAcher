@@ -1,5 +1,7 @@
 import 'fake-indexeddb/auto';
 import { afterEach, describe, expect, it } from 'vitest';
+import type { Attempt } from '../attempts';
+import { makeAttempt, runAttemptRepositoryContract } from '../attemptRepository.contract';
 import { DEFAULT_SETTINGS } from '../settings';
 import { runSettingsRepositoryContract } from '../settingsRepository.contract';
 import { createDexieRepositories } from './createDexieRepositories';
@@ -31,7 +33,27 @@ runSettingsRepositoryContract('dexie', () =>
   Promise.resolve(createDexieRepositories(openDb(uniqueName())).settings),
 );
 
+runAttemptRepositoryContract('dexie', () =>
+  Promise.resolve(createDexieRepositories(openDb(uniqueName())).attempts),
+);
+
 describe('Dexie specifics', () => {
+  it('ignores corrupt attempt rows written directly to the table', async () => {
+    const db = openDb(uniqueName());
+    const repo = createDexieRepositories(db).attempts;
+    await repo.save(makeAttempt({ id: 'good', finishedAt: 100 }));
+    await db.attempts.put({
+      id: 'bad',
+      activity: 'reading',
+      status: 'completed',
+      startedAt: 1,
+      finishedAt: 200,
+    } as unknown as Attempt);
+    expect(await repo.get('bad')).toBeUndefined();
+    expect((await repo.listRecent('reading', 10)).map((a) => a.id)).toEqual(['good']);
+    expect(await repo.recentTaskIds('reading', 10)).toEqual(['task-good']);
+  });
+
   it('sanitizes invalid rows written directly to the table', async () => {
     const db = openDb(uniqueName());
     await db.settings.put({

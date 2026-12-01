@@ -16,6 +16,7 @@
   "storage": {
     "warning": "Tu navegador no está guardando datos en este dispositivo. Perderás tu progreso al cerrar la aplicación."
   },
+  "update": { "newVersion": "Nueva versi�n", "action": "Actualizar" },
   "settings": {
     "language": "Idioma",
     "languageAuto": "Automático",
