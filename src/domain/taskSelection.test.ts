@@ -75,4 +75,36 @@ describe('composeSection', () => {
     const section = composeSection(slots, pool, ['1a', '1b', '2a', '2b', '3a', '3b'], () => 0);
     expect(new Set(section?.map((t) => t.topic)).size).toBe(3);
   });
+  it('keeps preferring the less recent task per slot when no slot has a fresh one', () => {
+    const rot = [
+      ref('1a', 's1', 't1'),
+      ref('1b', 's1', 't2'),
+      ref('2a', 's2', 't2'),
+      ref('2b', 's2', 't3'),
+      ref('3a', 's3', 't3'),
+      ref('3b', 's3', 't1'),
+    ];
+    // the last section was 1a, 2a, 3a (newest first)
+    const recent = ['1a', '2a', '3a', '1b', '2b', '3b'];
+    for (let seed = 1; seed <= 10; seed++) {
+      const section = composeSection(slots, rot, recent, mulberry32(seed));
+      expect(section?.map((t) => t.id)).toEqual(['1b', '2b', '3b']);
+    }
+  });
+  it('uses a fresh task where there is one and the least recent elsewhere', () => {
+    const rot = [
+      ref('1a', 's1', 't1'),
+      ref('1b', 's1', 't2'),
+      ref('2a', 's2', 't3'),
+      ref('2b', 's2', 't4'),
+      ref('3a', 's3', 't5'),
+      ref('3b', 's3', 't6'),
+    ];
+    // s1 has a fresh task (1b); s2 and s3 only recent ones, 2b/3b less recent
+    const recent = ['1a', '2a', '3a', '2b', '3b'];
+    for (let seed = 1; seed <= 10; seed++) {
+      const section = composeSection(slots, rot, recent, mulberry32(seed));
+      expect(section?.map((t) => t.id)).toEqual(['1b', '2b', '3b']);
+    }
+  });
 });

@@ -52,27 +52,32 @@ export function composeSection(
   const perSlot = slots.map((slot) => pool.filter((t) => t.slot === slot));
   if (perSlot.some((c) => c.length === 0)) return null;
 
-  const search = (avoidRecent: boolean): TaskRef[] | null => {
-    const orders = perSlot.map((c) => shuffled(c, random));
-    const chosen: TaskRef[] = [];
-    const topics = new Set<string>();
-    const go = (i: number): boolean => {
-      if (i === orders.length) return true;
-      for (const t of orders[i] ?? []) {
-        if (topics.has(t.topic) || (avoidRecent && recentIds.includes(t.id))) continue;
-        chosen.push(t);
-        topics.add(t.topic);
-        if (go(i + 1)) return true;
-        chosen.pop();
-        topics.delete(t.topic);
-      }
-      return false;
-    };
-    return go(0) ? chosen : null;
+  // Per slot: fresh tasks first (random), then the recent ones, least recent first.
+  const orders = perSlot.map((c) => {
+    const fresh = shuffled(
+      c.filter((t) => !recentIds.includes(t.id)),
+      random,
+    );
+    const stale = c
+      .filter((t) => recentIds.includes(t.id))
+      .sort((x, y) => recentIds.indexOf(y.id) - recentIds.indexOf(x.id));
+    return [...fresh, ...stale];
+  });
+  const chosen: TaskRef[] = [];
+  const topics = new Set<string>();
+  const go = (i: number): boolean => {
+    if (i === orders.length) return true;
+    for (const t of orders[i] ?? []) {
+      if (topics.has(t.topic)) continue;
+      chosen.push(t);
+      topics.add(t.topic);
+      if (go(i + 1)) return true;
+      chosen.pop();
+      topics.delete(t.topic);
+    }
+    return false;
   };
-
-  const found = search(true) ?? search(false);
-  if (found) return found;
+  if (go(0)) return chosen;
 
   // Tema imposible de cumplir: se elige por slot, prefiriendo lo no reciente.
   const fallback = perSlot.map((c) => pickOne(c, recentIds, random));
