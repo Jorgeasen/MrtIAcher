@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { LEVELS } from '../domain/types';
+import { normalizeAnswer } from '../domain/taskScoring';
 import type { Level, ObjectiveActivity } from '../domain/types';
 import type { ExamSpec } from './examSpec';
 
@@ -270,8 +271,8 @@ export const taskContentSchema: z.ZodType<TaskContent> = z
       }
       case 'sentence-completion': {
         task.items.forEach((item, i) => {
-          if (!item.prompt.includes(BLANK)) {
-            fail(['items', i, 'prompt'], `prompt must contain a blank (${BLANK})`);
+          if (item.prompt.split(BLANK).length !== 2) {
+            fail(['items', i, 'prompt'], `prompt must contain exactly one blank (${BLANK})`);
           }
         });
         break;
@@ -329,6 +330,20 @@ export function checkAgainstExamSpec(task: TaskContent, spec: ExamSpec): string[
           `items.${i}.options — slot '${task.slot}' expects ${slot.options} options per item`,
         );
       }
+    });
+  }
+  if (task.type === 'sentence-completion') {
+    const max = slot.maxWordsPerAnswer;
+    task.items.forEach((item, i) => {
+      item.answers.forEach((answer, j) => {
+        const words = normalizeAnswer(answer).split(' ').filter(Boolean).length;
+        const path = `items.${i}.answers.${j}`;
+        if (words === 0) {
+          errors.push(`${path} — '${answer}' is empty once normalised`);
+        } else if (max !== undefined && words > max) {
+          errors.push(`${path} — '${answer}' has ${words} words, the slot allows ${max}`);
+        }
+      });
     });
   }
   return errors;

@@ -99,6 +99,12 @@ describe('taskContentSchema', () => {
     expect(messages(t)).toMatch(/___/);
   });
 
+  it('rejects a sentence-completion prompt with more than one blank', () => {
+    const t = fixtureTask('b1-listening-sentence-completion-0001');
+    items(t)[0]!.prompt = 'A ___ and a ___ (1).';
+    expect(messages(t)).toMatch(/exactly one blank/);
+  });
+
   it('rejects listening without an audio stimulus', () => {
     const t = fixtureTask('b1-listening-matching-0002');
     delete t.stimulus;
@@ -201,6 +207,18 @@ describe('checkAgainstExamSpec', () => {
     const t = fixtureTask('b1-reading-matching-0001');
     t.slot = 'listening-1';
     expect(check(t)).toMatch(/slot/);
+  });
+
+  it('reports sentence-completion answers that are empty once normalised', () => {
+    const t = fixtureTask('b1-listening-sentence-completion-0001');
+    items(t)[0]!.answers = ['bag', ' ... '];
+    expect(check(t)).toMatch(/items.0.answers.1 — .*empty/);
+  });
+
+  it('reports sentence-completion answers longer than the slot allows', () => {
+    const t = fixtureTask('b1-listening-sentence-completion-0001');
+    items(t)[1]!.answers = ['bag', 'big Bag.'];
+    expect(check(t)).toMatch(/items.1.answers.1 — .*2 words.*1/);
   });
 
   it('reports a level that differs from the spec', () => {
