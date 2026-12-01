@@ -4,8 +4,8 @@
   "activity": "listening",
   "slot": "listening-2",
   "topic": "education",
-  "title": "Back to the classroom at forty-six",
-  "instructions": "You will hear a radio interview with a woman who went back to studying as an adult. Complete each sentence (1-10) with the correct ending (A-K). There is one ending you do not need. Use each ending only once. You will hear the recording twice.",
+  "title": "New courses at the adult learning centre",
+  "instructions": "You will hear two people from an adult learning centre talking about ten new courses. Match each course (1-10) with the sentence (A-K) that is true about it. There is one sentence you do not need. Use each sentence only once. You will hear the recording twice.",
   "source": {
     "origin": "original",
     "author": "Claude Code"
@@ -15,223 +15,178 @@
   "options": [
     {
       "id": "A",
-      "text": "her family needed her to earn money."
+      "text": "Students can borrow what they need."
     },
     {
       "id": "B",
-      "text": "she was not able to help one of her children."
+      "text": "People can try a class before they pay."
     },
     {
       "id": "C",
-      "text": "found that she was not the only older student."
+      "text": "The lessons do not take place indoors."
     },
     {
       "id": "D",
-      "text": "before the rest of the family got up."
+      "text": "Students do not have to leave home."
     },
     {
       "id": "E",
-      "text": "began to make some of the meals."
+      "text": "Very few people can join it."
     },
     {
       "id": "F",
-      "text": "were patient with students who did not understand."
+      "text": "Students eat what they make in class."
     },
     {
       "id": "G",
-      "text": "on a day that was already special for her."
+      "text": "Students must bring something of their own."
     },
     {
       "id": "H",
-      "text": "it was the subject she had always liked best."
+      "text": "Students get a document at the end."
     },
     {
       "id": "I",
-      "text": "has regular online meetings with other students."
+      "text": "It is planned for people who have stopped working."
     },
     {
       "id": "J",
-      "text": "start with a little and add more later."
+      "text": "Adults and children do it together."
     },
     {
       "id": "K",
-      "text": "was the oldest person in her class."
+      "text": "It is cheaper for people without a job."
     }
   ],
   "items": [
     {
       "id": "1",
-      "prompt": "Julie left school at sixteen because",
+      "prompt": "Digital photography",
       "answer": "A",
-      "explanation": "Julie says \"my family needed money, so I got a job in a shoe shop.\""
+      "explanation": "\"If you haven't got a good camera, don't worry. The centre has twelve that students can use during the course.\""
     },
     {
       "id": "2",
-      "prompt": "Julie decided to go back to studying after",
+      "prompt": "Spanish conversation",
       "answer": "B",
-      "explanation": "Her youngest daughter \"asked me for help, and I couldn't do it.\" That same night she looked for courses for adults."
+      "explanation": "\"The first class is free, so you can come along and see if you like it. You only pay if you decide to stay.\""
     },
     {
       "id": "3",
-      "prompt": "When she walked into the classroom on the first day, Julie",
+      "prompt": "Gardening",
       "answer": "C",
-      "explanation": "She expected young students, but \"most of the people were my age or older.\" K is wrong: \"One man was seventy-two\", so she was not the oldest."
+      "explanation": "\"Every class happens in the garden behind the centre, never in a classroom, even in winter.\""
     },
     {
       "id": "4",
-      "prompt": "Julie did most of her studying",
+      "prompt": "Creative writing",
       "answer": "D",
-      "explanation": "\"I studied early in the morning, before anybody else was up. It was the only time the house was quiet.\""
+      "explanation": "\"The whole course is online. You join the group by video call from your own kitchen table.\""
     },
     {
       "id": "5",
-      "prompt": "To help Julie, her husband",
+      "prompt": "Looking after your car",
       "answer": "E",
-      "explanation": "\"He started doing the cooking twice a week, which he'd never done before.\""
+      "explanation": "\"There is only room for eight people in the workshop, so call us soon if you're interested.\""
     },
     {
       "id": "6",
-      "prompt": "Julie says that her teachers at the centre",
+      "prompt": "Cooking on a budget",
       "answer": "F",
-      "explanation": "\"If you didn't understand something, they explained it again in a different way, as many times as you needed.\""
+      "explanation": "\"At the end of every class, everybody sits down together and has the meal they've just cooked.\" K is wrong: \"the price is the same for everyone\"."
     },
     {
       "id": "7",
-      "prompt": "Julie got her exam results",
+      "prompt": "Guitar for beginners",
       "answer": "G",
-      "explanation": "\"I got the results on my birthday, which was a nice present!\""
+      "explanation": "\"You will need your own guitar, because we don't have any to lend.\" A is wrong for the same reason."
     },
     {
       "id": "8",
-      "prompt": "Julie chose to do a degree in history because",
+      "prompt": "First aid",
       "answer": "H",
-      "explanation": "\"History was always my favourite subject, so I applied\"."
+      "explanation": "\"Everyone who finishes the course gets a certificate, which can be useful when you apply for jobs.\""
     },
     {
       "id": "9",
-      "prompt": "To feel less lonely as an online student, Julie",
+      "prompt": "Family history",
       "answer": "I",
-      "explanation": "\"Our group has a weekly video call where we talk about what we're reading, and that helps a lot.\""
+      "explanation": "\"This one is for people who have retired\", and it is in the mornings, \"when the library is quiet\"."
     },
     {
       "id": "10",
-      "prompt": "Julie's advice to other adults is to",
+      "prompt": "Yoga",
       "answer": "J",
-      "explanation": "\"Start with something small, maybe one evening a week, and see how you feel. You can always do more later.\""
+      "explanation": "\"Mums, dads or grandparents come with a child between five and ten, and you do all the exercises as a pair.\""
     }
   ],
-  "properNouns": ["Julie", "Hart", "Ben"],
+  "properNouns": ["Julie", "Ben", "Northgate"],
   "stimulus": {
     "kind": "audio",
     "script": [
       {
-        "speaker": "Ben",
-        "voice": "en_US-libritts_r-medium:439",
-        "text": "Good afternoon. My guest today is Julie Hart, who left school at sixteen and went back to the classroom thirty years later. Julie, welcome to the programme."
+        "speaker": "Julie",
+        "voice": "en_GB-vctk-medium:p228",
+        "text": "Hello, I'm Julie, and this is Ben. We work at the Northgate Adult Learning Centre, and we'd like to tell you about ten new courses that start next month."
       },
       {
         "speaker": "Julie",
         "voice": "en_GB-vctk-medium:p228",
-        "text": "Thank you, it's nice to be here."
+        "text": "Number one. Digital photography. In this course you'll learn how to take better pictures of people, places and animals. If you haven't got a good camera, don't worry. The centre has twelve that students can use during the course. Classes are on Monday evenings in the art room."
       },
       {
         "speaker": "Ben",
         "voice": "en_US-libritts_r-medium:439",
-        "text": "So, why did you leave school so young?"
+        "text": "Number two. Spanish conversation. This is for people who already know a little Spanish and want to speak with more confidence. The first class is free, so you can come along and see if you like it. You only pay if you decide to stay."
       },
       {
         "speaker": "Julie",
         "voice": "en_GB-vctk-medium:p228",
-        "text": "Well, I wasn't a bad student, but my family needed money, so I got a job in a shoe shop. I always thought I'd go back one day. But then I got married, had three children, and somehow thirty years went past."
+        "text": "Number three. Gardening. You'll learn what to grow and when to plant it, and how to keep your plants healthy. Every class happens in the garden behind the centre, never in a classroom, even in winter, so dress warmly."
       },
       {
         "speaker": "Ben",
         "voice": "en_US-libritts_r-medium:439",
-        "text": "What finally made you do it?"
+        "text": "Number four. Creative writing. Have you always wanted to write a story? Our teacher is a writer herself, and she will help you to start. The whole course is online. You join the group by video call from your own kitchen table."
       },
       {
         "speaker": "Julie",
         "voice": "en_GB-vctk-medium:p228",
-        "text": "My youngest daughter, actually. She was doing her maths homework one evening, and she asked me for help, and I couldn't do it. I felt terrible. I didn't want her to think that school wasn't important. That night I looked on the internet for courses for adults, and I found one at the community centre two streets away."
+        "text": "Number five. Looking after your car. You'll learn how to check the oil, change a tyre and understand the lights on your dashboard. There is only room for eight people in the workshop, so call us soon if you're interested."
       },
       {
         "speaker": "Ben",
         "voice": "en_US-libritts_r-medium:439",
-        "text": "How did you feel on the first day?"
+        "text": "Number six. Cooking on a budget. Learn to make healthy meals for a family without spending a lot. The price is the same for everyone, and it includes all the food. At the end of every class, everybody sits down together and has the meal they've just cooked."
       },
       {
         "speaker": "Julie",
         "voice": "en_GB-vctk-medium:p228",
-        "text": "Oh, I nearly didn't go in! I stood outside the door for ten minutes. I was sure everyone else would be young and clever. But when I walked in, most of the people were my age or older. One man was seventy-two. We all laughed about how nervous we were, and after that I felt much better."
+        "text": "Number seven. Guitar for beginners. In ten weeks you'll be able to play five or six simple songs. You will need your own guitar, because we don't have any to lend. It doesn't have to be expensive. A second-hand one is fine."
       },
       {
         "speaker": "Ben",
         "voice": "en_US-libritts_r-medium:439",
-        "text": "Was it difficult to find time to study?"
+        "text": "Number eight. First aid. What should you do if someone falls and hurts their head, or can't breathe? This two-day course will teach you. Everyone who finishes the course gets a certificate, which can be useful when you apply for jobs."
       },
       {
         "speaker": "Julie",
         "voice": "en_GB-vctk-medium:p228",
-        "text": "Very. I was working part-time and looking after the house. I studied early in the morning, before anybody else was up. It was the only time the house was quiet. My husband was great, though. He started doing the cooking twice a week, which he'd never done before."
+        "text": "Number nine. Family history. Find out where your grandparents and their parents came from, using old records and the internet. This one is for people who have retired, so the classes are on weekday mornings, when the library is quiet."
       },
       {
         "speaker": "Ben",
         "voice": "en_US-libritts_r-medium:439",
-        "text": "And what about the teachers?"
+        "text": "And number ten. Yoga. This is a gentle class with a difference. Mums, dads or grandparents come with a child between five and ten, and you do all the exercises as a pair. It's a lovely way to spend Saturday morning."
       },
       {
         "speaker": "Julie",
         "voice": "en_GB-vctk-medium:p228",
-        "text": "They were wonderful. What I remember most is that they never made you feel stupid. If you didn't understand something, they explained it again in a different way, as many times as you needed. That's very different from my school days, when the teacher just moved on to the next thing."
-      },
-      {
-        "speaker": "Ben",
-        "voice": "en_US-libritts_r-medium:439",
-        "text": "You passed your exams in English and maths. What happened next?"
-      },
-      {
-        "speaker": "Julie",
-        "voice": "en_GB-vctk-medium:p228",
-        "text": "Well, I got the results on my birthday, which was a nice present! And then my teacher told me about a history degree that you can do online. History was always my favourite subject, so I applied, and to my surprise they accepted me. I'm in my second year now."
-      },
-      {
-        "speaker": "Ben",
-        "voice": "en_US-libritts_r-medium:439",
-        "text": "Studying online must be quite different."
-      },
-      {
-        "speaker": "Julie",
-        "voice": "en_GB-vctk-medium:p228",
-        "text": "It is. You don't have a classroom, so it can feel lonely. But our group has a weekly video call where we talk about what we're reading, and that helps a lot. And I've met two other students who live near me, so we meet in a cafe once a month."
-      },
-      {
-        "speaker": "Ben",
-        "voice": "en_US-libritts_r-medium:439",
-        "text": "What do your children think about it all?"
-      },
-      {
-        "speaker": "Julie",
-        "voice": "en_GB-vctk-medium:p228",
-        "text": "They're very proud, I think, although they laugh at me when I ask them how to use the computer. The best moment was when my daughter, the one with the maths homework, told me that she wants to study history too."
-      },
-      {
-        "speaker": "Ben",
-        "voice": "en_US-libritts_r-medium:439",
-        "text": "Finally, what would you say to someone who's thinking of going back to education?"
-      },
-      {
-        "speaker": "Julie",
-        "voice": "en_GB-vctk-medium:p228",
-        "text": "Don't wait for the perfect moment, because it never comes. Start with something small, maybe one evening a week, and see how you feel. You can always do more later."
-      },
-      {
-        "speaker": "Ben",
-        "voice": "en_US-libritts_r-medium:439",
-        "text": "Julie Hart, thank you very much."
+        "text": "You can find all the prices and times on our website, or just come in and talk to us. We hope to see you soon!"
       }
     ],
     "audio": "content-audio/b1/b1-listening-matching-0003.opus",
-    "durationSeconds": 238.8,
-    "scriptHash": "31633e1700899359a2c69630052d2f10a25a4f9f38a24de70649fc29028dd40d"
+    "durationSeconds": 211.1,
+    "scriptHash": "a1dd6460d83bb7226b97d58951bd8ded83455e668ff099ae5e753fffb1b737ae"
   }
 }

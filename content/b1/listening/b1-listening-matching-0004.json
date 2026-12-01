@@ -4,8 +4,8 @@
   "activity": "listening",
   "slot": "listening-2",
   "topic": "culture",
-  "title": "Welcome to the Riverside Museum",
-  "instructions": "You will hear a museum guide talking to a group of visitors before a tour. Complete each sentence (1-10) with the correct ending (A-K). There is one ending you do not need. Use each ending only once. You will hear the recording twice.",
+  "title": "The Riverside Museum audio guide",
+  "instructions": "You will hear ten parts of the audio guide of a local history museum. Match each stop (1-10) with the sentence (A-K) that is true about it. There is one sentence you do not need. Use each sentence only once. You will hear the recording twice.",
   "source": {
     "origin": "original",
     "author": "Claude Code"
@@ -15,168 +15,173 @@
   "options": [
     {
       "id": "A",
-      "text": "should leave them in a place near the shop."
+      "text": "You can still see signs of what the building was used for."
     },
     {
       "id": "B",
-      "text": "need a coin, but they do not lose it."
+      "text": "One of the objects here was found by a child."
     },
     {
       "id": "C",
-      "text": "ends close to where visitors can get a drink."
+      "text": "Some of the objects here are not the real ones."
     },
     {
       "id": "D",
-      "text": "as long as they do not use extra light."
+      "text": "Visitors are allowed to pick up the objects."
     },
     {
       "id": "E",
-      "text": "can slowly spoil the colours of some objects."
+      "text": "It is kept quite dark here to protect the objects."
     },
     {
       "id": "F",
-      "text": "lets visitors hold things from the past."
+      "text": "There is a short film to watch here."
     },
     {
       "id": "G",
-      "text": "has a special version for young visitors."
+      "text": "Visitors can buy something here."
     },
     {
       "id": "H",
-      "text": "was a place where things for ships were made."
+      "text": "Parents may prefer their children to miss this part."
     },
     {
       "id": "I",
-      "text": "do not have to stand all the time."
+      "text": "Visitors can be part of a lesson from the past."
     },
     {
       "id": "J",
-      "text": "will be invited to a special evening."
+      "text": "This part is closed when the weather is bad."
     },
     {
       "id": "K",
-      "text": "is only suitable for children."
+      "text": "This part of the museum opened this year."
     }
   ],
   "items": [
     {
       "id": "1",
-      "prompt": "Visitors with backpacks or large bags",
+      "prompt": "Stop 1: the main hall",
       "answer": "A",
-      "explanation": "\"If you've got a backpack or anything larger, please leave it in the lockers next to the shop.\""
+      "explanation": "The building was a factory that made rope for ships, and \"you can still see the big metal hooks that the workers used\" in the ceiling."
     },
     {
       "id": "2",
-      "prompt": "To use the lockers, visitors",
+      "prompt": "Stop 2: the first people",
       "answer": "B",
-      "explanation": "\"You just need a one-pound coin, and you get it back when you open the locker again.\""
+      "explanation": "The stone axe \"was found by a ten-year-old boy who was playing by the river with his dog.\""
     },
     {
       "id": "3",
-      "prompt": "The tour",
+      "prompt": "Stop 3: the Roman coins",
       "answer": "C",
-      "explanation": "The tour finishes on the ground floor, \"right next to the cafe\"."
+      "explanation": "\"The coins in this case are copies. The real ones are worth so much that they're kept in a bank.\""
     },
     {
       "id": "4",
-      "prompt": "Visitors can take photos",
+      "prompt": "Stop 4: the Hands On room",
       "answer": "D",
-      "explanation": "\"You're very welcome to take photos, but please turn off the flash.\""
+      "explanation": "\"Everything on these tables can be picked up and held.\""
     },
     {
       "id": "5",
-      "prompt": "The guide explains that using a flash",
+      "prompt": "Stop 5: clothes and fashion",
       "answer": "E",
-      "explanation": "Some paintings and old clothes \"are very sensitive to light, and the flash can damage the colours over time.\""
+      "explanation": "\"The lights in this room are low on purpose. Strong light slowly destroys old cloth.\""
     },
     {
       "id": "6",
-      "prompt": "The Hands On room",
+      "prompt": "Stop 6: building ships",
       "answer": "F",
-      "explanation": "\"You can pick up real objects from the past: old tools, toys, even a two-hundred-year-old shoe.\" K is wrong: \"the adults enjoy it just as much.\""
+      "explanation": "\"On the screen in the corner there's an eight-minute film\" about the last ship built in the town. K is wrong: the film was made \"forty years ago\"."
     },
     {
       "id": "7",
-      "prompt": "The audio guide",
+      "prompt": "Stop 7: the old street",
       "answer": "G",
-      "explanation": "\"There's a special version for children, told by a talking cat.\" K is wrong: the guide is \"available in six languages\", and the version for children is only one of the choices."
+      "explanation": "In the sweet shop \"a member of staff will sell you a small bag of sweets\" made with an old recipe."
     },
     {
       "id": "8",
-      "prompt": "Two hundred years ago, the museum building",
+      "prompt": "Stop 8: the town at war",
       "answer": "H",
-      "explanation": "\"It was a factory where they made rope for ships.\""
+      "explanation": "\"Some of the photographs may upset young children. If you would rather not go through, there is a door on your left\" that goes past this room."
     },
     {
       "id": "9",
-      "prompt": "Visitors who get tired during the tour",
+      "prompt": "Stop 9: the school room",
       "answer": "I",
-      "explanation": "\"There are seats in every room, so don't feel you have to stand for the whole tour.\""
+      "explanation": "Every hour an actor plays a strict teacher and \"everybody in the room becomes her class\" for ten minutes."
     },
     {
       "id": "10",
-      "prompt": "People who leave their email address at the desk",
+      "prompt": "Stop 10: the roof",
       "answer": "J",
-      "explanation": "\"We'll send you an invitation to the opening evening\" of the new exhibition."
+      "explanation": "\"If it's raining or very windy, the door to the roof is locked.\" K is wrong: the only new thing mentioned is a cafe that may open \"next year\"."
     }
   ],
-  "properNouns": ["David", "Riverside"],
+  "properNouns": ["Riverside", "Roman"],
   "stimulus": {
     "kind": "audio",
     "script": [
       {
-        "speaker": "David",
+        "speaker": "Guide",
         "voice": "en_GB-vctk-medium:p243",
-        "text": "Good morning, everyone, and welcome to the Riverside Museum. My name's David, and I'll be your guide this morning. Before we start, I'd like to give you some information, so that you get the most out of your visit."
+        "text": "Welcome to the Riverside Museum. At each stop, press the number on your audio guide to listen."
       },
       {
-        "speaker": "David",
+        "speaker": "Guide",
         "voice": "en_GB-vctk-medium:p243",
-        "text": "First of all, bags. Small handbags are fine, but if you've got a backpack or anything larger, please leave it in the lockers next to the shop. They're free. You just need a one-pound coin, and you get it back when you open the locker again."
+        "text": "Stop one. The main hall. Two hundred years ago this building was a factory, where they made rope for ships. Look up at the ceiling. You can still see the big metal hooks that the workers used to hang the rope while it was drying."
       },
       {
-        "speaker": "David",
+        "speaker": "Guide",
         "voice": "en_GB-vctk-medium:p243",
-        "text": "The tour will take about an hour and a half. We'll begin on the top floor, with the oldest objects, and work our way down. So by the end we'll arrive in the twentieth century, on the ground floor, right next to the cafe. That's not an accident, by the way!"
+        "text": "Stop two. The first people. The stone axe in the middle of this room is more than five thousand years old. It was found by a ten-year-old boy who was playing by the river with his dog. He's now a grandfather, and he still visits it every year."
       },
       {
-        "speaker": "David",
+        "speaker": "Guide",
         "voice": "en_GB-vctk-medium:p243",
-        "text": "You're very welcome to take photos, but please turn off the flash. Some of the paintings and old clothes are very sensitive to light, and the flash can damage the colours over time."
+        "text": "Stop three. The Roman coins. When the town's new hospital was built, workers found almost three hundred Roman coins. The coins in this case are copies. The real ones are worth so much that they're kept in a bank."
       },
       {
-        "speaker": "David",
+        "speaker": "Guide",
         "voice": "en_GB-vctk-medium:p243",
-        "text": "In most rooms, please don't touch anything. But on the second floor there's a room called Hands On, where you can pick up real objects from the past: old tools, toys, even a two-hundred-year-old shoe. That room is very popular with children, but to be honest, the adults enjoy it just as much."
+        "text": "Stop four. The Hands On room. In most of the museum you must not touch anything, but here it's different. Everything on these tables can be picked up and held: old tools, toys, and even a shoe that's two hundred years old."
       },
       {
-        "speaker": "David",
+        "speaker": "Guide",
         "voice": "en_GB-vctk-medium:p243",
-        "text": "If you'd like to explore on your own after the tour, you can borrow an audio guide from the front desk. It's available in six languages, and there's a special version for children, told by a talking cat."
+        "text": "Stop five. Clothes and fashion. You may need a moment to get used to this room. The lights in this room are low on purpose. Strong light slowly destroys old cloth, and some of these dresses are more than a hundred and fifty years old."
       },
       {
-        "speaker": "David",
+        "speaker": "Guide",
         "voice": "en_GB-vctk-medium:p243",
-        "text": "Now, here's something you might not know. The museum building itself is part of the story. Two hundred years ago, it was a factory where they made rope for ships. If you look up at the ceiling in the main hall, you can still see the large metal hooks that they used."
+        "text": "Stop six. Building ships. For a hundred years, ships were built just down the road from here. On the screen in the corner there's an eight-minute film about the last ship built in the town. It was made forty years ago, and it shows the workers saying goodbye."
       },
       {
-        "speaker": "David",
+        "speaker": "Guide",
         "voice": "en_GB-vctk-medium:p243",
-        "text": "For anyone who needs them, there are lifts at both ends of the building. And there are seats in every room, so don't feel you have to stand for the whole tour."
+        "text": "Stop seven. The old street. This street shows the town as it was in nineteen hundred. Don't miss the sweet shop at the end. A member of staff will sell you a small bag of sweets, made with a recipe from that time."
       },
       {
-        "speaker": "David",
+        "speaker": "Guide",
         "voice": "en_GB-vctk-medium:p243",
-        "text": "Next month we're opening a new exhibition about food and cooking in our city over the last three hundred years. If you'd like to be one of the first to see it, leave your email address at the front desk, and we'll send you an invitation to the opening evening."
+        "text": "Stop eight. The town at war. This room tells the story of the town during the Second World War, when many houses were hit by bombs. Some of the photographs may upset young children. If you would rather not go through, there is a door on your left that takes you straight to stop nine."
       },
       {
-        "speaker": "David",
+        "speaker": "Guide",
         "voice": "en_GB-vctk-medium:p243",
-        "text": "And finally, if you have any questions during the tour, please just ask. I've worked here for twelve years, and I still learn something new every week, often from visitors like you. Right, follow me to the stairs, please."
+        "text": "Stop nine. The school room. These are real desks from a school in the nineteen fifties. Every hour, an actor plays a strict teacher from that time, and for ten minutes everybody in the room becomes her class. Be careful: she doesn't like talking!"
+      },
+      {
+        "speaker": "Guide",
+        "voice": "en_GB-vctk-medium:p243",
+        "text": "Stop ten. The roof. Take the lift to the top floor and step outside for the best view of the river and the old town. If it's raining or very windy, the door to the roof is locked. Next year we hope to open a small cafe up here."
       }
     ],
     "audio": "content-audio/b1/b1-listening-matching-0004.opus",
-    "durationSeconds": 173.2,
-    "scriptHash": "ee391fa6028160ab7363a4b6264a737f2d9d680861b621d1cb75e9135afdb9f3"
+    "durationSeconds": 197.8,
+    "scriptHash": "5e5cbb0f077e838788afc4ea03f08b6f2026102d2e0f2834e75cd2ca01af3473"
   }
 }
