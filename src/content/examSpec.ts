@@ -166,7 +166,13 @@ export const examSpecSchema: z.ZodType<ExamSpec> = z
             message: `speakingMinutesMin (${task.speakingMinutesMin}) must not be greater than speakingMinutesMax (${task.speakingMinutesMax})`,
           });
         }
-        if (task.sharedWith !== undefined && !allIds.has(task.sharedWith)) {
+        if (task.sharedWith !== undefined && task.sharedWith === task.id) {
+          ctx.addIssue({
+            code: 'custom',
+            path: [...path, 'sharedWith'],
+            message: `sharedWith '${task.sharedWith}' must not be the task's own id`,
+          });
+        } else if (task.sharedWith !== undefined && !allIds.has(task.sharedWith)) {
           ctx.addIssue({
             code: 'custom',
             path: [...path, 'sharedWith'],

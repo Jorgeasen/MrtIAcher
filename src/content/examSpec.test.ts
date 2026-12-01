@@ -128,6 +128,13 @@ describe('examSpecSchema', () => {
     expect(messages(spec).join('\n')).toContain('sharedWith');
   });
 
+  it('rejects sharedWith equal to the task own id', () => {
+    const spec = validSpec();
+    const task = spec.activities.mediation.tasks[0]!;
+    task.sharedWith = task.id;
+    expect(messages(spec).join('\n')).toContain('own id');
+  });
+
   it('rejects rubricBands that are not strictly descending within 0–10', () => {
     const notDescending = { ...validSpec(), rubricBands: [10, 9, 9, 7, 6.5, 5, 4, 2.5, 1, 0] };
     const outOfRange = { ...validSpec(), rubricBands: [11, 9, 8, 7, 6.5, 5, 4, 2.5, 1, 0] };
