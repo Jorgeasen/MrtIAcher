@@ -26,8 +26,8 @@ describe('selectPracticeTask', () => {
     expect(selectPracticeTask(pool, {}, ['a'], () => 0)?.id).not.toBe('a');
     expect(selectPracticeTask(pool, {}, ['a'], () => 0.99)?.id).not.toBe('a');
   });
-  it('returns the least recent when all are recent (recentIds oldest first)', () => {
-    expect(selectPracticeTask(pool, {}, ['b', 'c', 'a'], () => 0)?.id).toBe('b');
+  it('returns the least recent when all are recent (recentIds newest first)', () => {
+    expect(selectPracticeTask(pool, {}, ['a', 'c', 'b'], () => 0)?.id).toBe('b');
   });
   it('returns null when the type has no tasks', () => {
     expect(selectPracticeTask(pool, { type: 'gapped-text' }, [], () => 0)).toBeNull();
@@ -65,6 +65,11 @@ describe('composeSection', () => {
   it('still returns a section when topics are forced to repeat', () => {
     const same = slots.map((s) => ref(`${s}-1`, s, 'same'));
     expect(composeSection(slots, same, [], () => 0)).toHaveLength(3);
+  });
+  it('fallback picks the least recent per slot (recentIds newest first)', () => {
+    const same = [ref('1a', 's1', 'same'), ref('1b', 's1', 'same'), ref('2a', 's2', 'same')];
+    const section = composeSection(['s1', 's2'], same, ['1a', '2a', '1b'], () => 0);
+    expect(section?.map((t) => t.id)).toEqual(['1b', '2a']);
   });
   it('relaxes recency before topic repetition', () => {
     const section = composeSection(slots, pool, ['1a', '1b', '2a', '2b', '3a', '3b'], () => 0);

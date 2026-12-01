@@ -7,7 +7,7 @@ export interface TaskRef {
   topic: string;
 }
 
-/** `recentIds` va de la más antigua a la más reciente. */
+/** `recentIds` va de la más reciente a la más antigua (índice 0 = la más reciente). */
 function pickOne(
   candidates: TaskRef[],
   recentIds: readonly string[],
@@ -17,9 +17,9 @@ function pickOne(
   const fresh = candidates.filter((t) => !recentIds.includes(t.id));
   if (fresh.length > 0)
     return fresh[Math.min(fresh.length - 1, Math.floor(random() * fresh.length))] ?? null;
-  // todas recientes: la menos reciente (índice más bajo en recentIds)
+  // todas recientes: la menos reciente (índice más alto en recentIds)
   return candidates.reduce((best, t) =>
-    recentIds.indexOf(t.id) < recentIds.indexOf(best.id) ? t : best,
+    recentIds.indexOf(t.id) > recentIds.indexOf(best.id) ? t : best,
   );
 }
 
