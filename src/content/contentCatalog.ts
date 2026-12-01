@@ -1,15 +1,10 @@
 import { LEVELS } from '../domain/types';
-import type { Level, ObjectiveActivity, ObjectiveTaskType } from '../domain/types';
+import type { TaskRef } from '../domain/taskSelection';
+import type { Level, ObjectiveActivity } from '../domain/types';
 import { taskContentSchema } from './taskContent';
 import type { TaskContent } from './taskContent';
 
-// Igual que en domain/taskSelection (la Task 2 lo mueve al dominio).
-export interface TaskRef {
-  id: string;
-  slot: string;
-  type: ObjectiveTaskType;
-  topic: string;
-}
+export type { TaskRef };
 
 export interface ContentCatalog {
   listRefs(level: Level, activity: ObjectiveActivity): TaskRef[];
