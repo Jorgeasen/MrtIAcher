@@ -33,6 +33,17 @@ En el campo `voice` de cada turno: `<modelo>:<hablante>`, por ejemplo `en_GB-vct
 
 La atribución aparece en: este documento, la sección «Credits» del `README.md` y la sección «Credits/Créditos» de la página de Ajustes de la aplicación. No se indica que los autores respalden el proyecto. Las modificaciones (síntesis y compresión a Opus) están descritas en este documento.
 
+### Hablantes usados en el primer lote B1
+
+| Tarea                                   | Hablantes (`modelo:hablante`)                                |
+| --------------------------------------- | ------------------------------------------------------------ |
+| `b1-listening-matching-0001`            | `en_GB-vctk-medium:p226`, `en_GB-vctk-medium:p239`           |
+| `b1-listening-matching-0002`            | `en_US-libritts_r-medium:101`, `en_US-libritts_r-medium:337` |
+| `b1-listening-matching-0003`            | `en_GB-vctk-medium:p228`, `en_US-libritts_r-medium:439`      |
+| `b1-listening-matching-0004`            | `en_GB-vctk-medium:p243`                                     |
+| `b1-listening-sentence-completion-0001` | `en_US-libritts_r-medium:278`                                |
+| `b1-listening-sentence-completion-0002` | `en_GB-vctk-medium:p225`, `en_US-libritts_r-medium:329`      |
+
 ## Herramientas
 
 - Piper para Windows 2023.11.14-2 (MIT). Incluye espeak-ng (GPL) como herramienta local; no se distribuye con el repositorio ni afecta al audio generado.
