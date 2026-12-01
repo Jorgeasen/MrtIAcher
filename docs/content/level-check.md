@@ -1,0 +1,22 @@
+# Comprobación de nivel del texto (`checkCefrLevel`)
+
+`pnpm validate:content` rechaza (bloqueante) los textos de reading y los guiones de listening que sean demasiado difíciles para su nivel. Código: `scripts/lib/cefrLevel.ts`. Es una heurística sin coste, sin red y sin Python: señala el texto claramente por encima del nivel, pero no certifica que el texto sea del nivel.
+
+## Método
+
+1. **Vocabulario.** Cada palabra (en minúsculas, sin números, marcadores de hueco ni nombres propios a mitad de frase) se busca en el CEFR-J Vocabulary Profile v1.5 (A1 a B2), probando formas base (plurales, -ed, -ing, comparativos, adverbios en -ly, verbos irregulares y pronombres frecuentes). Una palabra por encima del nivel objetivo, o ausente de la lista (C1 o superior), cuenta como «above-level».
+2. **Legibilidad.** Longitud media de frase en palabras.
+3. **Límites** (B1 / B2): máximo 8 % de palabras above-level en ambos niveles; longitud media de frase máxima 22 / 28 palabras.
+
+Los mensajes de error indican el porcentaje y ejemplos de palabras, por ejemplo `text too hard for B1: 40.0% above-level words (max 8%): ramifications, ...`.
+
+## Fuente de la lista y licencia
+
+- **CEFR-J Vocabulary Profile, versión 1.5**, compilada por Yukio Tono (Tono Laboratory, Tokyo University of Foreign Studies). Distribuida por [Open Language Profiles](https://github.com/openlanguageprofiles/olp-en-cefrj) (fichero `cefrj-vocabulary-profile-1.5.csv`, commit `d4e45b75b38f27b30dfc5c44d8c571aec7e7092f`; SHA-256 `b0dd3c63...ae498`).
+- Condiciones: «can be used for research and commercial purposes with no charge, provided that you cite the dataset properly». El copyright pertenece a Tono Laboratory, TUFS. Es compatible con la licencia MIT del repositorio con esta cita.
+- Cita: The CEFR-J Wordlist Version 1.5. Compiled by Yukio Tono, Tokyo University of Foreign Studies. <http://www.cefr-j.org/download.html>.
+- No se usa la lista Octanove C1/C2 (CC BY-SA 4.0), para no heredar la cláusula de compartir igual.
+
+La lista procesada está en `scripts/data/cefrj-wordlist.json` (palabras sueltas por nivel, sin los demás campos del CSV). Se regenera con `pnpm exec tsx scripts/build-cefr-wordlist.ts`, que descarga el CSV con la suma de verificación fijada.
+
+La atribución también aparece en la sección «Credits» del `README.md` y en la página de Ajustes de la aplicación.

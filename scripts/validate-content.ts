@@ -5,6 +5,7 @@ import type { ExamSpec } from '../src/content/examSpec.ts';
 import { scriptHash } from '../src/content/scriptHash.ts';
 import { checkAgainstExamSpec, taskContentSchema } from '../src/content/taskContent.ts';
 import type { TaskContent } from '../src/content/taskContent.ts';
+import { checkCefrLevel } from './lib/cefrLevel.ts';
 import { LEVELS } from '../src/domain/types.ts';
 import type { Level, ObjectiveActivity } from '../src/domain/types.ts';
 
@@ -73,6 +74,12 @@ const readingWords = (task: TaskContent): number => {
   }
   return task.type === 'matching' ? task.items.reduce((sum, i) => sum + wordCount(i.prompt), 0) : 0;
 };
+const levelText = (task: TaskContent): string => {
+  const { stimulus } = task;
+  if (stimulus?.kind === 'text') return stimulus.paragraphs.map((p) => p.text).join(' ');
+  if (stimulus?.kind === 'audio') return stimulus.script.map((turn) => turn.text).join(' ');
+  return task.type === 'matching' ? task.items.map((item) => item.prompt).join(' ') : '';
+};
 const listeningSeconds = (task: TaskContent, spec: ExamSpec): number | undefined => {
   const slot = spec.activities.listening.tasks.find((t) => t.id === task.slot);
   if (task.stimulus?.kind !== 'audio' || !slot) return undefined;
@@ -121,6 +128,8 @@ for (const level of LEVELS) {
         fail(`activity — '${task.activity}' does not match the folder '${activity}'`);
       if (!spec) continue;
       for (const message of checkAgainstExamSpec(task, spec)) fail(message);
+      const levelCheck = checkCefrLevel(levelText(task), level);
+      if (!levelCheck.ok) fail(`level — text too hard for ${level}: ${levelCheck.details}`);
 
       if (task.stimulus?.kind === 'audio') {
         const { audio, scriptHash: hash, script } = task.stimulus;
