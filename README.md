@@ -1,14 +1,15 @@
 # MrtIAcher
 
+[![CI](https://github.com/Jorgeasen/MrtIAcher/actions/workflows/ci.yml/badge.svg)](https://github.com/Jorgeasen/MrtIAcher/actions/workflows/ci.yml)
+[![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
+
 PWA para practicar los exámenes de inglés B1 y B2 de la EOI de Andalucía: reading, listening, writing, mediación, speaking y vocabulario, con simulacros y seguimiento del progreso.
 
 > **Estado: en construcción.** Actualmente se está montando la base del proyecto (hito 1).
 
 ## Demo
 
-<!-- TODO: enlace a la demo desplegada en GitHub Pages (https://jorgeasencio.github.io/MrtIAcher/ cuando exista) -->
-
-_Pendiente._
+https://jorgeasen.github.io/MrtIAcher/
 
 ## Capturas
 
