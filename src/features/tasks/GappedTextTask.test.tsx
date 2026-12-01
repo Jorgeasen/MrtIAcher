@@ -38,3 +38,10 @@ it('puts the candidate list before the text in reading order', () => {
   const select = screen.getAllByRole('combobox')[0]!;
   expect(list.compareDocumentPosition(select) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 });
+
+it('shows the stimulus title above the text', () => {
+  const { task } = setup();
+  const title = task.stimulus?.kind === 'text' ? task.stimulus.title : undefined;
+  expect(title).toBeTruthy();
+  expect(screen.getByRole('heading', { name: title })).toBeInTheDocument();
+});

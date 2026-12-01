@@ -19,6 +19,7 @@ export function GappedTextTask({
   const { t } = useTranslation();
   const warnings = overuseWarnings(task, taskSpec, answers);
   const paragraphs = task.stimulus?.kind === 'text' ? task.stimulus.paragraphs : [];
+  const title = task.stimulus?.kind === 'text' ? task.stimulus.title : undefined;
   return (
     <div className="grid gap-4 md:grid-cols-2">
       <div className="min-w-0 space-y-3 md:order-last">
@@ -31,6 +32,7 @@ export function GappedTextTask({
         ))}
       </div>
       <div className="min-w-0 space-y-3 leading-8">
+        {title && <h2 className="font-semibold">{title}</h2>}
         {paragraphs.map((p, i) => (
           <p key={p.id ?? i} className="break-words">
             {p.text
