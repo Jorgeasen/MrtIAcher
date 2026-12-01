@@ -14,7 +14,7 @@ PWA (React 19 + TypeScript + Vite) to practise the EOI Andalucía B1/B2 English 
 - Package manager: pnpm (`packageManager` in `package.json`), Node >= 24.
 - Unit tests next to the code (`*.test.ts(x)`); end-to-end tests in `e2e/`.
 - MIT licence. No email addresses in the repo.
-- Content lives in `content/` as JSON validated with Zod (milestone 3); never embed content in `src/`.
+- Content lives in `content/` as JSON validated with Zod (`pnpm validate:content`; currently `content/exam-specs/`, more in later milestones); never embed content in `src/`.
 
 ## Workflow
 
@@ -46,7 +46,7 @@ scripts/        # build/check scripts (check-pwa-build.mjs)
 docs/           # spec, plans, exam-format research
 ```
 
-Present: `content/exam-specs/` (B1/B2 JSON), `src/content/` (Zod schema), `scripts/validate-content.ts`. Planned, created when needed: `content/` (b1/, b2/, rubrics), `src/speech/`, `src/conversation/`, `src/prompts/`.
+Present: `content/exam-specs/` (B1/B2 JSON), `src/content/` (Zod schema), `scripts/validate-content.ts`. Planned, created when needed: more `content/` folders (b1/, b2/, rubrics), `src/speech/`, `src/conversation/`, `src/prompts/`.
 
 ## Data layer
 

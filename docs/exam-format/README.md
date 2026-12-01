@@ -64,6 +64,7 @@ Máximos brutos por actividad, idénticos en B1 y B2 [S6, tabla de puntuación d
 - **Penalización:** en las tareas de emparejar se resta 1 punto por cada opción de más usada ("se restará un punto por cada respuesta de más dada") [S5, portada de los exámenes 2025/26].
 - Producción oral: la nota es la suma de las calificaciones de los dos examinadores [S2, apdo. 7.1; S3, décimo 5].
 - **Suposición:** la conversión de la puntuación bruta a la escala de 0-10 es lineal (`bruta / máximo × 10`) con 1 decimal. La GEC dice que se consigna "la equivalencia en una escala de diez puntos con un decimal" y el 50 % equivale a 5,0 y el 65 % a 6,5, pero la fórmula no está publicada; la linealidad está implícita [S6].
+- **Suposición:** no se ha encontrado una guía de las personas candidatas del curso 2025/26; se asume que sigue vigente la de 2024/25 (S2), corroborada por los modelos de 2026 [S5] y BOJA 2026/46 [S3].
 - **Suposición:** la media **no se redondea** al decidir Apto: una media de 6,48 no supera el 6,5. Es la lectura más estricta, porque la regla no dice nada al respecto [S1, art. 21.4].
 
 ## 4. Regla de Apto
@@ -74,7 +75,7 @@ Es Apto el candidato que cumple las tres condiciones [S1, art. 21.4; S2, apdo. 7
 2. tiene **al menos 5** en cada una de las cinco actividades;
 3. la **media aritmética** de las cinco actividades es **al menos 6,5**.
 
-- Si alguna actividad está por debajo de 5, no se calcula la media (No apto).
+- Si alguna actividad está por debajo de 5, el resultado es No apto sin mirar la media. La app muestra la media solo a título informativo; la decisión es No apto en cualquier caso.
 - Una parte no presentada es No apto; si no se presenta ninguna, el resultado es NP [S1, art. 21.3].
 - El Apto lleva una nota numérica entre 6,5 y 10 [S1, art. 21.4].
 - Los umbrales (5,0 y 6,5) están en la escala de 10, no expresados como porcentajes.

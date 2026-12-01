@@ -56,7 +56,7 @@ No hay fecha de examen: se construye **completa desde el principio**, sin presi�
 
 ### 6.1 Formato del examen (tarea de investigación previa)
 
-Antes de generar contenido hay que fijar el **formato vigente en Andalucía** para B1 y B2: número de tareas por actividad, tipología de cada tarea (opción múltiple, emparejar, huecos, verdadero/falso…), duraciones, extensión de textos escritos, mínimos para superar (se ha visto un 50 % por actividad en B1; falta confirmar la nota global y B2) y rúbricas de producción y mediación.
+Antes de generar contenido hay que fijar el **formato vigente en Andalucía** para B1 y B2: número de tareas por actividad, tipología de cada tarea (opción múltiple, emparejar, huecos, verdadero/falso…), duraciones, extensión de textos escritos, mínimos para superar y rúbricas de producción y mediación.
 
 Fuentes: BOJA (Decreto 499/2019, orden de evaluación y resoluciones de convocatoria), [página de pruebas de certificación de la Junta](https://www.juntadeandalucia.es/organismos/educacion/areas/ensenanzas-escolarizacion/idiomas/paginas/pruebas-certificacion-idiomas.html), guías del candidato y modelos de examen publicados.
 
