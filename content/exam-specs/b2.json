@@ -1,0 +1,213 @@
+{
+  "level": "B2",
+  "validFor": "2025-2026",
+  "sources": [
+    {
+      "title": "Orden de 11 de noviembre de 2020 (BOJA 227)",
+      "url": "https://juntadeandalucia.es/boja/2020/227/13"
+    },
+    {
+      "title": "Guía de las personas candidatas, PEC, curso 2024/2025",
+      "url": "https://www.juntadeandalucia.es/educacion/portales/documents/20123/836079/Gu%C3%ADa%20de%20las%20personas%20candidatas%20PEC-2024-2025.pdf/425602b7-866d-5452-e084-f206f2186ef5?version=1.0"
+    },
+    {
+      "title": "Resolución de 3/03/2026, convocatoria de las pruebas de certificación 2025/26 (BOJA 46)",
+      "url": "https://www.juntadeandalucia.es/boja/2026/46/BOJA26-046-00026-3164-01_00334384.pdf"
+    },
+    {
+      "title": "Modelos de exámenes de convocatorias anteriores (inglés B1 y B2, 2024-2026)",
+      "url": "https://www.juntadeandalucia.es/educacion/portales/web/educacion/alumnado/idiomas/pruebas-de-certificacion/modelos-convocatoria-anterior"
+    },
+    {
+      "title": "GEC 2025/26, solo cifras de la tabla de puntuación",
+      "url": "https://www.juntadeandalucia.es/educacion/portales/documents/20123/6085986/ING-B2-Ordinaria-2026/36821552-36a0-30e5-a669-573d214bbe19?version=1.0"
+    },
+    {
+      "title": "Hojas de observación 2025-2026 y tablas de mediación B1/B2 (página de pruebas de certificación)",
+      "url": "https://www.juntadeandalucia.es/educacion/portales/web/educacion/alumnado/idiomas/pruebas-de-certificacion"
+    }
+  ],
+  "rubricBands": [10, 9, 8, 7, 6.5, 5, 4, 2.5, 1, 0],
+  "passRule": {
+    "scale": 10,
+    "decimals": 1,
+    "minPerActivity": 5,
+    "minMean": 6.5,
+    "keepThreshold": 6.5
+  },
+  "activities": {
+    "reading": {
+      "maxRawScore": 26,
+      "durationMinutes": 75,
+      "tasks": [
+        {
+          "id": "reading-1",
+          "type": "matching",
+          "maxScore": 6,
+          "items": 6,
+          "distractors": 3,
+          "penaltyPerExtraAnswer": 1
+        },
+        {
+          "id": "reading-2",
+          "type": "matching",
+          "maxScore": 10,
+          "items": 10,
+          "penaltyPerExtraAnswer": 1
+        },
+        {
+          "id": "reading-3",
+          "type": "multiple-choice",
+          "maxScore": 10,
+          "items": 10,
+          "options": 3
+        }
+      ]
+    },
+    "listening": {
+      "maxRawScore": 26,
+      "durationMinutes": 45,
+      "tasks": [
+        {
+          "id": "listening-1",
+          "type": "matching",
+          "maxScore": 6,
+          "items": 6,
+          "distractors": 2,
+          "penaltyPerExtraAnswer": 1,
+          "playCount": 2
+        },
+        {
+          "id": "listening-2",
+          "type": "multiple-choice",
+          "maxScore": 10,
+          "items": 10,
+          "options": 3,
+          "playCount": 2
+        },
+        {
+          "id": "listening-3",
+          "type": "sentence-completion",
+          "maxScore": 10,
+          "items": 10,
+          "maxWordsPerAnswer": 1,
+          "playCount": 2
+        }
+      ]
+    },
+    "writing": {
+      "maxRawScore": 80,
+      "durationMinutes": 75,
+      "tasks": [
+        {
+          "id": "writing-1",
+          "type": "written-production",
+          "maxScore": 40,
+          "wordsMin": 150,
+          "wordsMax": 175,
+          "mode": "individual",
+          "rubric": {
+            "criteria": [
+              "Cumplimiento de la tarea",
+              "Organización del texto",
+              "Riqueza y variedad",
+              "Corrección"
+            ],
+            "markers": 1
+          }
+        },
+        {
+          "id": "writing-2",
+          "type": "written-coproduction-mediation",
+          "maxScore": 40,
+          "wordsMin": 125,
+          "wordsMax": 150,
+          "mode": "individual",
+          "rubric": {
+            "criteria": [
+              "Cumplimiento de la tarea",
+              "Organización del texto",
+              "Riqueza y variedad",
+              "Corrección"
+            ],
+            "markers": 1
+          }
+        }
+      ]
+    },
+    "speaking": {
+      "maxRawScore": 200,
+      "durationMinutes": null,
+      "tasks": [
+        {
+          "id": "speaking-1",
+          "type": "oral-monologue",
+          "maxScore": 100,
+          "speakingMinutesMin": 5,
+          "speakingMinutesMax": 5.5,
+          "mode": "individual",
+          "rubric": {
+            "criteria": [
+              "Cumplimiento de la tarea",
+              "Organización del texto",
+              "Control fonológico",
+              "Riqueza y variedad",
+              "Corrección"
+            ],
+            "markers": 2
+          },
+          "assumption": "La guía dice \"producción 5-5,5 min por persona (en total)\", ambiguo: puede ser solo el monólogo o toda la producción individual incluida la mediación oral (2-2,5 min). Se codifica la lectura literal para el monólogo."
+        },
+        {
+          "id": "speaking-2",
+          "type": "oral-dialogue",
+          "maxScore": 100,
+          "speakingMinutesMin": 5,
+          "speakingMinutesMax": 5,
+          "mode": "pair",
+          "rubric": {
+            "criteria": [
+              "Cumplimiento de la tarea",
+              "Interacción",
+              "Control fonológico",
+              "Riqueza y variedad",
+              "Corrección"
+            ],
+            "markers": 2
+          },
+          "assumption": "La guía dice \"unos 5 min por pareja\"; se codifica 5-5 como aproximación."
+        }
+      ]
+    },
+    "mediation": {
+      "maxRawScore": 40,
+      "durationMinutes": null,
+      "tasks": [
+        {
+          "id": "mediation-written",
+          "type": "written-coproduction-mediation",
+          "maxScore": 20,
+          "sharedWith": "writing-2",
+          "mode": "individual",
+          "rubric": {
+            "criteria": ["Cumplimiento de la tarea", "Estrategias de mediación"],
+            "markers": 1
+          }
+        },
+        {
+          "id": "mediation-oral",
+          "type": "oral-mediation",
+          "maxScore": 20,
+          "speakingMinutesMin": 2,
+          "speakingMinutesMax": 2.5,
+          "mode": "individual",
+          "rubric": {
+            "criteria": ["Cumplimiento de la tarea", "Estrategias de mediación"],
+            "markers": 2
+          },
+          "assumption": "maxScore 20 es el total de la tarea: cada uno de los 2 examinadores aporta 10 (2 criterios × 10 = 20 por examinador, dividido entre 2)."
+        }
+      ]
+    }
+  }
+}

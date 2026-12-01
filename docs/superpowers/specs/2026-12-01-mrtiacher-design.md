@@ -56,11 +56,13 @@ No hay fecha de examen: se construye **completa desde el principio**, sin presi�
 
 ### 6.1 Formato del examen (tarea de investigación previa)
 
-Antes de generar contenido hay que fijar el **formato vigente en Andalucía** para B1 y B2: número de tareas por actividad, tipología de cada tarea (opción múltiple, emparejar, huecos, verdadero/falso…), duraciones, extensión de textos escritos, mínimos para superar (se ha visto un 50 % por actividad en B1; falta confirmar la nota global y B2) y rúbricas de producción y mediación.
+Antes de generar contenido hay que fijar el **formato vigente en Andalucía** para B1 y B2: número de tareas por actividad, tipología de cada tarea (opción múltiple, emparejar, huecos, verdadero/falso…), duraciones, extensión de textos escritos, mínimos para superar y rúbricas de producción y mediación.
 
 Fuentes: BOJA (Decreto 499/2019, orden de evaluación y resoluciones de convocatoria), [página de pruebas de certificación de la Junta](https://www.juntadeandalucia.es/organismos/educacion/areas/ensenanzas-escolarizacion/idiomas/paginas/pruebas-certificacion-idiomas.html), guías del candidato y modelos de examen publicados.
 
-**Entregable:** `docs/exam-format/andalucia-b1.md` y `andalucia-b2.md`, más su traducción a configuración (`content/exam-specs/*.json`) que la app usa para montar simulacros y calcular aprobado/no apto. **Si la normativa cambia, se cambia la configuración, no el código.**
+**Estado:** la investigación está hecha (Hito 2). Los resultados, con sus fuentes y lo que queda sin confirmar, están en `docs/exam-format/README.md` (normas comunes) y en los documentos por nivel.
+
+**Entregable:** `docs/exam-format/README.md`, `andalucia-b1.md` y `andalucia-b2.md`, más su traducción a configuración (`content/exam-specs/*.json`) que la app usa para montar simulacros y calcular aprobado/no apto. **Si la normativa cambia, se cambia la configuración, no el código.**
 
 ### 6.2 Reading y listening
 
@@ -73,7 +75,7 @@ Fuentes: BOJA (Decreto 499/2019, orden de evaluación y resoluciones de convocat
 - Tarea con instrucciones, extensión objetivo y contador de palabras en vivo; temporizador en modo examen.
 - Al terminar, la app genera un **"paquete de corrección"**: la tarea, el texto de Jorge, la rúbrica oficial adaptada y unas instrucciones para Claude. Se copia con un botón para pegarlo en claude.ai.
 - Jorge puede pegar de vuelta la nota y el feedback, que quedan guardados en su historial y alimentan el panel de progreso. Ese paso es opcional y manual.
-- Mediación: textos fuente (a veces en español) y una tarea de transmitir, resumir o adaptar para un destinatario.
+- Mediación: textos fuente **en inglés** (en los exámenes oficiales de 2024-2026 la fuente y la salida son en inglés) y una tarea de transmitir, resumir o adaptar para un destinatario.
 
 ### 6.4 Speaking
 
@@ -82,7 +84,7 @@ Diseño basado en un **"compañero de conversación" intercambiable** (interfaz 
 1. **Diálogos guionizados (dentro de la app).** Como en la EOI la coproducción oral se hace **entre dos candidatos**, la app hace de **compañero de examen** (negociar, ponerse de acuerdo, intercambiar opiniones), y el examinador solo da las instrucciones iniciales y de cierre. La ramificación se basa en palabras clave o en la intención detectada en la transcripción, siguiendo las tareas reales de coproducción oral. La voz del compañero sale de `speechSynthesis` y lo que dice Jorge se recoge con `SpeechRecognition`. También incluye **monólogos** con tiempo de preparación y de exposición como en el examen. Al terminar se calculan métricas: tiempo hablado, palabras por minuto, pausas largas, y vocabulario y conectores del nivel usados frente a los esperados. Se guarda la transcripción y, si el navegador lo permite, la grabación (`MediaRecorder`) para escucharse.
 2. **"Pase de examinador" para claude.ai.** La app genera la tarjeta de la tarea y un prompt de sistema para que Claude actúe como **compañero de examen** en la coproducción (o como examinador en el monólogo) de la EOI de Andalucía, en conversación por modo voz, y al final evalúe con la rúbrica. Se copia con un botón; el resultado se puede registrar manualmente igual que en writing.
 
-**Mediación oral:** funciona igual que el monólogo (texto fuente, preparación, grabación, transcripción y métricas) y tiene también su pase para claude.ai. Si la investigación de §6.1 confirma que el examen andaluz no incluye mediación oral, se elimina.
+**Mediación oral:** funciona igual que el monólogo (texto fuente, preparación, grabación, transcripción y métricas) y tiene también su pase para claude.ai. La investigación de §6.1 ha confirmado que el examen andaluz la incluye: es una de las tres tareas de la parte oral.
 
 Los enchufes futuros (WebLLM local, Claude API) implementan la misma interfaz sin tocar la interfaz de usuario.
 

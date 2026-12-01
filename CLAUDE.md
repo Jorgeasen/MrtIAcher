@@ -14,20 +14,23 @@ PWA (React 19 + TypeScript + Vite) to practise the EOI Andalucía B1/B2 English 
 - Package manager: pnpm (`packageManager` in `package.json`), Node >= 24.
 - Unit tests next to the code (`*.test.ts(x)`); end-to-end tests in `e2e/`.
 - MIT licence. No email addresses in the repo.
-- Content lives in `content/` as JSON validated with Zod (milestone 3); never embed content in `src/`.
+- Content lives in `content/` as JSON validated with Zod (`pnpm validate:content`; currently `content/exam-specs/`, more in later milestones); never embed content in `src/`.
 
 ## Workflow
 
 - Work on branches (`feat/...`, `content/<batch>`, `chore/...`); never commit to `main`.
 - Open a PR and squash-merge. `main` is protected; the required check is `ci`.
 - Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `test:`, `refactor:`).
+- Tracking: one GitHub milestone per spec milestone (`M1 · Cimientos` … `M8 · Contenido B1/B2`). When a milestone's plan is written, create **one issue per plan task** in that milestone, labelled with a type (`feature`, `bug`, `documentation`, `content`, `chore`) and an area (`area:infra`, `area:exam-format`, `area:reading`, `area:listening`, `area:writing`, `area:speaking`, `area:mediation`, `area:vocab`, `area:progress`).
+- Every PR is assigned to its milestone and its body lists `Closes #N` for each issue it completes.
+- Board: GitHub Project "MrtIAcher" (https://github.com/users/Jorgeasen/projects/1), columns `Por hacer` / `En curso` / `Hecho`. Move an issue to `En curso` when work on it starts.
 
 ## Verification
 
 Same steps as CI. Run before committing (one-time browser install first: `pnpm exec playwright install chromium`):
 
 ```sh
-pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm check:pwa && pnpm e2e
+pnpm format:check && pnpm lint && pnpm typecheck && pnpm validate:content && pnpm test && pnpm build && pnpm check:pwa && pnpm e2e
 ```
 
 ## Folder map (spec 7.3)
@@ -46,7 +49,7 @@ scripts/        # build/check scripts (check-pwa-build.mjs)
 docs/           # spec, plans, exam-format research
 ```
 
-Planned, created when needed (not yet present): `content/` (exam-specs, b1/, b2/, rubrics), `src/content/`, `src/speech/`, `src/conversation/`, `src/prompts/`, `scripts/validate-content.ts`.
+Present: `content/exam-specs/` (B1/B2 JSON), `src/content/` (Zod schema), `scripts/validate-content.ts`. Planned, created when needed: more `content/` folders (b1/, b2/, rubrics), `src/speech/`, `src/conversation/`, `src/prompts/`.
 
 ## Data layer
 
