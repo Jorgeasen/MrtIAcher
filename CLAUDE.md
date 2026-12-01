@@ -21,6 +21,9 @@ PWA (React 19 + TypeScript + Vite) to practise the EOI Andalucía B1/B2 English 
 - Work on branches (`feat/...`, `content/<batch>`, `chore/...`); never commit to `main`.
 - Open a PR and squash-merge. `main` is protected; the required check is `ci`.
 - Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `test:`, `refactor:`).
+- Tracking: one GitHub milestone per spec milestone (`M1 · Cimientos` … `M8 · Contenido B1/B2`). When a milestone's plan is written, create **one issue per plan task** in that milestone, labelled with a type (`feature`, `bug`, `documentation`, `content`, `chore`) and an area (`area:infra`, `area:exam-format`, `area:reading`, `area:listening`, `area:writing`, `area:speaking`, `area:mediation`, `area:vocab`, `area:progress`).
+- Every PR is assigned to its milestone and its body lists `Closes #N` for each issue it completes.
+- Board: GitHub Project "MrtIAcher" (https://github.com/users/Jorgeasen/projects/1), columns `Por hacer` / `En curso` / `Hecho`. Move an issue to `En curso` when work on it starts.
 
 ## Verification
 
