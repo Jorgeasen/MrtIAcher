@@ -21,7 +21,8 @@ beforeEach(() => {
 afterEach(() => rmSync(tmp, { recursive: true, force: true }));
 
 const run = () => validateContent({ contentDir, publicDir });
-const read = (rel: string) => JSON.parse(readFileSync(join(contentDir, rel), 'utf8'));
+const read = (rel: string): Record<string, unknown> =>
+  JSON.parse(readFileSync(join(contentDir, rel), 'utf8')) as Record<string, unknown>;
 const write = (rel: string, data: unknown) => {
   mkdirSync(join(contentDir, rel, '..'), { recursive: true });
   writeFileSync(join(contentDir, rel), JSON.stringify(data));
