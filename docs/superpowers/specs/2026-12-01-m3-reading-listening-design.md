@@ -64,7 +64,7 @@ Que Jorge pueda **practicar reading y listening** con tareas iguales en tipo, ta
 
 ### 7.1 Contenido: una tarea por archivo
 
-Ruta: `content/<nivel>/<actividad>/<tipo>-<NNNN>.json`, p. ej. `content/b1/reading/matching-0001.json`. Cada archivo se valida con Zod (esquema nuevo en `src/content/`) dentro de `pnpm validate:content`.
+Ruta: `content/<nivel>/<actividad>/<id>.json`, con id `<nivel>-<actividad>-<tipo>-NNNN` (p. ej. `content/b1/reading/b1-reading-matching-0001.json`; el id es único en todo el repo). Cada archivo se valida con Zod (esquema nuevo en `src/content/`) dentro de `pnpm validate:content`.
 
 Campos comunes:
 - `id`, igual al nombre del archivo sin extensión;
