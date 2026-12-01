@@ -16,9 +16,9 @@ describe('AppLayout', () => {
     const user = userEvent.setup();
     renderApp();
     const nav = screen.getByRole('navigation');
-    await user.click(within(nav).getByRole('link', { name: 'Reading' }));
+    await user.click(within(nav).getByRole('link', { name: 'Writing' }));
     expect(screen.getByText('Coming soon')).toBeInTheDocument();
-    expect(within(nav).getByRole('link', { name: 'Reading' })).toHaveAttribute(
+    expect(within(nav).getByRole('link', { name: 'Writing' })).toHaveAttribute(
       'aria-current',
       'page',
     );

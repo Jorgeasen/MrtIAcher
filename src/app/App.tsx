@@ -3,7 +3,9 @@ import { ContentProvider } from '../content/ContentProvider';
 import { defaultCatalog, type ContentCatalog } from '../content/contentCatalog';
 import type { Repositories } from '../data/repositories';
 import { RepositoryProvider } from '../data/RepositoryProvider';
+import { ActivityHome } from '../features/activity/ActivityHome';
 import { HomePage } from '../features/home/HomePage';
+import { PracticePage, PracticeReviewPage } from '../features/practice/PracticePage';
 import { ComingSoon } from '../features/placeholder/ComingSoon';
 import { SettingsPage } from '../features/settings/SettingsPage';
 import { StorageWarning } from '../ui/StorageWarning';
@@ -12,7 +14,9 @@ import { AppLayout } from './AppLayout';
 import { NAV_ITEMS } from './routes';
 import { SettingsProvider } from './settings/SettingsProvider';
 
-const COMING_SOON_ITEMS = NAV_ITEMS.filter((i) => i.path !== '/' && i.path !== '/settings');
+const COMING_SOON_ITEMS = NAV_ITEMS.filter(
+  (i) => !['/', '/settings', '/reading', '/listening'].includes(i.path),
+);
 
 export function App({
   repos,
@@ -34,6 +38,14 @@ export function App({
               <Route element={<AppLayout />}>
                 <Route index element={<HomePage />} />
                 <Route path="settings" element={<SettingsPage />} />
+                <Route path="reading" element={<ActivityHome activity="reading" />} />
+                <Route path="listening" element={<ActivityHome activity="listening" />} />
+                <Route path=":activity/practice/:taskId" element={<PracticePage />} />
+                <Route
+                  path=":activity/practice/:taskId/review/:attemptId"
+                  element={<PracticeReviewPage />}
+                />
+                <Route path=":activity/section" element={<ComingSoon />} />
                 {COMING_SOON_ITEMS.map((item) => (
                   <Route key={item.path} path={item.path.slice(1)} element={<ComingSoon />} />
                 ))}

@@ -1,0 +1,116 @@
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { expect, it } from 'vitest';
+import { App } from '../../app/App';
+import { createContentCatalog } from '../../content/contentCatalog';
+import { createMemoryRepositories } from '../../data/memory/createMemoryRepositories';
+import { fixtureFiles } from '../../test/fixtures/content';
+import { renderApp } from '../../test/renderApp';
+
+const catalog = createContentCatalog(fixtureFiles);
+
+async function pick(label: string, value: string) {
+  await userEvent.selectOptions(screen.getByLabelText(label), value);
+}
+
+it('scores a matching task and shows the review; the attempt is completed', async () => {
+  window.location.hash = '#/reading/practice/matching-0001';
+  const { repos } = renderApp({ catalog });
+  await screen.findByLabelText('Item 1');
+  const keys = { '1': 'A', '2': 'C', '3': 'F', '4': 'D', '5': 'E', '6': 'B' };
+  for (const [id, option] of Object.entries(keys)) await pick(`Item ${id}`, option);
+  await userEvent.click(screen.getByRole('button', { name: 'Check answers' }));
+
+  expect(await screen.findByText('6 of 6 correct')).toBeInTheDocument();
+  expect(screen.getByText('The paragraph talks about "A new bike".')).toBeInTheDocument();
+  const [done] = await repos.attempts.listRecent('reading', 5);
+  expect(done?.status).toBe('completed');
+  expect(done?.tasks[0]?.score?.correct).toBe(6);
+  expect(await repos.attempts.getInProgress('reading')).toBeUndefined();
+});
+
+it('warns about an option used twice and reflects the penalty in the review', async () => {
+  window.location.hash = '#/reading/practice/matching-0001';
+  renderApp({ catalog });
+  await screen.findByLabelText('Item 1');
+  await pick('Item 1', 'A'); // correct
+  await pick('Item 2', 'A'); // wrong, repeats A
+  expect(
+    (await screen.findAllByText('Option A is used more than once — in the exam this costs 1 point'))
+      .length,
+  ).toBeGreaterThan(0);
+  // the warning does not block
+  await userEvent.click(screen.getByRole('button', { name: 'Check answers' }));
+  expect(await screen.findByText('1 of 6 correct')).toBeInTheDocument();
+  expect(screen.getByText('Extra answers: 1')).toBeInTheDocument();
+  expect(screen.getByText('Points: 0 of 6')).toBeInTheDocument();
+});
+
+it('accepts a variant in a sentence-completion task', async () => {
+  window.location.hash = '#/listening/practice/sentence-completion-0001';
+  renderApp({ catalog });
+  const input = await screen.findByLabelText('Answer 1');
+  await userEvent.type(input, ' Suitcase. ');
+  await userEvent.click(screen.getByRole('button', { name: 'Check answers' }));
+  expect(await screen.findByText('1 of 10 correct')).toBeInTheDocument();
+});
+
+it('fills gaps in place with focusable selects', async () => {
+  window.location.hash = '#/reading/practice/gapped-text-0001';
+  renderApp({ catalog });
+  const gap = await screen.findByLabelText('Gap 1');
+  expect(gap.tagName).toBe('SELECT');
+  await userEvent.selectOptions(gap, 'A');
+  expect(gap).toHaveValue('A');
+});
+
+it('answers a multiple-choice task with radios', async () => {
+  window.location.hash = '#/reading/practice/multiple-choice-0001';
+  const { repos } = renderApp({ catalog });
+  const group = (await screen.findAllByRole('radiogroup'))[0] as HTMLElement;
+  await userEvent.click(within(group).getAllByRole('radio')[0] as HTMLElement);
+  await userEvent.click(screen.getByRole('button', { name: 'Check answers' }));
+  await screen.findByText(/of 10 correct/);
+  expect((await repos.attempts.listRecent('reading', 1)).length).toBe(1);
+});
+
+it('keeps answers across a reload and offers to continue', async () => {
+  window.location.hash = '#/reading/practice/matching-0001';
+  const repos = createMemoryRepositories();
+  const first = renderApp({ catalog, repos });
+  await screen.findByLabelText('Item 1');
+  await pick('Item 1', 'A');
+  first.unmount();
+
+  window.location.hash = '#/reading';
+  renderApp({ catalog, repos });
+  const cont = await screen.findByRole('link', { name: 'Continue' });
+  await userEvent.click(cont);
+  expect(await screen.findByLabelText('Item 1')).toHaveValue('A');
+  expect(await repos.attempts.getInProgress('reading')).toBeDefined();
+});
+
+it('asks before replacing an attempt in progress and abandons the discarded one', async () => {
+  window.location.hash = '#/reading/practice/matching-0001';
+  const repos = createMemoryRepositories();
+  const first = renderApp({ catalog, repos });
+  await screen.findByLabelText('Item 1');
+  const old = await repos.attempts.getInProgress('reading');
+  first.unmount();
+
+  window.location.hash = '#/reading/practice/gapped-text-0001';
+  render(<App repos={repos} persistent catalog={catalog} />);
+  expect(await screen.findByText(/already have a task in progress/i)).toBeInTheDocument();
+  await userEvent.click(screen.getByRole('button', { name: 'Discard and start new' }));
+  await screen.findByLabelText('Gap 1');
+  expect((await repos.attempts.get(old!.id))?.status).toBe('abandoned');
+  expect((await repos.attempts.getInProgress('reading'))?.tasks[0]?.taskId).toBe(
+    'gapped-text-0001',
+  );
+});
+
+it('shows a clear message for an unknown task', async () => {
+  window.location.hash = '#/reading/practice/nope-0001';
+  renderApp({ catalog });
+  expect(await screen.findByText('This task was not found')).toBeInTheDocument();
+});

@@ -12,16 +12,87 @@
     "progress": "Progreso",
     "settings": "Ajustes"
   },
-  "placeholder": { "comingSoon": "Próximamente" },
+  "placeholder": {
+    "comingSoon": "Próximamente"
+  },
   "storage": {
     "warning": "Tu navegador no está guardando datos en este dispositivo. Perderás tu progreso al cerrar la aplicación."
   },
-  "update": { "newVersion": "Nueva versión", "action": "Actualizar" },
+  "update": {
+    "newVersion": "Nueva versión",
+    "action": "Actualizar"
+  },
   "settings": {
     "language": "Idioma",
     "languageAuto": "Automático",
     "languageEn": "English",
     "languageEs": "Español",
     "targetLevel": "Nivel objetivo"
+  },
+  "taskType": {
+    "matching": "Emparejar",
+    "gapped-text": "Huecos",
+    "multiple-choice": "Opción múltiple",
+    "sentence-completion": "Completar frases"
+  },
+  "activity": {
+    "practiseOne": "Practicar una tarea",
+    "surprise": "Sorpréndeme",
+    "fullSection": "Sección completa ({{minutes}} min)",
+    "fullSectionBlocked": "Aún no disponible: todavía no hay tareas para {{slots}}",
+    "noContent": "El contenido de {{level}} está en camino",
+    "recent": "Últimos resultados",
+    "noRecent": "Aún no hay resultados",
+    "recentTask": "{{title}} · {{correct}}/{{max}}",
+    "recentSection": "Sección {{mark}}",
+    "inProgress": "Tienes un intento en curso",
+    "continue": "Continuar",
+    "discard": "Descartar",
+    "notFound": "No se encontró esta actividad"
+  },
+  "practice": {
+    "checkAnswers": "Comprobar respuestas",
+    "notFound": "No se encontró esta tarea",
+    "back": "Volver",
+    "conflict": "Ya tienes una tarea en curso. Continúala o descártala para empezar esta.",
+    "continueCurrent": "Continuarla",
+    "discardAndStart": "Descartar y empezar de nuevo",
+    "another": "Practicar otra",
+    "reviewTitle": "Revisión",
+    "saveError": "No se pudo guardar tu último cambio"
+  },
+  "task": {
+    "item": "Ítem {{id}}",
+    "gap": "Hueco {{id}}",
+    "answer": "Respuesta {{id}}",
+    "choose": "Elige…",
+    "options": "Opciones",
+    "candidates": "Frases",
+    "overused_one": "La opción {{option}} se usa más de una vez — en el examen esto cuesta {{count}} punto",
+    "overused_other": "La opción {{option}} se usa más de una vez — en el examen esto cuesta {{count}} puntos"
+  },
+  "review": {
+    "summary": "{{correct}} de {{max}} correctas",
+    "extra": "Respuestas de más: {{n}}",
+    "points": "Puntos: {{points}} de {{max}}",
+    "yourAnswer": "Tu respuesta: {{answer}}",
+    "correctAnswer": "Respuesta correcta: {{answer}}",
+    "noAnswer": "Sin respuesta",
+    "transcript": "Transcripción",
+    "correct": "Correcta",
+    "incorrect": "Incorrecta",
+    "unanswered": "Sin responder"
+  },
+  "player": {
+    "play": "Reproducir",
+    "pause": "Pausar",
+    "position": "Posición",
+    "unavailable": "Audio no disponible",
+    "retry": "Reintentar",
+    "played_one": "Escuchado {{count}} vez · en el examen: {{exam}}",
+    "played_other": "Escuchado {{count}} veces · en el examen: {{exam}}",
+    "playedNoExam_one": "Escuchado {{count}} vez",
+    "playedNoExam_other": "Escuchado {{count}} veces",
+    "audio": "Grabación"
   }
 }

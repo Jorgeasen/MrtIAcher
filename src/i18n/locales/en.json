@@ -12,16 +12,87 @@
     "progress": "Progress",
     "settings": "Settings"
   },
-  "placeholder": { "comingSoon": "Coming soon" },
+  "placeholder": {
+    "comingSoon": "Coming soon"
+  },
   "storage": {
     "warning": "Your browser is not saving data on this device. Your progress will be lost when you close the app."
   },
-  "update": { "newVersion": "New version", "action": "Update" },
+  "update": {
+    "newVersion": "New version",
+    "action": "Update"
+  },
   "settings": {
     "language": "Language",
     "languageAuto": "Automatic",
     "languageEn": "English",
     "languageEs": "Español",
     "targetLevel": "Target level"
+  },
+  "taskType": {
+    "matching": "Matching",
+    "gapped-text": "Gapped text",
+    "multiple-choice": "Multiple choice",
+    "sentence-completion": "Sentence completion"
+  },
+  "activity": {
+    "practiseOne": "Practise one task",
+    "surprise": "Surprise me",
+    "fullSection": "Full section ({{minutes}} min)",
+    "fullSectionBlocked": "Not available yet: no tasks yet for {{slots}}",
+    "noContent": "{{level}} content is on its way",
+    "recent": "Latest results",
+    "noRecent": "No results yet",
+    "recentTask": "{{title}} · {{correct}}/{{max}}",
+    "recentSection": "Section {{mark}}",
+    "inProgress": "You have an attempt in progress",
+    "continue": "Continue",
+    "discard": "Discard",
+    "notFound": "This activity was not found"
+  },
+  "practice": {
+    "checkAnswers": "Check answers",
+    "notFound": "This task was not found",
+    "back": "Back",
+    "conflict": "You already have a task in progress. Continue it or discard it to start this one.",
+    "continueCurrent": "Continue it",
+    "discardAndStart": "Discard and start new",
+    "another": "Practise another",
+    "reviewTitle": "Review",
+    "saveError": "Your last change could not be saved"
+  },
+  "task": {
+    "item": "Item {{id}}",
+    "gap": "Gap {{id}}",
+    "answer": "Answer {{id}}",
+    "choose": "Choose…",
+    "options": "Options",
+    "candidates": "Phrases",
+    "overused_one": "Option {{option}} is used more than once — in the exam this costs {{count}} point",
+    "overused_other": "Option {{option}} is used more than once — in the exam this costs {{count}} points"
+  },
+  "review": {
+    "summary": "{{correct}} of {{max}} correct",
+    "extra": "Extra answers: {{n}}",
+    "points": "Points: {{points}} of {{max}}",
+    "yourAnswer": "Your answer: {{answer}}",
+    "correctAnswer": "Correct answer: {{answer}}",
+    "noAnswer": "No answer",
+    "transcript": "Transcript",
+    "correct": "Correct",
+    "incorrect": "Incorrect",
+    "unanswered": "Unanswered"
+  },
+  "player": {
+    "play": "Play",
+    "pause": "Pause",
+    "position": "Position",
+    "unavailable": "Audio unavailable",
+    "retry": "Try again",
+    "played_one": "Played {{count}} time · in the exam: {{exam}}",
+    "played_other": "Played {{count}} times · in the exam: {{exam}}",
+    "playedNoExam_one": "Played {{count}} time",
+    "playedNoExam_other": "Played {{count}} times",
+    "audio": "Recording"
   }
 }
