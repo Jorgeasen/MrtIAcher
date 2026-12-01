@@ -22,10 +22,21 @@ export interface TaskSpec {
   maxScore: number; // puntos brutos de esta tarea dentro de su actividad
   items?: number; // tareas por ítems
   distractors?: number; // opciones sobrantes (matching/gapped-text)
-  options?: number; // multiple-choice: nº de opciones (3)
+  options?: number; // multiple-choice: nº de opciones por ítem (3); matching con opciones reutilizables: nº de opciones (p. ej. 5 hablantes)
   maxWordsPerAnswer?: number; // sentence-completion
-  penaltyPerExtraAnswer?: number; // matching: puntos restados por cada opción extra usada (1 en 2025/26)
+  /**
+   * Puntos que se restan por cada "respuesta de más" (1 en 2025/26). Una respuesta de más es dar más
+   * de una respuesta en un ítem o, en matching y gapped-text con opciones no reutilizables, usar una
+   * misma opción en más ítems de los que admite la clave: si una opción aparece en k ítems, son k − 1
+   * respuestas de más. El ítem cuya clave es esa opción sigue puntuando, y la puntuación de la tarea
+   * nunca baja de 0. Con opciones reutilizables (`reusableOptions` del contenido) no hay respuestas de más.
+   */
+  penaltyPerExtraAnswer?: number;
   playCount?: number; // listening
+  readingTimeSeconds?: number; // listening guiado: lectura previa de la tarea (120)
+  reviewTimeSeconds?: number; // listening guiado: repaso tras la segunda escucha (60)
+  pauseBetweenPlaysSeconds?: number; // listening guiado: pausa entre las dos escuchas
+  maxTaskMinutes?: number; // listening: duración máxima de una tarea completa (15)
   wordsMin?: number;
   wordsMax?: number; // escritas
   speakingMinutesMin?: number;
@@ -39,6 +50,7 @@ export interface TaskSpec {
 export interface ActivitySpec {
   maxRawScore: number; // = suma de maxScore de sus tareas (refine)
   durationMinutes: number | null; // null si la duración la fija la sesión oral conjunta
+  maxWords?: number; // reading: máximo oficial de palabras de los textos de toda la sección
   tasks: TaskSpec[];
 }
 
@@ -64,6 +76,10 @@ export const taskSpecSchema: z.ZodType<TaskSpec> = z.strictObject({
   maxWordsPerAnswer: z.number().int().positive().optional(),
   penaltyPerExtraAnswer: z.number().nonnegative().optional(),
   playCount: z.number().int().positive().optional(),
+  readingTimeSeconds: positive.optional(),
+  reviewTimeSeconds: positive.optional(),
+  pauseBetweenPlaysSeconds: positive.optional(),
+  maxTaskMinutes: positive.optional(),
   wordsMin: z.number().int().positive().optional(),
   wordsMax: z.number().int().positive().optional(),
   speakingMinutesMin: positive.optional(),
@@ -82,6 +98,7 @@ export const taskSpecSchema: z.ZodType<TaskSpec> = z.strictObject({
 const activitySpecSchema: z.ZodType<ActivitySpec> = z.strictObject({
   maxRawScore: positive,
   durationMinutes: z.number().int().positive().nullable(),
+  maxWords: z.number().int().positive().optional(),
   tasks: z.array(taskSpecSchema).min(1),
 });
 

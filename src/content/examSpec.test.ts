@@ -146,3 +146,32 @@ describe('examSpecSchema', () => {
     expect(messages({ ...validSpec(), level: 'C1' }).length).toBeGreaterThan(0);
   });
 });
+
+describe('examSpecSchema (milestone 3 fields)', () => {
+  it('accepts options on a matching task', () => {
+    const spec = validSpec();
+    spec.activities.reading.tasks[0]!.options = 5;
+    expect(examSpecSchema.safeParse(spec).success).toBe(true);
+  });
+
+  it('accepts the guided-listening timings and maxWords on reading', () => {
+    const spec = validSpec();
+    Object.assign(spec.activities.listening.tasks[0]!, {
+      readingTimeSeconds: 120,
+      reviewTimeSeconds: 60,
+      pauseBetweenPlaysSeconds: 30,
+      maxTaskMinutes: 15,
+    });
+    spec.activities.reading.maxWords = 1800;
+    expect(examSpecSchema.safeParse(spec).success).toBe(true);
+  });
+
+  it('rejects non-positive timings and maxWords', () => {
+    const spec = validSpec();
+    spec.activities.listening.tasks[0]!.readingTimeSeconds = 0;
+    expect(messages(spec).join('\n')).toContain('readingTimeSeconds');
+    const other = validSpec();
+    other.activities.reading.maxWords = -1;
+    expect(messages(other).join('\n')).toContain('maxWords');
+  });
+});

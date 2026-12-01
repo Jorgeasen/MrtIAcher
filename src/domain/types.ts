@@ -7,3 +7,14 @@ export type Activity = (typeof ACTIVITIES)[number];
 export function isLevel(value: unknown): value is Level {
   return LEVELS.some((level) => level === value);
 }
+
+// Tipos de tarea que se corrigen automáticamente (reading y listening).
+export const OBJECTIVE_TASK_TYPES = [
+  'matching',
+  'gapped-text',
+  'multiple-choice',
+  'sentence-completion',
+] as const;
+export type ObjectiveTaskType = (typeof OBJECTIVE_TASK_TYPES)[number];
+
+export type ObjectiveActivity = 'reading' | 'listening';

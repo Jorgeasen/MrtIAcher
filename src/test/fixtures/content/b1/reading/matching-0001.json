@@ -1,0 +1,87 @@
+{
+  "id": "matching-0001",
+  "level": "B1",
+  "activity": "reading",
+  "slot": "reading-1",
+  "topic": "daily-life",
+  "title": "Match the titles",
+  "instructions": "Match each paragraph (1-6) with a title (A-H). There are two titles you do not need.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    {
+      "id": "A",
+      "text": "A new bike"
+    },
+    {
+      "id": "B",
+      "text": "A rainy weekend"
+    },
+    {
+      "id": "C",
+      "text": "Learning to cook"
+    },
+    {
+      "id": "D",
+      "text": "A noisy neighbour"
+    },
+    {
+      "id": "E",
+      "text": "Saving money"
+    },
+    {
+      "id": "F",
+      "text": "A school trip"
+    },
+    {
+      "id": "G",
+      "text": "Moving house"
+    },
+    {
+      "id": "H",
+      "text": "A broken phone"
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Tom opened the box and found a red bike. He rode it to the park that same afternoon.",
+      "answer": "A",
+      "explanation": "The paragraph talks about \"A new bike\"."
+    },
+    {
+      "id": "2",
+      "prompt": "Lena stirred the soup carefully. Her aunt was teaching her three easy recipes.",
+      "answer": "C",
+      "explanation": "The paragraph talks about \"Learning to cook\"."
+    },
+    {
+      "id": "3",
+      "prompt": "The class took a bus to the museum and then ate lunch in the garden.",
+      "answer": "F",
+      "explanation": "The paragraph talks about \"A school trip\"."
+    },
+    {
+      "id": "4",
+      "prompt": "Every night the music next door starts at eleven, and Mia cannot sleep.",
+      "answer": "D",
+      "explanation": "The paragraph talks about \"A noisy neighbour\"."
+    },
+    {
+      "id": "5",
+      "prompt": "Omar puts five euros in a jar each week. By June he wants to buy a camera.",
+      "answer": "E",
+      "explanation": "The paragraph talks about \"Saving money\"."
+    },
+    {
+      "id": "6",
+      "prompt": "It rained all Saturday, so Eva and her brother played cards and watched films.",
+      "answer": "B",
+      "explanation": "The paragraph talks about \"A rainy weekend\"."
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "id": "gapped-text-0001",
+  "level": "B1",
+  "activity": "reading",
+  "slot": "reading-2",
+  "topic": "weather",
+  "title": "Fill the gaps",
+  "instructions": "Choose the best phrase (A-L) for each gap (1-10). There are two phrases you do not need.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "gapped-text",
+  "stimulus": {
+    "kind": "text",
+    "title": "A short story",
+    "paragraphs": [
+      {
+        "text": "Sentence 1 is short {{gap:1}}. Sentence 2 is short {{gap:2}}. Sentence 3 is short {{gap:3}}. Sentence 4 is short {{gap:4}}. Sentence 5 is short {{gap:5}}."
+      },
+      {
+        "text": "Sentence 6 is short {{gap:6}}. Sentence 7 is short {{gap:7}}. Sentence 8 is short {{gap:8}}. Sentence 9 is short {{gap:9}}. Sentence 10 is short {{gap:10}}."
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "id": "A",
+      "text": "it was very cold"
+    },
+    {
+      "id": "B",
+      "text": "so we stayed inside"
+    },
+    {
+      "id": "C",
+      "text": "she called her friend"
+    },
+    {
+      "id": "D",
+      "text": "after the lesson"
+    },
+    {
+      "id": "E",
+      "text": "to buy some bread"
+    },
+    {
+      "id": "F",
+      "text": "because he was late"
+    },
+    {
+      "id": "G",
+      "text": "and then it stopped"
+    },
+    {
+      "id": "H",
+      "text": "they sat together"
+    },
+    {
+      "id": "I",
+      "text": "the shop was closed"
+    },
+    {
+      "id": "J",
+      "text": "he forgot his keys"
+    },
+    {
+      "id": "K",
+      "text": "we walked home"
+    },
+    {
+      "id": "L",
+      "text": "on the bus"
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "answer": "A",
+      "explanation": "Gap 1: \"it was very cold\" fits the meaning of the sentence."
+    },
+    {
+      "id": "2",
+      "answer": "B",
+      "explanation": "Gap 2: \"so we stayed inside\" fits the meaning of the sentence."
+    },
+    {
+      "id": "3",
+      "answer": "C",
+      "explanation": "Gap 3: \"she called her friend\" fits the meaning of the sentence."
+    },
+    {
+      "id": "4",
+      "answer": "D",
+      "explanation": "Gap 4: \"after the lesson\" fits the meaning of the sentence."
+    },
+    {
+      "id": "5",
+      "answer": "E",
+      "explanation": "Gap 5: \"to buy some bread\" fits the meaning of the sentence."
+    },
+    {
+      "id": "6",
+      "answer": "F",
+      "explanation": "Gap 6: \"because he was late\" fits the meaning of the sentence."
+    },
+    {
+      "id": "7",
+      "answer": "G",
+      "explanation": "Gap 7: \"and then it stopped\" fits the meaning of the sentence."
+    },
+    {
+      "id": "8",
+      "answer": "H",
+      "explanation": "Gap 8: \"they sat together\" fits the meaning of the sentence."
+    },
+    {
+      "id": "9",
+      "answer": "I",
+      "explanation": "Gap 9: \"the shop was closed\" fits the meaning of the sentence."
+    },
+    {
+      "id": "10",
+      "answer": "J",
+      "explanation": "Gap 10: \"he forgot his keys\" fits the meaning of the sentence."
+    }
+  ]
+}

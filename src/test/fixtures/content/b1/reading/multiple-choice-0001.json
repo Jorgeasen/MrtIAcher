@@ -1,0 +1,228 @@
+{
+  "id": "multiple-choice-0001",
+  "level": "B1",
+  "activity": "reading",
+  "slot": "reading-3",
+  "topic": "sport",
+  "title": "Read and choose",
+  "instructions": "Choose the correct answer (A, B or C).",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "multiple-choice",
+  "stimulus": {
+    "kind": "text",
+    "title": "The swimming club",
+    "paragraphs": [
+      {
+        "text": "The club meets on Tuesdays. New members pay ten euros."
+      },
+      {
+        "text": "Ana joined last month and now she swims twice a week."
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Question 1: which statement is true?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The first statement"
+        },
+        {
+          "id": "B",
+          "text": "The second statement"
+        },
+        {
+          "id": "C",
+          "text": "The third statement"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Paragraph 1 supports option A."
+    },
+    {
+      "id": "2",
+      "prompt": "Question 2: which statement is true?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The first statement"
+        },
+        {
+          "id": "B",
+          "text": "The second statement"
+        },
+        {
+          "id": "C",
+          "text": "The third statement"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Paragraph 2 supports option B."
+    },
+    {
+      "id": "3",
+      "prompt": "Question 3: which statement is true?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The first statement"
+        },
+        {
+          "id": "B",
+          "text": "The second statement"
+        },
+        {
+          "id": "C",
+          "text": "The third statement"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Paragraph 1 supports option C."
+    },
+    {
+      "id": "4",
+      "prompt": "Question 4: which statement is true?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The first statement"
+        },
+        {
+          "id": "B",
+          "text": "The second statement"
+        },
+        {
+          "id": "C",
+          "text": "The third statement"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Paragraph 2 supports option A."
+    },
+    {
+      "id": "5",
+      "prompt": "Question 5: which statement is true?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The first statement"
+        },
+        {
+          "id": "B",
+          "text": "The second statement"
+        },
+        {
+          "id": "C",
+          "text": "The third statement"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Paragraph 1 supports option B."
+    },
+    {
+      "id": "6",
+      "prompt": "Question 6: which statement is true?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The first statement"
+        },
+        {
+          "id": "B",
+          "text": "The second statement"
+        },
+        {
+          "id": "C",
+          "text": "The third statement"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Paragraph 2 supports option C."
+    },
+    {
+      "id": "7",
+      "prompt": "Question 7: which statement is true?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The first statement"
+        },
+        {
+          "id": "B",
+          "text": "The second statement"
+        },
+        {
+          "id": "C",
+          "text": "The third statement"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Paragraph 1 supports option A."
+    },
+    {
+      "id": "8",
+      "prompt": "Question 8: which statement is true?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The first statement"
+        },
+        {
+          "id": "B",
+          "text": "The second statement"
+        },
+        {
+          "id": "C",
+          "text": "The third statement"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Paragraph 2 supports option B."
+    },
+    {
+      "id": "9",
+      "prompt": "Question 9: which statement is true?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The first statement"
+        },
+        {
+          "id": "B",
+          "text": "The second statement"
+        },
+        {
+          "id": "C",
+          "text": "The third statement"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Paragraph 1 supports option C."
+    },
+    {
+      "id": "10",
+      "prompt": "Question 10: which statement is true?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The first statement"
+        },
+        {
+          "id": "B",
+          "text": "The second statement"
+        },
+        {
+          "id": "C",
+          "text": "The third statement"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Paragraph 2 supports option A."
+    }
+  ]
+}
