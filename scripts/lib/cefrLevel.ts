@@ -11,6 +11,9 @@ WORDLIST_LEVELS.forEach((level, rank) => {
   for (const word of wordlist[level].split(' ')) rankOf.set(word, rank);
 });
 
+// Common A1 words the CEFR-J list stores in a form the tokenizer does not produce.
+for (const word of ["o'clock"]) rankOf.set(word, 0);
+
 const IRREGULAR: Record<string, string> = {
   was: 'be',
   were: 'be',
@@ -157,6 +160,9 @@ export function lemmaCandidates(word: string): string[] {
 
 const CONTRACTIONS: Record<string, string> = { "can't": 'can', "won't": 'will', "shan't": 'shall' };
 
+/** Joins separate texts (dialogue turns, paragraphs) so that each one is its own sentence. */
+export const joinTurns = (texts: readonly string[]): string => texts.join('\n');
+
 export interface Tokens {
   words: string[];
   sentences: number;
@@ -164,15 +170,22 @@ export interface Tokens {
 
 /** Lowercased words (no numbers, gap markers or mid-sentence proper names) and sentence count. */
 export function tokenize(text: string): Tokens {
-  const clean = text.replace(/\{\{gap:[^}]*\}\}/g, ' ').replace(/[‘’]/g, "'");
-  const sentences = clean.split(/[.!?]+(?:\s+|$)/).filter((s) => /[A-Za-z]/.test(s));
+  const clean = text
+    .replace(/\{\{gap:[^}]*\}\}/g, ' ')
+    .replace(/[‘’]/g, "'")
+    .replace(/\b(Mr|Mrs|Ms|Dr|Prof|St|Sr|Jr)\./g, '$1');
+  // Sentence breaks: terminal punctuation or a newline (turns of a dialogue are joined by one).
+  const sentences = clean.split(/[.!?]+(?:\s+|$)|\n+/).filter((s) => /[A-Za-z]/.test(s));
   const words: string[] = [];
   for (const sentence of sentences) {
     const raw = sentence.match(/[A-Za-z]+(?:'[A-Za-z]+)*/g) ?? [];
     raw.forEach((token, index) => {
-      if (index > 0 && /^[A-Z]/.test(token) && token !== 'I') return; // proper name
       let word = token.toLowerCase();
       word = CONTRACTIONS[word] ?? word.replace(/n't$/, '').replace(/'(s|re|ve|ll|d|m)$/, '');
+      if (/^[A-Z]/.test(token) && token !== 'I') {
+        // Proper name: capitalised mid-sentence, or sentence-initial and not an English word.
+        if (index > 0 || wordRank(word) === Infinity) return;
+      }
       if (word) words.push(word);
     });
   }

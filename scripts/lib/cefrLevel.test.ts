@@ -1,5 +1,5 @@
-import { expect, it } from 'vitest';
-import { checkCefrLevel, lemmaCandidates, tokenize } from './cefrLevel.ts';
+import { describe, expect, it } from 'vitest';
+import { checkCefrLevel, joinTurns, lemmaCandidates, tokenize } from './cefrLevel.ts';
 
 const simple = `Last summer my family went to the beach for a week. We stayed in a small hotel near the sea.
 Every morning we had breakfast on the terrace, and then we walked to the beach. My brother loves swimming,
@@ -16,9 +16,9 @@ fundamental reconceptualisation of volitional agency. Notwithstanding methodolog
 aforementioned interdisciplinary discourse substantiates multifaceted hypotheses regarding
 socioeconomic stratification and its concomitant ramifications for institutional legitimacy.`;
 
-it('tokenize drops numbers and mid-sentence proper names, keeps sentence-initial words', () => {
+it('tokenize drops numbers and proper names, keeps sentence-initial English words', () => {
   const tokens = tokenize('Maria met John in 2020. Then they left.');
-  expect(tokens.words).toEqual(['maria', 'met', 'in', 'then', 'they', 'left']);
+  expect(tokens.words).toEqual(['met', 'in', 'then', 'they', 'left']);
   expect(tokens.sentences).toBe(2);
 });
 
@@ -61,4 +61,42 @@ it('rejects extremely long sentences', () => {
 
 it('is lenient on empty text', () => {
   expect(checkCefrLevel('', 'B1').ok).toBe(true);
+});
+
+describe('dialogue false positives', () => {
+  it("does not count o'clock as above-level", () => {
+    const text = "The train leaves at six o'clock. I get up at seven o'clock every day.";
+    const result = checkCefrLevel(text, 'B1');
+    expect(result.ok).toBe(true);
+    expect(result.details).toMatch(/0\.0% above/);
+  });
+
+  it('does not count sentence-initial proper names', () => {
+    const text =
+      'Maria is here. Smith is late. Carlota can drive. Olivia likes tea. Bernardo has a car.';
+    expect(tokenize(text).words).not.toEqual(expect.arrayContaining(['maria', 'smith']));
+    expect(checkCefrLevel(text, 'B1').ok).toBe(true);
+  });
+
+  it('does not count a name after an abbreviation such as Dr. or Mr.', () => {
+    const text = 'Dr. Smith is in. Mr. Jones is out. Mrs. Brown has the keys.';
+    const { words, sentences } = tokenize(text);
+    expect(words).not.toContain('smith');
+    expect(words).not.toContain('jones');
+    expect(sentences).toBe(3);
+    expect(checkCefrLevel(text, 'B1').ok).toBe(true);
+  });
+
+  it('keeps counting a sentence-initial word that is a real hard word', () => {
+    expect(
+      checkCefrLevel('Epistemological paradigms necessitate reconceptualisation.', 'B1').ok,
+    ).toBe(false);
+  });
+
+  it('treats turns without terminal punctuation as separate sentences', () => {
+    const turns = ['Good morning', 'Yes', 'How are you', 'Fine thanks', 'And you', 'Very well'];
+    const text = joinTurns(Array.from({ length: 6 }, () => turns).flat());
+    expect(tokenize(text).sentences).toBe(36);
+    expect(checkCefrLevel(text, 'B1').ok).toBe(true);
+  });
 });

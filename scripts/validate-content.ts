@@ -5,7 +5,7 @@ import type { ExamSpec } from '../src/content/examSpec.ts';
 import { scriptHash } from '../src/content/scriptHash.ts';
 import { checkAgainstExamSpec, taskContentSchema } from '../src/content/taskContent.ts';
 import type { TaskContent } from '../src/content/taskContent.ts';
-import { checkCefrLevel } from './lib/cefrLevel.ts';
+import { checkCefrLevel, joinTurns } from './lib/cefrLevel.ts';
 import { LEVELS } from '../src/domain/types.ts';
 import type { Level, ObjectiveActivity } from '../src/domain/types.ts';
 
@@ -76,9 +76,9 @@ const readingWords = (task: TaskContent): number => {
 };
 const levelText = (task: TaskContent): string => {
   const { stimulus } = task;
-  if (stimulus?.kind === 'text') return stimulus.paragraphs.map((p) => p.text).join(' ');
-  if (stimulus?.kind === 'audio') return stimulus.script.map((turn) => turn.text).join(' ');
-  return task.type === 'matching' ? task.items.map((item) => item.prompt).join(' ') : '';
+  if (stimulus?.kind === 'text') return joinTurns(stimulus.paragraphs.map((p) => p.text));
+  if (stimulus?.kind === 'audio') return joinTurns(stimulus.script.map((turn) => turn.text));
+  return task.type === 'matching' ? joinTurns(task.items.map((item) => item.prompt)) : '';
 };
 const listeningSeconds = (task: TaskContent, spec: ExamSpec): number | undefined => {
   const slot = spec.activities.listening.tasks.find((t) => t.id === task.slot);
