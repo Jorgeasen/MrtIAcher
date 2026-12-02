@@ -1,6 +1,7 @@
 import { newestCompleted, sanitizeAttempt, taskIdsNewestFirst, type Attempt } from '../attempts';
 import type { Repositories } from '../repositories';
 import { sanitizeSettings } from '../settings';
+import { createDexieRecordingRepository } from './recordingRepository';
 import { SETTINGS_ID, type MrtIAcherDB } from './db';
 
 export function createDexieRepositories(db: MrtIAcherDB): Repositories {
@@ -45,5 +46,6 @@ export function createDexieRepositories(db: MrtIAcherDB): Repositories {
           limit,
         ),
     },
+    recordings: createDexieRecordingRepository(db),
   };
 }

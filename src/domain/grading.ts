@@ -36,6 +36,10 @@ export interface ExternalGrading {
   feedback?: string;
   source?: 'parsed' | 'manual';
   gradedAt?: number;
+  /** Criteria the learner marked themselves (speaking: pronunciation is self-assessed). */
+  selfAssessed?: CriterionId[];
+  /** Bands suggested by the app or claude.ai, before the learner confirms them. */
+  suggested?: Partial<Record<CriterionId, Band>>;
 }
 
 /** Longitud máxima del feedback guardado. */

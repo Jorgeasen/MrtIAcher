@@ -14,14 +14,24 @@ export function runSettingsRepositoryContract(
     it('persists targetLevel and keeps uiLanguage null', async () => {
       const repo = await makeRepo();
       await repo.update({ targetLevel: 'B2' });
-      expect(await repo.get()).toEqual({ uiLanguage: null, targetLevel: 'B2' });
+      expect(await repo.get()).toEqual({
+        uiLanguage: null,
+        targetLevel: 'B2',
+        transcription: false,
+      });
+    });
+
+    it('persists transcription', async () => {
+      const repo = await makeRepo();
+      expect((await repo.update({ transcription: true })).transcription).toBe(true);
+      expect((await repo.get()).transcription).toBe(true);
     });
 
     it('keeps the previous targetLevel when updating uiLanguage', async () => {
       const repo = await makeRepo();
       await repo.update({ targetLevel: 'B2' });
       const result = await repo.update({ uiLanguage: 'es' });
-      expect(result).toEqual({ uiLanguage: 'es', targetLevel: 'B2' });
+      expect(result).toEqual({ uiLanguage: 'es', targetLevel: 'B2', transcription: false });
       expect(await repo.get()).toEqual(result);
     });
   });
@@ -41,6 +51,13 @@ describe('sanitizeSettings', () => {
     expect(sanitizeSettings({ uiLanguage: 'es' })).toEqual({
       uiLanguage: 'es',
       targetLevel: 'B1',
+      transcription: false,
     });
+  });
+
+  it('defaults transcription to false and keeps a boolean', () => {
+    expect(DEFAULT_SETTINGS.transcription).toBe(false);
+    expect(sanitizeSettings({ transcription: 'yes' }).transcription).toBe(false);
+    expect(sanitizeSettings({ transcription: true }).transcription).toBe(true);
   });
 });

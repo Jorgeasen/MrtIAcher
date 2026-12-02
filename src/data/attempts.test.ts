@@ -77,4 +77,111 @@ describe('sanitizeAttempt', () => {
     };
     expect(sanitizeAttempt(m3)).toEqual(m3);
   });
+  it('accepts a speaking attempt with recording, transcript, metrics, notes and suggestions', () => {
+    const attempt = makeAttempt({
+      id: 's',
+      activity: 'speaking',
+      tasks: [
+        {
+          taskId: 'b1-speaking-monologue-0001',
+          answers: {},
+          plays: 0,
+          recordingId: 'rec-1',
+          transcript: 'First of all I think',
+          metrics: {
+            words: 5,
+            durationMs: 60_000,
+            wordsPerMinute: 5,
+            longPauses: 1,
+            connectorsUsed: ['first of all'],
+            connectorsMissing: ['because'],
+          },
+          notes: 'Speak slower',
+          grading: {
+            status: 'graded',
+            marks: { 'phonological-control': 6.5, interaction: 7 },
+            selfAssessed: ['phonological-control'],
+            suggested: { interaction: 8 },
+            source: 'manual',
+            gradedAt: 9,
+          },
+        },
+      ],
+    });
+    expect(sanitizeAttempt(attempt)).toEqual(attempt);
+  });
+
+  it('rejects invalid speaking fields', () => {
+    const withTask = (extra: Record<string, unknown>) =>
+      ({
+        ...makeAttempt({ id: 's', activity: 'speaking' }),
+        tasks: [{ taskId: 't', answers: {}, plays: 0, ...extra }],
+      }) as unknown;
+    const graded = (extra: Record<string, unknown>) =>
+      withTask({ grading: { status: 'graded', marks: {}, ...extra } });
+    const metrics = {
+      words: 1,
+      durationMs: 1000,
+      wordsPerMinute: 60,
+      longPauses: 0,
+      connectorsUsed: [],
+      connectorsMissing: [],
+    };
+    expect(sanitizeAttempt(graded({ selfAssessed: ['pronunciation'] }))).toBeUndefined();
+    expect(sanitizeAttempt(graded({ selfAssessed: 'accuracy' }))).toBeUndefined();
+    expect(sanitizeAttempt(graded({ suggested: { accuracy: 6 } }))).toBeUndefined();
+    expect(sanitizeAttempt(graded({ suggested: { fluency: 5 } }))).toBeUndefined();
+    expect(sanitizeAttempt(graded({ gradedAt: Number.NaN }))).toBeUndefined();
+    expect(sanitizeAttempt(withTask({ recordingId: 3 }))).toBeUndefined();
+    expect(sanitizeAttempt(withTask({ transcript: [] }))).toBeUndefined();
+    expect(sanitizeAttempt(withTask({ notes: false }))).toBeUndefined();
+    expect(sanitizeAttempt(withTask({ metrics: { ...metrics, words: '1' } }))).toBeUndefined();
+    expect(
+      sanitizeAttempt(withTask({ metrics: { ...metrics, durationMs: Number.NaN } })),
+    ).toBeUndefined();
+    expect(
+      sanitizeAttempt(withTask({ metrics: { ...metrics, connectorsUsed: [1] } })),
+    ).toBeUndefined();
+    expect(sanitizeAttempt(withTask({ metrics: 'fast' }))).toBeUndefined();
+    expect(sanitizeAttempt(withTask({ metrics }))).toBeDefined();
+  });
+
+  it('rejects non-finite numbers in attempts and tasks', () => {
+    const base = makeAttempt({ id: 'a' });
+    expect(sanitizeAttempt({ ...base, startedAt: Number.NaN })).toBeUndefined();
+    expect(sanitizeAttempt({ ...base, finishedAt: Number.POSITIVE_INFINITY })).toBeUndefined();
+    expect(
+      sanitizeAttempt({ ...base, tasks: [{ taskId: 't', answers: {}, plays: Number.NaN }] }),
+    ).toBeUndefined();
+  });
+
+  it('reads an M4-shaped writing attempt back identical', () => {
+    const m4 = {
+      id: 'w4',
+      mode: 'section',
+      level: 'B1',
+      activity: 'writing',
+      status: 'completed',
+      startedAt: 1,
+      finishedAt: 2,
+      sectionMark: 7.5,
+      tasks: [
+        {
+          taskId: 'b1-writing-email-0001',
+          answers: {},
+          plays: 0,
+          text: 'Dear Sam',
+          medium: 'paper',
+          grading: {
+            status: 'graded',
+            marks: { 'task-fulfilment': 8, organisation: 7, range: 6.5, accuracy: 9 },
+            feedback: 'Well done',
+            source: 'manual',
+            gradedAt: 3,
+          },
+        },
+      ],
+    };
+    expect(sanitizeAttempt(m4)).toEqual(m4);
+  });
 });
