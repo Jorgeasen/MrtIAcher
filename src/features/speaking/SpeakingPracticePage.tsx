@@ -7,8 +7,10 @@ import type { TaskSpec } from '../../content/examSpec';
 import { getRubric } from '../../content/rubrics';
 import type { SpeakingTaskContent } from '../../content/speakingContent';
 import type { Attempt } from '../../data/attempts';
+import { SPEAKING_CAPTURES, type SpeakingCapture } from '../../data/settings';
 import { requestPersistentStorage } from '../../data/requestPersistentStorage';
 import { useRepositories } from '../../data/RepositoryProvider';
+import { defaultSpeakingCapture } from '../../speech/platform';
 import { useSpeech } from '../../speech/SpeechProvider';
 import { CopyPackage } from '../grading/CopyPackage';
 import { abandoned, resumePath } from '../practice/attemptHelpers';
@@ -18,7 +20,7 @@ import { MetricsView } from './MetricsView';
 import { DeleteRecordingButton } from './DeleteRecordingButton';
 import { RecordingPlayer } from './RecordingPlayer';
 import { SpeakingCard } from './SpeakingCard';
-import { RecordingIndicator, SpeakingProblems } from './SpeakingStatus';
+import { RecordingIndicator, SpeakingProblems, TranscriptionNotice } from './SpeakingStatus';
 import {
   newSpeakingTaskAttempt,
   recordingFileName,
@@ -153,11 +155,17 @@ function PracticeBody({
   onContinue: (attemptId: string) => void;
 }) {
   const { t } = useTranslation();
-  const { settings } = useSettings();
-  const { recordingSupported } = useSpeech();
+  const { settings, update } = useSettings();
+  const { recordingSupported, transcriptionSupported } = useSpeech();
   const session = usePracticeSession(attempt);
   const isDialogue = task.type === 'oral-dialogue';
   const [record, setRecord] = useState(false);
+  // Solo practice with transcription on: the learner picks how the microphone is used, since some
+  // phones (Android) cannot record and transcribe at once. The last choice is kept on the device.
+  const choosesCapture = !isDialogue && settings.transcription && transcriptionSupported;
+  const capture: SpeakingCapture = choosesCapture
+    ? (settings.speakingCapture ?? defaultSpeakingCapture())
+    : 'both';
   const rubric = getRubric(attempt.level);
   const voicePass = speakingPassText({
     level: attempt.level,
@@ -167,7 +175,8 @@ function PracticeBody({
     mode: 'voice',
   });
   const { phase } = session;
-  const wantsRecording = !isDialogue || record;
+  const wantsRecording = isDialogue ? record : capture !== 'transcribe';
+  const wantsTranscript = !isDialogue && settings.transcription && capture !== 'record';
 
   return (
     <div className="space-y-4">
@@ -232,7 +241,13 @@ function PracticeBody({
           {wantsRecording && !recordingSupported && (
             <p className="text-sm text-amber-800">{t('speaking.recordingUnsupported')}</p>
           )}
-          {settings.transcription && !isDialogue && (
+          {choosesCapture && (
+            <CaptureChoice
+              value={capture}
+              onChange={(value) => void update({ speakingCapture: value })}
+            />
+          )}
+          {wantsTranscript && (
             <p className="text-sm text-amber-800">{t('speaking.transcriptionOn')}</p>
           )}
           {session.prepRemainingMs === 0 && (
@@ -241,11 +256,13 @@ function PracticeBody({
                 type="button"
                 className={primary}
                 // The microphone opens inside this tap and nowhere else.
-                onClick={() => session.startSpeaking({ record: wantsRecording })}
+                onClick={() =>
+                  session.startSpeaking({ record: wantsRecording, transcribe: wantsTranscript })
+                }
               >
                 {t('speaking.start')}
               </button>
-              {wantsRecording && recordingSupported && (
+              {((wantsRecording && recordingSupported) || wantsTranscript) && (
                 <p className="text-sm text-slate-600">{t('speaking.startHint')}</p>
               )}
             </>
@@ -289,6 +306,39 @@ function PracticeBody({
           onContinue={onContinue}
         />
       )}
+    </div>
+  );
+}
+
+function CaptureChoice({
+  value,
+  onChange,
+}: {
+  value: SpeakingCapture;
+  onChange: (value: SpeakingCapture) => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <div className="space-y-1">
+      <p id="speaking-capture" className="font-medium">
+        {t('speaking.capture.legend')}
+      </p>
+      <div role="radiogroup" aria-labelledby="speaking-capture" className="space-y-1">
+        {SPEAKING_CAPTURES.map((choice) => (
+          <label key={choice} className="flex items-center gap-2">
+            <input
+              type="radio"
+              name="speaking-capture"
+              value={choice}
+              checked={value === choice}
+              onChange={() => onChange(choice)}
+              className="h-5 w-5 shrink-0"
+            />
+            {t(`speaking.capture.${choice}`)}
+          </label>
+        ))}
+      </div>
+      <p className="text-sm text-slate-600">{t('speaking.capture.hint')}</p>
     </div>
   );
 }
@@ -382,6 +432,7 @@ function DoneView({
         </div>
       )}
       <SpeakingProblems recordingState={session.recordingState} transcriptState="off" />
+      <TranscriptionNotice problem={session.transcriptProblem} />
 
       {transcript !== undefined && (
         <section aria-labelledby="speaking-transcript" className="space-y-1">

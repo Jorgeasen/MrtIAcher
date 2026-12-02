@@ -285,7 +285,16 @@
     "denied": "Microphone access was denied. Carry on speaking: this practice is not recorded.",
     "recordFailed": "The microphone could not be opened. Carry on speaking: this practice is not recorded.",
     "transcriptionOn": "Transcription is on: what you say is sent to Google's or Apple's speech service. You can turn it off in Settings.",
+    "capture": {
+      "legend": "How to use the microphone",
+      "record": "Record me",
+      "transcribe": "Transcribe me",
+      "both": "Both (if this browser allows it)",
+      "hint": "On some phones (for example Android) the microphone can't record and transcribe at the same time."
+    },
     "transcriptUnavailable": "Transcription is not available this time. The recording goes on.",
+    "transcriptFailed": "The transcription failed this time.",
+    "transcriptClash": "The transcription isn't available on this device while recording. Next time, choose «Transcribe me».",
     "dialogueIntro": "Have this conversation in claude.ai voice mode: copy the examiner pass, paste it into a new chat and switch to voice. Claude plays your partner. Start the timer here when you start talking.",
     "record": "Record while I talk",
     "recordWarning": "If you talk to claude.ai on this same device, recording here can take the microphone from claude.ai. Use another device for claude.ai, or leave this off.",

@@ -285,7 +285,16 @@
     "denied": "Se denegó el acceso al micrófono. Sigue hablando: esta práctica no se graba.",
     "recordFailed": "No se pudo abrir el micrófono. Sigue hablando: esta práctica no se graba.",
     "transcriptionOn": "La transcripción está activada: lo que dices se envía al servicio de voz de Google o de Apple. Puedes desactivarla en Ajustes.",
+    "capture": {
+      "legend": "Cómo usar el micrófono",
+      "record": "Grabarme",
+      "transcribe": "Transcribirme",
+      "both": "Las dos (si el navegador lo permite)",
+      "hint": "En algunos móviles (por ejemplo, Android) el micrófono no puede grabar y transcribir a la vez."
+    },
     "transcriptUnavailable": "La transcripción no está disponible esta vez. La grabación continúa.",
+    "transcriptFailed": "La transcripción ha fallado esta vez.",
+    "transcriptClash": "La transcripción no está disponible en este dispositivo mientras se graba. La próxima vez, elige «Transcribirme».",
     "dialogueIntro": "Haz esta conversación en claude.ai en modo voz: copia el pase de examinador, pégalo en un chat nuevo y cambia a voz. Claude hace de tu compañero. Pon en marcha el reloj aquí cuando empecéis a hablar.",
     "record": "Grabar mientras hablo",
     "recordWarning": "Si hablas con claude.ai en este mismo dispositivo, grabar aquí puede quitarle el micrófono a claude.ai. Usa otro dispositivo para claude.ai o deja esto desactivado.",

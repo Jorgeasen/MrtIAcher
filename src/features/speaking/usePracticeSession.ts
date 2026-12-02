@@ -21,6 +21,20 @@ export type PracticePhase = 'prep' | 'speaking' | 'done';
 export type RecordingState =
   'idle' | 'recording' | 'saved' | 'unsupported' | 'denied' | 'failed' | 'save-failed';
 export type TranscriptState = 'off' | 'on' | 'unavailable';
+/**
+ * Why a requested transcription is unavailable: `clash` when it failed while the recorder held the
+ * microphone (some phones cannot do both), `failed` for anything else (no support, network…).
+ */
+export type TranscriptProblem = 'clash' | 'failed';
+
+/** Recognition errors that have nothing to do with sharing the microphone with the recorder. */
+const NOT_A_CLASH = new Set([
+  'network',
+  'not-supported',
+  'language-not-supported',
+  'service-not-allowed',
+  'bad-grammar',
+]);
 
 const MINUTE_MS = 60_000;
 const TICK_MS = 1000;
@@ -68,7 +82,8 @@ export interface PracticeSessionOptions {
 
 /**
  * One solo speaking practice (or a full section, see PracticeSessionOptions): preparation clock with notes, then a speaking countdown that records
- * the learner (and transcribes, when the setting is on). The microphone opens only in
+ * the learner and/or transcribes them (transcription only when the setting is on and the learner's
+ * capture choice allows it; see `startSpeaking`). The microphone opens only in
  * `startSpeaking`, which must be called from the tap on "Start speaking". The speaking time ends
  * by itself at `speakingMinutesMax`. Stopping saves the recording (or offers a download when it
  * cannot be saved) and completes the attempt with pending grading. If the screen closes while
@@ -98,6 +113,7 @@ export function usePracticeSession(attempt: Attempt, options: PracticeSessionOpt
   const [notes, setNotesState] = useState(entry?.notes ?? '');
   const [recordingState, setRecordingState] = useState<RecordingState>('idle');
   const [transcriptState, setTranscriptState] = useState<TranscriptState>('off');
+  const [transcriptProblem, setTranscriptProblem] = useState<TranscriptProblem | undefined>();
   const [stopping, setStopping] = useState(false);
   const [recording, setRecording] = useState<RecordingResult | undefined>();
   const [recordingId, setRecordingId] = useState<string | undefined>();
@@ -305,10 +321,15 @@ export function usePracticeSession(attempt: Attempt, options: PracticeSessionOpt
     setNow(current);
   }
 
-  /** Call it from the tap on "Start speaking": the microphone opens here and only here. */
-  function startSpeaking(options: { record?: boolean } = {}) {
+  /**
+   * Call it from the tap on "Start speaking": the microphone opens here and only here. `record:
+   * false` never opens the recorder; `transcribe: false` never starts the transcription (no audio
+   * leaves the device), whatever the setting says.
+   */
+  function startSpeaking(options: { record?: boolean; transcribe?: boolean } = {}) {
     if (phaseRef.current !== 'prep') return;
     const record = options.record ?? true;
+    const transcribe = options.transcribe ?? true;
     phaseRef.current = 'speaking';
     const startedAt = Date.now();
     speakStartedAt.current = startedAt;
@@ -346,9 +367,10 @@ export function usePracticeSession(attempt: Attempt, options: PracticeSessionOpt
     // Transcription (audio leaves the device) only when the setting is on; never for the dialogue,
     // whose transcript would hold one side of the conversation. The recorder gets the microphone
     // first: if they clash, the recording wins and the transcript is marked unavailable.
-    if (!settings.transcription || isConversation) return;
+    if (!transcribe || !settings.transcription || isConversation) return;
     if (!speech.transcriptionSupported) {
       setTranscriptState('unavailable');
+      setTranscriptProblem('failed');
       return;
     }
     setTranscriptState('on');
@@ -356,13 +378,15 @@ export function usePracticeSession(attempt: Attempt, options: PracticeSessionOpt
       if (stoppingRef.current || phaseRef.current !== 'speaking') return;
       if (state === 'denied' || state === 'failed') {
         setTranscriptState('unavailable');
+        setTranscriptProblem('failed');
         return;
       }
       const transcriber = speech.createTranscriber();
       transcriberRef.current = transcriber;
-      void transcriber.start(() => {
+      void transcriber.start((code) => {
         transcriptFailed.current = true;
         setTranscriptState('unavailable');
+        setTranscriptProblem(state === 'recording' && !NOT_A_CLASH.has(code) ? 'clash' : 'failed');
       });
     });
   }
@@ -390,6 +414,7 @@ export function usePracticeSession(attempt: Attempt, options: PracticeSessionOpt
     stopping,
     recordingState,
     transcriptState,
+    transcriptProblem,
     downloadUrl,
     recording,
     recordingId,
