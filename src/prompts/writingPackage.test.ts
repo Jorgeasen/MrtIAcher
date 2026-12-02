@@ -150,7 +150,7 @@ describe('buildWritingPackage', () => {
     ] as const;
     for (const id of ids) {
       expect(text).toContain(`${CRITERION_NAMES[id]} (${id})`);
-      const criterion = rubric.criteria[id];
+      const criterion = rubric.written[id];
       if (!criterion) throw new Error(`rubric lacks ${id}`);
       for (const key of ANCHOR_KEYS) expect(text).toContain(`${key}: ${criterion.anchors[key]}`);
     }
@@ -266,8 +266,8 @@ describe('buildWritingPackage', () => {
   });
 
   it('throws when the rubric lacks a graded criterion', () => {
-    const rubric: Rubric = { level: 'B1', criteria: { ...b1Rubric().criteria } };
-    delete rubric.criteria.range;
+    const rubric: Rubric = { level: 'B1', written: { ...b1Rubric().written } };
+    delete rubric.written.range;
     expect(() =>
       buildWritingPackage({
         level: 'B1',

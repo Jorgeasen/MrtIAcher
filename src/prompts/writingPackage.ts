@@ -166,7 +166,7 @@ function rubricSection(rubric: Rubric, criteria: readonly CriterionId[]): string
     'A text clearly outside the word range must be reflected in Task fulfilment, as its descriptors say; for a handwritten text, estimate the word count from the photo.',
   ];
   for (const id of criteria) {
-    const criterion = rubric.criteria[id];
+    const criterion = rubric.written[id];
     if (!criterion)
       throw new Error(`rubric ${rubric.level} has no descriptors for criterion '${id}'`);
     lines.push('', `${CRITERION_NAMES[id]} (${id})`);

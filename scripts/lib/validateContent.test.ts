@@ -135,7 +135,7 @@ describe('validateContent (writing and rubrics)', () => {
 
   const rubric = (criteria: string[] = WRITING_CRITERIA) => ({
     level: 'B1',
-    criteria: Object.fromEntries(
+    written: Object.fromEntries(
       criteria.map((id) => [
         id,
         {
@@ -176,14 +176,14 @@ describe('validateContent (writing and rubrics)', () => {
 
   it('rejects a rubric that lacks a criterion graded in a writing slot', () => {
     write('rubrics/b1.json', rubric(WRITING_CRITERIA.filter((c) => c !== 'mediation-task')));
-    expect(errors()).toMatch(/rubrics\/b1\.json: criteria — missing 'mediation-task'.*writing-2/);
+    expect(errors()).toMatch(/rubrics\/b1\.json: written — missing 'mediation-task'.*writing-2/);
   });
 
   it('rejects an invalid rubric naming the file', () => {
     const data = rubric();
-    delete data.criteria.accuracy.anchors['6.5'];
+    delete data.written.accuracy.anchors['6.5'];
     write('rubrics/b1.json', data);
-    expect(errors()).toMatch(/rubrics\/b1\.json: criteria\.accuracy\.anchors\.6\.5 — /);
+    expect(errors()).toMatch(/rubrics\/b1\.json: written\.accuracy\.anchors\.6\.5 — /);
   });
 
   it('rejects a rubric whose file name does not match its level', () => {

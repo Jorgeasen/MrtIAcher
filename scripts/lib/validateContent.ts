@@ -284,8 +284,8 @@ export function validateContent(options: ValidateOptions): ValidateResult {
     for (const slot of spec.activities.writing.tasks) {
       const { own, mediation } = gradedCriteria(spec, slot);
       for (const id of [...own, ...mediation]) {
-        if (!rubric.criteria[id]) {
-          errors.push(`${label}: criteria — missing '${id}', graded in writing slot '${slot.id}'`);
+        if (!rubric.written[id]) {
+          errors.push(`${label}: written — missing '${id}', graded in writing slot '${slot.id}'`);
         }
       }
     }
