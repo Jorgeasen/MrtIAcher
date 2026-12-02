@@ -86,7 +86,7 @@ Rama `feat/writing-mediation`.
 **Interfaces:**
 - Produces (`src/domain/grading.ts`):
   - `BANDS = [10, 9, 8, 7, 6.5, 5, 4, 2.5, 1, 0] as const`; `type Band`; `isBand(v: unknown): v is Band`.
-  - `ANCHOR_BANDS = [10, 8, 6.5, 5, 2.5, 0] as const`.
+  - `ANCHOR_BANDS = [10, 8, 6.5, 4, 1, 0] as const`.
   - `CRITERION_IDS` (los 8 de Global Constraints) `as const`; `type CriterionId`; `isCriterionId(v: unknown): v is CriterionId`.
 - Produces (`examSpec.ts`): `rubric.criteria: CriterionId[]` (Zod `z.enum(CRITERION_IDS)`); `gradedCriteria(spec: ExamSpec, taskSpec: TaskSpec): { own: CriterionId[]; mediation: CriterionId[] }` — `mediation` son los criterios de la tarea de `mediation` cuyo `sharedWith === taskSpec.id` (vacío si no hay).
 - Produces (`writingContent.ts`):
@@ -105,7 +105,7 @@ Rama `feat/writing-mediation`.
   function checkWritingAgainstExamSpec(task: WritingTaskContent, spec: ExamSpec): string[];
   ```
   Los límites de palabras **no** van en el contenido: salen del hueco de `exam-specs` (`wordsMin`/`wordsMax`).
-- Produces (`rubric.ts` / `rubrics.ts`): `interface Rubric { level: Level; criteria: Partial<Record<CriterionId, { anchors: Record<'10'|'8'|'6.5'|'5'|'2.5'|'0', string> }>> }`; `rubricSchema`; `getRubric(level: Level): Rubric | undefined` (glob eager de `/content/rubrics/*.json`).
+- Produces (`rubric.ts` / `rubrics.ts`): `interface Rubric { level: Level; criteria: Partial<Record<CriterionId, { anchors: Record<'10'|'8'|'6.5'|'4'|'1'|'0', string> }>> }`; `rubricSchema`; `getRubric(level: Level): Rubric | undefined` (glob eager de `/content/rubrics/*.json`).
 - Produces (`contentCatalog.ts`): `type ContentActivity = ObjectiveActivity | 'writing'`; `listRefs(level, activity: ContentActivity): TaskRef[]`; `get(id): TaskContent | undefined` (solo objetivas, sin cambios); `getWriting(id): WritingTaskContent | undefined`. La ruta acepta `/content/<level>/writing/<id>.json`; `/content/rubrics/` no pasa por el catálogo.
 
 - [ ] **Step 1: Tests de `grading.ts`**: `isBand(6.5)`, `isBand(6)` falso, `isBand('6.5')` falso; `isCriterionId('accuracy')`, `isCriterionId('Corrección')` falso.
@@ -169,7 +169,7 @@ Rama `feat/writing-mediation`.
   ```
   El texto del paquete es un documento para Claude, no UI: vive como plantillas en inglés en `src/prompts/` (no en i18n).
 
-- [ ] **Step 1: Tests del paquete.** Para una sección B1 (producción + coproducción, typed): contiene el rol ("examiner", "EOI", "Andalucía", "B1", "single marker"), por tarea su id, consigna, las 3 pautas, el intervalo de palabras del hueco y el recuento (`countWords`) del texto, el texto entre delimitadores; en la coproducción, el mensaje de entrada y la infografía en texto y el `mediationFocus`; la rúbrica de cada criterio con sus 6 anclas y la escala completa con la instrucción de usar 9/7/4/1 entre anclas; la petición de feedback en inglés; y un ejemplo de bloque por tarea con los criterios `own` + `mediation`. Con `medium: 'paper'`: no hay texto y sí la frase "attached photo"; sin recuento.
+- [ ] **Step 1: Tests del paquete.** Para una sección B1 (producción + coproducción, typed): contiene el rol ("examiner", "EOI", "Andalucía", "B1", "single marker"), por tarea su id, consigna, las 3 pautas, el intervalo de palabras del hueco y el recuento (`countWords`) del texto, el texto entre delimitadores; en la coproducción, el mensaje de entrada y la infografía en texto y el `mediationFocus`; la rúbrica de cada criterio con sus 6 anclas y la escala completa con la instrucción de usar 9/7/5/2.5 entre anclas; la petición de feedback en inglés; y un ejemplo de bloque por tarea con los criterios `own` + `mediation`. Con `medium: 'paper'`: no hay texto y sí la frase "attached photo"; sin recuento.
 - [ ] **Step 2: Tests del lector.** Casos: bloque limpio; dentro de ```` ``` ````; con texto antes y después; dos bloques de la misma tarea → vale el último; `6,5` → 6.5; `6` → `invalid-band`; `7.5` → `invalid-band`; criterio ausente → `missing-criterion` y lo demás en `partial`; sección con un bloque de dos → la otra `missing-block`; `task: otra-id` → en `foreignTaskIds`; claves y `MRTIACHER-MARKS` en mayúsculas/minúsculas mezcladas y con espacios extra; criterio no esperado se ignora.
 - [ ] **Step 3: Implementar** ambos módulos.
 - [ ] **Step 4: Verificar y commit** (`feat: writing correction package and marks reader`).
