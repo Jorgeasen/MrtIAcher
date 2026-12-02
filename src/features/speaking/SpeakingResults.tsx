@@ -13,7 +13,9 @@ import {
 import { formatMark } from '../../ui/formatMark';
 import { BandList } from '../grading/PasteMarks';
 import { MEDIATION_PART_MAX, MediationMark } from '../mediation/MediationMark';
-import { gradedPoints, latestWrittenMediation, type SpeakingGradingTask } from './speakingGrading';
+import { latestMediation } from '../../domain/progress/marks';
+import { buildMarkContext } from '../progress/markContext';
+import { gradedPoints, type SpeakingGradingTask } from './speakingGrading';
 
 /** Every criterion is marked out of 10. */
 const BAND_MAX = 10;
@@ -201,7 +203,10 @@ function CombinedMediation({ level, oral }: { level: Attempt['level']; oral: num
     let active = true;
     attempts.listRecent('writing', WRITTEN_LOOKBACK).then(
       (list) => {
-        if (active) setWritten({ points: latestWrittenMediation(list, content) });
+        if (active)
+          setWritten({
+            points: latestMediation(list, buildMarkContext(level, content)).written,
+          });
       },
       (error: unknown) => {
         console.error('Could not load the written mediation', error);
@@ -211,7 +216,7 @@ function CombinedMediation({ level, oral }: { level: Attempt['level']; oral: num
     return () => {
       active = false;
     };
-  }, [attempts, content]);
+  }, [attempts, content, level]);
 
   if (!written) return null;
   return <MediationMark level={level} oral={oral} written={written.points} />;
