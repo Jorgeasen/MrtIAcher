@@ -2,6 +2,7 @@ import { newestCompleted, sanitizeAttempt, taskIdsNewestFirst, type Attempt } fr
 import type { Repositories } from '../repositories';
 import { mergeSettings, sanitizeSettings } from '../settings';
 import { createDexieRecordingRepository } from './recordingRepository';
+import { createDexieMockExamRepository } from './mockExamRepository';
 import { createDexieVocabRepository } from './vocabRepository';
 import { SETTINGS_ID, type MrtIAcherDB } from './db';
 
@@ -36,7 +37,17 @@ export function createDexieRepositories(db: MrtIAcherDB): Repositories {
           .toArray();
         for (const row of rows) {
           const attempt = sanitizeAttempt(row);
-          if (attempt) return attempt;
+          if (attempt && attempt.mockExamId === undefined) return attempt;
+        }
+        return undefined;
+      },
+      getInProgressForMock: async (mockExamId, activity) => {
+        const rows = await db.attempts.where('mockExamId').equals(mockExamId).toArray();
+        for (const row of rows) {
+          const attempt = sanitizeAttempt(row);
+          if (attempt && attempt.activity === activity && attempt.status === 'in-progress') {
+            return attempt;
+          }
         }
         return undefined;
       },
@@ -49,5 +60,6 @@ export function createDexieRepositories(db: MrtIAcherDB): Repositories {
     },
     recordings: createDexieRecordingRepository(db),
     vocab: createDexieVocabRepository(db),
+    mockExams: createDexieMockExamRepository(db),
   };
 }

@@ -1,6 +1,7 @@
 import Dexie, { type EntityTable } from 'dexie';
 import type { Attempt } from '../attempts';
 import type { ReviewLog, VocabCard } from '../../domain/vocab/types';
+import type { MockExam } from '../mockExams';
 import type { Recording } from '../recordings';
 import type { Settings } from '../settings';
 import type { OwnWord } from '../vocab';
@@ -16,6 +17,7 @@ export class MrtIAcherDB extends Dexie {
   vocabCards!: EntityTable<VocabCard, 'id'>;
   ownWords!: EntityTable<OwnWord, 'id'>;
   reviewLogs!: EntityTable<ReviewLog, 'id'>;
+  mockExams!: EntityTable<MockExam, 'id'>;
 
   constructor(name = 'mrtiacher') {
     super(name);
@@ -40,6 +42,17 @@ export class MrtIAcherDB extends Dexie {
       vocabCards: '&id, wordId, fsrs.due',
       ownWords: '&id',
       reviewLogs: '&id, cardId, wordId, reviewedAt',
+    });
+    // v5 adds the mockExams table and the mockExamId index on attempts; no data migration
+    // (existing attempts have no mockExamId and stay out of the index).
+    this.version(5).stores({
+      settings: 'id',
+      attempts: '&id, activity, status, startedAt, [activity+status], mockExamId',
+      recordings: '&id, attemptId, createdAt',
+      vocabCards: '&id, wordId, fsrs.due',
+      ownWords: '&id',
+      reviewLogs: '&id, cardId, wordId, reviewedAt',
+      mockExams: '&id, status, startedAt',
     });
   }
 }

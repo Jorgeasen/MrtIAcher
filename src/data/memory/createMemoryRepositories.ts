@@ -2,6 +2,7 @@ import { newestCompleted, taskIdsNewestFirst, type Attempt } from '../attempts';
 import type { Repositories } from '../repositories';
 import { createMemoryRecordingRepository } from './recordingRepository';
 import { mergeSettings, sanitizeSettings, type Settings } from '../settings';
+import { createMemoryMockExamRepository } from './mockExamRepository';
 import { createMemoryVocabRepository } from './vocabRepository';
 
 export function createMemoryRepositories(): Repositories {
@@ -27,7 +28,15 @@ export function createMemoryRepositories(): Repositories {
         return Promise.resolve(found ? structuredClone(found) : undefined);
       },
       getInProgress: (activity) => {
-        const found = ofActivity(activity).find((a) => a.status === 'in-progress');
+        const found = ofActivity(activity).find(
+          (a) => a.status === 'in-progress' && a.mockExamId === undefined,
+        );
+        return Promise.resolve(found ? structuredClone(found) : undefined);
+      },
+      getInProgressForMock: (mockExamId, activity) => {
+        const found = ofActivity(activity).find(
+          (a) => a.status === 'in-progress' && a.mockExamId === mockExamId,
+        );
         return Promise.resolve(found ? structuredClone(found) : undefined);
       },
       listRecent: (activity, limit) =>
@@ -42,5 +51,6 @@ export function createMemoryRepositories(): Repositories {
     },
     recordings: createMemoryRecordingRepository(),
     vocab: createMemoryVocabRepository(),
+    mockExams: createMemoryMockExamRepository(),
   };
 }

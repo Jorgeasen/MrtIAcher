@@ -56,6 +56,32 @@ export function runAttemptRepositoryContract(
       expect((await repo.getInProgress('listening'))?.id).toBe('listen');
     });
 
+    it('getInProgress ignores mock attempts; getInProgressForMock finds them by mock and activity', async () => {
+      const repo = await makeRepo();
+      await repo.save(
+        makeAttempt({ id: 'mock', status: 'in-progress', mockExamId: 'm1', finishedAt: undefined }),
+      );
+      expect(await repo.getInProgress('reading')).toBeUndefined();
+      await repo.save(makeAttempt({ id: 'loose', status: 'in-progress', finishedAt: undefined }));
+      expect((await repo.getInProgress('reading'))?.id).toBe('loose');
+      expect((await repo.getInProgressForMock('m1', 'reading'))?.id).toBe('mock');
+      expect(await repo.getInProgressForMock('m1', 'listening')).toBeUndefined();
+      expect(await repo.getInProgressForMock('m2', 'reading')).toBeUndefined();
+      await repo.save(makeAttempt({ id: 'mock', status: 'completed', mockExamId: 'm1' }));
+      expect(await repo.getInProgressForMock('m1', 'reading')).toBeUndefined();
+    });
+
+    it('keeps mockExamId on a round trip and reads an attempt without it as before', async () => {
+      const repo = await makeRepo();
+      const withMock = makeAttempt({ id: 'a', mockExamId: 'm1' });
+      const without = makeAttempt({ id: 'b' });
+      await repo.save(withMock);
+      await repo.save(without);
+      expect(await repo.get('a')).toEqual(withMock);
+      expect(await repo.get('b')).toEqual(without);
+      expect((await repo.get('b'))?.mockExamId).toBeUndefined();
+    });
+
     it('listRecent returns completed attempts newest first by finishedAt and respects limit', async () => {
       const repo = await makeRepo();
       await repo.save(completed('old', 1000, ['t1']));

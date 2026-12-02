@@ -2,6 +2,7 @@ import 'fake-indexeddb/auto';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { Attempt } from '../attempts';
 import { makeAttempt, runAttemptRepositoryContract } from '../attemptRepository.contract';
+import { runMockExamRepositoryContract } from '../mockExamRepository.contract';
 import { makeRecording, runRecordingRepositoryContract } from '../recordingRepository.contract';
 import type { Recording } from '../recordings';
 import { DEFAULT_SETTINGS } from '../settings';
@@ -53,6 +54,10 @@ runRecordingRepositoryContract('dexie', () =>
 
 runVocabRepositoryContract('dexie', () =>
   Promise.resolve(createDexieRepositories(openDb(uniqueName())).vocab),
+);
+
+runMockExamRepositoryContract('dexie', () =>
+  Promise.resolve(createDexieRepositories(openDb(uniqueName())).mockExams),
 );
 
 describe('Dexie specifics', () => {
