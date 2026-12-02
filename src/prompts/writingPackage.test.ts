@@ -107,6 +107,24 @@ describe('buildWritingPackage', () => {
     expect(text).toContain(coproduction.mediationFocus);
   });
 
+  it('gives the marker the mediation key, labelled as marker-only', () => {
+    expect(coproduction.mediationKey).toBeDefined();
+    expect(sectionPackage()).toContain(
+      `Mediation key (for the marker only): ${coproduction.mediationKey ?? ''}`,
+    );
+  });
+
+  it('leaves out the mediation key line when the task has none', () => {
+    const { mediationKey: _omit, ...withoutKey } = coproduction;
+    const text = buildWritingPackage({
+      level: 'B1',
+      rubric: b1Rubric(),
+      tasks: [packageTask(withoutKey, 'typed', coproductionText)],
+    });
+    expect(text).toContain(`Mediation focus: ${coproduction.mediationFocus}`);
+    expect(text).not.toContain('Mediation key');
+  });
+
   it('does not add coproduction material to a production-only package', () => {
     const text = buildWritingPackage({
       level: 'B1',

@@ -45,6 +45,18 @@ it('shows the message and the infographic of a coproduction', () => {
   expect(screen.getByText(/Tell Sam the price and times/)).toBeInTheDocument();
 });
 
+it('never shows the marker-only mediation key to the candidate', () => {
+  const { task } = coproduction;
+  if (task.type !== 'written-coproduction-mediation' || !task.mediationKey) {
+    throw new Error('fixture needs a mediationKey');
+  }
+  const { container } = render(
+    <WritingTaskView {...coproduction} text="" medium="typed" onChange={() => {}} />,
+  );
+  expect(container.textContent).not.toContain(task.mediationKey);
+  expect(container.textContent).not.toContain('Not needed: the day ticket');
+});
+
 it('has a text area without the browser corrector that reports every change', async () => {
   const onChange = vi.fn();
   render(<WritingTaskView {...production} text="" medium="typed" onChange={onChange} />);

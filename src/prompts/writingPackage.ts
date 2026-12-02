@@ -135,6 +135,9 @@ function taskSection(task: PackageTask, index: number, tasks: readonly PackageTa
   if (content.type === 'written-coproduction-mediation') {
     lines.push('', ...inputMessage(content), '', ...infographic(content), '');
     lines.push(`Mediation focus: ${content.mediationFocus}`);
+    if (content.mediationKey !== undefined) {
+      lines.push(`Mediation key (for the marker only): ${content.mediationKey}`);
+    }
   }
   lines.push('', ...candidateText(task, index, photo), '');
   lines.push(
@@ -144,7 +147,7 @@ function taskSection(task: PackageTask, index: number, tasks: readonly PackageTa
   );
   if (task.criteria.mediation.length > 0) {
     lines.push(
-      'The same text is also marked for written mediation: how well the candidate relays the information from the input and the infographic to the reader, following the mediation focus.',
+      'The same text is also marked for written mediation: how well the candidate relays the information from the input and the infographic to the reader, following the mediation focus (and the mediation key, when one is given).',
     );
   }
   return lines.join('\n');

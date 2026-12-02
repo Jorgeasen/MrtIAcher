@@ -40,6 +40,23 @@ describe('writingTaskSchema', () => {
     expect(messages(task).length).toBeGreaterThan(0);
   });
 
+  it('accepts a coproduction without the optional marker-only mediationKey', () => {
+    const task = writingFixture(COPRODUCTION);
+    expect(task.mediationKey).toEqual(expect.any(String));
+    delete task.mediationKey;
+    expect(messages(task)).toEqual([]);
+  });
+
+  it('rejects a blank mediationKey', () => {
+    const task = { ...writingFixture(COPRODUCTION), mediationKey: '  ' };
+    expect(messages(task).join('\n')).toContain('mediationKey');
+  });
+
+  it('rejects a mediationKey on a production task', () => {
+    const task = { ...writingFixture(PRODUCTION), mediationKey: 'x' };
+    expect(messages(task).length).toBeGreaterThan(0);
+  });
+
   it('rejects word limits in the content (they come from the exam spec)', () => {
     const task = { ...writingFixture(PRODUCTION), wordsMin: 125 };
     expect(messages(task).length).toBeGreaterThan(0);
