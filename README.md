@@ -5,7 +5,7 @@
 
 PWA para practicar los exámenes de inglés B1 y B2 de la EOI de Andalucía: reading, listening, writing, mediación, speaking y vocabulario, con simulacros y seguimiento del progreso.
 
-> **Estado: en construcción.** Hito 1 (base del proyecto), hito 2 (formato de examen: documentación, esquema de contenido y puntuación), hito 3 (práctica y secciones completas de reading y listening, con el primer lote B1: 6 tareas de reading y 6 de listening) y hito 4 (writing con mediación escrita: práctica por tarea, sección completa con reloj, modo papel y corrección externa pegando la respuesta de Claude, con el primer lote B1: 2 tareas de producción y 2 de coproducción con mediación) completados; el resto de módulos viene después.
+> **Estado: en construcción.** Hito 1 (base del proyecto), hito 2 (formato de examen: documentación, esquema de contenido y puntuación), hito 3 (práctica y secciones completas de reading y listening, con el primer lote B1: 6 tareas de reading y 6 de listening), hito 4 (writing con mediación escrita: práctica por tarea, sección completa con reloj, modo papel y corrección externa pegando la respuesta de Claude, con el primer lote B1: 2 tareas de producción y 2 de coproducción con mediación) e hito 5 (speaking y mediación oral: práctica de monólogo, diálogo y mediación oral con preparación, grabación en el dispositivo y transcripción opcional, sección oral completa, pase de examinador para claude.ai en modo voz, control fonológico autoevaluado, rúbrica oral B1 y el primer lote B1: 2 monólogos, 2 diálogos y 2 mediaciones orales) completados; el resto de módulos viene después.
 
 ## Demo
 
