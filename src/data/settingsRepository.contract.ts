@@ -27,6 +27,16 @@ export function runSettingsRepositoryContract(
       expect((await repo.get()).transcription).toBe(true);
     });
 
+    it('persists the speaking capture choice', async () => {
+      const repo = await makeRepo();
+      expect((await repo.get()).speakingCapture).toBeUndefined();
+      expect((await repo.update({ speakingCapture: 'transcribe' })).speakingCapture).toBe(
+        'transcribe',
+      );
+      await repo.update({ targetLevel: 'B2' });
+      expect((await repo.get()).speakingCapture).toBe('transcribe');
+    });
+
     it('keeps the previous targetLevel when updating uiLanguage', async () => {
       const repo = await makeRepo();
       await repo.update({ targetLevel: 'B2' });
@@ -59,5 +69,14 @@ describe('sanitizeSettings', () => {
     expect(DEFAULT_SETTINGS.transcription).toBe(false);
     expect(sanitizeSettings({ transcription: 'yes' }).transcription).toBe(false);
     expect(sanitizeSettings({ transcription: true }).transcription).toBe(true);
+  });
+
+  it('keeps a valid speaking capture choice and drops anything else', () => {
+    expect(DEFAULT_SETTINGS.speakingCapture).toBeUndefined();
+    for (const choice of ['record', 'transcribe', 'both'] as const) {
+      expect(sanitizeSettings({ speakingCapture: choice }).speakingCapture).toBe(choice);
+    }
+    expect(sanitizeSettings({ speakingCapture: 'all' })).not.toHaveProperty('speakingCapture');
+    expect(sanitizeSettings({ speakingCapture: 1 })).not.toHaveProperty('speakingCapture');
   });
 });
