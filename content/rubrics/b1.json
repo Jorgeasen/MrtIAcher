@@ -3,62 +3,62 @@
   "criteria": {
     "task-fulfilment": {
       "anchors": {
-        "10": "All three points are covered fully and developed with relevant detail. The text type, purpose, reader and register are handled consistently and naturally, and the length is within the word range. Whether information from the source text or infographic is relayed correctly is judged under mediation, not here.",
-        "8": "All three points are covered and most are developed with some detail. The text type, purpose and register suit the reader, with at most an occasional slip. The length is within or very close to the word range.",
-        "6.5": "All three points are addressed, although one may be brief or only partly developed. The text type and register are generally appropriate for the reader and purpose, with a few inconsistencies. The length is close to the word range.",
-        "5": "The main purpose is achieved but one point is missing or only mentioned, or the content drifts from the task at times. The register or the choice of text type is uneven for the reader. The length is noticeably outside the word range.",
-        "2.5": "Only part of the task is done: several points are missing, or much of the content is irrelevant or copied from the instructions. The register and text type do not suit the situation. The length is well outside the word range.",
-        "0": "Nothing can be assessed: the text is blank, unreadable, off-topic, learnt by heart and unrelated to the task, or far too short to judge."
+        "10": "The text does everything the task asks. Each point is carried out with the function it calls for (for example describing, telling a story, recommending, inviting, giving advice) and is supported by relevant ideas and examples. Nothing important is missing or off the point. The length is within the word range. Whether information from the source is relayed correctly is judged under the mediation criteria, not here.",
+        "8": "The text does most of what the task asks. All points are dealt with and most are supported by relevant ideas or examples, although one may be thinner than the others. The length is within the word range.",
+        "6.5": "The text does a large part of what the task asks. Every point is at least addressed, but one or two are brief, general or only partly relevant. The length is roughly right, perhaps a little outside the range.",
+        "4": "The text only partly does what the task asks. A point is missing or barely touched, the function a point asks for is not really carried out (for example a recommendation with no reason, or a story with no events), or some content is off the point or copied from the instructions. The length is clearly too short or too long.",
+        "1": "The text is far from doing what the task asks. Most points are missing or irrelevant, and few ideas fit the task. The length is very far from the word range.",
+        "0": "The text cannot be given even the lowest band: it is blank, unreadable, unrelated to the task (for example learnt by heart), or too short to judge."
       }
     },
     "organisation": {
       "anchors": {
-        "10": "Ideas follow a clear, logical order and are grouped into well-built paragraphs. A good variety of linking words and reference words connects sentences smoothly. Layout conventions of the text type (greeting, closing, title) are used correctly.",
-        "8": "The text is easy to follow and divided into sensible paragraphs. Common connectors (because, however, so, first, finally) and pronouns link ideas well, with only occasional repetition. Layout conventions are mostly correct.",
-        "6.5": "The text is a connected sequence of ideas that can be followed without effort. Simple connectors (and, but, because, then) are used, perhaps repetitively, and paragraphing is present though not always logical. Basic layout conventions are respected.",
-        "5": "The reader can follow the main line, but ideas are sometimes listed rather than linked or appear in a confusing order. Connectors are few, repeated or occasionally wrong. Paragraphing or layout conventions are weak.",
-        "2.5": "The text is a series of loose sentences with little or no linking, and the order of ideas often makes it hard to follow. There are no clear paragraphs and the conventions of the text type are largely ignored.",
-        "0": "There is no assessable organisation: the text is too short, unreadable or unrelated to the task."
+        "10": "Very easy to follow. Ideas come in a clear, logical order and are grouped into sensible paragraphs. The conventions of the text type (greeting and closing, title, paragraphs) are used almost without fault. Simple linking and reference words (and, but, because, so, then, also, however, this, it, they) do their job very well. Punctuation is almost always correct.",
+        "8": "Easy to follow. The order of ideas works in most of the text and the layout is mostly right. Simple linking and reference words work well in most places, perhaps with some repetition. Punctuation is correct in most of the text.",
+        "6.5": "Easy to follow most of the time, although the order of ideas or the paragraphs slip in places. The layout of the text type is broadly right. Simple linkers connect ideas reasonably well, even if they are repetitive or sometimes misused. Punctuation is largely correct.",
+        "4": "Only partly well organised. Large parts are hard to follow because ideas are listed, jump about or are not grouped. The layout of the text type is only partly respected. Linking is often missing, wrong or not enough. Punctuation is often wrong.",
+        "1": "Very hard to follow. Ideas have almost no order or grouping, the conventions of the text type are hardly present, linking is wrong or absent, and punctuation is very often wrong.",
+        "0": "The organisation cannot be assessed: the text is blank, too short, unreadable or unrelated to the task."
       }
     },
     "range": {
       "anchors": {
-        "10": "Vocabulary is varied and precise for everyday topics, with some less common words and fixed expressions used appropriately. A wide range of B1 structures appears (past and future forms, comparisons, modals, relative and conditional clauses) with little repetition.",
-        "8": "Vocabulary is sufficient and fairly varied for the topic, with only occasional repetition or circumlocution. A good range of B1 structures is used, including some complex sentences.",
-        "6.5": "Vocabulary is adequate to express the main ideas on familiar topics, though some words are repeated or general. Mostly simple sentences, with some B1 structures such as past tenses, modals, comparisons or basic subordinate clauses.",
-        "5": "Vocabulary is limited and repetitive, so some ideas are expressed vaguely or with gaps. Structures are mainly simple and memorised, with few attempts at the structures expected at B1.",
-        "2.5": "Vocabulary is very basic and often insufficient for the task, with frequent gaps or words from another language. Almost only isolated, very simple structures are used.",
-        "0": "There is not enough language to assess range: the text is too short, unreadable or unrelated to the task."
+        "10": "A wide variety of simple structures covers everything the task needs, and more complex ones (for example relative clauses, conditionals, the present perfect, comparisons, sentences joined with because, when or although) are used often. Vocabulary is varied and precise enough for every point, with some fixed expressions. The register suits the reader and the text type almost throughout.",
+        "8": "A fairly wide variety of simple structures covers the task in general, and some more complex ones are used. Vocabulary is fairly varied and generally fits the task. The register suits the reader in most of the text.",
+        "6.5": "Enough simple structures to meet the basic needs of the task, with more complex ones only now and then. Vocabulary is sufficient for the basic needs, even if it is repetitive or general. The register is largely right, with a few slips (for example a very formal phrase in a message to a friend).",
+        "4": "A limited variety of simple structures, just enough for the basic needs of the task, and very few attempts at complex ones. Limited vocabulary leaves gaps or vague expressions. The register is partly wrong for the reader.",
+        "1": "A very limited set of simple structures and words, not enough for the basic needs of the task, and no attempt at complex structures. The register is often wrong for the reader.",
+        "0": "There is not enough language to assess range: the text is blank, too short, unreadable or unrelated to the task."
       }
     },
     "accuracy": {
       "anchors": {
-        "10": "Good control of grammar and vocabulary for the level, with only occasional slips that do not affect meaning. Spelling and punctuation are almost always correct.",
-        "8": "Generally accurate. Some errors appear, mainly in more complex structures or less familiar words, but meaning is always clear. Spelling and punctuation are mostly correct.",
-        "6.5": "Reasonably accurate in common structures and everyday vocabulary. Errors are noticeable, including some systematic ones, but rarely make the reader stop or reread. Spelling and punctuation are accurate enough to be followed most of the time.",
-        "5": "Frequent errors, including in basic structures (verb forms, word order, agreement), and some force the reader to guess the meaning. Spelling and punctuation errors are common.",
-        "2.5": "Errors are so frequent, even in very basic forms, that large parts of the text are hard to understand. Spelling and punctuation are often wrong.",
-        "0": "Accuracy cannot be assessed: the text is too short, unreadable or unrelated to the task."
+        "10": "Simple structures are almost always correct and more complex ones are mostly correct. Vocabulary is used correctly almost throughout. Errors, including spelling, seldom get in the way of understanding.",
+        "8": "Simple structures are correct in most of the text and some complex ones are correct. Vocabulary is mostly used correctly. Errors, including spelling, do not often get in the way of understanding.",
+        "6.5": "Most simple structures are largely correct and some complex ones are used with partial success. Vocabulary is largely correct. Errors, including spelling, sometimes make the reader stop or reread, but the message gets through.",
+        "4": "Errors are frequent in most structures and in vocabulary, and they (spelling included) often make parts of the text hard to understand.",
+        "1": "Errors are very frequent in most structures and in vocabulary, and they (spelling included) make much of the text very hard to understand.",
+        "0": "Accuracy cannot be assessed: the text is blank, too short, unreadable or unrelated to the task."
       }
     },
     "mediation-task": {
       "anchors": {
-        "10": "All the information the reader needs from the source is passed on accurately and completely, and nothing irrelevant is added. The content is clearly selected for this reader and purpose.",
-        "8": "The key information is passed on accurately, with at most a minor detail missing or slightly imprecise. The selection suits the reader and purpose well.",
-        "6.5": "Most of the relevant information is passed on and the reader could act on it, although one point may be missing, imprecise or not clearly connected to the reader's needs. Some unnecessary details may be included.",
-        "5": "Part of the relevant information is passed on, but important points are missing or wrong, or the selection does not really match what the reader needs.",
-        "2.5": "Very little of the relevant information reaches the reader, or much of it is distorted or chosen without regard to the reader's needs.",
-        "0": "No information from the source is passed on, or the text does not relate to the source."
+        "10": "The reply fits the mediation task almost completely. Almost all the information this reader needs is picked out of the source and passed on correctly, and it is presented in a coherent order that is very easy to follow.",
+        "8": "The reply fits the task in most respects. Most of the information the reader needs is picked out and passed on correctly, and the relayed information is coherent and easy to follow.",
+        "6.5": "The reply fits the task to a large extent. A large part of the relevant information is picked out and passed on, although a point may be missing or imprecise, or mixed with details the reader does not need. The relayed information is easy to follow most of the time.",
+        "4": "The reply fits the task only partly. Little of the relevant information reaches the reader, or it is wrong or not chosen with this reader's needs in mind. Quite a few parts of the relayed information are hard to follow.",
+        "1": "The reply is far from the task. Hardly any relevant information is picked out or passed on, and what there is is very hard to follow.",
+        "0": "Nothing from the source is passed on, or the text is blank or does not relate to the source or the task."
       }
     },
     "mediation-strategies": {
       "anchors": {
-        "10": "The source information is fully reformulated in the candidate's own words: it is simplified, grouped and explained where useful, and smoothly linked to the reply so that it fits the reader naturally.",
-        "8": "Information is mostly expressed in the candidate's own words, with sensible simplification or grouping and good links between the source content and the rest of the reply.",
-        "6.5": "Some reformulation is attempted, for example simpler words, short explanations or combining facts, though some phrases are taken directly from the source. The information is placed in the reply in a way the reader can follow.",
-        "5": "The information is mainly copied or listed as it appears in the source, with little adaptation or explanation for the reader, and it is weakly integrated into the reply.",
-        "2.5": "Whole sentences are copied from the source with almost no adaptation, or the information is presented in a way the reader cannot use.",
-        "0": "No mediation strategies can be observed: nothing from the source is used, or the text is unrelated to the task."
+        "10": "Uses a very wide range of strategies to select and expand the source information for this reader, and uses them very effectively: keeping only what matters to them, grouping or combining facts, simplifying, and adding a short explanation, comparison or example where it helps (for example working out which option is cheaper for them). The information is almost always given in the candidate's own words and structures, at a level the reader understands easily.",
+        "8": "Uses a wide range of these strategies, effectively in most places. The information is mostly given in the candidate's own words and structures, and the reader understands it without effort in most of the text.",
+        "6.5": "Uses a generally wide range of these strategies, effective to a large extent. Some phrases are taken straight from the source, but the candidate's own language is largely suitable for the reader to understand.",
+        "4": "Uses too few of these strategies, with little effect. Information is mostly copied or listed as it appears in the source, with little selection, explanation or adaptation, and the candidate's own language is often not suitable for the reader.",
+        "1": "Uses far too few of these strategies, with very little effect. Whole chunks are copied, or the information comes in a form the reader cannot use, and the candidate's own language is rarely suitable for the reader.",
+        "0": "No mediation strategies can be observed: nothing from the source is used, or the text is blank or unrelated to the task."
       }
     }
   }

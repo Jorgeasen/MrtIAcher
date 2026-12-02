@@ -137,14 +137,15 @@ describe('buildWritingPackage', () => {
     }
   });
 
-  it('gives the full scale and asks for 9, 7, 4 and 1 between anchors', () => {
+  it('gives the full scale and asks for 9, 7, 5 and 2.5 between the official anchors', () => {
     const text = sectionPackage();
     expect(text).toContain('10, 9, 8, 7, 6.5, 5, 4, 2.5, 1, 0');
-    expect(text).toContain('10, 8, 6.5, 5, 2.5 and 0');
+    expect(text).toContain('10, 8, 6.5, 4, 1 and 0');
     expect(text).toMatch(/9 \(between 10 and 8\)/);
     expect(text).toMatch(/7 \(between 8 and 6\.5\)/);
-    expect(text).toMatch(/4 \(between 5 and 2\.5\)/);
-    expect(text).toMatch(/1 \(between 2\.5 and 0\)/);
+    expect(text).toMatch(/5 \(between 6\.5 and 4\)/);
+    expect(text).toMatch(/2\.5 \(between 4 and 1\)/);
+    expect(text).toContain('A 0 in one criterion normally means 0 in all of them');
   });
 
   it('asks for feedback in English', () => {

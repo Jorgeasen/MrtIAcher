@@ -15,7 +15,7 @@ import { toScaleMark, type PassRule } from './scoring';
 describe('bands', () => {
   it('lists the official scale, anchors included', () => {
     expect(BANDS).toEqual([10, 9, 8, 7, 6.5, 5, 4, 2.5, 1, 0]);
-    expect(ANCHOR_BANDS).toEqual([10, 8, 6.5, 5, 2.5, 0]);
+    expect(ANCHOR_BANDS).toEqual([10, 8, 6.5, 4, 1, 0]);
     for (const anchor of ANCHOR_BANDS) expect(isBand(anchor)).toBe(true);
   });
 
