@@ -5,7 +5,7 @@ import type { Attempt } from '../../data/attempts';
 import { FEEDBACK_MAX } from '../../domain/grading';
 import { writingFixtureFiles } from '../../test/fixtures/writing';
 import { applyGrading, gradingTasks, IncompleteMarksError } from './gradingHelpers';
-import { resolveWritingTasks } from './writingHelpers';
+import { resolveWritingTasks } from '../writing/writingHelpers';
 
 const P_ID = 'b1-writing-written-production-0001';
 const C_ID = 'b1-writing-written-coproduction-mediation-0001';

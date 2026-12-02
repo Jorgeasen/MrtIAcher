@@ -6,7 +6,7 @@ import {
   type CriterionId,
   type ExternalGrading,
 } from '../../domain/grading';
-import type { WritingSectionTask } from './writingHelpers';
+import type { WritingSectionTask } from '../writing/writingHelpers';
 
 export type GradingSource = NonNullable<ExternalGrading['source']>;
 

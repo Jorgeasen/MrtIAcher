@@ -9,10 +9,10 @@ import type { Attempt } from '../../data/attempts';
 import { useRepositories } from '../../data/RepositoryProvider';
 import { buildWritingPackage } from '../../prompts/writingPackage';
 import { resumePath } from '../practice/attemptHelpers';
-import { CopyPackage } from './CopyPackage';
-import { applyGrading, gradingTasks } from './gradingHelpers';
-import { ManualMarks } from './ManualMarks';
-import { PasteMarks, type SaveGrading } from './PasteMarks';
+import { CopyPackage } from '../grading/CopyPackage';
+import { applyGrading, gradingTasks } from '../grading/gradingHelpers';
+import { ManualMarks } from '../grading/ManualMarks';
+import { PasteMarks, type SaveGrading } from '../grading/PasteMarks';
 import { WritingResults } from './WritingResults';
 import { resolveWritingTasks, type WritingSectionTask } from './writingHelpers';
 

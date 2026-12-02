@@ -4,8 +4,8 @@ import { getExamSpec } from '../../content/examSpecs';
 import type { Attempt } from '../../data/attempts';
 import { pointsFor, sectionMarkFromPoints } from '../../domain/grading';
 import { formatMark } from '../../ui/formatMark';
-import type { GradingTask } from './gradingHelpers';
-import { BandList } from './PasteMarks';
+import type { GradingTask } from '../grading/gradingHelpers';
+import { BandList } from '../grading/PasteMarks';
 
 /**
  * Bands per criterion, /40 per task and /20 of written mediation; in a section, also the mark out of
