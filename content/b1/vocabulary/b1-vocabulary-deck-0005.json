@@ -1,0 +1,244 @@
+{
+  "id": "b1-vocabulary-deck-0005",
+  "level": "B1",
+  "topic": "technology",
+  "title": "Technology and media",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "words": [
+    {
+      "id": "b1-word-device-noun",
+      "word": "device",
+      "partOfSpeech": "noun",
+      "definition": "a small machine or piece of equipment, such as a phone or a tablet",
+      "translation": "dispositivo, aparato",
+      "example": "You can watch the series on any ___: your phone, your tablet or your TV.",
+      "answer": "device"
+    },
+    {
+      "id": "b1-word-keyboard-noun",
+      "word": "keyboard",
+      "partOfSpeech": "noun",
+      "definition": "the set of keys that you press to write on a computer",
+      "translation": "teclado",
+      "example": "Some keys on my ___ do not work, so I cannot type the letter A.",
+      "answer": "keyboard"
+    },
+    {
+      "id": "b1-word-charger-noun",
+      "word": "charger",
+      "partOfSpeech": "noun",
+      "definition": "a piece of equipment that puts electricity into a battery",
+      "translation": "cargador",
+      "example": "My phone is dead. Can I borrow your ___?",
+      "answer": "charger"
+    },
+    {
+      "id": "b1-word-wireless-adj",
+      "word": "wireless",
+      "partOfSpeech": "adjective",
+      "definition": "working without wires or cables",
+      "translation": "inalámbrico",
+      "example": "I use ___ headphones, so there are no cables to get in the way.",
+      "answer": "wireless"
+    },
+    {
+      "id": "b1-word-signal-noun",
+      "word": "signal",
+      "partOfSpeech": "noun",
+      "definition": "the radio waves that let a phone or a radio work",
+      "translation": "señal, cobertura",
+      "example": "There is no phone ___ in the mountains, so I could not call you.",
+      "answer": "signal"
+    },
+    {
+      "id": "b1-word-network-noun",
+      "word": "network",
+      "partOfSpeech": "noun",
+      "definition": "a system of computers, phones or people that are connected",
+      "translation": "red",
+      "example": "All the computers in the office are connected to the same ___.",
+      "answer": "network"
+    },
+    {
+      "id": "b1-word-link-noun",
+      "word": "link",
+      "partOfSpeech": "noun",
+      "definition": "words or a picture on a web page or in a message that you click on to go to another page",
+      "translation": "enlace",
+      "example": "Copy the ___ and paste it into the message, so your friends can open the page.",
+      "answer": "link",
+      "accepted": ["URL"]
+    },
+    {
+      "id": "b1-word-install-verb",
+      "word": "install",
+      "partOfSpeech": "verb",
+      "definition": "to put a new program or app on a computer or phone so that you can use it",
+      "translation": "instalar",
+      "example": "The technician is coming to ___ the new program on all the office computers.",
+      "answer": "install"
+    },
+    {
+      "id": "b1-word-update-verb",
+      "word": "update",
+      "partOfSpeech": "verb",
+      "definition": "to add the latest changes or information to something, for example software",
+      "translation": "actualizar",
+      "example": "My phone asks me to ___ the software almost every week.",
+      "answer": "update"
+    },
+    {
+      "id": "b1-word-delete-verb",
+      "word": "delete",
+      "partOfSpeech": "verb",
+      "definition": "to make a message, file or photo disappear from a computer or phone",
+      "translation": "borrar, eliminar",
+      "example": "Yesterday I ___ all my old photos to make some space on my phone.",
+      "answer": "deleted"
+    },
+    {
+      "id": "b1-word-log-in-phrase",
+      "word": "log in",
+      "partOfSpeech": "phrase",
+      "definition": "to type your name and password to start using a website, app or computer",
+      "translation": "iniciar sesión",
+      "example": "You have to ___ with your email and password to see your account.",
+      "answer": "log in",
+      "accepted": ["log on", "sign in"]
+    },
+    {
+      "id": "b1-word-password-noun",
+      "word": "password",
+      "partOfSpeech": "noun",
+      "definition": "a secret word, or letters and numbers, that lets you use a computer, an account, etc.",
+      "translation": "contraseña",
+      "example": "Do not use your birthday as your ___: it is too easy to guess.",
+      "answer": "password"
+    },
+    {
+      "id": "b1-word-privacy-noun",
+      "word": "privacy",
+      "partOfSpeech": "noun",
+      "definition": "the right to keep your personal life and information secret",
+      "translation": "privacidad",
+      "example": "Check your ___ settings so that only your friends can see your photos.",
+      "answer": "privacy"
+    },
+    {
+      "id": "b1-word-virus-noun",
+      "word": "virus",
+      "partOfSpeech": "noun",
+      "definition": "a program that gets into a computer and damages it",
+      "translation": "virus",
+      "example": "Do not open emails from people you do not know: they could give your computer a ___.",
+      "answer": "virus"
+    },
+    {
+      "id": "b1-word-attachment-noun",
+      "word": "attachment",
+      "partOfSpeech": "noun",
+      "definition": "something, such as a document or a photo, that you send together with an email",
+      "translation": "archivo adjunto",
+      "example": "Your email arrived, but there was no ___: did you forget to add the photo?",
+      "answer": "attachment"
+    },
+    {
+      "id": "b1-word-upload-verb",
+      "word": "upload",
+      "partOfSpeech": "verb",
+      "definition": "to send photos, videos or files from your computer or phone to the internet",
+      "translation": "subir (a internet)",
+      "example": "She ___ the video of the concert to her channel last night.",
+      "answer": "uploaded",
+      "accepted": ["posted"]
+    },
+    {
+      "id": "b1-word-stream-verb",
+      "word": "stream",
+      "partOfSpeech": "verb",
+      "definition": "to get films, videos or music from the internet and enjoy them at once, without saving them first",
+      "translation": "ver o escuchar en streaming",
+      "example": "Most people ___ music now: they do not buy CDs or download songs.",
+      "answer": "stream"
+    },
+    {
+      "id": "b1-word-reliable-adj",
+      "word": "reliable",
+      "partOfSpeech": "adjective",
+      "definition": "that you can trust to work well",
+      "translation": "fiable",
+      "example": "My old laptop is not very ___: it often switches itself off.",
+      "answer": "reliable"
+    },
+    {
+      "id": "b1-word-keep-in-touch-phrase",
+      "word": "keep in touch",
+      "partOfSpeech": "phrase",
+      "definition": "to continue to talk or write to someone who is not near you",
+      "translation": "mantener el contacto",
+      "example": "Social media helps me ___ with friends who live abroad.",
+      "answer": "keep in touch",
+      "accepted": ["stay in touch"]
+    },
+    {
+      "id": "b1-word-channel-noun",
+      "word": "channel",
+      "partOfSpeech": "noun",
+      "definition": "a TV station, or a place on a video website where someone shares their videos",
+      "translation": "canal",
+      "example": "What is on the other ___? This programme is boring.",
+      "answer": "channel"
+    },
+    {
+      "id": "b1-word-broadcast-verb",
+      "word": "broadcast",
+      "partOfSpeech": "verb",
+      "definition": "to send out a programme so that people can watch it on TV or listen to it on the radio",
+      "translation": "emitir, retransmitir",
+      "example": "The final will be ___ live on TV tonight.",
+      "answer": "broadcast",
+      "accepted": ["televised"]
+    },
+    {
+      "id": "b1-word-documentary-noun",
+      "word": "documentary",
+      "partOfSpeech": "noun",
+      "definition": "a film or TV programme that gives facts about a real subject",
+      "translation": "documental",
+      "example": "Last night I watched a ___ about whales in the Arctic.",
+      "answer": "documentary"
+    },
+    {
+      "id": "b1-word-journalist-noun",
+      "word": "journalist",
+      "partOfSpeech": "noun",
+      "definition": "a person whose job is to write or report the news for newspapers, websites, TV or radio",
+      "translation": "periodista",
+      "example": "The ___ asked the mayor some difficult questions about the new bus lanes.",
+      "answer": "journalist",
+      "accepted": ["reporter"]
+    },
+    {
+      "id": "b1-word-headline-noun",
+      "word": "headline",
+      "partOfSpeech": "noun",
+      "definition": "the title of a news story, printed in large letters",
+      "translation": "titular",
+      "example": "The ___ on the front page was about the elections.",
+      "answer": "headline"
+    },
+    {
+      "id": "b1-word-advert-noun",
+      "word": "advert",
+      "partOfSpeech": "noun",
+      "definition": "a picture, short film or text that tries to make people buy something",
+      "translation": "anuncio",
+      "example": "I saw a TV ___ for a cheap phone.",
+      "answer": "advert",
+      "accepted": ["advertisement", "ad", "commercial"]
+    }
+  ]
+}

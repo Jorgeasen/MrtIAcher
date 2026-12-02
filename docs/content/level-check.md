@@ -15,6 +15,10 @@
 
 Los mensajes de error indican el porcentaje y ejemplos de palabras, por ejemplo `text too hard for B1: 40.0% above-level words (max 8%): ramifications, ...`.
 
+## Mazos de vocabulario
+
+`pnpm validate:content` también comprueba el nivel de cada palabra de los mazos de vocabulario; la regla y la convención de ids están en [vocabulary.md](vocabulary.md).
+
 ## Fuente de la lista y licencia
 
 - **CEFR-J Vocabulary Profile, versión 1.5**, compilada por Yukio Tono (Tono Laboratory, Tokyo University of Foreign Studies). Distribuida por [Open Language Profiles](https://github.com/openlanguageprofiles/olp-en-cefrj) (fichero `cefrj-vocabulary-profile-1.5.csv`, commit `d4e45b75b38f27b30dfc5c44d8c571aec7e7092f`; SHA-256 `b0dd3c63...ae498`).

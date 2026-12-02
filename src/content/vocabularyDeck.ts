@@ -10,7 +10,7 @@ export const PARTS_OF_SPEECH = ['noun', 'verb', 'adjective', 'adverb', 'phrase',
 export type PartOfSpeech = (typeof PARTS_OF_SPEECH)[number];
 
 export interface DeckWord {
-  /** `<level>-word-<palabra>-<categoría>` (p. ej. `b1-word-reliable-adj`). Clave en IndexedDB: no se renombra. */
+  /** `<level>-word-<palabra>-<categoría>[-N]` (p. ej. `b1-word-reliable-adj`; `-2` para un segundo sentido). Clave en IndexedDB: no se renombra. */
   id: string;
   word: string;
   partOfSpeech: PartOfSpeech;
@@ -36,12 +36,15 @@ export interface VocabularyDeck {
 const nonBlank = z.string().refine((s) => s.trim().length > 0, 'must not be blank');
 
 const DECK_ID = /^(b1|b2)-vocabulary-deck-\d{4}$/;
-const WORD_ID = /^(b1|b2)-word-[a-z]+(?:-[a-z]+)*-[a-z]+$/;
+// An optional numeric suffix marks a second sense of a word (`b1-word-bill-noun-2`): ids are never renamed.
+const WORD_ID = /^(b1|b2)-word-[a-z]+(?:-[a-z]+)*-[a-z]+(?:-\d+)?$/;
 const GAP = '___';
 
 const deckWordSchema = z
   .strictObject({
-    id: z.string().regex(WORD_ID, "must look like '<level>-word-<word>-<category>' (lower case)"),
+    id: z
+      .string()
+      .regex(WORD_ID, "must look like '<level>-word-<word>-<category>[-N]' (lower case)"),
     word: nonBlank,
     partOfSpeech: z.enum(PARTS_OF_SPEECH),
     definition: nonBlank,

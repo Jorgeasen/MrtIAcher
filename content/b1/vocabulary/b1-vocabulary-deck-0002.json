@@ -1,0 +1,243 @@
+{
+  "id": "b1-vocabulary-deck-0002",
+  "level": "B1",
+  "topic": "work",
+  "title": "Work and jobs",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "allowedWords": ["colleague", "salary"],
+  "words": [
+    {
+      "id": "b1-word-application-noun",
+      "word": "application",
+      "partOfSpeech": "noun",
+      "definition": "a formal written request for a job or for a place on a course",
+      "translation": "solicitud",
+      "example": "Fill in the ___ form and send it before Friday.",
+      "answer": "application"
+    },
+    {
+      "id": "b1-word-apply-for-phrase",
+      "word": "apply for",
+      "partOfSpeech": "phrase",
+      "definition": "to ask formally, usually in writing, for a job or a place on a course",
+      "translation": "solicitar, presentarse a",
+      "example": "She saw the advert yesterday, and she is going to ___ the job of receptionist.",
+      "answer": "apply for"
+    },
+    {
+      "id": "b1-word-cv-noun",
+      "word": "CV",
+      "partOfSpeech": "noun",
+      "definition": "a document with your education and work experience that you send when you look for a job",
+      "translation": "currículum (vítae), CV",
+      "example": "Send your ___ and a short letter to the restaurant manager.",
+      "answer": "CV",
+      "accepted": ["curriculum vitae", "résumé", "resume"]
+    },
+    {
+      "id": "b1-word-vacancy-noun",
+      "word": "vacancy",
+      "partOfSpeech": "noun",
+      "definition": "a job that is available because nobody is doing it yet",
+      "translation": "vacante, puesto libre",
+      "example": "There is a ___ for a receptionist at the hotel.",
+      "answer": "vacancy"
+    },
+    {
+      "id": "b1-word-requirement-noun",
+      "word": "requirement",
+      "partOfSpeech": "noun",
+      "definition": "something that you need to have or do, for example to get a job or a place on a course",
+      "translation": "requisito",
+      "example": "Speaking English is a ___ for this job.",
+      "answer": "requirement"
+    },
+    {
+      "id": "b1-word-qualified-adj",
+      "word": "qualified",
+      "partOfSpeech": "adjective",
+      "definition": "having passed the exams or done the training that you need for a job",
+      "translation": "titulado, cualificado",
+      "example": "He is a ___ nurse with ten years of experience.",
+      "answer": "qualified"
+    },
+    {
+      "id": "b1-word-experienced-adj",
+      "word": "experienced",
+      "partOfSpeech": "adjective",
+      "definition": "having done a job or activity many times, so you know it well",
+      "translation": "con experiencia, experimentado",
+      "example": "Our new driver is very ___: he has done this job for twenty years.",
+      "answer": "experienced"
+    },
+    {
+      "id": "b1-word-hire-verb",
+      "word": "hire",
+      "partOfSpeech": "verb",
+      "definition": "to pay someone to work for you, often for a short time",
+      "translation": "contratar (en BrE también alquilar: hire a car)",
+      "example": "The restaurant is going to ___ three new waiters for the summer.",
+      "answer": "hire",
+      "accepted": ["employ", "take on"]
+    },
+    {
+      "id": "b1-word-permanent-adj",
+      "word": "permanent",
+      "partOfSpeech": "adjective",
+      "definition": "lasting for a long time or for ever, with no end date",
+      "translation": "fijo, indefinido",
+      "example": "After two years, she finally got a ___ contract.",
+      "answer": "permanent"
+    },
+    {
+      "id": "b1-word-temporary-adj",
+      "word": "temporary",
+      "partOfSpeech": "adjective",
+      "definition": "lasting only for a short time",
+      "translation": "temporal",
+      "example": "It is only a ___ job for the summer.",
+      "answer": "temporary"
+    },
+    {
+      "id": "b1-word-part-time-adj",
+      "word": "part-time",
+      "partOfSpeech": "adjective",
+      "definition": "for only some of the hours of the day or week",
+      "translation": "a tiempo parcial, de media jornada",
+      "example": "Many students have ___ jobs in cafés and shops.",
+      "answer": "part-time",
+      "accepted": ["part time"]
+    },
+    {
+      "id": "b1-word-shift-noun",
+      "word": "shift",
+      "partOfSpeech": "noun",
+      "definition": "one of the periods of work in a place where some people work while others rest, for example at night",
+      "translation": "turno",
+      "example": "Lucia works the night ___ at the hospital.",
+      "answer": "shift"
+    },
+    {
+      "id": "b1-word-deadline-noun",
+      "word": "deadline",
+      "partOfSpeech": "noun",
+      "definition": "the time or day by which you must finish something",
+      "translation": "plazo, fecha límite",
+      "example": "The ___ for the report is Friday at five o'clock.",
+      "answer": "deadline"
+    },
+    {
+      "id": "b1-word-colleague-noun",
+      "word": "colleague",
+      "partOfSpeech": "noun",
+      "definition": "a person you work with",
+      "translation": "compañero de trabajo",
+      "example": "I usually have lunch with two of my ___ from the office.",
+      "answer": "colleagues",
+      "accepted": ["co-workers", "workmates"]
+    },
+    {
+      "id": "b1-word-teamwork-noun",
+      "word": "teamwork",
+      "partOfSpeech": "noun",
+      "definition": "working well together with other people in a group",
+      "translation": "trabajo en equipo",
+      "example": "Good ___ is very important in a busy kitchen.",
+      "answer": "teamwork"
+    },
+    {
+      "id": "b1-word-responsible-adj",
+      "word": "responsible",
+      "partOfSpeech": "adjective",
+      "definition": "having the job of looking after something or someone",
+      "translation": "responsable, encargado",
+      "example": "Who is ___ for ordering the paper for the printers?",
+      "answer": "responsible"
+    },
+    {
+      "id": "b1-word-efficient-adj",
+      "word": "efficient",
+      "partOfSpeech": "adjective",
+      "definition": "working well and quickly without wasting time or money",
+      "translation": "eficiente",
+      "example": "The new system is more ___: we finish the orders in half the time.",
+      "answer": "efficient"
+    },
+    {
+      "id": "b1-word-salary-noun",
+      "word": "salary",
+      "partOfSpeech": "noun",
+      "definition": "the fixed amount of money that you get every month for your job, often in an office",
+      "translation": "sueldo, salario",
+      "example": "The job is interesting, but the ___ is quite low.",
+      "answer": "salary"
+    },
+    {
+      "id": "b1-word-income-noun",
+      "word": "income",
+      "partOfSpeech": "noun",
+      "definition": "all that you earn from work, or get from other things, in a month or a year",
+      "translation": "ingresos",
+      "example": "Tourism is the main source of ___ for many families on the coast.",
+      "answer": "income"
+    },
+    {
+      "id": "b1-word-earn-a-living-phrase",
+      "word": "earn a living",
+      "partOfSpeech": "phrase",
+      "definition": "to make the money that you need to live",
+      "translation": "ganarse la vida",
+      "example": "She ___ by giving guitar lessons.",
+      "answer": "earns a living",
+      "accepted": ["makes a living"]
+    },
+    {
+      "id": "b1-word-promotion-noun",
+      "word": "promotion",
+      "partOfSpeech": "noun",
+      "definition": "a move to a more important job in the same company",
+      "translation": "ascenso",
+      "example": "After three years she got a ___ and became the manager.",
+      "answer": "promotion"
+    },
+    {
+      "id": "b1-word-achievement-noun",
+      "word": "achievement",
+      "partOfSpeech": "noun",
+      "definition": "something good that you have done after a lot of effort",
+      "translation": "logro",
+      "example": "Learning to swim at fifty was her greatest ___.",
+      "answer": "achievement"
+    },
+    {
+      "id": "b1-word-unemployed-adj",
+      "word": "unemployed",
+      "partOfSpeech": "adjective",
+      "definition": "without a paid job",
+      "translation": "en paro, desempleado",
+      "example": "He has been ___ since the factory closed.",
+      "answer": "unemployed"
+    },
+    {
+      "id": "b1-word-volunteer-noun",
+      "word": "volunteer",
+      "partOfSpeech": "noun",
+      "definition": "a person who works without being paid, usually to help other people",
+      "translation": "voluntario",
+      "example": "She works as a ___ at the animal shelter on Saturdays.",
+      "answer": "volunteer"
+    },
+    {
+      "id": "b1-word-day-off-phrase",
+      "word": "day off",
+      "partOfSpeech": "phrase",
+      "definition": "a day when you do not have to go to work",
+      "translation": "día libre",
+      "example": "Tomorrow is my ___, so I am going to sleep late.",
+      "answer": "day off"
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "id": "b1-vocabulary-deck-0008",
+  "level": "B1",
+  "topic": "food",
+  "title": "Food and eating out",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "allowedWords": ["recipe"],
+  "words": [
+    {
+      "id": "b1-word-book-a-table-phrase",
+      "word": "book a table",
+      "partOfSpeech": "phrase",
+      "definition": "to ask a restaurant to keep a table for you at a certain time",
+      "translation": "reservar mesa",
+      "example": "It is a popular restaurant, so we need to ___ for Saturday night.",
+      "answer": "book a table",
+      "accepted": ["reserve a table"]
+    },
+    {
+      "id": "b1-word-eat-out-phrase",
+      "word": "eat out",
+      "partOfSpeech": "phrase",
+      "definition": "to eat in a restaurant instead of at home",
+      "translation": "comer fuera",
+      "example": "We usually ___ on Fridays because nobody wants to cook.",
+      "answer": "eat out"
+    },
+    {
+      "id": "b1-word-starter-noun",
+      "word": "starter",
+      "partOfSpeech": "noun",
+      "definition": "a small amount of food that you eat at the beginning of a meal",
+      "translation": "entrante, primer plato",
+      "example": "As a ___, I will have the soup, and then the fish.",
+      "answer": "starter"
+    },
+    {
+      "id": "b1-word-dish-noun",
+      "word": "dish",
+      "partOfSpeech": "noun",
+      "definition": "food prepared in a particular way as part of a meal",
+      "translation": "plato",
+      "example": "Paella is a typical ___ from Valencia.",
+      "answer": "dish"
+    },
+    {
+      "id": "b1-word-dessert-noun",
+      "word": "dessert",
+      "partOfSpeech": "noun",
+      "definition": "sweet food that you eat at the end of a meal",
+      "translation": "postre (≠ desert, desierto)",
+      "example": "We had chocolate cake for ___.",
+      "answer": "dessert",
+      "accepted": ["pudding"]
+    },
+    {
+      "id": "b1-word-vegetarian-adj",
+      "word": "vegetarian",
+      "partOfSpeech": "adjective",
+      "definition": "not eating or containing meat or fish",
+      "translation": "vegetariano",
+      "example": "I am ___, but I eat eggs and cheese.",
+      "answer": "vegetarian"
+    },
+    {
+      "id": "b1-word-service-noun",
+      "word": "service",
+      "partOfSpeech": "noun",
+      "definition": "the help that waiters and other staff give to customers",
+      "translation": "servicio",
+      "example": "The food was good, but the ___ was very slow.",
+      "answer": "service"
+    },
+    {
+      "id": "b1-word-tip-noun",
+      "word": "tip",
+      "partOfSpeech": "noun",
+      "definition": "extra money that you give to a waiter for good service",
+      "translation": "propina",
+      "example": "The waiter was very friendly, so we left a ___.",
+      "answer": "tip"
+    },
+    {
+      "id": "b1-word-bill-noun",
+      "word": "bill",
+      "partOfSpeech": "noun",
+      "definition": "a piece of paper that shows how much you have to pay in a restaurant",
+      "translation": "cuenta",
+      "example": "Could we have the ___, please? We would like to pay.",
+      "answer": "bill",
+      "accepted": ["check"]
+    },
+    {
+      "id": "b1-word-takeaway-noun",
+      "word": "takeaway",
+      "partOfSpeech": "noun",
+      "definition": "a meal that you buy from a restaurant and eat at home",
+      "translation": "comida para llevar",
+      "example": "We were too tired to cook, so we got a Chinese ___.",
+      "answer": "takeaway",
+      "accepted": ["takeout"]
+    },
+    {
+      "id": "b1-word-snack-noun",
+      "word": "snack",
+      "partOfSpeech": "noun",
+      "definition": "a small amount of food that you eat between meals",
+      "translation": "tentempié, algo para picar",
+      "example": "I always have a ___, like an apple or some nuts, at eleven o'clock.",
+      "answer": "snack"
+    },
+    {
+      "id": "b1-word-recipe-noun",
+      "word": "recipe",
+      "partOfSpeech": "noun",
+      "definition": "instructions that tell you how to cook something",
+      "translation": "receta (de cocina) (≠ prescription, receta médica)",
+      "example": "This is my grandmother's ___ for apple pie.",
+      "answer": "recipe"
+    },
+    {
+      "id": "b1-word-ingredient-noun",
+      "word": "ingredient",
+      "partOfSpeech": "noun",
+      "definition": "one of the foods that you use to make a dish",
+      "translation": "ingrediente",
+      "example": "You only need four ___ to make this cake: flour, eggs, sugar and butter.",
+      "answer": "ingredients"
+    },
+    {
+      "id": "b1-word-stir-verb",
+      "word": "stir",
+      "partOfSpeech": "verb",
+      "definition": "to move a spoon round and round in a liquid to mix it",
+      "translation": "remover",
+      "example": "Keep the heat low and ___ the sauce so that it does not burn.",
+      "answer": "stir"
+    },
+    {
+      "id": "b1-word-pour-verb",
+      "word": "pour",
+      "partOfSpeech": "verb",
+      "definition": "to make a liquid flow out of a container",
+      "translation": "echar, servir (un líquido)",
+      "example": "Boil the water, then ___ it slowly over the tea bag.",
+      "answer": "pour"
+    },
+    {
+      "id": "b1-word-serve-verb",
+      "word": "serve",
+      "partOfSpeech": "verb",
+      "definition": "to give food or drinks to people in a restaurant, bar, etc.",
+      "translation": "servir",
+      "example": "This café ___ breakfast until twelve o'clock.",
+      "answer": "serves"
+    },
+    {
+      "id": "b1-word-flavour-noun",
+      "word": "flavour",
+      "partOfSpeech": "noun",
+      "definition": "the taste of a food or drink",
+      "translation": "sabor",
+      "example": "Which ___ of ice cream do you want, chocolate or strawberry?",
+      "answer": "flavour",
+      "accepted": ["flavor"]
+    },
+    {
+      "id": "b1-word-tasty-adj",
+      "word": "tasty",
+      "partOfSpeech": "adjective",
+      "definition": "having a good flavour",
+      "translation": "sabroso, rico",
+      "example": "The soup was simple but very ___.",
+      "answer": "tasty"
+    },
+    {
+      "id": "b1-word-spicy-adj",
+      "word": "spicy",
+      "partOfSpeech": "adjective",
+      "definition": "containing spices, like chilli, that make your mouth feel like it is burning",
+      "translation": "picante",
+      "example": "This curry is too ___ for me: my mouth is on fire!",
+      "answer": "spicy",
+      "accepted": ["hot"]
+    },
+    {
+      "id": "b1-word-sour-adj",
+      "word": "sour",
+      "partOfSpeech": "adjective",
+      "definition": "having a sharp taste, like a lemon",
+      "translation": "ácido, agrio",
+      "example": "The lemonade is very ___. Can you add some sugar?",
+      "answer": "sour"
+    },
+    {
+      "id": "b1-word-raw-adj",
+      "word": "raw",
+      "partOfSpeech": "adjective",
+      "definition": "not cooked",
+      "translation": "crudo",
+      "example": "In sushi, the fish is often ___.",
+      "answer": "raw"
+    },
+    {
+      "id": "b1-word-fried-adj",
+      "word": "fried",
+      "partOfSpeech": "adjective",
+      "definition": "cooked in hot oil",
+      "translation": "frito",
+      "example": "I would like two ___ eggs with chips, please.",
+      "answer": "fried"
+    },
+    {
+      "id": "b1-word-frozen-adj",
+      "word": "frozen",
+      "partOfSpeech": "adjective",
+      "definition": "kept very cold so that it stays fresh for a long time",
+      "translation": "congelado",
+      "example": "We always keep some ___ peas and a pizza in the freezer.",
+      "answer": "frozen"
+    },
+    {
+      "id": "b1-word-rare-adj",
+      "word": "rare",
+      "partOfSpeech": "adjective",
+      "definition": "(of meat) cooked for only a short time, so that it is still red inside",
+      "translation": "poco hecho",
+      "example": "I like my steak ___, so it is still red in the middle.",
+      "answer": "rare"
+    },
+    {
+      "id": "b1-word-go-off-phrase",
+      "word": "go off",
+      "partOfSpeech": "phrase",
+      "definition": "(of food or milk) to become bad, so that you cannot eat or drink it",
+      "translation": "estropearse, ponerse malo; (la leche) cortarse",
+      "example": "Put the milk in the fridge or it will ___.",
+      "answer": "go off"
+    }
+  ]
+}

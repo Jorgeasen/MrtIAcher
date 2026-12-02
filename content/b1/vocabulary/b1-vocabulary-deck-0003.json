@@ -1,0 +1,242 @@
+{
+  "id": "b1-vocabulary-deck-0003",
+  "level": "B1",
+  "topic": "health",
+  "title": "Health and the body",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "words": [
+    {
+      "id": "b1-word-injury-noun",
+      "word": "injury",
+      "partOfSpeech": "noun",
+      "definition": "damage to the body, for example in an accident",
+      "translation": "lesión (a veces herida)",
+      "example": "He cannot play on Sunday because of a knee ___.",
+      "answer": "injury"
+    },
+    {
+      "id": "b1-word-painful-adj",
+      "word": "painful",
+      "partOfSpeech": "adjective",
+      "definition": "making you feel that something hurts a lot",
+      "translation": "doloroso",
+      "example": "Breaking your arm is very ___, and it takes weeks to get better.",
+      "answer": "painful"
+    },
+    {
+      "id": "b1-word-sore-adj",
+      "word": "sore",
+      "partOfSpeech": "adjective",
+      "definition": "painful, often because you are ill or have used a part of your body too much",
+      "translation": "dolorido; a sore throat = dolor de garganta",
+      "example": "I have a ___ throat, so I cannot sing tonight.",
+      "answer": "sore"
+    },
+    {
+      "id": "b1-word-cough-noun",
+      "word": "cough",
+      "partOfSpeech": "noun",
+      "definition": "the noise you make when air comes out of your throat suddenly, often when you are ill",
+      "translation": "tos",
+      "example": "She has a dry ___, so she is drinking hot water with honey and lemon.",
+      "answer": "cough"
+    },
+    {
+      "id": "b1-word-symptom-noun",
+      "word": "symptom",
+      "partOfSpeech": "noun",
+      "definition": "a change in your body, like a high temperature or a headache, that shows you may be ill",
+      "translation": "síntoma",
+      "example": "A high temperature is a common ___ of flu.",
+      "answer": "symptom"
+    },
+    {
+      "id": "b1-word-infection-noun",
+      "word": "infection",
+      "partOfSpeech": "noun",
+      "definition": "an illness caused by bacteria or a virus getting into the body",
+      "translation": "infección",
+      "example": "I could not hear well because I had an ear ___.",
+      "answer": "infection"
+    },
+    {
+      "id": "b1-word-disease-noun",
+      "word": "disease",
+      "partOfSpeech": "noun",
+      "definition": "a serious illness",
+      "translation": "enfermedad",
+      "example": "Eating well and doing exercise can protect you from heart ___.",
+      "answer": "disease"
+    },
+    {
+      "id": "b1-word-allergic-adj",
+      "word": "allergic",
+      "partOfSpeech": "adjective",
+      "definition": "having a bad reaction to something that you eat, touch or breathe",
+      "translation": "alérgico",
+      "example": "I cannot eat this cake because I am ___ to nuts.",
+      "answer": "allergic"
+    },
+    {
+      "id": "b1-word-make-an-appointment-phrase",
+      "word": "make an appointment",
+      "partOfSpeech": "phrase",
+      "definition": "to arrange a time to see a doctor, dentist, etc.",
+      "translation": "pedir cita",
+      "example": "I need to ___ with the dentist because my tooth hurts.",
+      "answer": "make an appointment",
+      "accepted": ["book an appointment"]
+    },
+    {
+      "id": "b1-word-prescription-noun",
+      "word": "prescription",
+      "partOfSpeech": "noun",
+      "definition": "a piece of paper from a doctor that says which medicine you need",
+      "translation": "receta (médica) (≠ recipe, receta de cocina)",
+      "example": "You cannot buy this medicine without a ___ from your doctor.",
+      "answer": "prescription"
+    },
+    {
+      "id": "b1-word-pharmacy-noun",
+      "word": "pharmacy",
+      "partOfSpeech": "noun",
+      "definition": "a shop where you can buy medicine",
+      "translation": "farmacia",
+      "example": "I took the prescription to the ___ and got my medicine.",
+      "answer": "pharmacy",
+      "accepted": ["chemist's", "chemist"]
+    },
+    {
+      "id": "b1-word-treatment-noun",
+      "word": "treatment",
+      "partOfSpeech": "noun",
+      "definition": "medical care for an illness or injury",
+      "translation": "tratamiento",
+      "example": "The ___ for her back problem includes exercises and massage.",
+      "answer": "treatment"
+    },
+    {
+      "id": "b1-word-cure-verb",
+      "word": "cure",
+      "partOfSpeech": "verb",
+      "definition": "to make an ill person healthy again",
+      "translation": "curar",
+      "example": "No medicine can ___ a cold: you just have to rest.",
+      "answer": "cure"
+    },
+    {
+      "id": "b1-word-surgery-noun",
+      "word": "surgery",
+      "partOfSpeech": "noun",
+      "definition": "medical treatment in which a doctor cuts open the body to repair something inside",
+      "translation": "cirugía, operación; (BrE) consulta del médico",
+      "example": "After the accident, she needed ___ on her leg.",
+      "answer": "surgery"
+    },
+    {
+      "id": "b1-word-ambulance-noun",
+      "word": "ambulance",
+      "partOfSpeech": "noun",
+      "definition": "a vehicle that takes people who are ill or hurt to hospital",
+      "translation": "ambulancia",
+      "example": "The ___ arrived ten minutes after we phoned 112.",
+      "answer": "ambulance"
+    },
+    {
+      "id": "b1-word-recover-verb",
+      "word": "recover",
+      "partOfSpeech": "verb",
+      "definition": "to get better after an illness or injury",
+      "translation": "recuperarse",
+      "example": "It took him two months to ___ from the operation.",
+      "answer": "recover"
+    },
+    {
+      "id": "b1-word-get-over-phrase",
+      "word": "get over",
+      "partOfSpeech": "phrase",
+      "definition": "to get better after an illness or a bad experience",
+      "translation": "recuperarse de, superar",
+      "example": "She has not ___ the end of her relationship with Tom yet.",
+      "answer": "got over",
+      "accepted": ["gotten over"]
+    },
+    {
+      "id": "b1-word-bleed-verb",
+      "word": "bleed",
+      "partOfSpeech": "verb",
+      "definition": "to lose blood",
+      "translation": "sangrar",
+      "example": "He cut his finger and it started to ___.",
+      "answer": "bleed"
+    },
+    {
+      "id": "b1-word-twist-verb",
+      "word": "twist",
+      "partOfSpeech": "verb",
+      "definition": "to hurt a part of your body, such as your ankle, by turning it suddenly",
+      "translation": "torcerse",
+      "example": "I ___ my ankle when I was running down the stairs.",
+      "answer": "twisted",
+      "accepted": ["sprained"]
+    },
+    {
+      "id": "b1-word-muscle-noun",
+      "word": "muscle",
+      "partOfSpeech": "noun",
+      "definition": "one of the soft parts under your skin that get tight to move your body; exercise makes them bigger",
+      "translation": "músculo",
+      "example": "After the long walk, every ___ in my legs hurt.",
+      "answer": "muscle"
+    },
+    {
+      "id": "b1-word-exhausted-adj",
+      "word": "exhausted",
+      "partOfSpeech": "adjective",
+      "definition": "extremely tired",
+      "translation": "agotado",
+      "example": "After working for twelve hours, she was completely ___.",
+      "answer": "exhausted"
+    },
+    {
+      "id": "b1-word-out-of-breath-phrase",
+      "word": "out of breath",
+      "partOfSpeech": "phrase",
+      "definition": "breathing very fast because you have been running or doing exercise",
+      "translation": "sin aliento, jadeando",
+      "example": "I ran up the stairs and I was ___ when I got to the top.",
+      "answer": "out of breath"
+    },
+    {
+      "id": "b1-word-stress-noun",
+      "word": "stress",
+      "partOfSpeech": "noun",
+      "definition": "the feeling you have when you have too many problems or too much to do and cannot relax",
+      "translation": "estrés",
+      "example": "Exams cause a lot of ___ for students.",
+      "answer": "stress"
+    },
+    {
+      "id": "b1-word-keep-fit-phrase",
+      "word": "keep fit",
+      "partOfSpeech": "phrase",
+      "definition": "to do exercise regularly so that your body is strong and healthy",
+      "translation": "mantenerse en forma",
+      "example": "My grandmother swims every morning to ___.",
+      "answer": "keep fit",
+      "accepted": ["stay fit"]
+    },
+    {
+      "id": "b1-word-unhealthy-adj",
+      "word": "unhealthy",
+      "partOfSpeech": "adjective",
+      "definition": "not good for your health",
+      "translation": "poco saludable, insano",
+      "example": "Eating fast food every day is very ___.",
+      "answer": "unhealthy"
+    }
+  ]
+}

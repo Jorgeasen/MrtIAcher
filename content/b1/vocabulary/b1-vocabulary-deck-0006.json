@@ -1,0 +1,240 @@
+{
+  "id": "b1-vocabulary-deck-0006",
+  "level": "B1",
+  "topic": "environment",
+  "title": "The environment",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "words": [
+    {
+      "id": "b1-word-environmental-adj",
+      "word": "environmental",
+      "partOfSpeech": "adjective",
+      "definition": "connected with the natural world and how we protect it",
+      "translation": "medioambiental",
+      "example": "Plastic in the sea is a serious ___ problem.",
+      "answer": "environmental"
+    },
+    {
+      "id": "b1-word-pollution-noun",
+      "word": "pollution",
+      "partOfSpeech": "noun",
+      "definition": "damage to the air, water or land caused by dirty or harmful substances",
+      "translation": "contaminación",
+      "example": "Air ___ is very bad in big cities because of all the traffic.",
+      "answer": "pollution"
+    },
+    {
+      "id": "b1-word-climate-change-phrase",
+      "word": "climate change",
+      "partOfSpeech": "phrase",
+      "definition": "the way the world's weather is changing, partly because of what people do",
+      "translation": "cambio climático",
+      "example": "Scientists say that ___ will bring longer dry periods in some places and more floods in others.",
+      "answer": "climate change"
+    },
+    {
+      "id": "b1-word-melt-verb",
+      "word": "melt",
+      "partOfSpeech": "verb",
+      "definition": "to change from something solid, like ice, into a liquid because of heat",
+      "translation": "derretirse, fundirse",
+      "example": "As the Earth gets warmer, the ice at the North Pole is starting to ___.",
+      "answer": "melt"
+    },
+    {
+      "id": "b1-word-fuel-noun",
+      "word": "fuel",
+      "partOfSpeech": "noun",
+      "definition": "something such as petrol, gas or coal that is burned to make heat or power",
+      "translation": "combustible",
+      "example": "Planes use a lot of ___, so flying is bad for the environment.",
+      "answer": "fuel"
+    },
+    {
+      "id": "b1-word-resource-noun",
+      "word": "resource",
+      "partOfSpeech": "noun",
+      "definition": "something useful that a country or a person has, such as water, oil or wood",
+      "translation": "recurso",
+      "example": "Water is a natural ___ that we must not waste.",
+      "answer": "resource"
+    },
+    {
+      "id": "b1-word-waste-verb",
+      "word": "waste",
+      "partOfSpeech": "verb",
+      "definition": "to use more of something than you need, or to use it badly",
+      "translation": "malgastar, desperdiciar",
+      "example": "Turn off the tap while you brush your teeth. Do not ___ water.",
+      "answer": "waste"
+    },
+    {
+      "id": "b1-word-reduce-verb",
+      "word": "reduce",
+      "partOfSpeech": "verb",
+      "definition": "to make something smaller or less",
+      "translation": "reducir",
+      "example": "We can ___ the amount of rubbish we produce by buying less.",
+      "answer": "reduce"
+    },
+    {
+      "id": "b1-word-recycle-verb",
+      "word": "recycle",
+      "partOfSpeech": "verb",
+      "definition": "to treat used things such as paper, glass and bottles so that they can be used again",
+      "translation": "reciclar",
+      "example": "We ___ all our glass bottles and old newspapers.",
+      "answer": "recycle"
+    },
+    {
+      "id": "b1-word-throw-away-phrase",
+      "word": "throw away",
+      "partOfSpeech": "phrase",
+      "definition": "to put something in the bin because you do not want it",
+      "translation": "tirar (a la basura)",
+      "example": "Do not ___ your old clothes: give them to a charity shop.",
+      "answer": "throw away",
+      "accepted": ["throw out"]
+    },
+    {
+      "id": "b1-word-rubbish-noun",
+      "word": "rubbish",
+      "partOfSpeech": "noun",
+      "definition": "things that you throw away because you do not want them",
+      "translation": "basura",
+      "example": "Please take your ___ home with you after the picnic.",
+      "answer": "rubbish",
+      "accepted": ["litter"]
+    },
+    {
+      "id": "b1-word-bin-noun",
+      "word": "bin",
+      "partOfSpeech": "noun",
+      "definition": "a thing, often with a lid, that you put rubbish in",
+      "translation": "cubo de basura, papelera",
+      "example": "Put the empty bottles in the green ___ for glass.",
+      "answer": "bin"
+    },
+    {
+      "id": "b1-word-packaging-noun",
+      "word": "packaging",
+      "partOfSpeech": "noun",
+      "definition": "the paper, plastic or boxes that things are sold in",
+      "translation": "envase, embalaje",
+      "example": "This shop sells food without any plastic ___.",
+      "answer": "packaging"
+    },
+    {
+      "id": "b1-word-organic-adj",
+      "word": "organic",
+      "partOfSpeech": "adjective",
+      "definition": "grown or produced without artificial chemicals",
+      "translation": "ecológico, orgánico",
+      "example": "These ___ tomatoes cost more, but they taste better.",
+      "answer": "organic"
+    },
+    {
+      "id": "b1-word-harmful-adj",
+      "word": "harmful",
+      "partOfSpeech": "adjective",
+      "definition": "able to hurt people or animals or damage the environment",
+      "translation": "perjudicial, dañino",
+      "example": "Smoke from factories is ___ to people's health.",
+      "answer": "harmful"
+    },
+    {
+      "id": "b1-word-damage-verb",
+      "word": "damage",
+      "partOfSpeech": "verb",
+      "definition": "to harm or break something",
+      "translation": "dañar, estropear",
+      "example": "The storm ___ many trees in the park last night.",
+      "answer": "damaged"
+    },
+    {
+      "id": "b1-word-protect-verb",
+      "word": "protect",
+      "partOfSpeech": "verb",
+      "definition": "to keep someone or something safe from harm",
+      "translation": "proteger",
+      "example": "We must ___ the forests and the animals that live in them.",
+      "answer": "protect"
+    },
+    {
+      "id": "b1-word-wildlife-noun",
+      "word": "wildlife",
+      "partOfSpeech": "noun",
+      "definition": "animals and plants that live in natural conditions",
+      "translation": "fauna y flora, vida salvaje",
+      "example": "The park is full of ___: you can see deer, foxes and many kinds of birds.",
+      "answer": "wildlife"
+    },
+    {
+      "id": "b1-word-habitat-noun",
+      "word": "habitat",
+      "partOfSpeech": "noun",
+      "definition": "the natural home of an animal or plant",
+      "translation": "hábitat",
+      "example": "Wetlands like Doñana are an important ___ for birds.",
+      "answer": "habitat"
+    },
+    {
+      "id": "b1-word-rainforest-noun",
+      "word": "rainforest",
+      "partOfSpeech": "noun",
+      "definition": "a thick forest in a hot part of the world where it rains a lot",
+      "translation": "selva tropical",
+      "example": "The Amazon ___ is home to thousands of kinds of plants and animals.",
+      "answer": "rainforest",
+      "accepted": ["rain forest"]
+    },
+    {
+      "id": "b1-word-endangered-adj",
+      "word": "endangered",
+      "partOfSpeech": "adjective",
+      "definition": "in danger of disappearing from the world for ever",
+      "translation": "en peligro de extinción",
+      "example": "The Iberian lynx is still ___, but its numbers are growing again.",
+      "answer": "endangered"
+    },
+    {
+      "id": "b1-word-extinct-adj",
+      "word": "extinct",
+      "partOfSpeech": "adjective",
+      "definition": "no longer existing, because all the animals or plants of that kind have died",
+      "translation": "extinto, extinguido",
+      "example": "Dinosaurs became ___ millions of years ago.",
+      "answer": "extinct"
+    },
+    {
+      "id": "b1-word-flood-noun",
+      "word": "flood",
+      "partOfSpeech": "noun",
+      "definition": "a lot of water that covers land that is usually dry",
+      "translation": "inundación",
+      "example": "After three days of heavy rain, there was a ___ in the town centre.",
+      "answer": "flood"
+    },
+    {
+      "id": "b1-word-shortage-noun",
+      "word": "shortage",
+      "partOfSpeech": "noun",
+      "definition": "a situation when there is not enough of something",
+      "translation": "escasez",
+      "example": "After a very dry winter, there is a water ___ in the south.",
+      "answer": "shortage"
+    },
+    {
+      "id": "b1-word-disaster-noun",
+      "word": "disaster",
+      "partOfSpeech": "noun",
+      "definition": "something very bad that happens suddenly, like a flood or an earthquake, and causes a lot of damage",
+      "translation": "desastre, catástrofe",
+      "example": "The earthquake was the worst natural ___ in the country's history.",
+      "answer": "disaster"
+    }
+  ]
+}
