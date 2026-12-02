@@ -39,4 +39,11 @@ describe('useSpeech', () => {
     expect(result.current.createRecorder()).toBeInstanceOf(BrowserRecorder);
     expect(result.current.createTranscriber()).toBeInstanceOf(BrowserTranscriber);
   });
+
+  it('keeps the same browser services object across renders', () => {
+    const { result, rerender } = renderHook(() => useSpeech());
+    const first = result.current;
+    rerender();
+    expect(result.current).toBe(first);
+  });
 });

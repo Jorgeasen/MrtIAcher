@@ -102,6 +102,22 @@ describe('buildSpeakingPass (voice)', () => {
     expect(text).toContain('Speaking time: about 5 minutes');
   });
 
+  it('does not ask Claude to keep time: the candidate follows the app timer', () => {
+    const text = voicePass([passTask(monologue), passTask(dialogue), passTask(mediation)]);
+    expect(text).not.toMatch(/keep the time/i);
+    expect(text).not.toMatch(/stop them politely/i);
+    expect(text).toMatch(/you cannot see a clock/i);
+    expect(text).toMatch(/the candidate follows the app's timer/i);
+    expect(text).toMatch(/do not stop the candidate on your own/i);
+    expect(text).toMatch(/only if the candidate says they have finished very early/i);
+  });
+
+  it('tells Claude how to open the conversation without reading the pass aloud', () => {
+    expect(voicePass([passTask(monologue)])).toContain(
+      'Your first reply: one short sentence saying you are ready to start; do not read this text aloud.',
+    );
+  });
+
   it('gives the mediation examiner the infographic, the recipient and a marker-only key', () => {
     const text = voicePass([passTask(mediation)]);
     expect(text).toContain(mediation.recipient);
@@ -114,6 +130,8 @@ describe('buildSpeakingPass (voice)', () => {
     expect(text).toContain(mediation.mediationFocus);
     expect(text).toContain(`Mediation key (for the marker only): ${mediation.mediationKey ?? ''}`);
     expect(text).toContain('Speaking time: 2-2.5 minutes');
+    expect(text).toMatch(/read the mediation focus to the candidate as part of the instructions/i);
+    expect(text).toMatch(/the mediation key is for you only/i);
   });
 
   it('asks for a written evaluation in English with one fenced block per task', () => {
@@ -234,6 +252,7 @@ describe('buildSpeakingPass (transcript)', () => {
     const text = transcriptPass([passTask(monologue, monologueTranscript)]);
     expect(text).not.toMatch(/do not help/i);
     expect(text).not.toContain('Preparation:');
+    expect(text).not.toContain('Your first reply');
     expect(text).toContain('Write your feedback in English');
     expect(text).toContain('```\nMRTIACHER-MARKS');
   });

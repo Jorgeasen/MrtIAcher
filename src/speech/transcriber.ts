@@ -30,6 +30,7 @@ interface Recognition {
   onend: (() => void) | null;
   start(): void;
   stop(): void;
+  abort(): void;
 }
 type RecognitionConstructor = new () => Recognition;
 
@@ -50,7 +51,15 @@ export const TRANSCRIPTION_LANG = 'en-GB';
 /** Errores tras los que se sigue escuchando: una pausa larga no es un fallo. */
 const NON_FATAL_ERRORS = new Set(['no-speech']);
 
-/** Tiempo máximo de espera al evento `end` tras `stop()`. */
+/**
+ * Freno a los reinicios: si el navegador corta el reconocimiento más de `MAX_RESTARTS` veces en
+ * `RESTART_WINDOW_MS` (p. ej. porque falla sin dar error), se deja de reiniciar y se avisa con
+ * 'restart-loop'. Los cortes normales (tras una pausa o un rato largo) quedan muy por debajo.
+ */
+const MAX_RESTARTS = 5;
+const RESTART_WINDOW_MS = 10_000;
+
+/** Tiempo máximo de espera al evento `end` tras `stop()`; después se llama a `abort()`. */
 const STOP_TIMEOUT_MS = 2000;
 
 export class BrowserTranscriber implements Transcriber {
@@ -60,6 +69,7 @@ export class BrowserTranscriber implements Transcriber {
   private stopping = false;
   private failed = false;
   private ended: (() => void) | undefined;
+  private restarts: number[] = []; // instantes (Date.now) de los reinicios recientes
 
   start(onError: (code: string) => void): Promise<void> {
     const Constructor = recognitionConstructor();
@@ -89,6 +99,14 @@ export class BrowserTranscriber implements Transcriber {
         return;
       }
       // El navegador corta el reconocimiento continuo tras un rato o una pausa: se reanuda.
+      const now = Date.now();
+      this.restarts = this.restarts.filter((t) => now - t < RESTART_WINDOW_MS);
+      if (this.restarts.length >= MAX_RESTARTS) {
+        this.failed = true;
+        onError('restart-loop');
+        return;
+      }
+      this.restarts.push(now);
       try {
         recognition.start();
       } catch {
@@ -111,7 +129,15 @@ export class BrowserTranscriber implements Transcriber {
     if (recognition && !this.failed && !this.stopping) {
       this.stopping = true;
       await new Promise<void>((resolve) => {
-        const timer = setTimeout(resolve, STOP_TIMEOUT_MS);
+        const timer = setTimeout(() => {
+          this.ended = undefined;
+          try {
+            recognition.abort();
+          } catch {
+            // nada más que hacer: se devuelve lo que haya
+          }
+          resolve();
+        }, STOP_TIMEOUT_MS);
         this.ended = () => {
           clearTimeout(timer);
           resolve();

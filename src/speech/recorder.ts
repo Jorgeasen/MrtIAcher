@@ -20,7 +20,9 @@ export interface Recorder {
   level(): number;
 }
 
-export type RecorderErrorCode = 'not-supported' | 'not-allowed' | 'no-device' | 'failed';
+/** `cancelled`: `stop()` llegó mientras se esperaba el permiso del micrófono. */
+export type RecorderErrorCode =
+  'not-supported' | 'not-allowed' | 'no-device' | 'failed' | 'cancelled';
 
 export class RecorderError extends Error {
   override readonly name = 'RecorderError';
@@ -108,64 +110,102 @@ interface Session {
   level: number;
 }
 
+function stopTracks(stream: MediaStream) {
+  for (const track of stream.getTracks()) track.stop();
+}
+
+/**
+ * Un `start()` a la vez: mientras se espera el permiso, otro `start()` rechaza y `stop()` cancela
+ * (el micrófono se cierra en cuanto llega el permiso). El micrófono, el medidor y el temporizador se
+ * liberan siempre, también si algo falla.
+ */
 export class BrowserRecorder implements Recorder {
   private session: Session | undefined;
+  private pending: { cancelled: boolean; done: Promise<void> } | undefined;
 
   async start(): Promise<void> {
-    if (this.session) throw new Error('already recording');
+    if (this.session || this.pending) throw new Error('already recording');
     if (!isRecordingSupported()) throw new RecorderError('not-supported');
+    const pending = { cancelled: false, done: Promise.resolve() };
+    const done = this.open(pending);
+    pending.done = done.catch(() => {});
+    this.pending = pending;
+    try {
+      await done;
+    } finally {
+      this.pending = undefined;
+    }
+  }
+
+  private async open(pending: { cancelled: boolean }): Promise<void> {
     let stream: MediaStream;
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     } catch (error) {
       throw toRecorderError(error);
     }
+    if (pending.cancelled) {
+      stopTracks(stream);
+      throw new RecorderError('cancelled');
+    }
+    let meter: LevelMeter | undefined;
+    let mimeType: string | undefined;
+    let mediaRecorder: MediaRecorder;
     try {
-      const mimeType = pickMimeType((t) => MediaRecorder.isTypeSupported(t));
-      const mediaRecorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
-      const meter = createLevelMeter(stream);
-      const startedAt = Date.now();
-      const session: Session = {
-        stream,
-        mediaRecorder,
-        mimeType: mimeType ?? '',
-        chunks: [],
-        meter,
-        startedAt,
-        samples: [],
-        level: 0,
-        timer: setInterval(() => {
-          if (!session.meter) return;
-          session.level = session.meter.read();
-          session.samples.push({ tMs: Date.now() - session.startedAt, rms: session.level });
-        }, SAMPLE_INTERVAL_MS),
-      };
-      mediaRecorder.ondataavailable = (event) => {
-        if (event.data.size > 0) session.chunks.push(event.data);
-      };
+      mimeType = pickMimeType((t) => MediaRecorder.isTypeSupported(t));
+      mediaRecorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+      meter = createLevelMeter(stream);
       mediaRecorder.start();
-      this.session = session;
     } catch (error) {
-      for (const track of stream.getTracks()) track.stop();
+      meter?.close();
+      stopTracks(stream);
       throw toRecorderError(error);
     }
+    const session: Session = {
+      stream,
+      mediaRecorder,
+      mimeType: mimeType ?? '',
+      chunks: [],
+      meter,
+      startedAt: Date.now(),
+      samples: [],
+      level: 0,
+      timer: setInterval(() => {
+        if (!session.meter) return;
+        session.level = session.meter.read();
+        session.samples.push({ tMs: Date.now() - session.startedAt, rms: session.level });
+      }, SAMPLE_INTERVAL_MS),
+    };
+    mediaRecorder.ondataavailable = (event) => {
+      if (event.data.size > 0) session.chunks.push(event.data);
+    };
+    this.session = session;
   }
 
   async stop(): Promise<RecordingResult> {
+    const pending = this.pending;
+    if (pending && !this.session) {
+      pending.cancelled = true;
+      await pending.done;
+      throw new RecorderError('cancelled');
+    }
     const session = this.session;
     if (!session) throw new Error('not recording');
     this.session = undefined;
     clearInterval(session.timer);
     const durationMs = Date.now() - session.startedAt;
     const { mediaRecorder } = session;
-    if (mediaRecorder.state !== 'inactive') {
-      await new Promise<void>((resolve) => {
-        mediaRecorder.onstop = () => resolve();
-        mediaRecorder.stop();
-      });
+    try {
+      if (mediaRecorder.state !== 'inactive') {
+        await new Promise<void>((resolve) => {
+          mediaRecorder.onstop = () => resolve();
+          mediaRecorder.stop();
+        });
+      }
+    } finally {
+      stopTracks(session.stream);
+      session.meter?.close();
     }
-    for (const track of session.stream.getTracks()) track.stop();
-    session.meter?.close();
     const mimeType = mediaRecorder.mimeType || session.mimeType;
     const blob = new Blob(session.chunks, mimeType ? { type: mimeType } : undefined);
     return {

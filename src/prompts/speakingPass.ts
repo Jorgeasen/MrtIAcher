@@ -108,12 +108,13 @@ function roleSection(level: Level, tasks: readonly SpeakingPassTask[], mode: Mod
 function behaviourSection(): string {
   return [
     'HOW TO BEHAVE DURING THE TEST',
+    'Your first reply: one short sentence saying you are ready to start; do not read this text aloud.',
     '- Speak only English, in a neutral and friendly examiner tone, and keep your own turns short.',
     '- Wait until the candidate says they are ready, then start Task 1.',
     "- Do not help: do not suggest ideas, words or structures, and do not finish the candidate's sentences.",
     "- Do not correct, praise or comment on the candidate's English during the test, and give no feedback or marks until all the tasks are over.",
-    `- Voice mode may pass you the candidate's speech in pieces, each time they pause. While the candidate is speaking in the monologue or the mediation, answer each piece only with a very short neutral sign that you are listening (for example "Mm-hm." or "Go on."), until they say they have finished or the time is up.`,
-    '- Keep the time of each task. If the candidate stops well before the minimum time, ask one short neutral question so they can go on (for example "Is there anything else you would like to add?"). If they go clearly past the maximum time, stop them politely.',
+    `- Voice mode may pass you the candidate's speech in pieces, each time they pause. While the candidate is speaking in the monologue or the mediation, answer each piece only with a very short neutral sign that you are listening (for example "Mm-hm." or "Go on."), until they say they have finished.`,
+    '- Time: you cannot see a clock. The candidate follows the app\'s timer and will tell you when they have finished or when the time is up. Do not stop the candidate on your own. Ask one short neutral question so they can go on (for example "Is there anything else you would like to add?") only if the candidate says they have finished very early.',
     '- At the end of each task, say that the task has finished and move on to the next one.',
   ].join('\n');
 }
@@ -125,7 +126,7 @@ function monologueLines(task: OralMonologueContent, mode: Mode): string[] {
   ];
   if (mode === 'voice') {
     lines.push(
-      'Your role: examiner. Read the title, the instructions and the three questions to the candidate, then listen without interrupting until the speaking time is over.',
+      'Your role: examiner. Read the title, the instructions and the three questions to the candidate, then listen without interrupting until the candidate says they have finished.',
     );
   }
   return lines;
@@ -151,7 +152,7 @@ function dialogueLines(task: OralDialogueContent, level: Level, mode: Mode): str
     '- take short turns (one to three sentences) and leave room for the candidate to speak;',
     "- give your opinion, ask for the candidate's opinion, disagree where your role says so, suggest alternatives and negotiate until the two of you reach an agreement on the goals;",
     '- do not read out your role or take over the task: the goals must be reached together.',
-    'When the goals are reached or the time is up, as the examiner again, close the task.',
+    'When the goals are reached or the candidate says the time is up, as the examiner again, close the task.',
   ];
 }
 
@@ -169,7 +170,7 @@ function mediationLines(task: OralMediationContent, mode: Mode): string[] {
   }
   if (mode === 'voice') {
     lines.push(
-      'Your role: examiner. Read the title, the instructions, the situation and who the voice message is for; the candidate has the infographic on their screen. Then the candidate leaves the voice message: listen without interrupting. Do not play the person the message is for, do not answer the message and do not read out the mediation key.',
+      'Your role: examiner. Read the title, the instructions, the situation and who the voice message is for, and read the mediation focus to the candidate as part of the instructions; the candidate has the infographic on their screen. Then the candidate leaves the voice message: listen without interrupting. Do not play the person the message is for and do not answer the message. The mediation key is for you only, as the marker: do not read it out.',
     );
   }
   return lines;

@@ -31,6 +31,7 @@ describe('pickMimeType', () => {
 class StubMediaRecorder {
   static isTypeSupported = (t: string) => t === 'audio/mp4';
   static last: StubMediaRecorder | undefined;
+  static failOnStart = false;
   state: 'inactive' | 'recording' = 'inactive';
   ondataavailable: ((event: { data: Blob }) => void) | null = null;
   onstop: (() => void) | null = null;
@@ -44,6 +45,7 @@ class StubMediaRecorder {
     return this.options?.mimeType ?? '';
   }
   start() {
+    if (StubMediaRecorder.failOnStart) throw new DOMException('boom', 'NotSupportedError');
     this.state = 'recording';
   }
   stop() {
@@ -57,7 +59,11 @@ class StubMediaRecorder {
 const amplitude = { value: 0.2 };
 
 class StubAudioContext {
+  static instances: StubAudioContext[] = [];
   closed = false;
+  constructor() {
+    StubAudioContext.instances.push(this);
+  }
   createMediaStreamSource() {
     return { connect: () => {}, disconnect: () => {} };
   }
@@ -92,7 +98,15 @@ afterEach(() => {
   vi.unstubAllGlobals();
   vi.useRealTimers();
   amplitude.value = 0.2;
+  StubMediaRecorder.failOnStart = false;
+  StubAudioContext.instances = [];
 });
+
+function deferred<T>() {
+  let resolve!: (value: T) => void;
+  const promise = new Promise<T>((r) => (resolve = r));
+  return { promise, resolve };
+}
 
 describe('isRecordingSupported', () => {
   it('is false without MediaRecorder', () => {
@@ -159,6 +173,62 @@ describe('BrowserRecorder', () => {
   it('fails with not-supported when the browser cannot record', async () => {
     vi.stubGlobal('MediaRecorder', undefined);
     await expect(new BrowserRecorder().start()).rejects.toMatchObject({ code: 'not-supported' });
+  });
+
+  it('releases the microphone when stop() comes during the permission prompt', async () => {
+    const track = { stop: vi.fn() };
+    const permission = deferred<MediaStream>();
+    stubBrowser(() => permission.promise);
+    const recorder = new BrowserRecorder();
+    const starting = recorder.start();
+    const stopping = recorder.stop();
+    permission.resolve(stream(track));
+    await expect(starting).rejects.toMatchObject({ code: 'cancelled' });
+    await expect(stopping).rejects.toMatchObject({ code: 'cancelled' });
+    expect(track.stop).toHaveBeenCalled();
+    expect(recorder.level()).toBe(0);
+    await expect(recorder.stop()).rejects.toThrow(/not recording/);
+  });
+
+  it('opens only one stream when start() is called twice quickly', async () => {
+    const track = { stop: vi.fn() };
+    const permission = deferred<MediaStream>();
+    const getUserMedia = vi.fn(() => permission.promise);
+    stubBrowser(getUserMedia);
+    const recorder = new BrowserRecorder();
+    const first = recorder.start();
+    await expect(recorder.start()).rejects.toThrow(/already recording/);
+    permission.resolve(stream(track));
+    await first;
+    expect(getUserMedia).toHaveBeenCalledTimes(1);
+    await recorder.stop();
+    expect(track.stop).toHaveBeenCalled();
+  });
+
+  it('releases tracks, timer and audio context when MediaRecorder fails to start', async () => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'Date'] });
+    const track = { stop: vi.fn() };
+    stubBrowser(() => Promise.resolve(stream(track)));
+    StubMediaRecorder.failOnStart = true;
+    await expect(new BrowserRecorder().start()).rejects.toMatchObject({ code: 'failed' });
+    expect(track.stop).toHaveBeenCalled();
+    expect(StubAudioContext.instances.every((c) => c.closed)).toBe(true);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('releases the microphone even when stopping the MediaRecorder throws', async () => {
+    const track = { stop: vi.fn() };
+    stubBrowser(() => Promise.resolve(stream(track)));
+    const recorder = new BrowserRecorder();
+    await recorder.start();
+    const media = StubMediaRecorder.last;
+    if (!media) throw new Error('no recorder');
+    media.stop = () => {
+      throw new Error('stop failed');
+    };
+    await expect(recorder.stop()).rejects.toThrow(/stop failed/);
+    expect(track.stop).toHaveBeenCalled();
+    expect(StubAudioContext.instances.every((c) => c.closed)).toBe(true);
   });
 
   it('rejects stop before start', async () => {

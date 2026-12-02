@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { BrowserRecorder, isRecordingSupported } from './recorder';
 import type { Recorder } from './recorder';
 import { BrowserTranscriber, isTranscriptionSupported } from './transcriber';
@@ -13,7 +13,7 @@ export interface SpeechServices {
   transcriptionSupported: boolean;
 }
 
-/** Implementaciones del navegador; el soporte se consulta en cada llamada (no al cargar el módulo). */
+/** Implementaciones del navegador; el soporte se consulta al crearlas (no al cargar el módulo). */
 function browserSpeech(): SpeechServices {
   return {
     createRecorder: () => new BrowserRecorder(),
@@ -37,5 +37,7 @@ export function SpeechProvider({
 
 /** Servicios de voz: los del `SpeechProvider` más cercano o, sin él, los del navegador. */
 export function useSpeech(): SpeechServices {
-  return useContext(SpeechContext) ?? browserSpeech();
+  const injected = useContext(SpeechContext);
+  const browser = useMemo(() => browserSpeech(), []); // un solo objeto por componente (dependencias estables)
+  return injected ?? browser;
 }

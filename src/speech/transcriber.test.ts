@@ -22,9 +22,13 @@ class StubRecognition {
     this.starts += 1;
   }
   stop() {
-    this.onend?.();
+    if (!this.hangOnStop) this.onend?.();
   }
+  aborted = false;
+  /** When true, `stop()` never fires `end` (a stuck browser). */
+  hangOnStop = false;
   abort() {
+    this.aborted = true;
     this.onend?.();
   }
   /** Fires a result event the way Chrome does: all results so far, from `resultIndex` on are new. */
@@ -36,6 +40,7 @@ class StubRecognition {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.useRealTimers();
   StubRecognition.instances = [];
 });
 
@@ -133,5 +138,54 @@ describe('BrowserTranscriber', () => {
     await transcriber.start(onError);
     expect(onError).toHaveBeenCalledWith('not-supported');
     expect(await transcriber.stop()).toBe('');
+  });
+
+  it('gives up with restart-loop after 5 restarts within 10 s', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.stubGlobal('SpeechRecognition', StubRecognition);
+    const onError = vi.fn();
+    const transcriber = new BrowserTranscriber();
+    await transcriber.start(onError);
+    const recognition = latest();
+    for (let i = 0; i < 5; i += 1) {
+      vi.advanceTimersByTime(1000);
+      recognition.onend?.();
+    }
+    expect(recognition.starts).toBe(6);
+    expect(onError).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(1000);
+    recognition.onend?.();
+    expect(onError).toHaveBeenCalledWith('restart-loop');
+    expect(recognition.starts).toBe(6);
+  });
+
+  it('keeps restarting when the restarts are spread out', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.stubGlobal('SpeechRecognition', StubRecognition);
+    const onError = vi.fn();
+    const transcriber = new BrowserTranscriber();
+    await transcriber.start(onError);
+    const recognition = latest();
+    for (let i = 0; i < 10; i += 1) {
+      vi.advanceTimersByTime(3000);
+      recognition.onend?.();
+    }
+    expect(onError).not.toHaveBeenCalled();
+    expect(recognition.starts).toBe(11);
+  });
+
+  it('aborts the recognition when stop() gets no end event in time', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    vi.stubGlobal('SpeechRecognition', StubRecognition);
+    const transcriber = new BrowserTranscriber();
+    await transcriber.start(() => {});
+    const recognition = latest();
+    recognition.hangOnStop = true;
+    recognition.emit([{ isFinal: true, transcript: 'done' }], 0);
+    const stopping = transcriber.stop();
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(recognition.aborted).toBe(true);
+    expect(await stopping).toBe('done');
+    expect(recognition.starts).toBe(1);
   });
 });
