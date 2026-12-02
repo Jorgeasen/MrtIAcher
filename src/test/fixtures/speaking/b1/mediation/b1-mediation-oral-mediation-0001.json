@@ -1,0 +1,32 @@
+{
+  "id": "b1-mediation-oral-mediation-0001",
+  "level": "B1",
+  "activity": "mediation",
+  "type": "oral-mediation",
+  "slot": "mediation-oral",
+  "topic": "sport",
+  "title": "The new swimming pool",
+  "instructions": "Look at the information about the new swimming pool. Leave a voice message for your friend.",
+  "recipient": "Your friend Alex, who wants to learn to swim.",
+  "situation": "Alex is asking you about the new swimming pool in your town.",
+  "infographic": {
+    "title": "Town Swimming Pool",
+    "source": "Town Sports Centre",
+    "sections": [
+      {
+        "heading": "Opening times",
+        "facts": ["Monday to Friday: 7 am to 10 pm.", "Weekends: 9 am to 8 pm."]
+      },
+      {
+        "heading": "Classes",
+        "facts": [
+          "Classes for adults on Tuesday and Thursday evenings.",
+          "A month of classes costs 25 euros."
+        ]
+      }
+    ]
+  },
+  "mediationFocus": "Tell Alex only what is useful for a beginner who works during the day.",
+  "mediationKey": "Expected: adult classes on Tuesday and Thursday evenings, 25 euros a month. Not needed: weekend times.",
+  "source": { "origin": "original", "author": "MrtIAcher test fixture" }
+}

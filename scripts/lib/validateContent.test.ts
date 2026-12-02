@@ -242,3 +242,221 @@ describe('validateContent (writing and rubrics)', () => {
     expect(errors()).toMatch(/coproduction-mediation-0001\.json: level — text too hard for B1/);
   });
 });
+
+describe('validateContent (speaking, oral mediation and connectors)', () => {
+  const MONOLOGUE = 'b1/speaking/b1-speaking-oral-monologue-0001.json';
+  const DIALOGUE = 'b1/speaking/b1-speaking-oral-dialogue-0001.json';
+  const MEDIATION = 'b1/mediation/b1-mediation-oral-mediation-0001.json';
+  const WRITTEN = [
+    'task-fulfilment',
+    'organisation',
+    'range',
+    'accuracy',
+    'mediation-task',
+    'mediation-strategies',
+  ];
+  const ORAL: Record<string, string[]> = {
+    'oral-monologue': [
+      'task-fulfilment',
+      'organisation',
+      'phonological-control',
+      'range',
+      'accuracy',
+    ],
+    'oral-dialogue': [
+      'task-fulfilment',
+      'interaction',
+      'phonological-control',
+      'range',
+      'accuracy',
+    ],
+    'oral-mediation': ['mediation-task', 'mediation-strategies'],
+  };
+  const HARD = Array(8)
+    .fill(
+      'Epistemological ramifications necessitate reconceptualisation notwithstanding heterogeneity',
+    )
+    .join(' ');
+  const criteria = (ids: string[]) =>
+    Object.fromEntries(
+      ids.map((id) => [
+        id,
+        {
+          anchors: Object.fromEntries(
+            ['10', '8', '6.5', '4', '1', '0'].map((band) => [band, `Band ${band}.`]),
+          ),
+        },
+      ]),
+    );
+  const rubric = (oral: Record<string, string[]> | null = ORAL) => ({
+    level: 'B1',
+    written: criteria(WRITTEN),
+    ...(oral
+      ? {
+          oral: Object.fromEntries(
+            Object.entries(oral).map(([type, ids]) => [type, criteria(ids)]),
+          ),
+        }
+      : {}),
+  });
+
+  beforeEach(() => {
+    cpSync(join(repo, 'src', 'test', 'fixtures', 'speaking', 'b1'), join(contentDir, 'b1'), {
+      recursive: true,
+    });
+    write('rubrics/b1.json', rubric());
+  });
+
+  const errors = () => run().errors.join('\n');
+
+  it('accepts oral tasks with a complete oral rubric', () => {
+    const result = run();
+    expect(result.errors).toEqual([]);
+    expect(result.taskFiles).toBe(9);
+  });
+
+  it('rejects oral content of a level without rubric', () => {
+    rmSync(join(contentDir, 'rubrics'), { recursive: true });
+    expect(errors()).toMatch(/b1\/speaking: rubric — .*content\/rubrics\/b1\.json/);
+    expect(errors()).toMatch(/b1\/mediation: rubric — .*content\/rubrics\/b1\.json/);
+  });
+
+  it('rejects a rubric without the oral block when there is oral content', () => {
+    write('rubrics/b1.json', rubric(null));
+    expect(errors()).toMatch(/rubrics\/b1\.json: oral — missing 'oral-monologue'/);
+    expect(errors()).toMatch(/rubrics\/b1\.json: oral — missing 'oral-dialogue'/);
+    expect(errors()).toMatch(/rubrics\/b1\.json: oral — missing 'oral-mediation'/);
+  });
+
+  it('only requires the oral types that have content', () => {
+    rmSync(join(contentDir, 'b1', 'mediation'), { recursive: true });
+    const { 'oral-mediation': _mediation, ...rest } = ORAL;
+    void _mediation;
+    write('rubrics/b1.json', rubric(rest));
+    expect(run().errors).toEqual([]);
+  });
+
+  it('accepts a written-only rubric when there is no oral content', () => {
+    rmSync(join(contentDir, 'b1', 'speaking'), { recursive: true });
+    rmSync(join(contentDir, 'b1', 'mediation'), { recursive: true });
+    write('rubrics/b1.json', rubric(null));
+    expect(run().errors).toEqual([]);
+  });
+
+  it('rejects an oral rubric that lacks a criterion graded in the slot', () => {
+    write(
+      'rubrics/b1.json',
+      rubric({
+        ...ORAL,
+        'oral-dialogue': ORAL['oral-dialogue'].filter((c) => c !== 'interaction'),
+      }),
+    );
+    expect(errors()).toMatch(
+      /rubrics\/b1\.json: oral\.oral-dialogue — missing 'interaction'.*speaking-2/,
+    );
+  });
+
+  it('rejects an oral task that breaks its schema, naming the file', () => {
+    const task = read(MONOLOGUE);
+    task.questions = ['One?', 'Two?'];
+    write(MONOLOGUE, task);
+    expect(errors()).toMatch(/b1\/speaking\/b1-speaking-oral-monologue-0001\.json: questions/);
+  });
+
+  it('rejects an oral task in the folder of another activity', () => {
+    write('b1/speaking/b1-mediation-oral-mediation-0001.json', read(MEDIATION));
+    rmSync(join(contentDir, MEDIATION));
+    expect(errors()).toMatch(/oral-mediation-0001\.json: activity — /);
+  });
+
+  it('rejects an id that does not match the file name', () => {
+    write('b1/speaking/b1-speaking-oral-monologue-0002.json', read(MONOLOGUE));
+    expect(errors()).toMatch(/oral-monologue-0002\.json: id — /);
+  });
+
+  it('rejects an id already used by another file', () => {
+    write('b1/speaking/b1-speaking-oral-monologue-0002.json', {
+      ...read(MONOLOGUE),
+      id: 'b1-speaking-oral-monologue-0002',
+    });
+    write('b1/speaking/zz-copy.json', {
+      ...read(MONOLOGUE),
+      id: 'b1-speaking-oral-monologue-0002',
+    });
+    expect(errors()).toMatch(/zz-copy\.json: id — duplicate id 'b1-speaking-oral-monologue-0002'/);
+  });
+
+  it('rejects an oral task whose slot has another type in the exam spec', () => {
+    const specsDir = join(tmp, 'exam-specs');
+    cpSync(join(repo, 'content', 'exam-specs'), specsDir, { recursive: true });
+    const b1 = JSON.parse(readFileSync(join(specsDir, 'b1.json'), 'utf8')) as {
+      activities: { speaking: { tasks: { id: string; type: string }[] } };
+    };
+    b1.activities.speaking.tasks[0].type = 'oral-dialogue';
+    writeFileSync(join(specsDir, 'b1.json'), JSON.stringify(b1));
+    const result = validateContent({ contentDir, publicDir, specsDir });
+    expect(result.errors.join('\n')).toMatch(/oral-monologue-0001\.json: type — slot 'speaking-1'/);
+  });
+
+  type Mutate = (t: Record<string, unknown>) => void;
+  const infographic = (t: Record<string, unknown>) =>
+    t.infographic as {
+      title: string;
+      source: string;
+      sections: { heading: string; facts: string[] }[];
+    };
+
+  it.each<[string, string, Mutate]>([
+    ['instructions', MONOLOGUE, (t) => (t.instructions = HARD)],
+    ['questions', MONOLOGUE, (t) => ((t.questions as string[])[2] = HARD)],
+    ['situation', DIALOGUE, (t) => (t.situation = HARD)],
+    ['roles.candidateA', DIALOGUE, (t) => ((t.roles as { candidateA: string }).candidateA = HARD)],
+    ['goals', DIALOGUE, (t) => ((t.goals as string[])[1] = HARD)],
+    ['recipient', MEDIATION, (t) => (t.recipient = HARD)],
+    ['mediation situation', MEDIATION, (t) => (t.situation = HARD)],
+    ['infographic title', MEDIATION, (t) => (infographic(t).title = HARD)],
+    ['infographic source', MEDIATION, (t) => (infographic(t).source = HARD)],
+    ['infographic heading', MEDIATION, (t) => (infographic(t).sections[0].heading = HARD)],
+    ['infographic fact', MEDIATION, (t) => (infographic(t).sections[1].facts[0] = HARD)],
+    ['mediationFocus', MEDIATION, (t) => (t.mediationFocus = HARD)],
+  ])('runs the level check on the %s', (_field, file, mutate) => {
+    const task = read(file);
+    mutate(task);
+    write(file, task);
+    expect(errors()).toMatch(/0001\.json: level — text too hard for B1/);
+  });
+
+  it.each<[string, string, Mutate]>([
+    ['roles.candidateB', DIALOGUE, (t) => ((t.roles as { candidateB: string }).candidateB = HARD)],
+    ['mediationKey', MEDIATION, (t) => (t.mediationKey = HARD)],
+  ])('does not run the level check on the %s, which only Claude reads', (_field, file, mutate) => {
+    const task = read(file);
+    mutate(task);
+    write(file, task);
+    expect(run().errors).toEqual([]);
+  });
+
+  it('accepts a valid connectors file', () => {
+    write('connectors/b1.json', { level: 'B1', connectors: ['and', 'but', 'first of all'] });
+    const result = run();
+    expect(result.errors).toEqual([]);
+    expect(result.connectors).toBe(1);
+  });
+
+  it('rejects connectors with duplicates or upper case, naming the file', () => {
+    write('connectors/b1.json', { level: 'B1', connectors: ['and', 'But', 'and'] });
+    expect(errors()).toMatch(/connectors\/b1\.json: connectors\.1 — .*lower case/);
+    expect(errors()).toMatch(/connectors\/b1\.json: connectors\.2 — duplicate 'and'/);
+  });
+
+  it('rejects a connectors file whose name does not match its level', () => {
+    write('connectors/b2.json', { level: 'B1', connectors: ['and'] });
+    expect(errors()).toMatch(/connectors\/b2\.json: level — /);
+  });
+
+  it('rejects a connectors file with invalid JSON', () => {
+    mkdirSync(join(contentDir, 'connectors'), { recursive: true });
+    writeFileSync(join(contentDir, 'connectors', 'b1.json'), '{ nope');
+    expect(errors()).toMatch(/connectors\/b1\.json: \(invalid JSON\)/);
+  });
+});

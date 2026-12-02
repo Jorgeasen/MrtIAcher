@@ -1,0 +1,66 @@
+import { describe, expect, it } from 'vitest';
+import { connectorsSchema, createConnectors, getConnectors } from './connectors';
+
+function messages(input: unknown): string[] {
+  const result = connectorsSchema.safeParse(input);
+  return result.success ? [] : result.error.issues.map((i) => `${i.path.join('.')} ${i.message}`);
+}
+
+describe('connectorsSchema', () => {
+  it('accepts a lower-case list without duplicates', () => {
+    expect(messages({ level: 'B1', connectors: ['and', 'first of all'] })).toEqual([]);
+  });
+
+  it('rejects an empty list', () => {
+    expect(messages({ level: 'B1', connectors: [] }).join('\n')).toContain('connectors');
+  });
+
+  it('rejects upper case, blank and padded connectors', () => {
+    expect(messages({ level: 'B1', connectors: ['However'] }).join('\n')).toMatch(/lower case/);
+    expect(messages({ level: 'B1', connectors: [' '] }).length).toBeGreaterThan(0);
+    expect(messages({ level: 'B1', connectors: [' so'] }).length).toBeGreaterThan(0);
+  });
+
+  it('rejects duplicates', () => {
+    expect(messages({ level: 'B1', connectors: ['and', 'but', 'and'] }).join('\n')).toMatch(
+      /duplicate 'and'/,
+    );
+  });
+
+  it('rejects unknown fields', () => {
+    expect(messages({ level: 'B1', connectors: ['and'], extra: 1 }).length).toBeGreaterThan(0);
+  });
+});
+
+describe('createConnectors', () => {
+  it('maps each level to its list', () => {
+    const lists = createConnectors({
+      '/content/connectors/b1.json': { level: 'B1', connectors: ['and', 'but'] },
+    });
+    expect(lists).toEqual({ B1: ['and', 'but'] });
+  });
+
+  it('throws naming the file when the level does not match the file name', () => {
+    expect(() =>
+      createConnectors({ '/content/connectors/b2.json': { level: 'B1', connectors: ['and'] } }),
+    ).toThrow(/b2\.json: level/);
+  });
+
+  it('throws naming the file when it is invalid', () => {
+    expect(() =>
+      createConnectors({ '/content/connectors/b1.json': { level: 'B1', connectors: [] } }),
+    ).toThrow(/b1\.json: connectors/);
+  });
+});
+
+describe('getConnectors', () => {
+  it('returns the bundled B1 list', () => {
+    const b1 = getConnectors('B1');
+    expect(b1.length).toBeGreaterThanOrEqual(30);
+    expect(b1).toEqual(expect.arrayContaining(['and', 'but', 'because', 'however']));
+  });
+
+  it('returns an empty list for a level without connectors', () => {
+    expect(Array.isArray(getConnectors('B2'))).toBe(true);
+  });
+});

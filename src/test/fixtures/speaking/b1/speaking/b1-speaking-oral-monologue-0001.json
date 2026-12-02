@@ -1,0 +1,16 @@
+{
+  "id": "b1-speaking-oral-monologue-0001",
+  "level": "B1",
+  "activity": "speaking",
+  "type": "oral-monologue",
+  "slot": "speaking-1",
+  "topic": "free time",
+  "title": "Weekends",
+  "instructions": "Talk about how you like to spend your weekends. Answer the three questions.",
+  "questions": [
+    "What do you usually do at the weekend?",
+    "Who do you spend your free time with?",
+    "What would you like to do next weekend, and why?"
+  ],
+  "source": { "origin": "original", "author": "MrtIAcher test fixture" }
+}

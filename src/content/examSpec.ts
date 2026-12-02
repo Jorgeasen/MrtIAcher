@@ -43,6 +43,7 @@ export interface TaskSpec {
   wordsMax?: number; // escritas
   speakingMinutesMin?: number;
   speakingMinutesMax?: number; // orales
+  prepMinutes?: number; // orales: preparación propuesta al practicar solo esta tarea
   mode?: 'individual' | 'pair';
   sharedWith?: string; // id de la tarea cuyo texto se reutiliza (mediación escrita → writing-2)
   rubric?: { criteria: CriterionId[]; markers: 1 | 2 }; // ids estables; nombres visibles en i18n `criteria.<id>`
@@ -53,6 +54,7 @@ export interface ActivitySpec {
   maxRawScore: number; // = suma de maxScore de sus tareas (refine)
   durationMinutes: number | null; // null si la duración la fija la sesión oral conjunta
   maxWords?: number; // reading: máximo oficial de palabras de los textos de toda la sección
+  prepMinutes?: number; // speaking: preparación oficial de las tres tareas orales juntas (20)
   tasks: TaskSpec[];
 }
 
@@ -86,6 +88,7 @@ export const taskSpecSchema: z.ZodType<TaskSpec> = z.strictObject({
   wordsMax: z.number().int().positive().optional(),
   speakingMinutesMin: positive.optional(),
   speakingMinutesMax: positive.optional(),
+  prepMinutes: positive.optional(),
   mode: z.enum(['individual', 'pair']).optional(),
   sharedWith: z.string().min(1).optional(),
   rubric: z
@@ -101,6 +104,7 @@ const activitySpecSchema: z.ZodType<ActivitySpec> = z.strictObject({
   maxRawScore: positive,
   durationMinutes: z.number().int().positive().nullable(),
   maxWords: z.number().int().positive().optional(),
+  prepMinutes: positive.optional(),
   tasks: z.array(taskSpecSchema).min(1),
 });
 

@@ -147,6 +147,7 @@
     "speaking": {
       "maxRawScore": 200,
       "durationMinutes": null,
+      "prepMinutes": 20,
       "tasks": [
         {
           "id": "speaking-1",
@@ -154,6 +155,7 @@
           "maxScore": 100,
           "speakingMinutesMin": 5,
           "speakingMinutesMax": 5.5,
+          "prepMinutes": 8,
           "mode": "individual",
           "rubric": {
             "criteria": [
@@ -165,7 +167,7 @@
             ],
             "markers": 2
           },
-          "assumption": "La guía dice \"producción 5-5,5 min por persona (en total)\", ambiguo: puede ser solo el monólogo o toda la producción individual incluida la mediación oral (2-2,5 min). Se codifica la lectura literal para el monólogo."
+          "assumption": "La guía dice \"producción 5-5,5 min por persona (en total)\", ambiguo: puede ser solo el monólogo o toda la producción individual incluida la mediación oral (2-2,5 min). Se codifica la lectura literal para el monólogo. Preparación en práctica: el examen da 20 min para preparar las tres tareas orales; al practicar una sola se proponen 8 min para el monólogo, 7 para el diálogo y 5 para la mediación (suman 20), con opción de saltarla."
         },
         {
           "id": "speaking-2",
@@ -173,6 +175,7 @@
           "maxScore": 100,
           "speakingMinutesMin": 5,
           "speakingMinutesMax": 5,
+          "prepMinutes": 7,
           "mode": "pair",
           "rubric": {
             "criteria": [
@@ -184,7 +187,7 @@
             ],
             "markers": 2
           },
-          "assumption": "La guía dice \"unos 5 min por pareja\"; se codifica 5-5 como aproximación."
+          "assumption": "La guía dice \"unos 5 min por pareja\"; se codifica 5-5 como aproximación. Preparación en práctica: el examen da 20 min para preparar las tres tareas orales; al practicar una sola se proponen 8 min para el monólogo, 7 para el diálogo y 5 para la mediación (suman 20), con opción de saltarla."
         }
       ]
     },
@@ -209,12 +212,13 @@
           "maxScore": 20,
           "speakingMinutesMin": 2,
           "speakingMinutesMax": 2.5,
+          "prepMinutes": 5,
           "mode": "individual",
           "rubric": {
             "criteria": ["mediation-task", "mediation-strategies"],
             "markers": 2
           },
-          "assumption": "maxScore 20 es el total de la tarea: cada uno de los 2 examinadores aporta 10 (2 criterios × 10 = 20 por examinador, dividido entre 2)."
+          "assumption": "maxScore 20 es el total de la tarea: cada uno de los 2 examinadores aporta 10 (2 criterios × 10 = 20 por examinador, dividido entre 2). Preparación en práctica: el examen da 20 min para preparar las tres tareas orales; al practicar una sola se proponen 8 min para el monólogo, 7 para el diálogo y 5 para la mediación (suman 20), con opción de saltarla."
         }
       ]
     }

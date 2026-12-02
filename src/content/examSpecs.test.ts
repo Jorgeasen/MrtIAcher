@@ -71,3 +71,31 @@ describe('getExamSpec (milestone 3 fields)', () => {
     expect(getExamSpec('B2').activities.reading.maxWords).toBe(2250);
   });
 });
+
+describe('getExamSpec (oral preparation time)', () => {
+  const slot = (level: 'B1' | 'B2', activity: 'speaking' | 'mediation', id: string) =>
+    getExamSpec(level).activities[activity].tasks.find((t) => t.id === id);
+
+  it.each(LEVELS)('%s has the practice preparation time of each oral slot', (level) => {
+    const monologue = slot(level, 'speaking', 'speaking-1');
+    const dialogue = slot(level, 'speaking', 'speaking-2');
+    const mediation = slot(level, 'mediation', 'mediation-oral');
+    expect(monologue?.prepMinutes).toBe(8);
+    expect(dialogue?.prepMinutes).toBe(7);
+    expect(mediation?.prepMinutes).toBe(5);
+    for (const task of [monologue, dialogue, mediation]) {
+      expect(task?.assumption).toMatch(/prep/i);
+    }
+  });
+
+  it.each(LEVELS)('%s gives 20 minutes to prepare the three oral tasks', (level) => {
+    const { speaking, mediation } = getExamSpec(level).activities;
+    expect(speaking.prepMinutes).toBe(20);
+    const sum =
+      (slot(level, 'speaking', 'speaking-1')?.prepMinutes ?? 0) +
+      (slot(level, 'speaking', 'speaking-2')?.prepMinutes ?? 0) +
+      (slot(level, 'mediation', 'mediation-oral')?.prepMinutes ?? 0);
+    expect(sum).toBe(speaking.prepMinutes);
+    expect(mediation.prepMinutes).toBeUndefined();
+  });
+});

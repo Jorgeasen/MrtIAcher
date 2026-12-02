@@ -1,8 +1,8 @@
 import { z } from 'zod';
 import { CRITERION_IDS } from '../domain/grading';
 import type { CriterionId } from '../domain/grading';
-import { LEVELS } from '../domain/types';
-import type { Level } from '../domain/types';
+import { LEVELS, ORAL_TASK_TYPES } from '../domain/types';
+import type { Level, OralTaskType } from '../domain/types';
 
 /** Claves de las bandas ancla (`ANCHOR_BANDS`) tal como van en el JSON; un test fija que coinciden. */
 export const ANCHOR_KEYS = ['10', '8', '6.5', '4', '1', '0'] as const;
@@ -14,9 +14,9 @@ export interface RubricCriterion {
 
 export type RubricCriteria = Partial<Record<CriterionId, RubricCriterion>>;
 
-/** Tipos de tarea oral; cada uno puede tener su propio juego de criterios. */
-export const ORAL_TASK_TYPES = ['oral-monologue', 'oral-dialogue', 'oral-mediation'] as const;
-export type OralTaskType = (typeof ORAL_TASK_TYPES)[number];
+/** Tipos de tarea oral (definidos en el dominio); cada uno puede tener su propio juego de criterios. */
+export { ORAL_TASK_TYPES };
+export type { OralTaskType };
 
 /**
  * Rúbrica de un nivel: `content/rubrics/<level>.json`. Solo los criterios que el nivel ya califica.
