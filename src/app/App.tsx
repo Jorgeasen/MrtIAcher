@@ -36,6 +36,11 @@ const WritingSectionPage = lazy(() =>
     default: m.WritingSectionPage,
   })),
 );
+const WritingAttemptPage = lazy(() =>
+  import('../features/writing/WritingAttemptPage').then((m) => ({
+    default: m.WritingAttemptPage,
+  })),
+);
 const SectionResultsPage = lazy(() =>
   import('../features/section/SectionResults').then((m) => ({ default: m.SectionResultsPage })),
 );
@@ -75,6 +80,7 @@ export function App({
                   <Route path="writing" element={<WritingHome />} />
                   <Route path="writing/practice/:taskId" element={<WritingPracticePage />} />
                   <Route path="writing/section" element={<WritingSectionPage />} />
+                  <Route path="writing/attempt/:attemptId" element={<WritingAttemptPage />} />
                   <Route path=":activity/practice/:taskId" element={<PracticePage />} />
                   <Route
                     path=":activity/practice/:taskId/review/:attemptId"
