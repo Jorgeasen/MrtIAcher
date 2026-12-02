@@ -116,6 +116,7 @@
     "discard": "Descartar",
     "resume": "Reanudar",
     "resumeHint": "Pulsa Reanudar para seguir con la grabación. Tu móvil ha pausado el audio.",
+    "resumeHintReopened": "Pulsa Reanudar para seguir con la grabación desde el punto en el que va la sección.",
     "noContent": "Todavía no hay tareas suficientes para montar esta sección",
     "audioMissing": "No se han podido cargar estas grabaciones, así que la sección no puede empezar: {{titles}}. Revisa tu conexión e inténtalo de nuevo.",
     "startError": "No se ha podido empezar la sección. Inténtalo de nuevo.",

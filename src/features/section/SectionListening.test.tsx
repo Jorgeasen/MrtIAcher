@@ -196,6 +196,10 @@ it('unlocks the shared audio element inside the Resume click when no gesture cam
     </RepositoryProvider>,
   );
   expect(playCalls).toHaveLength(0);
+  expect(
+    screen.getByText('Tap Resume to continue the recording from where the section is now.'),
+  ).toBeInTheDocument();
+  expect(screen.queryByText(/Your phone paused the audio/)).not.toBeInTheDocument();
   await userEvent.click(await screen.findByRole('button', { name: 'Resume' }));
   const firstPlay = log.indexOf('play');
   expect(log.indexOf('unlock-play')).toBeGreaterThanOrEqual(0);
@@ -314,6 +318,7 @@ it('explains under the Resume button that the phone paused the audio', async () 
   expect(
     screen.getByText('Tap Resume to continue the recording. Your phone paused the audio.'),
   ).toBeInTheDocument();
+  expect(screen.queryByText(/from where the section is now/)).not.toBeInTheDocument();
 });
 
 it('ignores the pause of the silent unlock source during a play phase', async () => {

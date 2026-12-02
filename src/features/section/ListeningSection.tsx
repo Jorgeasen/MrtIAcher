@@ -183,7 +183,7 @@ export function ListeningSection({
             >
               {t('section.resume')}
             </button>
-            <p className="text-sm">{t('section.resumeHint')}</p>
+            <p className="text-sm">{t('section.resumeHintReopened')}</p>
           </div>
         )}
         {unlocked && blocked && playKey !== null && (

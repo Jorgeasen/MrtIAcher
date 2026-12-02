@@ -116,6 +116,7 @@
     "discard": "Discard",
     "resume": "Resume",
     "resumeHint": "Tap Resume to continue the recording. Your phone paused the audio.",
+    "resumeHintReopened": "Tap Resume to continue the recording from where the section is now.",
     "noContent": "There are not enough tasks to build this section yet",
     "audioMissing": "These recordings could not be loaded, so the section cannot start: {{titles}}. Check your connection and try again.",
     "startError": "The section could not be started. Try again.",
