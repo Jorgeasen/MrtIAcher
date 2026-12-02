@@ -9,14 +9,14 @@
   "instructions": "Your English friend Laura has just moved to your town and wants to start doing some sport. Read her email and the leaflet from the sports centre near your home. Then write an email to Laura.",
   "points": [
     "React to Laura's news and say how you feel about having her in your town.",
-    "Recommend the option at the sports centre that suits her best and explain why.",
-    "Suggest doing some sport together and arrange a day and a time to meet."
+    "Tell her what she can do at the sports centre that suits her situation, and explain which way of paying is better for her.",
+    "Suggest doing some sport together and propose a day and a time to meet."
   ],
   "input": {
     "kind": "email",
     "from": "Laura",
     "subject": "I'm here!",
-    "body": "Hi! I'm finally here and my new flat is great. Now I really need to get fit again, but I can't spend a lot of money. I finish work at seven every day, so I can only go in the evening or at the weekend. Also, I hurt my knee last year, so running is not a good idea for me. Do you know the sports centre near your street? What can I do there? Love, Laura"
+    "body": "Hi! I'm finally here and my new flat is great. Now I really need to get fit again, but I'm not a student any more and I can't spend a lot of money. I work until seven from Monday to Friday, so I can only go in the evening or at the weekend. Also, I hurt my knee last year, so running is not a good idea for me. Do you know the sports centre near your street? What can I do there? Love, Laura"
   },
   "infographic": {
     "title": "Parkside Sports Centre: autumn programme",
@@ -35,20 +35,21 @@
         "facts": [
           "Yoga: Tuesday and Thursday at 19:30.",
           "Running club: Monday and Wednesday at 18:00.",
-          "Cycling class: Saturday at 10:00, 4 euros a class."
+          "Five-a-side football: Saturday at 10:00, 4 euros a match."
         ]
       },
       {
         "heading": "Prices",
         "facts": [
           "Monthly card: 30 euros, with the pool and all classes.",
-          "Students and people under 25 pay 20 euros a month.",
+          "Students with a student card pay 20 euros a month.",
           "Your first visit is free if you bring this leaflet."
         ]
       }
     ]
   },
-  "mediationFocus": "Choose from the leaflet only what fits Laura's situation (evenings or weekends, no running because of her knee, not much money): the pool and its opening times, the evening yoga class, and the prices that apply to her, explaining in your own words whether paying per visit or the monthly card is better for her. Leave out what does not help her, such as the running club and the student price.",
+  "mediationFocus": "Laura needs to know what she can do at the sports centre and how much it will cost her. Use only the information from the leaflet that is useful for her situation, and explain it in your own words.",
+  "mediationKey": "Expected selection: the pool, open every day from 7:00 to 22:00, so it fits her evenings and weekends, and it is good for knee problems; yoga on Tuesday and Thursday at 19:30, after work; the first visit is free with the leaflet; one swim costs 3.50 euros while the monthly card costs 30 euros with the pool and all classes, so the card pays off from about nine visits a month or if she wants yoga as well (the leaflet gives no single price for yoga). Not relevant: the running club (running, and 18:00 is before she finishes work), five-a-side football (bad for her knee) and the student price (she is not a student). Also acceptable: recommending only the pool and paying per visit, if the candidate explains that she will go only a few times a month.",
   "properNouns": ["Laura", "Parkside"],
   "source": { "origin": "original", "author": "Claude Code" }
 }

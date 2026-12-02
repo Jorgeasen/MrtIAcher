@@ -5,12 +5,12 @@
   "type": "written-production",
   "slot": "writing-1",
   "topic": "money",
-  "title": "Living on a small budget",
-  "instructions": "Your English class is making a website with ideas for students who do not have much money. Write an article for the website about the way you manage your money.",
+  "title": "Spending and saving",
+  "instructions": "Your English class is making a website with ideas for students who want to save money. Write an article for the website about the way you manage your money.",
   "points": [
-    "Explain what you usually spend your money on every month.",
+    "Explain what you spend most of your money on each month.",
     "Describe something you bought that was a mistake and say why.",
-    "Give your readers some practical tips to save money."
+    "Give your readers two or three practical tips for saving money."
   ],
   "source": { "origin": "original", "author": "Claude Code" }
 }

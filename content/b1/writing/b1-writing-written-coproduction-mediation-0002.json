@@ -6,11 +6,11 @@
   "slot": "writing-2",
   "topic": "volunteering",
   "title": "A weekend helping in town",
-  "instructions": "Your friend Ben wants to do some volunteer work and has sent you a message. Read his message and the poster about volunteering in your town. Then reply to Ben.",
+  "instructions": "Your friend Ben wants to do some volunteer work and has sent you a message. Read his message and the poster about volunteering in your town. Then write a reply to Ben's message.",
   "points": [
-    "Tell Ben what you think of his idea.",
-    "Tell him which activity is the best one for him and give him the details he needs.",
-    "Offer to go with him and say how you can get there together."
+    "Tell Ben what you think of his idea and why.",
+    "Tell him which activity is best for him and what he needs to know to take part.",
+    "Offer to go with him and explain how you can both get there and where to meet."
   ],
   "input": {
     "kind": "chat",
@@ -38,6 +38,7 @@
       {
         "heading": "Useful information",
         "facts": [
+          "The weekend is on Saturday 22 and Sunday 23 March.",
           "Free bus to the river from the bus station at 8:30.",
           "Lunch and drinks for all volunteers.",
           "Sign up on our website before 10 March.",
@@ -46,7 +47,8 @@
       }
     ]
   },
-  "mediationFocus": "Pick out the one activity that fits Ben (on Sunday, because he plays football on Saturday, and outside: cleaning the river path) and pass on only the details he needs: the time, what to wear, the free bus from the bus station, the free lunch and the date to sign up. Do not list the other activities or the rule for people under 16.",
+  "mediationFocus": "Ben needs to know which activity suits him and what he has to do to take part. Pass on only the information from the poster that is useful for him, in your own words.",
+  "mediationKey": "Expected selection: cleaning the river path on Sunday 23 March, 9:00 to 12:00 (the only activity on Sunday that is outside); wear old clothes and boots; lunch and drinks are free; sign up on the website before 10 March; for point 3, the free bus to the river leaves the bus station at 8:30, so a natural place to meet is the bus station before 8:30. Not relevant: the Saturday activities (he plays football), the reading at the Rosewood centre (indoors) and the rule for people under 16.",
   "properNouns": ["Ben", "Northfield", "Rosewood"],
   "source": { "origin": "original", "author": "Claude Code" }
 }
