@@ -6,11 +6,14 @@
   "slot": "speaking-1",
   "topic": "weather and seasons",
   "title": "My favourite time of year",
-  "instructions": "Talk about the weather and the seasons for about five minutes. Use the three questions below to help you: answer all of them and give reasons and examples.",
+  "instructions": "Talk about the weather and the seasons. Use the three questions below to help you: answer all of them and give reasons and examples.",
   "questions": [
-    "What is the weather usually like where you live in summer and in winter? How does it change your daily life?",
+    "What is the weather usually like where you live in summer and in winter? What do you have to change in your routine, clothes or home when it is very hot or very cold?",
     "Which season do you like best? Describe what you enjoy doing at that time of year and a special day you remember from it.",
     "Some people say the weather changes how people feel and behave. Do you agree? Give your opinion with examples."
   ],
-  "source": { "origin": "original", "author": "Claude Code" }
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
 }

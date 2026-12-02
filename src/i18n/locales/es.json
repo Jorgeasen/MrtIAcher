@@ -344,7 +344,7 @@
     },
     "self": {
       "title": "Control fonológico: {{title}}",
-      "intro": "Claude no oye tu pronunciación. Escucha tu grabación, lee la guía y elige tu banda.",
+      "intro": "Claude no oye tu pronunciación. Escucha tu grabación como si fueras alguien que no ha visto la tarjeta (o pon 30 segundos a otra persona y pregúntale qué has dicho), lee la guía y elige tu banda.",
       "noRecording": "No hay grabación de esta tarea: evalúate de memoria o acepta la estimación de Claude.",
       "missing": "La grabación no está disponible en este dispositivo.",
       "loadError": "No se ha podido cargar la grabación.",

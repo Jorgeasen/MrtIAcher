@@ -10,7 +10,7 @@
   "recipient": "Sarah, an English colleague from your office.",
   "situation": "Sarah has two children, Lucy (8) and Jack (13). She is looking for a summer camp for both of them for the whole of July, because she works from 8:00 am to 3:00 pm. She asked you to find out about the camp near your home, and you have this information.",
   "infographic": {
-    "title": "Sunny Days Summer Camp 2027",
+    "title": "Sunny Days Summer Camp",
     "source": "Oakfield Youth Centre",
     "sections": [
       {
@@ -18,8 +18,8 @@
         "facts": [
           "From 1 to 31 July, Monday to Friday.",
           "Activities from 9:00 am to 2:00 pm.",
-          "Early room: from 7:30 am, 15 euros a week.",
-          "Lunch and quiet time: until 3:30 pm, 4 euros a day."
+          "Early room: from 7:30 am, 15 euros a week per child.",
+          "Lunch and quiet time: until 3:30 pm, 4 euros a day per child."
         ]
       },
       {
@@ -45,11 +45,22 @@
           "Bring a photo of each child and a copy of their health card on the first day.",
           "Places are limited: only 20 children in each group."
         ]
+      },
+      {
+        "heading": "Also at Oakfield",
+        "facts": [
+          "Evening yoga for adults: Monday and Wednesday at 7 pm.",
+          "Free parking for parents.",
+          "Summer party on 30 July: families welcome."
+        ]
       }
     ]
   },
   "mediationFocus": "Tell Sarah whether the camp suits her two children and her working hours, and what it will cost her. Choose only the information she needs.",
-  "mediationKey": "Expected selection: the camp runs for the whole of July, Monday to Friday; activities are only from 9 am to 2 pm, which does not cover her working day, so she needs the early room from 7:30 am (15 euros a week) and lunch and quiet time until 3:30 pm (4 euros a day); Lucy (8) goes to the 6 to 9 group (games, swimming, art) and Jack (13) to the 13 to 15 group (climbing, boat trips, short films); the whole month costs 200 euros for the first child and 150 for the second; she must book online before 15 June, places are limited, and bring a photo and a copy of the health card on the first day. A good message gives or estimates the total, or at least makes clear that the early room and lunch are extra (350 euros for both children for the month, plus about 150 euros more for each child for the early room and lunch: about 4 weeks at 15 euros and 22 days at 4 euros). Not needed: the 10 to 12 group, the one-week price (she wants the whole month). Uncertain: the family card discount (she may not have one; mentioning it as a question is good mediation). Also acceptable: suggesting she checks the extras directly with the centre.",
+  "mediationKey": "Expected selection: the camp runs for the whole of July, Monday to Friday; activities are only from 9 am to 2 pm, which does not cover her working day, so she needs the early room from 7:30 am (15 euros a week per child) and lunch and quiet time until 3:30 pm (4 euros a day per child); Lucy (8) goes to the 6 to 9 group and Jack (13) to the 13 to 15 group (naming the activities briefly, or not at all, is enough); the whole month costs 200 euros for the first child and 150 for the second; she must book online before 15 June. A good message gives or estimates the total, or at least makes clear that the early room and lunch are extra: 350 euros for both children for the month, plus roughly 60 to 75 euros of early room and about 88 euros of lunch per child. Accept any reasonable estimate and do not penalise the arithmetic. Optional: places are limited; bring a photo and a copy of the health card on the first day; the summer party as a short friendly extra. Not needed: the 10 to 12 group, the one-week price (she wants the whole month), adult yoga, parking. Uncertain: the family card discount (she may not have one; mentioning it as a question is good mediation). Also acceptable: suggesting she checks the extras directly with the centre.",
   "properNouns": ["Sarah", "Lucy", "Jack", "Oakfield", "Sunny Days"],
-  "source": { "origin": "original", "author": "Claude Code" }
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
 }

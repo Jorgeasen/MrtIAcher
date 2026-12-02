@@ -9,13 +9,16 @@
   "instructions": "Talk with your partner about the music for your class party. Give your ideas, listen to your partner's ideas and try to reach an agreement on every point below.",
   "situation": "Your English class is having a party at the school on the last day of the course. The teacher has asked the two of you to organise the music. The class has 150 euros to spend, and the party lasts from 8 pm to 11 pm.",
   "roles": {
-    "candidateA": "You would like a live band. A friend of yours plays in a local band of three young musicians who can play for 150 euros. You think live music is more exciting and will make people dance.",
-    "candidateB": "Prefers a playlist made by the class and played on the school speakers, because it costs nothing and everyone can add their favourite songs; the 150 euros could pay for food and drinks instead. Worries that the band may play songs nobody knows and that it will be too loud to talk. Accepts the band only if it plays for about one hour (for example 9 to 10 pm, so it costs less) and the class playlist is used for the rest of the evening; otherwise suggests a playlist with a karaoke hour as a compromise."
+    "candidateA": "You would like a live band. A friend of yours plays in a local band of three young musicians who can play for the whole evening (three hours) for 150 euros, or for one hour for 60 euros. You think live music is more exciting and will make people dance, and the class can send the band a list of songs they would like to hear.",
+    "candidateB": "Prefers a playlist made by the class and played on the school speakers, because it costs nothing and everyone can add their favourite songs; the 150 euros could pay for food and drinks instead. Worries that the band may play songs nobody knows and that it will be too loud to talk. Accepts the band only for one hour (60 euros, for example from 9 to 10 pm), with the class playlist for the rest of the evening and the other 90 euros for food and drinks; otherwise suggests a playlist with a karaoke hour as a compromise."
   },
   "goals": [
     "Decide what kind of music the party will have.",
     "Agree how the songs will be chosen.",
     "Decide how to spend the 150 euros."
   ],
-  "source": { "origin": "original", "author": "Claude Code" }
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
 }
