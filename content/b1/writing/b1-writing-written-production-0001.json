@@ -1,0 +1,16 @@
+{
+  "id": "b1-writing-written-production-0001",
+  "level": "B1",
+  "activity": "writing",
+  "type": "written-production",
+  "slot": "writing-1",
+  "topic": "family",
+  "title": "An important person in my family",
+  "instructions": "An English-language website for young people has asked its readers to write about their families. Write a blog post about a person in your family who is important to you.",
+  "points": [
+    "Describe this person and say what he or she is like.",
+    "Tell the story of a day or an experience that you shared with this person.",
+    "Explain what you have learned from him or her and how it helps you today."
+  ],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

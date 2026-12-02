@@ -1,0 +1,54 @@
+{
+  "id": "b1-writing-written-coproduction-mediation-0001",
+  "level": "B1",
+  "activity": "writing",
+  "type": "written-coproduction-mediation",
+  "slot": "writing-2",
+  "topic": "sport",
+  "title": "Getting fit at the sports centre",
+  "instructions": "Your English friend Laura has just moved to your town and wants to start doing some sport. Read her email and the leaflet from the sports centre near your home. Then write an email to Laura.",
+  "points": [
+    "React to Laura's news and say how you feel about having her in your town.",
+    "Recommend the option at the sports centre that suits her best and explain why.",
+    "Suggest doing some sport together and arrange a day and a time to meet."
+  ],
+  "input": {
+    "kind": "email",
+    "from": "Laura",
+    "subject": "I'm here!",
+    "body": "Hi! I'm finally here and my new flat is great. Now I really need to get fit again, but I can't spend a lot of money. I finish work at seven every day, so I can only go in the evening or at the weekend. Also, I hurt my knee last year, so running is not a good idea for me. Do you know the sports centre near your street? What can I do there? Love, Laura"
+  },
+  "infographic": {
+    "title": "Parkside Sports Centre: autumn programme",
+    "source": "Parkside Town Council, Sports Office",
+    "sections": [
+      {
+        "heading": "Swimming pool",
+        "facts": [
+          "Open every day from 7:00 to 22:00.",
+          "One visit for adults: 3.50 euros.",
+          "Swimming is a good choice for people with back or knee problems."
+        ]
+      },
+      {
+        "heading": "Classes",
+        "facts": [
+          "Yoga: Tuesday and Thursday at 19:30.",
+          "Running club: Monday and Wednesday at 18:00.",
+          "Cycling class: Saturday at 10:00, 4 euros a class."
+        ]
+      },
+      {
+        "heading": "Prices",
+        "facts": [
+          "Monthly card: 30 euros, with the pool and all classes.",
+          "Students and people under 25 pay 20 euros a month.",
+          "Your first visit is free if you bring this leaflet."
+        ]
+      }
+    ]
+  },
+  "mediationFocus": "Choose from the leaflet only what fits Laura's situation (evenings or weekends, no running because of her knee, not much money): the pool and its opening times, the evening yoga class, and the prices that apply to her, explaining in your own words whether paying per visit or the monthly card is better for her. Leave out what does not help her, such as the running club and the student price.",
+  "properNouns": ["Laura", "Parkside"],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

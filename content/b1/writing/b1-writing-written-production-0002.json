@@ -1,0 +1,16 @@
+{
+  "id": "b1-writing-written-production-0002",
+  "level": "B1",
+  "activity": "writing",
+  "type": "written-production",
+  "slot": "writing-1",
+  "topic": "money",
+  "title": "Living on a small budget",
+  "instructions": "Your English class is making a website with ideas for students who do not have much money. Write an article for the website about the way you manage your money.",
+  "points": [
+    "Explain what you usually spend your money on every month.",
+    "Describe something you bought that was a mistake and say why.",
+    "Give your readers some practical tips to save money."
+  ],
+  "source": { "origin": "original", "author": "Claude Code" }
+}
