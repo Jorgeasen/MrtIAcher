@@ -107,4 +107,17 @@ describe('composeSection', () => {
       expect(section?.map((t) => t.id)).toEqual(['1b', '2b', '3b']);
     }
   });
+  it('prefers an all-fresh section even when a greedy pick would need a recent task', () => {
+    const pool2 = [
+      ref('1a', 's1', 'A'),
+      ref('1b', 's1', 'B'),
+      ref('2a', 's2', 'A'),
+      ref('2b', 's2', 'C'),
+    ];
+    // only 2b is recent: 1b + 2a is the only entirely fresh combination
+    for (let seed = 1; seed <= 20; seed++) {
+      const section = composeSection(['s1', 's2'], pool2, ['2b'], mulberry32(seed));
+      expect(section?.map((t) => t.id)).toEqual(['1b', '2a']);
+    }
+  });
 });

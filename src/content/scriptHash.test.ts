@@ -34,3 +34,22 @@ describe('scriptHash', () => {
     expect(scriptHash(changed)).not.toBe(scriptHash(turns));
   });
 });
+
+describe('scriptHash with generation settings', () => {
+  const turns = [
+    { speaker: 'Ann', voice: 'm1:a', text: 'Hello.' },
+    { speaker: 'Bob', voice: 'm2:b', text: 'Hi there.' },
+  ];
+
+  it('changes when the length scale of a turn changes', () => {
+    const slow = scriptHash(turns, (voice) => (voice.startsWith('m1') ? 1.9 : 1.6));
+    const fast = scriptHash(turns, (voice) => (voice.startsWith('m1') ? 1.4 : 1.6));
+    expect(slow).toMatch(/^[0-9a-f]{64}$/);
+    expect(slow).not.toBe(fast);
+    expect(slow).not.toBe(scriptHash(turns));
+  });
+
+  it('is the plain script hash when no turn has a length scale', () => {
+    expect(scriptHash(turns, () => undefined)).toBe(scriptHash(turns));
+  });
+});

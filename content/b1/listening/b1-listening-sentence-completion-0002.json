@@ -1,0 +1,190 @@
+{
+  "id": "b1-listening-sentence-completion-0002",
+  "level": "B1",
+  "activity": "listening",
+  "slot": "listening-3",
+  "topic": "animals",
+  "title": "Giving a home to a dog",
+  "instructions": "You will hear a phone call between a man and a volunteer at an animal centre. Complete the sentences (1-10) with ONE word from the recording. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "sentence-completion",
+  "items": [
+    {
+      "id": "1",
+      "prompt": "The centre needs to know that Mike's garden has a ___ all around it.",
+      "answers": ["fence"],
+      "explanation": "\"We'll need to check that the garden has a fence all the way round, because some dogs like to escape.\""
+    },
+    {
+      "id": "2",
+      "prompt": "Before Mike can take a dog home, one of the centre's ___ will come to see his house.",
+      "answers": ["volunteers"],
+      "explanation": "\"One of our volunteers will come to your house before you take a dog home.\""
+    },
+    {
+      "id": "3",
+      "prompt": "Sarah tells Mike not to worry, because the visit is not a kind of ___.",
+      "answers": ["exam"],
+      "explanation": "\"It's not an exam, don't worry! We just want to make sure the dog will be safe and happy.\""
+    },
+    {
+      "id": "4",
+      "prompt": "From sending the form to taking the dog home normally takes about two ___.",
+      "answers": ["weeks"],
+      "explanation": "\"Usually about two weeks from the form to the day you take the dog home.\""
+    },
+    {
+      "id": "5",
+      "prompt": "Mike must go to the centre and see the dog at least ___.",
+      "answers": ["twice"],
+      "explanation": "\"You need to meet the dog here at least twice. We want to see how you get on together.\""
+    },
+    {
+      "id": "6",
+      "prompt": "Because Mike is out at work two days a week, Sarah thinks a ___ is not a good idea for him.",
+      "answers": ["puppy"],
+      "explanation": "\"A puppy would be too much for you at the moment. Young dogs need company almost all day.\""
+    },
+    {
+      "id": "7",
+      "prompt": "Older dogs are usually quiet, and somebody has already ___ them.",
+      "answers": ["trained"],
+      "explanation": "Older dogs are \"usually calm and already trained.\""
+    },
+    {
+      "id": "8",
+      "prompt": "Bella's favourite thing is sleeping on the ___.",
+      "answers": ["sofa"],
+      "explanation": "\"She loves sleeping on the sofa more than anything.\""
+    },
+    {
+      "id": "9",
+      "prompt": "Sarah suggests not coming on ___, as the centre gets very busy then.",
+      "answers": ["Saturdays", "Saturday"],
+      "explanation": "\"Saturdays get very busy, so if you can, come during the week.\""
+    },
+    {
+      "id": "10",
+      "prompt": "On his visit, Mike should bring his ___ so that the centre can check who he is.",
+      "answers": ["passport"],
+      "explanation": "\"Just bring your passport, so that we can check who you are.\""
+    }
+  ],
+  "properNouns": ["Mike", "Sarah", "Bella", "Hillside"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Sarah",
+        "voice": "en_GB-vctk-medium:p225",
+        "text": "Hello, Hillside Animal Centre, Sarah speaking. How can I help?"
+      },
+      {
+        "speaker": "Mike",
+        "voice": "en_US-libritts_r-medium:329",
+        "text": "Hi. My name's Mike. I saw your website, and I'm interested in giving a home to one of your dogs. I've never done this before, so I'm not sure how it works."
+      },
+      {
+        "speaker": "Sarah",
+        "voice": "en_GB-vctk-medium:p225",
+        "text": "No problem. The first step is to fill in a form on our website. It asks about your home, your family and what a normal day is like for you. Do you live in a house or a flat?"
+      },
+      {
+        "speaker": "Mike",
+        "voice": "en_US-libritts_r-medium:329",
+        "text": "A house, with a small garden."
+      },
+      {
+        "speaker": "Sarah",
+        "voice": "en_GB-vctk-medium:p225",
+        "text": "That's good. We'll need to check that the garden has a fence all the way round, because some dogs like to escape."
+      },
+      {
+        "speaker": "Mike",
+        "voice": "en_US-libritts_r-medium:329",
+        "text": "I think it does, but I'll check. Do you visit people at home?"
+      },
+      {
+        "speaker": "Sarah",
+        "voice": "en_GB-vctk-medium:p225",
+        "text": "Yes. One of our volunteers will come to your house before you take a dog home. It's not an exam, don't worry! We just want to make sure the dog will be safe and happy. It takes about half an hour."
+      },
+      {
+        "speaker": "Mike",
+        "voice": "en_US-libritts_r-medium:329",
+        "text": "OK. And how long does the whole thing take?"
+      },
+      {
+        "speaker": "Sarah",
+        "voice": "en_GB-vctk-medium:p225",
+        "text": "Usually about two weeks from the form to the day you take the dog home. But first, you need to meet the dog here at least twice. We want to see how you get on together."
+      },
+      {
+        "speaker": "Mike",
+        "voice": "en_US-libritts_r-medium:329",
+        "text": "That makes sense. I work from home three days a week, but on the other two days I'm at the office until six. Is that a problem?"
+      },
+      {
+        "speaker": "Sarah",
+        "voice": "en_GB-vctk-medium:p225",
+        "text": "Not really. Most adult dogs are fine on their own for a few hours. But a puppy would be too much for you at the moment. Young dogs need company almost all day. Have you thought about an older dog? People often forget about them, but they're usually calm and already trained."
+      },
+      {
+        "speaker": "Mike",
+        "voice": "en_US-libritts_r-medium:329",
+        "text": "Actually, that sounds perfect. I'm not very sporty, so I'd like a dog that's happy with a short walk."
+      },
+      {
+        "speaker": "Sarah",
+        "voice": "en_GB-vctk-medium:p225",
+        "text": "Then you should meet Bella. She's eight years old, and she's very gentle. She came to us when her owner became too ill to look after her. She loves sleeping on the sofa more than anything."
+      },
+      {
+        "speaker": "Mike",
+        "voice": "en_US-libritts_r-medium:329",
+        "text": "She sounds just like me! Do I have to pay anything?"
+      },
+      {
+        "speaker": "Sarah",
+        "voice": "en_GB-vctk-medium:p225",
+        "text": "Yes, it's one hundred and twenty pounds. That pays for her health checks and her last visit to the vet."
+      },
+      {
+        "speaker": "Mike",
+        "voice": "en_US-libritts_r-medium:329",
+        "text": "That's fair. When can I come and see her?"
+      },
+      {
+        "speaker": "Sarah",
+        "voice": "en_GB-vctk-medium:p225",
+        "text": "We're open to visitors every day except Monday, from eleven until four. Saturdays get very busy, so if you can, come during the week."
+      },
+      {
+        "speaker": "Mike",
+        "voice": "en_US-libritts_r-medium:329",
+        "text": "I'll come on Wednesday, then. Should I bring anything?"
+      },
+      {
+        "speaker": "Sarah",
+        "voice": "en_GB-vctk-medium:p225",
+        "text": "Just bring your passport, so that we can check who you are. Oh, and if you have any other animals at home, tell us on the form, because not all dogs like cats."
+      },
+      {
+        "speaker": "Mike",
+        "voice": "en_US-libritts_r-medium:329",
+        "text": "No other animals, just me. Thanks, Sarah, you've been really helpful."
+      },
+      {
+        "speaker": "Sarah",
+        "voice": "en_GB-vctk-medium:p225",
+        "text": "You're welcome. See you on Wednesday!"
+      }
+    ],
+    "audio": "content-audio/b1/b1-listening-sentence-completion-0002.opus",
+    "durationSeconds": 183.3,
+    "scriptHash": "ca1e8dca1e6e10e7c77ec0f7fa7d7880f7457ad9ccf9a475e3a553521fc82338"
+  }
+}

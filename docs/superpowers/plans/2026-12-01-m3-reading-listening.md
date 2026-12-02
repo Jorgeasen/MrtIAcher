@@ -118,7 +118,7 @@ export const taskContentSchema: z.ZodType<TaskContent>;
 export function checkAgainstExamSpec(task: TaskContent, spec: ExamSpec): string[];
 ```
 
-- Produces (`src/content/contentCatalog.ts`): `createContentCatalog(files: Record<string, unknown>): ContentCatalog`, donde la clave es la ruta (`/content/b1/reading/matching-0001.json`).
+- Produces (`src/content/contentCatalog.ts`): `createContentCatalog(files: Record<string, unknown>): ContentCatalog`, donde la clave es la ruta (`/content/b1/reading/b1-reading-matching-0001.json`).
 
 ```ts
 export interface TaskRef { id: string; slot: string; type: ObjectiveTaskType; topic: string } // igual que en domain/taskSelection

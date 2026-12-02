@@ -151,3 +151,19 @@ it('allowedWords of a task are never above-level', () => {
   expect(checkCefrLevel(text, 'B1').ok).toBe(false);
   expect(checkCefrLevel(text, 'B1', { allowedWords: ['zeppelin', 'dirigible'] }).ok).toBe(true);
 });
+
+it('does not count irregular verb forms and fused forms as above-level in B1', () => {
+  const text =
+    'She said that he meant it. I cannot go. We went home. They bought bread. It was written.';
+  expect(checkCefrLevel(text, 'B1').ok).toBe(true);
+  for (const word of ['said', 'meant', 'cannot', 'went', 'bought', 'written']) {
+    expect(lemmaCandidates(word).length).toBeGreaterThan(1);
+  }
+  expect(lemmaCandidates('cannot')).toEqual(expect.arrayContaining(['can']));
+  expect(lemmaCandidates('said')).toContain('say');
+  expect(lemmaCandidates('meant')).toContain('mean');
+});
+
+it('still flags a genuinely hard word once irregular forms are mapped', () => {
+  expect(checkCefrLevel('Ramifications ramifications ramifications said.', 'B1').ok).toBe(false);
+});

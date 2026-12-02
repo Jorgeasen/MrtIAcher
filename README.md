@@ -5,7 +5,7 @@
 
 PWA para practicar los exámenes de inglés B1 y B2 de la EOI de Andalucía: reading, listening, writing, mediación, speaking y vocabulario, con simulacros y seguimiento del progreso.
 
-> **Estado: en construcción.** Hito 1 (base del proyecto) y hito 2 (formato de examen: documentación, esquema de contenido y puntuación) completados; el contenido y los módulos de práctica vienen después.
+> **Estado: en construcción.** Hito 1 (base del proyecto), hito 2 (formato de examen: documentación, esquema de contenido y puntuación) y hito 3 (práctica y secciones completas de reading y listening, con el primer lote B1: 6 tareas de reading y 6 de listening) completados; el resto de módulos viene después.
 
 ## Demo
 

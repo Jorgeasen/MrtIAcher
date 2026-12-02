@@ -1,0 +1,119 @@
+{
+  "id": "b1-reading-gapped-text-0001",
+  "level": "B1",
+  "activity": "reading",
+  "slot": "reading-2",
+  "topic": "work",
+  "title": "My summer at the campsite",
+  "instructions": "Read the blog post about a summer job. Complete gaps 1-10 with the sentences or parts of sentences (A-L). There are two that you do not need. Use each one only once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "gapped-text",
+  "stimulus": {
+    "kind": "text",
+    "title": "What I learned from my summer at the campsite",
+    "paragraphs": [
+      {
+        "text": "Last June, after my final exams at school, I needed money for university and I wanted to get out of the city. A friend told me that a campsite on the coast was looking for young people to work at reception. {{gap:1}} I sent my CV that same night, and two days later I had an interview by video call."
+      },
+      {
+        "text": "I started at the beginning of July. On my first day the manager, Rosa, gave me a uniform and a thick folder full of rules. {{gap:2}} Luckily, an older colleague called Dani showed me the most important things and told me not to worry about the rest."
+      },
+      {
+        "text": "The work was harder than I had expected. Reception opened at eight in the morning and closed at ten at night, and we worked in two shifts. {{gap:3}} During the first few days I was so tired that I fell asleep before dinner."
+      },
+      {
+        "text": "Most of the guests were friendly families, but some days were difficult. {{gap:4}} Once, a man shouted at me for twenty minutes because his tent was too far from the swimming pool. I stayed calm, offered him a different place and in the end he left happy. {{gap:5}}"
+      },
+      {
+        "text": "Not all of my tasks were at the desk. Twice a week I helped with the activities for children, which I loved. {{gap:6}} I had never done anything like that before, but by the end of the summer I could keep twenty excited eight-year-olds busy for a whole afternoon."
+      },
+      {
+        "text": "My English also improved a lot. The campsite was full of visitors from Germany, the Netherlands and the UK. {{gap:7}} At first I was embarrassed about my accent, but nobody seemed to care. {{gap:8}}"
+      },
+      {
+        "text": "Of course, there were things I didn't like. {{gap:9}} And when it rained, which happened more often than you might think, everybody came to reception to complain, as if the weather was our fault."
+      },
+      {
+        "text": "Would I do it again? Definitely. I came home in September with some money in the bank, a lot of new friends and much more confidence. {{gap:10}} If you are a student and you are thinking about a summer job, my advice is simple: choose one where you have to talk to people."
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "id": "A",
+      "text": "We organised treasure hunts, football matches and a talent show on Fridays."
+    },
+    {
+      "id": "B",
+      "text": "In fact, the campsite has already offered me a job as a team leader next year."
+    },
+    { "id": "C", "text": "Because of this, I decided to look for a job in an office instead." },
+    { "id": "D", "text": "I remember thinking that I would never learn them all." },
+    { "id": "E", "text": "What mattered to them was that I was trying to help." },
+    { "id": "F", "text": "Not everyone is polite when they are on holiday, as I soon found out." },
+    { "id": "G", "text": "It sounded perfect, so I didn't think about it for long." },
+    {
+      "id": "H",
+      "text": "The wifi in the staff rooms hardly ever worked, so it was difficult to call home."
+    },
+    { "id": "I", "text": "The children, however, were the most difficult guests of all." },
+    { "id": "J", "text": "I usually had the early one, which meant getting up at half past six." },
+    { "id": "K", "text": "English was the only language that we all had in common." },
+    { "id": "L", "text": "That evening, Rosa told me she had seen everything and was proud of me." }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "answer": "G",
+      "explanation": "\"It\" refers to the job at the campsite the friend mentioned, and \"didn't think about it for long\" explains why the writer \"sent my CV that same night\"."
+    },
+    {
+      "id": "2",
+      "answer": "D",
+      "explanation": "\"them all\" refers to the rules in \"a thick folder full of rules\". The next sentence (\"told me not to worry about the rest\") shows the writer was worried about learning them."
+    },
+    {
+      "id": "3",
+      "answer": "J",
+      "explanation": "\"the early one\" refers to one of the \"two shifts\", and getting up at half past six explains why the writer \"was so tired\" in the next sentence."
+    },
+    {
+      "id": "4",
+      "answer": "F",
+      "explanation": "The gap follows \"some days were difficult\" and comes before an example of a rude guest: \"a man shouted at me for twenty minutes\". Option I does not fit: the writer says the activities for children were something \"which I loved\"."
+    },
+    {
+      "id": "5",
+      "answer": "L",
+      "explanation": "The sentence completes the story of the angry guest: the writer \"stayed calm\", and the manager Rosa, introduced in paragraph 2, saw it and was proud."
+    },
+    {
+      "id": "6",
+      "answer": "A",
+      "explanation": "The gap comes after \"the activities for children\" and gives examples of them: treasure hunts, football matches and a talent show."
+    },
+    {
+      "id": "7",
+      "answer": "K",
+      "explanation": "The visitors came from several different countries, so English was the language they shared; this explains why the writer's English improved."
+    },
+    {
+      "id": "8",
+      "answer": "E",
+      "explanation": "\"them\" refers to the visitors, who did not care about the writer's accent: what was important for them was \"that I was trying to help\"."
+    },
+    {
+      "id": "9",
+      "answer": "H",
+      "explanation": "The paragraph lists \"things I didn't like\": the bad wifi is the first one, and \"And when it rained\" adds a second."
+    },
+    {
+      "id": "10",
+      "answer": "B",
+      "explanation": "The writer is positive (\"Would I do it again? Definitely\") and \"In fact\" adds a stronger point: the campsite wants the writer back next year. C is wrong because the writer clearly enjoyed the job."
+    }
+  ]
+}

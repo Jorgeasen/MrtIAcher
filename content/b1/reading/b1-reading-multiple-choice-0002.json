@@ -1,0 +1,150 @@
+{
+  "id": "b1-reading-multiple-choice-0002",
+  "level": "B1",
+  "activity": "reading",
+  "slot": "reading-3",
+  "topic": "travel",
+  "title": "Never too old for a train adventure",
+  "instructions": "Read the travel blog post. For questions 1-10, choose the correct answer (A, B or C).",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "multiple-choice",
+  "stimulus": {
+    "kind": "text",
+    "title": "Never too old for a train adventure",
+    "paragraphs": [
+      {
+        "text": "When I retired from my job as a primary school teacher last year, my children gave me an unusual present: a train pass for a month of travel around Europe. \"You always said you wanted to see more of the world,\" my daughter said. I was sixty-three, I had never travelled alone, and I was a little frightened. But I didn't want to disappoint them, so in May I packed a small suitcase and left from Manchester."
+      },
+      {
+        "text": "My first stop was Paris, which I had visited once, many years ago, with my husband, who died three years ago. I thought it would be easy to start somewhere I already knew, but in fact it was the most difficult part of the trip. Everything reminded me of him, and I spent the first two days feeling quite sad. On the third day I made myself join a walking tour, and there I met two women from Canada who were also travelling on their own. We had dinner together that night, and suddenly I felt much better."
+      },
+      {
+        "text": "From Paris I went south to Barcelona and then along the coast to Italy. I had read that you should book seats on fast trains, and I'm glad I did, because several of them were completely full. On the slower local trains, however, you can just get on and sit anywhere. These were my favourite: they stop in small towns that most tourists never see, and the passengers are usually local people who are happy to chat."
+      },
+      {
+        "text": "Not everything went to plan. In Milan, a train strike meant that I had to wait for a whole day, and the only hotel room I could find was very expensive. Then, near Florence, I left my reading glasses on a train. For the rest of the week I had to ask strangers to read menus and timetables for me! Looking back, those small disasters are the parts of the trip that I tell my friends about most often."
+      },
+      {
+        "text": "Travelling alone at my age has some advantages. People are curious and kind, and they often start conversations with you. The younger travellers in the hostels treated me a bit like a grandmother: they asked for my advice and, in return, they showed me how to use apps to find cheap places to eat. I had expected to feel out of place in hostels, but I was usually the one who stayed up latest, playing cards in the kitchen."
+      },
+      {
+        "text": "I came home after twenty-nine days, eleven cities and more than forty trains. I was tired, but I felt younger than I had felt in years. My advice to anyone who is thinking about a trip like this, at any age, is simple: don't plan every day. Book the first few nights, leave the rest open and let the journey surprise you. I'm already saving for next year. This time, I want to go north, to Scandinavia."
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "1",
+      "prompt": "How did the writer feel before the trip?",
+      "options": [
+        { "id": "A", "text": "Excited, because it was something she had always wanted to do." },
+        { "id": "B", "text": "Unhappy, because she preferred to travel with her family." },
+        { "id": "C", "text": "Nervous, but she did not want to let her children down." }
+      ],
+      "answer": "C",
+      "explanation": "\"I was a little frightened. But I didn't want to disappoint them\". Her daughter says she always wanted to see the world, but the writer does not say she felt excited, so A is wrong."
+    },
+    {
+      "id": "2",
+      "prompt": "Why was Paris difficult for the writer?",
+      "options": [
+        { "id": "A", "text": "She had never been there before." },
+        { "id": "B", "text": "It made her think of her husband." },
+        { "id": "C", "text": "She could not find anyone to talk to there." }
+      ],
+      "answer": "B",
+      "explanation": "\"Everything reminded me of him\", meaning her husband, with whom she had visited Paris. A is wrong because she had been there \"once, many years ago\", and C is wrong because she met two women on the walking tour."
+    },
+    {
+      "id": "3",
+      "prompt": "On the walking tour, the writer",
+      "options": [
+        { "id": "A", "text": "made friends with people who were also travelling alone." },
+        { "id": "B", "text": "met some people from her own country." },
+        { "id": "C", "text": "got lost and missed dinner." }
+      ],
+      "answer": "A",
+      "explanation": "\"I met two women from Canada who were also travelling on their own. We had dinner together that night\". The two women were \"from Canada\", and the writer started her trip in Manchester, so B is wrong."
+    },
+    {
+      "id": "4",
+      "prompt": "What does the writer say about booking seats?",
+      "options": [
+        { "id": "A", "text": "You have to do it on every train in Europe." },
+        { "id": "B", "text": "It is cheaper if you do it early." },
+        { "id": "C", "text": "She was glad she did it for the fast trains." }
+      ],
+      "answer": "C",
+      "explanation": "\"you should book seats on fast trains, and I'm glad I did, because several of them were completely full.\" A is wrong because on local trains \"you can just get on and sit anywhere\"; prices are not mentioned."
+    },
+    {
+      "id": "5",
+      "prompt": "The writer liked the local trains best because",
+      "options": [
+        { "id": "A", "text": "they let her see small towns and meet local people." },
+        { "id": "B", "text": "they were cheaper than the fast trains." },
+        { "id": "C", "text": "they were more comfortable than the fast trains." }
+      ],
+      "answer": "A",
+      "explanation": "\"they stop in small towns that most tourists never see, and the passengers are usually local people who are happy to chat.\" Price and comfort are not mentioned."
+    },
+    {
+      "id": "6",
+      "prompt": "What happened in Milan?",
+      "options": [
+        { "id": "A", "text": "She lost her reading glasses." },
+        { "id": "B", "text": "She had to wait a day because of a strike." },
+        { "id": "C", "text": "Her hotel booking was cancelled." }
+      ],
+      "answer": "B",
+      "explanation": "\"In Milan, a train strike meant that I had to wait for a whole day\". She lost her glasses later, \"near Florence\", so A is wrong."
+    },
+    {
+      "id": "7",
+      "prompt": "What does the writer say now about the problems on her trip?",
+      "options": [
+        { "id": "A", "text": "She wishes they had never happened." },
+        { "id": "B", "text": "She thinks better planning could have avoided them." },
+        { "id": "C", "text": "They are the stories she tells most often." }
+      ],
+      "answer": "C",
+      "explanation": "\"Looking back, those small disasters are the parts of the trip that I tell my friends about most often.\""
+    },
+    {
+      "id": "8",
+      "prompt": "The younger travellers in the hostels",
+      "options": [
+        { "id": "A", "text": "taught her something practical." },
+        { "id": "B", "text": "did not want to spend time with her." },
+        { "id": "C", "text": "thought she was too old to stay there." }
+      ],
+      "answer": "A",
+      "explanation": "\"they showed me how to use apps to find cheap places to eat.\" They also \"asked for my advice\", so B and C are wrong."
+    },
+    {
+      "id": "9",
+      "prompt": "What surprised the writer about staying in hostels?",
+      "options": [
+        { "id": "A", "text": "How cheap the rooms were." },
+        { "id": "B", "text": "How comfortable she felt there." },
+        { "id": "C", "text": "How quiet they were at night." }
+      ],
+      "answer": "B",
+      "explanation": "\"I had expected to feel out of place in hostels, but I was usually the one who stayed up latest\". She felt at home, not out of place. C is wrong because people stayed up playing cards."
+    },
+    {
+      "id": "10",
+      "prompt": "What is the writer's main advice?",
+      "options": [
+        { "id": "A", "text": "Plan the whole route carefully before you leave." },
+        { "id": "B", "text": "Travel only on slow local trains." },
+        { "id": "C", "text": "Leave part of the trip without a plan." }
+      ],
+      "answer": "C",
+      "explanation": "\"don't plan every day. Book the first few nights, leave the rest open and let the journey surprise you.\""
+    }
+  ]
+}

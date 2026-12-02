@@ -1,0 +1,63 @@
+{
+  "id": "b1-reading-matching-0001",
+  "level": "B1",
+  "activity": "reading",
+  "slot": "reading-1",
+  "topic": "housing",
+  "title": "Sharing a flat for the first time",
+  "instructions": "Read the magazine article 'Sharing a flat for the first time'. Match each paragraph (1-6) with the heading (A-H) that best summarises it. There are two headings you do not need. Use each heading only once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    { "id": "A", "text": "Some things are just yours" },
+    { "id": "B", "text": "Agree how to share the costs" },
+    { "id": "C", "text": "Read the contract before you sign" },
+    { "id": "D", "text": "Not everyone keeps the same hours" },
+    { "id": "E", "text": "Find out who you will live with" },
+    { "id": "F", "text": "Make friends outside the flat" },
+    { "id": "G", "text": "Talk before things go wrong" },
+    { "id": "H", "text": "Moving on is sometimes the answer" }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Before you move in, spend some time with the people you are going to share a home with. A coffee together can tell you a lot. Do they go to bed early or stay up late? Do they invite friends round every weekend? Someone can be great fun at a party and still be very difficult to share a kitchen with. If they ask you questions too, that is a good sign: it means they also want to get it right.",
+      "answer": "E",
+      "explanation": "The paragraph advises meeting your future flatmates first to learn about their habits: \"spend some time with the people you are going to share a home with. A coffee together can tell you a lot.\" It says \"Before you move in\", but it is about people, not a contract, so C is wrong. D is wrong: going to bed early or late is only one of the questions to ask; the paragraph is about getting to know the people before you move in."
+    },
+    {
+      "id": "2",
+      "prompt": "Money is the number one reason for arguments in shared homes. Electricity, the internet and even toilet paper all have to be paid for, and it is easy to forget who paid last time. Decide from the start how you will divide everything. Some flats use a simple list on the fridge or an app; others put the same amount into a box at the start of each month. The method is not important, as long as everyone follows it.",
+      "answer": "B",
+      "explanation": "The paragraph is about deciding how to split household expenses: \"Decide from the start how you will divide everything\", whether with \"a simple list on the fridge or an app\" or by putting money \"into a box\"."
+    },
+    {
+      "id": "3",
+      "prompt": "Lucia, a nurse, often works at night and sleeps during the day. \"My flatmates were students,\" she says, \"and at first they had no idea that eleven in the morning was the middle of my night.\" Now she puts a small sign on her door when she is sleeping, and the others try to keep the music down. Remember that you may have to ask for a quiet house at the time when you need it.",
+      "answer": "D",
+      "explanation": "Lucia works at night and sleeps in the day, while her flatmates live a normal student day: \"eleven in the morning was the middle of my night.\" The point is that people in the same flat can live at different times."
+    },
+    {
+      "id": "4",
+      "prompt": "Many flatmates only talk about problems when they are already angry. A better idea is to sit down together once a month, perhaps over a pizza, and discuss how things are going. Is someone doing too much of the cleaning? Is the noise at weekends a problem for anyone? Small complaints are much easier to deal with while they are still small.",
+      "answer": "G",
+      "explanation": "The paragraph suggests a regular monthly conversation so that problems are dealt with early: \"sit down together once a month\" because \"Small complaints are much easier to deal with while they are still small.\""
+    },
+    {
+      "id": "5",
+      "prompt": "Shared does not mean that everything belongs to everybody. Your bedroom is the one place where you can close the door and be alone, so make it comfortable. Keep your food on your own shelf in the fridge, and if you do not want people to borrow your clothes or your laptop, say so politely. Clear limits at the beginning are much better than hurt feelings later.",
+      "answer": "A",
+      "explanation": "The paragraph is about keeping some space and things for yourself: \"Shared does not mean that everything belongs to everybody\", \"your own shelf in the fridge\" and saying politely if people should not borrow your things."
+    },
+    {
+      "id": "6",
+      "prompt": "Sometimes, even when everyone tries hard, a flat simply does not work. If you feel nervous every time you open the front door, or you spend most evenings at other people's houses so that you do not have to see your flatmates, it may be time to look for another place. There is no shame in this. Give the others plenty of time, help them find someone to take your room and leave as friends.",
+      "answer": "H",
+      "explanation": "The paragraph says that if living together does not work, \"it may be time to look for another place\". Spending evenings at other people's houses is described as a warning sign, not as advice, so F is wrong."
+    }
+  ]
+}

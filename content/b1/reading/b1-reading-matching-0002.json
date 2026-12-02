@@ -1,0 +1,63 @@
+{
+  "id": "b1-reading-matching-0002",
+  "level": "B1",
+  "activity": "reading",
+  "slot": "reading-1",
+  "topic": "health",
+  "title": "Six ways to sleep better",
+  "instructions": "Read the article from a health magazine about sleep. Match each paragraph (1-6) with the heading (A-H) that best summarises it. There are two headings you do not need. Use each heading only once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    { "id": "A", "text": "Let the sun do its job" },
+    { "id": "B", "text": "Sleeping pills are not the answer" },
+    { "id": "C", "text": "Keep the screens away" },
+    { "id": "D", "text": "Same time, every day" },
+    { "id": "E", "text": "The right room for rest" },
+    { "id": "F", "text": "Exercise, but not too late" },
+    { "id": "G", "text": "What is in your cup matters" },
+    { "id": "H", "text": "Give up and try again later" }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Many of us go to bed at eleven during the week and then stay in bed until midday on Sunday. It feels like a treat, but your body clock does not understand weekends. Try to get up at around the same hour seven days a week, even after a late night. After two or three weeks you will probably find that you start to feel tired at the right moment in the evening.",
+      "answer": "D",
+      "explanation": "The advice is to keep a regular timetable: \"get up at around the same hour seven days a week, even after a late night\", because \"your body clock does not understand weekends.\""
+    },
+    {
+      "id": "2",
+      "prompt": "That afternoon coffee may be keeping you awake much later than you think, because its effects can last for six hours or more. Tea and cola can do the same. And although a glass of wine might help you fall asleep, it often wakes you up again at three in the morning. A cup of warm milk is a much better choice after dinner.",
+      "answer": "G",
+      "explanation": "The whole paragraph is about drinks: coffee, tea and cola keep you awake, wine \"often wakes you up again at three in the morning\", and \"A cup of warm milk is a much better choice\"."
+    },
+    {
+      "id": "3",
+      "prompt": "Try to spend at least half an hour outside in the morning, even when the sky is grey. Natural light tells your body that the day has started, and about fifteen hours later your body starts preparing you for sleep. People who walk or cycle to the office often sleep better than those who drive, and this may be one of the reasons.",
+      "answer": "A",
+      "explanation": "The key idea is daylight: \"Natural light tells your body that the day has started\" and later helps you sleep. Walking or cycling is mentioned only as a way of getting morning light, not as advice about exercise, so F is wrong."
+    },
+    {
+      "id": "4",
+      "prompt": "Checking messages in bed is a habit for millions of people. The problem is not only the light from the phone: a worrying email or an exciting video makes your mind busy just when it should be slowing down. Leave your phone to charge in the kitchen and buy a cheap alarm clock instead.",
+      "answer": "C",
+      "explanation": "The paragraph explains why phones in bed are bad for sleep (\"the light from the phone\" and messages that make \"your mind busy\") and says: \"Leave your phone to charge in the kitchen\"."
+    },
+    {
+      "id": "5",
+      "prompt": "If you are still awake after twenty minutes, do not lie there looking at the clock. Get up, go to another room and do something calm, such as reading a paper book under a soft light. Go back to bed only when you feel sleepy. Worrying about how little sleep you are getting only makes the problem worse. If you still sleep badly after several weeks, talk to your doctor.",
+      "answer": "H",
+      "explanation": "The advice is to stop trying to sleep for a while and return later: \"Get up, go to another room\" and \"Go back to bed only when you feel sleepy.\" The doctor is mentioned, but nothing is said about pills, so B is wrong."
+    },
+    {
+      "id": "6",
+      "prompt": "The perfect bedroom is a little cooler than the rest of the house, at about eighteen degrees. Thick curtains help on summer mornings, when the sun comes up at six, and you might need something in your ears if you live on a busy street. Even a very small light in the room can be enough to wake some people.",
+      "answer": "E",
+      "explanation": "The paragraph describes a good bedroom for sleeping: \"a little cooler than the rest of the house\", \"Thick curtains\" and protection from street noise and light. A is wrong: the sun is mentioned only as something to keep out of the bedroom with thick curtains, not as something that helps you sleep."
+    }
+  ]
+}

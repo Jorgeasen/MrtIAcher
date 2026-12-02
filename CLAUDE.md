@@ -58,6 +58,7 @@ Content JSON lives in the top-level `content/` folder (`content/exam-specs/`, `c
 
 - Listening audio is generated locally (never in CI) with Piper + ffmpeg, installed once by `pnpm setup:piper` into `tools/` (gitignored; Windows only; SHA-256 pinned). Voices and licences: `docs/content/voices.md`; a turn's `voice` is `<model>:<speaker>` (e.g. `en_GB-vctk-medium:p239`).
 - After writing or editing a listening script run `pnpm generate:audio` (only tasks whose `scriptHash` no longer matches or whose audio is missing; `--force` redoes all; `--silence <s>` changes the 0.6 s pause). It writes `public/content-audio/<level>/<id>.opus` and updates `audio`, `durationSeconds` and `scriptHash` in the JSON. Commit both.
+- Speech rate: Piper `--length_scale` per model in the `LENGTH_SCALE` table of `scripts/lib/audioPlan.ts` (higher = slower; tuned for about 140-165 words per minute at B1). The value is part of `scriptHash`, so after changing it a plain `pnpm generate:audio` regenerates the affected tasks (the `--silence` pause is not hashed: it is a CLI option).
 - `pnpm validate:content` also runs `checkCefrLevel` (`scripts/lib/cefrLevel.ts`) on reading texts and listening scripts, blocking when the text is too hard for its level (method and licence of the word list: `docs/content/level-check.md`).
 - Credits for the voices (CC BY 4.0) and CEFR-J must stay in `README.md`, the docs above and the Settings page.
 

@@ -53,31 +53,38 @@ export function composeSection(
   if (perSlot.some((c) => c.length === 0)) return null;
 
   // Per slot: fresh tasks first (random), then the recent ones, least recent first.
-  const orders = perSlot.map((c) => {
-    const fresh = shuffled(
+  const freshOrders = perSlot.map((c) =>
+    shuffled(
       c.filter((t) => !recentIds.includes(t.id)),
       random,
-    );
-    const stale = c
+    ),
+  );
+  const staleOrders = perSlot.map((c) =>
+    c
       .filter((t) => recentIds.includes(t.id))
-      .sort((x, y) => recentIds.indexOf(y.id) - recentIds.indexOf(x.id));
-    return [...fresh, ...stale];
-  });
-  const chosen: TaskRef[] = [];
-  const topics = new Set<string>();
-  const go = (i: number): boolean => {
-    if (i === orders.length) return true;
-    for (const t of orders[i] ?? []) {
-      if (topics.has(t.topic)) continue;
-      chosen.push(t);
-      topics.add(t.topic);
-      if (go(i + 1)) return true;
-      chosen.pop();
-      topics.delete(t.topic);
-    }
-    return false;
+      .sort((x, y) => recentIds.indexOf(y.id) - recentIds.indexOf(x.id)),
+  );
+  const search = (orders: TaskRef[][]): TaskRef[] | null => {
+    const chosen: TaskRef[] = [];
+    const topics = new Set<string>();
+    const go = (i: number): boolean => {
+      if (i === orders.length) return true;
+      for (const t of orders[i] ?? []) {
+        if (topics.has(t.topic)) continue;
+        chosen.push(t);
+        topics.add(t.topic);
+        if (go(i + 1)) return true;
+        chosen.pop();
+        topics.delete(t.topic);
+      }
+      return false;
+    };
+    return go(0) ? chosen : null;
   };
-  if (go(0)) return chosen;
+  // First an entirely fresh section; otherwise fresh-first with recent ones as the fallback.
+  const found =
+    search(freshOrders) ?? search(freshOrders.map((f, i) => [...f, ...(staleOrders[i] ?? [])]));
+  if (found) return found;
 
   // Tema imposible de cumplir: se elige por slot, prefiriendo lo no reciente.
   const fallback = perSlot.map((c) => pickOne(c, recentIds, random));

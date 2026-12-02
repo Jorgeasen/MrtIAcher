@@ -45,6 +45,25 @@ describe('validateContent', () => {
       /b1\/listening\/b1-reading-matching-0001\.json: id — duplicate id 'b1-reading-matching-0001' \(also in b1\/reading\/b1-reading-matching-0001\.json\)/,
     );
   });
+
+  it('rejects a matching task whose keys follow the option order (guessable pattern)', () => {
+    const rel = 'b1/reading/b1-reading-matching-0001.json';
+    const task = read(rel) as { items: { answer: string }[] };
+    // A, B, D, E, G, H: not consecutive, but still strictly ascending
+    ['A', 'B', 'D', 'E', 'G', 'H'].forEach((key, i) => (task.items[i].answer = key));
+    write(rel, task);
+    expect(run().errors.join('\n')).toMatch(
+      /b1\/reading\/b1-reading-matching-0001\.json: items — keys of 'b1-reading-matching-0001' are in option order/,
+    );
+  });
+
+  it('accepts matching keys that are not in option order', () => {
+    const rel = 'b1/reading/b1-reading-matching-0001.json';
+    const task = read(rel) as { items: { answer: string }[] };
+    ['A', 'B', 'C', 'D', 'F', 'E'].forEach((key, i) => (task.items[i].answer = key));
+    write(rel, task);
+    expect(run().errors.join('\n')).not.toMatch(/option order/);
+  });
 });
 
 describe('levelText', () => {

@@ -1,0 +1,126 @@
+{
+  "id": "b1-listening-matching-0002",
+  "level": "B1",
+  "activity": "listening",
+  "slot": "listening-1",
+  "topic": "shopping",
+  "title": "Announcements at a shopping mall",
+  "instructions": "You will hear six announcements in a shopping mall. Match each announcement (1-6) with the sentence (A-H) that best describes it. There are two sentences you do not need. Use each sentence only once. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    {
+      "id": "A",
+      "text": "Shoppers can get something without paying for it."
+    },
+    {
+      "id": "B",
+      "text": "Part of the building cannot be used at the moment."
+    },
+    {
+      "id": "C",
+      "text": "Someone is waiting to be collected."
+    },
+    {
+      "id": "D",
+      "text": "A driver has to do something about a vehicle."
+    },
+    {
+      "id": "E",
+      "text": "Something is going to start very soon."
+    },
+    {
+      "id": "F",
+      "text": "Staff can help shoppers to carry heavy things."
+    },
+    {
+      "id": "G",
+      "text": "Someone can get back something they have lost."
+    },
+    {
+      "id": "H",
+      "text": "The mall will close earlier than usual today."
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Announcement 1",
+      "answer": "C",
+      "explanation": "A little boy called Leo \"is with a member of our staff at the information desk\" and he \"is waiting for you there\": his parents must come and get him. G is wrong: this is a child, not a lost object."
+    },
+    {
+      "id": "2",
+      "prompt": "Announcement 2",
+      "answer": "D",
+      "explanation": "\"Would the driver of a white van parked in the delivery area ... please move it right away\", because the delivery trucks \"can't get in\"."
+    },
+    {
+      "id": "3",
+      "prompt": "Announcement 3",
+      "answer": "A",
+      "explanation": "At the coffee shop shoppers can \"try a cup of our new winter coffee completely free\". E is wrong: the tasting is already happening; it \"has been going since nine o'clock\"."
+    },
+    {
+      "id": "4",
+      "prompt": "Announcement 4",
+      "answer": "B",
+      "explanation": "\"the escalators between the first and second floors are not working this afternoon\", so shoppers must use the elevators. H is wrong: \"we are still open until nine tonight, as usual.\""
+    },
+    {
+      "id": "5",
+      "prompt": "Announcement 5",
+      "answer": "E",
+      "explanation": "The magic show \"will begin in just ten minutes\". A is wrong: \"Tickets are three dollars\"."
+    },
+    {
+      "id": "6",
+      "prompt": "Announcement 6",
+      "answer": "G",
+      "explanation": "\"A brown wallet was found\" and the owner can \"come to the information desk\" to get it back, after saying \"what's inside it\"."
+    }
+  ],
+  "properNouns": ["Leo", "Max"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Announcer 1",
+        "voice": "en_US-libritts_r-medium:337",
+        "text": "Announcement one. This is a message for the parents of a little boy called Leo. Leo is about four years old and he's wearing a red jacket. He is with a member of our staff at the information desk, next to the main entrance on the ground floor. Leo is fine, and he is waiting for you there. Thank you."
+      },
+      {
+        "speaker": "Announcer 2",
+        "voice": "en_US-libritts_r-medium:101",
+        "text": "Announcement two. Would the driver of a white van parked in the delivery area at the back of the building please move it right away? Delivery trucks can't get in, and staff in the stores are waiting to carry in their goods. If you need help finding a space, there is plenty of parking on level three. Thank you."
+      },
+      {
+        "speaker": "Announcer 1",
+        "voice": "en_US-libritts_r-medium:337",
+        "text": "Announcement three. Are you feeling tired after all that shopping? Then why not stop at the Corner Coffee Shop on the second floor? This morning you can try a cup of our new winter coffee completely free. The tasting has been going since nine o'clock and it finishes at twelve, so don't miss it."
+      },
+      {
+        "speaker": "Announcer 2",
+        "voice": "en_US-libritts_r-medium:101",
+        "text": "Announcement four. We are sorry to say that the escalators between the first and second floors are not working this afternoon. Our engineers are repairing them now. Please use the elevators at either end of the mall. Don't worry, this does not change our opening hours. We are still open until nine tonight, as usual."
+      },
+      {
+        "speaker": "Announcer 1",
+        "voice": "en_US-libritts_r-medium:337",
+        "text": "Announcement five. Calling all children, and all grown-ups too! The Amazing Max magic show will begin in just ten minutes on the stage in the center of the ground floor. Tickets are three dollars and you can buy them at the stage. Come early to get a good seat at the front."
+      },
+      {
+        "speaker": "Announcer 2",
+        "voice": "en_US-libritts_r-medium:101",
+        "text": "Announcement six. A brown wallet was found this morning near the food court. If you think it might be yours, please come to the information desk on the ground floor. To make sure that it goes back to the right person, we will ask you to tell us what's inside it."
+      }
+    ],
+    "audio": "content-audio/b1/b1-listening-matching-0002.opus",
+    "durationSeconds": 139.9,
+    "scriptHash": "63810edfa053a3e2b88e3ba70b4bb86db5e1ed75bc810b3ec92d732056e63f24"
+  }
+}

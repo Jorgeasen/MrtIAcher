@@ -1,0 +1,187 @@
+{
+  "id": "b1-listening-matching-0004",
+  "level": "B1",
+  "activity": "listening",
+  "slot": "listening-2",
+  "topic": "culture",
+  "title": "The Riverside Museum audio guide",
+  "instructions": "You will hear ten parts of the audio guide of a local history museum. Match each stop (1-10) with the sentence (A-K) that is true about it. There is one sentence you do not need. Use each sentence only once. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    {
+      "id": "A",
+      "text": "Visitors are allowed to pick up the objects."
+    },
+    {
+      "id": "B",
+      "text": "Visitors can be part of a lesson from the past."
+    },
+    {
+      "id": "C",
+      "text": "There is a short film to watch here."
+    },
+    {
+      "id": "D",
+      "text": "You can still see signs of what the building was used for."
+    },
+    {
+      "id": "E",
+      "text": "Parents may prefer their children to miss this part."
+    },
+    {
+      "id": "F",
+      "text": "This part is closed when the weather is bad."
+    },
+    {
+      "id": "G",
+      "text": "It is kept quite dark here to protect the objects."
+    },
+    {
+      "id": "H",
+      "text": "One of the objects here was found by a child."
+    },
+    {
+      "id": "I",
+      "text": "This part of the museum opened this year."
+    },
+    {
+      "id": "J",
+      "text": "Visitors can buy something here."
+    },
+    {
+      "id": "K",
+      "text": "Some of the objects here are not the real ones."
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Stop 1: the main hall",
+      "answer": "D",
+      "explanation": "The building was a factory that made rope for ships, and \"you can still see the big metal hooks that the workers used\" in the ceiling."
+    },
+    {
+      "id": "2",
+      "prompt": "Stop 2: the first people",
+      "answer": "H",
+      "explanation": "The stone axe \"was found by a ten-year-old boy who was playing by the river with his dog.\""
+    },
+    {
+      "id": "3",
+      "prompt": "Stop 3: the Roman coins",
+      "answer": "K",
+      "explanation": "\"The coins in this case are copies. The real ones are worth so much that they're kept in a bank.\""
+    },
+    {
+      "id": "4",
+      "prompt": "Stop 4: the Hands On room",
+      "answer": "A",
+      "explanation": "\"Everything on these tables can be picked up and held.\""
+    },
+    {
+      "id": "5",
+      "prompt": "Stop 5: clothes and fashion",
+      "answer": "G",
+      "explanation": "\"The lights here are low on purpose. Strong light slowly destroys old cloth.\""
+    },
+    {
+      "id": "6",
+      "prompt": "Stop 6: building ships",
+      "answer": "C",
+      "explanation": "\"On the screen in the corner there's an eight-minute film\" about the last ship built in the town. I is wrong: the film was made \"forty years ago\"."
+    },
+    {
+      "id": "7",
+      "prompt": "Stop 7: the old street",
+      "answer": "J",
+      "explanation": "In the sweet shop \"a member of staff will sell you a small bag of sweets\" made with an old recipe."
+    },
+    {
+      "id": "8",
+      "prompt": "Stop 8: the town at war",
+      "answer": "E",
+      "explanation": "\"Some of the photographs may upset young children. If you would rather not go through, there is a door on your left\" that goes past this room."
+    },
+    {
+      "id": "9",
+      "prompt": "Stop 9: the school room",
+      "answer": "B",
+      "explanation": "Every hour an actor plays a strict teacher and \"everybody in the room becomes her class\" for ten minutes."
+    },
+    {
+      "id": "10",
+      "prompt": "Stop 10: the roof",
+      "answer": "F",
+      "explanation": "\"If it's raining or very windy, the door to the roof is locked.\" I is wrong: the only new thing mentioned is a cafe that may open \"next year\"."
+    }
+  ],
+  "properNouns": ["Riverside", "Roman"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Guide",
+        "voice": "en_GB-vctk-medium:p243",
+        "text": "Welcome to the Riverside Museum. At each stop, press the number on your audio guide to listen."
+      },
+      {
+        "speaker": "Guide",
+        "voice": "en_GB-vctk-medium:p243",
+        "text": "Stop one. The main hall. Two hundred years ago this building was a factory, where they made rope for ships. Look up at the ceiling. You can still see the big metal hooks that the workers used to hang the rope while it was drying."
+      },
+      {
+        "speaker": "Guide",
+        "voice": "en_GB-vctk-medium:p243",
+        "text": "Stop two. The first people. The stone axe in the middle of this room is more than five thousand years old. It was found by a ten-year-old boy who was playing by the river with his dog. He's now a grandfather, and he still visits it every year."
+      },
+      {
+        "speaker": "Guide",
+        "voice": "en_GB-vctk-medium:p243",
+        "text": "Stop three. The Roman coins. When the town's new hospital was built, workers found almost three hundred Roman coins. The coins in this case are copies. The real ones are worth so much that they're kept in a bank."
+      },
+      {
+        "speaker": "Guide",
+        "voice": "en_GB-vctk-medium:p243",
+        "text": "Stop four. The Hands On room. In most of the museum you must not touch anything, but here it's different. Everything on these tables can be picked up and held: old tools, toys, and even a shoe that's two hundred years old."
+      },
+      {
+        "speaker": "Guide",
+        "voice": "en_GB-vctk-medium:p243",
+        "text": "Stop five. Clothes and fashion. You may need a moment to get used to this room. The lights here are low on purpose. Strong light slowly destroys old cloth, and some of these dresses are more than a hundred and fifty years old."
+      },
+      {
+        "speaker": "Guide",
+        "voice": "en_GB-vctk-medium:p243",
+        "text": "Stop six. Building ships. For a hundred years, ships were built just down the road from here. On the screen in the corner there's an eight-minute film about the last ship built in the town. The film was made forty years ago, and it shows the workers saying goodbye."
+      },
+      {
+        "speaker": "Guide",
+        "voice": "en_GB-vctk-medium:p243",
+        "text": "Stop seven. The old street. This street shows the town as it was in nineteen hundred. Don't miss the sweet shop at the end. A member of staff will sell you a small bag of sweets, made with a recipe from that time."
+      },
+      {
+        "speaker": "Guide",
+        "voice": "en_GB-vctk-medium:p243",
+        "text": "Stop eight. The town at war. This room tells the story of the town during the Second World War, when many houses were hit by bombs. Some of the photographs may upset young children. If you would rather not go through, there is a door on your left that takes you straight to stop nine."
+      },
+      {
+        "speaker": "Guide",
+        "voice": "en_GB-vctk-medium:p243",
+        "text": "Stop nine. The school room. These are real desks from a school in the nineteen fifties. Every hour, an actor plays a strict teacher from that time, and for ten minutes everybody in the room becomes her class. Be careful: she doesn't like talking!"
+      },
+      {
+        "speaker": "Guide",
+        "voice": "en_GB-vctk-medium:p243",
+        "text": "Stop ten. The roof. Take the lift to the top floor and step outside for the best view of the river and the old town. If it's raining or very windy, the door to the roof is locked. Next year we hope to open a small cafe up here."
+      }
+    ],
+    "audio": "content-audio/b1/b1-listening-matching-0004.opus",
+    "durationSeconds": 198.7,
+    "scriptHash": "d1bde319b51995b3ca22f399d05d3fb8c934474b7a2889102eda53021bdb30ef"
+  }
+}

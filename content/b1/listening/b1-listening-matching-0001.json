@@ -1,0 +1,141 @@
+{
+  "id": "b1-listening-matching-0001",
+  "level": "B1",
+  "activity": "listening",
+  "slot": "listening-1",
+  "topic": "local events",
+  "title": "What's on this weekend",
+  "instructions": "You will hear a local radio programme about events that are taking place this weekend. Match each event (1-6) with the sentence (A-H) that is true about it. There are two sentences you do not need. Use each sentence only once. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    {
+      "id": "A",
+      "text": "It is not in its usual place this year."
+    },
+    {
+      "id": "B",
+      "text": "People should take their own food."
+    },
+    {
+      "id": "C",
+      "text": "Children pay less than adults."
+    },
+    {
+      "id": "D",
+      "text": "People need to ask for a place before they go."
+    },
+    {
+      "id": "E",
+      "text": "It has been moved to another day because of the weather."
+    },
+    {
+      "id": "F",
+      "text": "The money it makes will help other people."
+    },
+    {
+      "id": "G",
+      "text": "People will learn how to make something."
+    },
+    {
+      "id": "H",
+      "text": "People are asked not to come by car."
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "The flower show",
+      "answer": "A",
+      "explanation": "Anna says the show is \"usually held in Victoria Park\", but the park is closed, \"So this year the show is moving indoors, to the main hall of the sports centre\"."
+    },
+    {
+      "id": "2",
+      "prompt": "The street market",
+      "answer": "H",
+      "explanation": "Tom says the car parks will be closed, \"so the organisers are asking everyone to come by bus or on foot\". A is wrong: the market \"is back on River Street\", its usual place."
+    },
+    {
+      "id": "3",
+      "prompt": "The open-air film",
+      "answer": "B",
+      "explanation": "Anna says \"there won't be anything to buy there, so if you want something to eat during the film, make some sandwiches before you go.\" C is wrong: tickets are \"the same price for adults and children\"."
+    },
+    {
+      "id": "4",
+      "prompt": "The pottery workshop",
+      "answer": "G",
+      "explanation": "Tom says \"a local artist will show you how to make your own cup or bowl\". D is wrong: \"There's no need to book; just turn up\"."
+    },
+    {
+      "id": "5",
+      "prompt": "The fun run",
+      "answer": "F",
+      "explanation": "Anna says \"Every penny of the entry fee goes to the children's ward at the local hospital\". E is wrong: the weather may be bad, but \"the run will go ahead, rain or shine\"."
+    },
+    {
+      "id": "6",
+      "prompt": "The talk at the library",
+      "answer": "D",
+      "explanation": "Tom says the talk is free, \"but the room only holds thirty people, so you'll need to phone the library and reserve a seat.\""
+    }
+  ],
+  "properNouns": ["Anna", "Tom", "Victoria", "Helen", "Ross"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Anna",
+        "voice": "en_GB-vctk-medium:p239",
+        "text": "Good morning, and welcome to What's On, your weekly guide to events in and around town. I'm Anna."
+      },
+      {
+        "speaker": "Tom",
+        "voice": "en_GB-vctk-medium:p226",
+        "text": "And I'm Tom. We've got a busy weekend ahead, so let's start straight away. Anna, flowers first?"
+      },
+      {
+        "speaker": "Anna",
+        "voice": "en_GB-vctk-medium:p239",
+        "text": "Yes. The spring flower show opens on Saturday at ten. Now, regular visitors will know that it's usually held in Victoria Park. But the park is closed at the moment while they repair the paths and the lake. So this year the show is moving indoors, to the main hall of the sports centre on Hill Road. There'll be over two hundred kinds of flowers, and there's a cafe if you need a cup of tea after all that walking."
+      },
+      {
+        "speaker": "Tom",
+        "voice": "en_GB-vctk-medium:p226",
+        "text": "Lovely. Next, the street market is back on River Street this Saturday and Sunday, with more than sixty stalls selling everything from cheese to second-hand books. One important thing: the car parks near River Street will be closed all weekend, so the organisers are asking everyone to come by bus or on foot. The number twelve bus stops right outside. And the kids will love the face painting, although that isn't free; it's two pounds a go."
+      },
+      {
+        "speaker": "Anna",
+        "voice": "en_GB-vctk-medium:p239",
+        "text": "On Saturday evening there's an open-air film in Market Square. They're showing a family comedy, starting at half past eight, when it gets dark. Tickets are five pounds, and that's the same price for adults and children. Take a blanket, because it gets cold later. And please note that there won't be anything to buy there, so if you want something to eat during the film, make some sandwiches before you go."
+      },
+      {
+        "speaker": "Tom",
+        "voice": "en_GB-vctk-medium:p226",
+        "text": "Now, if you've ever wanted to make something with your own hands, the arts centre is running a pottery workshop on Sunday morning. In two hours, a local artist will show you how to make your own cup or bowl. You can take it home the following week, once it's been in the oven. It costs ten pounds, which includes everything you need. There's no need to book; just turn up before ten o'clock."
+      },
+      {
+        "speaker": "Anna",
+        "voice": "en_GB-vctk-medium:p239",
+        "text": "Also on Sunday, there's the five kilometre fun run around the old harbour. You can run, walk, or even dress up as your favourite film character. Every penny of the entry fee goes to the children's ward at the local hospital, so it's a great way to help. And by the way, the weather forecast isn't great for Sunday, but the organisers say the run will go ahead, rain or shine."
+      },
+      {
+        "speaker": "Tom",
+        "voice": "en_GB-vctk-medium:p226",
+        "text": "And finally, something quieter. The writer Helen Ross will be at the central library on Sunday afternoon to talk about her new novel, which is set here in our town. She'll read a few pages and answer your questions. It's free, but the room only holds thirty people, so you'll need to phone the library and reserve a seat. Last year it was full in a day."
+      },
+      {
+        "speaker": "Anna",
+        "voice": "en_GB-vctk-medium:p239",
+        "text": "That's all for this week. Have a great weekend!"
+      }
+    ],
+    "audio": "content-audio/b1/b1-listening-matching-0001.opus",
+    "durationSeconds": 184.9,
+    "scriptHash": "f860207a02cf76ba0a246524729ec23477c44af8a705a89a723a2b12397c3d8e"
+  }
+}

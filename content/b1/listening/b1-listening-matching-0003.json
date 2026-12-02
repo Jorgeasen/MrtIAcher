@@ -1,0 +1,192 @@
+{
+  "id": "b1-listening-matching-0003",
+  "level": "B1",
+  "activity": "listening",
+  "slot": "listening-2",
+  "topic": "education",
+  "title": "New courses at the adult learning centre",
+  "instructions": "You will hear two people from an adult learning centre talking about ten new courses. Match each course (1-10) with the sentence (A-K) that is true about it. There is one sentence you do not need. Use each sentence only once. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    {
+      "id": "A",
+      "text": "The lessons do not take place indoors."
+    },
+    {
+      "id": "B",
+      "text": "Students get a document at the end."
+    },
+    {
+      "id": "C",
+      "text": "Very few people can join it."
+    },
+    {
+      "id": "D",
+      "text": "Adults and children do it together."
+    },
+    {
+      "id": "E",
+      "text": "Students must bring something of their own."
+    },
+    {
+      "id": "F",
+      "text": "Students can borrow what they need."
+    },
+    {
+      "id": "G",
+      "text": "It is planned for people who have stopped working."
+    },
+    {
+      "id": "H",
+      "text": "Students do not have to leave home."
+    },
+    {
+      "id": "I",
+      "text": "It is cheaper for people without a job."
+    },
+    {
+      "id": "J",
+      "text": "People can try a class before they pay."
+    },
+    {
+      "id": "K",
+      "text": "Students eat what they make in class."
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Digital photography",
+      "answer": "F",
+      "explanation": "\"If you haven't got a good camera, don't worry. The centre has twelve that students can use during the course.\""
+    },
+    {
+      "id": "2",
+      "prompt": "Spanish conversation",
+      "answer": "J",
+      "explanation": "\"The first class is free, so you can come along and see if you like it. You only pay if you decide to stay.\""
+    },
+    {
+      "id": "3",
+      "prompt": "Gardening",
+      "answer": "A",
+      "explanation": "\"Every class happens in the garden behind the centre, never in a classroom, even in winter.\""
+    },
+    {
+      "id": "4",
+      "prompt": "Creative writing",
+      "answer": "H",
+      "explanation": "\"The whole course is online. You join the group by video call from your own kitchen table.\""
+    },
+    {
+      "id": "5",
+      "prompt": "Looking after your car",
+      "answer": "C",
+      "explanation": "\"There is only room for eight people in the workshop, so call us soon if you're interested.\""
+    },
+    {
+      "id": "6",
+      "prompt": "Cooking on a budget",
+      "answer": "K",
+      "explanation": "\"At the end of every class, everybody sits down together and has the meal they've just cooked.\" I is wrong: \"the price is the same for everyone\"."
+    },
+    {
+      "id": "7",
+      "prompt": "Guitar for beginners",
+      "answer": "E",
+      "explanation": "\"You will need your own guitar, because we don't have any to lend.\" F is wrong for the same reason."
+    },
+    {
+      "id": "8",
+      "prompt": "First aid",
+      "answer": "B",
+      "explanation": "\"Everyone who finishes the course gets a certificate, which can be useful when you apply for jobs.\""
+    },
+    {
+      "id": "9",
+      "prompt": "Family history",
+      "answer": "G",
+      "explanation": "\"This one is for people who have retired\", and it is in the mornings, \"when the library is quiet\"."
+    },
+    {
+      "id": "10",
+      "prompt": "Yoga",
+      "answer": "D",
+      "explanation": "\"Mums, dads or grandparents come with a child between five and ten, and you do all the exercises as a pair.\""
+    }
+  ],
+  "properNouns": ["Julie", "Ben", "Northgate"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Julie",
+        "voice": "en_GB-vctk-medium:p228",
+        "text": "Hello, I'm Julie, and this is Ben. We work at the Northgate Adult Learning Centre, and we'd like to tell you about ten new courses that start next month."
+      },
+      {
+        "speaker": "Julie",
+        "voice": "en_GB-vctk-medium:p228",
+        "text": "Number one. Digital photography. In this course you'll learn how to take better pictures of people, places and animals. If you haven't got a good camera, don't worry. The centre has twelve that students can use during the course. Classes are on Monday evenings in the art room."
+      },
+      {
+        "speaker": "Ben",
+        "voice": "en_US-libritts_r-medium:439",
+        "text": "Number two. Spanish conversation. This is for people who already know a little Spanish and want to speak with more confidence. The first class is free, so you can come along and see if you like it. You only pay if you decide to stay."
+      },
+      {
+        "speaker": "Julie",
+        "voice": "en_GB-vctk-medium:p228",
+        "text": "Number three. Gardening. You'll learn what to grow and when to plant it, and how to keep your plants healthy. Every class happens in the garden behind the centre, never in a classroom, even in winter, so dress warmly."
+      },
+      {
+        "speaker": "Ben",
+        "voice": "en_US-libritts_r-medium:439",
+        "text": "Number four. Creative writing. Have you always wanted to write a story? Our teacher is a writer herself, and she will help you to start. The whole course is online. You join the group by video call from your own kitchen table."
+      },
+      {
+        "speaker": "Julie",
+        "voice": "en_GB-vctk-medium:p228",
+        "text": "Number five. Looking after your car. You'll learn how to check the oil, change a tyre and understand the lights on your dashboard. There is only room for eight people in the workshop, so call us soon if you're interested."
+      },
+      {
+        "speaker": "Ben",
+        "voice": "en_US-libritts_r-medium:439",
+        "text": "Number six. Cooking on a budget. Learn to make healthy meals for a family without spending a lot. The price is the same for everyone, and it includes all the food. At the end of every class, everybody sits down together and has the meal they've just cooked."
+      },
+      {
+        "speaker": "Julie",
+        "voice": "en_GB-vctk-medium:p228",
+        "text": "Number seven. Guitar for beginners. In ten weeks you'll be able to play five or six simple songs. You will need your own guitar, because we don't have any to lend. It doesn't have to be expensive. A second-hand one is fine."
+      },
+      {
+        "speaker": "Ben",
+        "voice": "en_US-libritts_r-medium:439",
+        "text": "Number eight. First aid. What should you do if someone falls and hurts their head, or can't breathe? This two-day course will teach you. Everyone who finishes the course gets a certificate, which can be useful when you apply for jobs."
+      },
+      {
+        "speaker": "Julie",
+        "voice": "en_GB-vctk-medium:p228",
+        "text": "Number nine. Family history. Find out where your grandparents and their parents came from, using old records and the internet. This one is for people who have retired, so the classes are on weekday mornings, when the library is quiet."
+      },
+      {
+        "speaker": "Ben",
+        "voice": "en_US-libritts_r-medium:439",
+        "text": "And number ten. Yoga. This is a gentle class with a difference. Mums, dads or grandparents come with a child between five and ten, and you do all the exercises as a pair. It's a lovely way to spend Saturday morning."
+      },
+      {
+        "speaker": "Julie",
+        "voice": "en_GB-vctk-medium:p228",
+        "text": "You can find all the prices and times on our website, or just come in and talk to us. We hope to see you soon!"
+      }
+    ],
+    "audio": "content-audio/b1/b1-listening-matching-0003.opus",
+    "durationSeconds": 211.7,
+    "scriptHash": "41fae781bde9216cd1df5859d399699fb1128585c9bcb6d414ac9f4a46056e08"
+  }
+}
