@@ -1,12 +1,17 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useRepositories } from '../../data/RepositoryProvider';
-import { DEFAULT_SETTINGS, type Settings } from '../../data/settings';
+import {
+  DEFAULT_SETTINGS,
+  mergeSettings,
+  type Settings,
+  type SettingsPatch,
+} from '../../data/settings';
 
 interface SettingsContextValue {
   settings: Settings;
   /** Optimistic: shows the patch, persists, and rolls back (returning false) on failure. */
-  update: (patch: Partial<Settings>) => Promise<boolean>;
+  update: (patch: SettingsPatch) => Promise<boolean>;
 }
 
 const SettingsContext = createContext<SettingsContextValue | null>(null);
@@ -30,9 +35,9 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     };
   }, [repo]);
 
-  async function update(patch: Partial<Settings>): Promise<boolean> {
+  async function update(patch: SettingsPatch): Promise<boolean> {
     const previous = latest.current;
-    setSettings({ ...previous, ...patch });
+    setSettings(mergeSettings(previous, patch));
     try {
       setSettings(await repo.update(patch));
       return true;

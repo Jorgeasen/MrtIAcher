@@ -1,8 +1,20 @@
 import { isLevel, type Level } from '../domain/types';
 import type { CardKind, FsrsState, Rating, ReviewLog, VocabCard } from '../domain/vocab/types';
 
+/** Own-word ids carry this prefix so they can never match a deck word id (`<level>-word-…`). */
+export const OWN_WORD_ID_PREFIX = 'own-';
+
+export function isOwnWordId(id: string): boolean {
+  return id.startsWith(OWN_WORD_ID_PREFIX);
+}
+
+export function newOwnWordId(): string {
+  return `${OWN_WORD_ID_PREFIX}${crypto.randomUUID()}`;
+}
+
 /** A word the learner added from a reading or listening exercise. */
 export interface OwnWord {
+  /** Starts with OWN_WORD_ID_PREFIX (see newOwnWordId). */
   id: string;
   level: Level;
   word: string;
@@ -32,7 +44,10 @@ export interface VocabRepository {
   listOwnWords(): Promise<OwnWord[]>;
   /** Upsert. Rejects an invalid word. */
   saveOwnWord(word: OwnWord): Promise<void>;
-  /** Deletes the own word, its cards (by wordId) and their review logs atomically. */
+  /**
+   * Deletes the own word, its own cards (`source: 'own'` with that wordId) and their review logs
+   * atomically. Ids that are not own-word ids are ignored.
+   */
   deleteOwnWord(id: string): Promise<void>;
   /** Logs with reviewedAt >= since (all when omitted), oldest first (ties by id). */
   listLogs(since?: number): Promise<ReviewLog[]>;
@@ -154,6 +169,7 @@ export function sanitizeOwnWord(raw: unknown): OwnWord | undefined {
   const from = raw.createdFrom;
   if (
     !isString(raw.id) ||
+    !isOwnWordId(raw.id) ||
     !isLevel(raw.level) ||
     !isString(raw.word) ||
     !isString(raw.translation) ||
@@ -205,4 +221,8 @@ export function compareLogs(a: ReviewLog, b: ReviewLog): number {
 
 export function isIntroducedBySessionSince(card: VocabCard, since: number): boolean {
   return !card.addedByUser && card.introducedAt !== undefined && card.introducedAt >= since;
+}
+
+export function isOwnCardOf(card: Pick<VocabCard, 'wordId' | 'source'>, wordId: string): boolean {
+  return card.source === 'own' && card.wordId === wordId;
 }

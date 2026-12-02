@@ -4,6 +4,8 @@ import {
   compareLogs,
   compareOwnWords,
   isIntroducedBySessionSince,
+  isOwnCardOf,
+  isOwnWordId,
   requireValid,
   sanitizeOwnWord,
   sanitizeReviewLog,
@@ -53,9 +55,13 @@ export function createMemoryVocabRepository(): VocabRepository {
         words.set(clean.id, clean);
       }),
     deleteOwnWord: (id) => {
+      if (!isOwnWordId(id)) return Promise.resolve();
       words.delete(id);
-      for (const card of [...cards.values()]) if (card.wordId === id) cards.delete(card.id);
-      for (const log of [...logs.values()]) if (log.wordId === id) logs.delete(log.id);
+      const cardIds = new Set(
+        [...cards.values()].filter((c) => isOwnCardOf(c, id)).map((c) => c.id),
+      );
+      for (const cardId of cardIds) cards.delete(cardId);
+      for (const log of [...logs.values()]) if (cardIds.has(log.cardId)) logs.delete(log.id);
       return Promise.resolve();
     },
     listLogs: (since) =>

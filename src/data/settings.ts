@@ -33,12 +33,16 @@ export interface Settings {
   vocab: VocabSettings;
 }
 
-export const DEFAULT_SETTINGS: Readonly<Settings> = {
+/** Deep-frozen: copy it (sanitizeSettings) before keeping it as mutable state. */
+export const DEFAULT_SETTINGS: Readonly<Settings> = Object.freeze({
   uiLanguage: null,
   targetLevel: 'B1',
   transcription: false,
-  vocab: { newPerDay: DEFAULT_VOCAB_NEW_PER_DAY, activeTopics: {} },
-};
+  vocab: Object.freeze({
+    newPerDay: DEFAULT_VOCAB_NEW_PER_DAY,
+    activeTopics: Object.freeze({}),
+  }),
+});
 
 function isUiLanguage(value: unknown): value is UiLanguage {
   return UI_LANGUAGES.some((lang) => lang === value);
@@ -95,8 +99,16 @@ export function sanitizeSettings(raw: unknown): Settings {
   };
 }
 
+/** `vocab` is merged field by field: patching `newPerDay` keeps `activeTopics`. */
+export type SettingsPatch = Partial<Omit<Settings, 'vocab'>> & { vocab?: Partial<VocabSettings> };
+
+/** Applies a patch to the current settings and sanitizes the result. */
+export function mergeSettings(current: Settings, patch: SettingsPatch): Settings {
+  return sanitizeSettings({ ...current, ...patch, vocab: { ...current.vocab, ...patch.vocab } });
+}
+
 export interface SettingsRepository {
   get(): Promise<Settings>;
   /** Returns the resulting (sanitized) settings. */
-  update(patch: Partial<Settings>): Promise<Settings>;
+  update(patch: SettingsPatch): Promise<Settings>;
 }

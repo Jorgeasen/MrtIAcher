@@ -1,6 +1,8 @@
 import {
   compareOwnWords,
   isIntroducedBySessionSince,
+  isOwnCardOf,
+  isOwnWordId,
   requireValid,
   sanitizeOwnWord,
   sanitizeReviewLog,
@@ -36,12 +38,18 @@ export function createDexieVocabRepository(db: MrtIAcherDB): VocabRepository {
     saveOwnWord: async (word) => {
       await db.ownWords.put(requireValid(word, sanitizeOwnWord, 'own word'));
     },
-    deleteOwnWord: (id) =>
-      db.transaction('rw', db.ownWords, db.vocabCards, db.reviewLogs, async () => {
+    deleteOwnWord: async (id) => {
+      if (!isOwnWordId(id)) return;
+      await db.transaction('rw', db.ownWords, db.vocabCards, db.reviewLogs, async () => {
         await db.ownWords.delete(id);
-        await db.vocabCards.where('wordId').equals(id).delete();
-        await db.reviewLogs.where('wordId').equals(id).delete();
-      }),
+        // Only own cards: a deck card sharing the wordId (should never happen) keeps its history.
+        const cardIds = (await db.vocabCards.where('wordId').equals(id).toArray())
+          .filter((row) => isOwnCardOf(row, id))
+          .map((row) => row.id);
+        await db.vocabCards.bulkDelete(cardIds);
+        await db.reviewLogs.where('cardId').anyOf(cardIds).delete();
+      });
+    },
     listLogs: async (since) => {
       // The reviewedAt index orders by reviewedAt, ties by primary key (id).
       const rows =

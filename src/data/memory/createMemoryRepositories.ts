@@ -1,7 +1,7 @@
 import { newestCompleted, taskIdsNewestFirst, type Attempt } from '../attempts';
 import type { Repositories } from '../repositories';
 import { createMemoryRecordingRepository } from './recordingRepository';
-import { sanitizeSettings, type Settings } from '../settings';
+import { mergeSettings, sanitizeSettings, type Settings } from '../settings';
 import { createMemoryVocabRepository } from './vocabRepository';
 
 export function createMemoryRepositories(): Repositories {
@@ -13,7 +13,7 @@ export function createMemoryRepositories(): Repositories {
     settings: {
       get: () => Promise.resolve(structuredClone(current)),
       update: (patch) => {
-        current = sanitizeSettings({ ...current, ...patch });
+        current = mergeSettings(current, patch);
         return Promise.resolve(structuredClone(current));
       },
     },

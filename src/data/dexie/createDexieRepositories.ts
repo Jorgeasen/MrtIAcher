@@ -1,6 +1,6 @@
 import { newestCompleted, sanitizeAttempt, taskIdsNewestFirst, type Attempt } from '../attempts';
 import type { Repositories } from '../repositories';
-import { sanitizeSettings } from '../settings';
+import { mergeSettings, sanitizeSettings } from '../settings';
 import { createDexieRecordingRepository } from './recordingRepository';
 import { createDexieVocabRepository } from './vocabRepository';
 import { SETTINGS_ID, type MrtIAcherDB } from './db';
@@ -19,7 +19,7 @@ export function createDexieRepositories(db: MrtIAcherDB): Repositories {
       get: read,
       update: (patch) =>
         db.transaction('rw', db.settings, async () => {
-          const next = sanitizeSettings({ ...(await read()), ...patch });
+          const next = mergeSettings(await read(), patch);
           await db.settings.put({ id: SETTINGS_ID, ...next });
           return next;
         }),

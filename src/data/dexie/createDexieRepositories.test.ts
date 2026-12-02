@@ -61,7 +61,7 @@ describe('Dexie specifics', () => {
     const repo = createDexieRepositories(db).vocab;
     const card = makeCard({ id: 'good', introducedAt: 10 });
     const log = makeLog({ id: 'good-log', cardId: 'good' });
-    const word = makeOwnWord({ id: 'good-word' });
+    const word = makeOwnWord({ id: 'own-good-word' });
     await repo.review(card, log);
     await repo.saveOwnWord(word);
     await db.vocabCards.put({

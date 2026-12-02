@@ -101,7 +101,7 @@ export function runVocabRepositoryContract(
         repo.review(makeCard({ id: 'a' }), makeLog({ id: 'l1', rating: 5 as 3 })),
       ).rejects.toThrow();
       await expect(
-        repo.saveOwnWord({ ...makeOwnWord({ id: 'w' }), level: 'C1' as 'B1' }),
+        repo.saveOwnWord({ ...makeOwnWord({ id: 'own-w' }), level: 'C1' as 'B1' }),
       ).rejects.toThrow();
       expect(await repo.listCards()).toEqual([]);
       expect(await repo.listLogs()).toEqual([]);
@@ -149,9 +149,9 @@ export function runVocabRepositoryContract(
 
     it('saves own words (upsert) and lists them oldest first', async () => {
       const repo = await makeRepo();
-      const late = makeOwnWord({ id: 'w2', createdAt: 200 });
+      const late = makeOwnWord({ id: 'own-w2', createdAt: 200 });
       const early = makeOwnWord({
-        id: 'w1',
+        id: 'own-w1',
         level: 'B2',
         word: 'thrive',
         translation: 'prosperar',
@@ -169,23 +169,37 @@ export function runVocabRepositoryContract(
       expect(await repo.listOwnWords()).toEqual([early, edited]);
     });
 
-    it('deleteOwnWord removes the word, its cards and its logs only', async () => {
+    it('deleteOwnWord removes the word, its own cards and their logs only', async () => {
       const repo = await makeRepo();
-      await repo.saveOwnWord(makeOwnWord({ id: 'w1' }));
-      await repo.saveOwnWord(makeOwnWord({ id: 'w2' }));
-      const keepCard = makeCard({ id: 'k', wordId: 'w2', source: 'own' });
-      const keepLog = makeLog({ id: 'lk', cardId: 'k', wordId: 'w2' });
+      await repo.saveOwnWord(makeOwnWord({ id: 'own-w1' }));
+      await repo.saveOwnWord(makeOwnWord({ id: 'own-w2' }));
+      const keepCard = makeCard({ id: 'k', wordId: 'own-w2', source: 'own' });
+      const keepLog = makeLog({ id: 'lk', cardId: 'k', wordId: 'own-w2' });
+      // A deck card that (wrongly) shares the wordId must survive with its history.
+      const deckCard = makeCard({ id: 'd', wordId: 'own-w1', source: 'deck' });
+      const deckLog = makeLog({ id: 'ld', cardId: 'd', wordId: 'own-w1' });
       await repo.review(
-        makeCard({ id: 'r', wordId: 'w1', source: 'own' }),
-        makeLog({ id: 'l1', cardId: 'r', wordId: 'w1' }),
+        makeCard({ id: 'r', wordId: 'own-w1', source: 'own' }),
+        makeLog({ id: 'l1', cardId: 'r', wordId: 'own-w1' }),
       );
-      await repo.saveCard(makeCard({ id: 'p', wordId: 'w1', kind: 'produce', source: 'own' }));
+      await repo.saveCard(makeCard({ id: 'p', wordId: 'own-w1', kind: 'produce', source: 'own' }));
       await repo.review(keepCard, keepLog);
-      await repo.deleteOwnWord('w1');
-      expect((await repo.listOwnWords()).map((w) => w.id)).toEqual(['w2']);
-      expect(await repo.listCards()).toEqual([keepCard]);
-      expect(await repo.listLogs()).toEqual([keepLog]);
-      await repo.deleteOwnWord('missing');
+      await repo.review(deckCard, deckLog);
+      await repo.deleteOwnWord('own-w1');
+      expect((await repo.listOwnWords()).map((w) => w.id)).toEqual(['own-w2']);
+      expect(await repo.listCards()).toEqual([deckCard, keepCard]);
+      expect((await repo.listLogs()).map((l) => l.id).sort()).toEqual(['ld', 'lk']);
+      await repo.deleteOwnWord('own-missing');
+    });
+
+    it('deleteOwnWord ignores ids that are not own-word ids', async () => {
+      const repo = await makeRepo();
+      const deckCard = makeCard({ id: 'd', wordId: 'b1-word-0001', source: 'deck' });
+      const deckLog = makeLog({ id: 'ld', cardId: 'd', wordId: 'b1-word-0001' });
+      await repo.review(deckCard, deckLog);
+      await repo.deleteOwnWord('b1-word-0001');
+      expect(await repo.listCards()).toEqual([deckCard]);
+      expect(await repo.listLogs()).toEqual([deckLog]);
     });
   });
 }

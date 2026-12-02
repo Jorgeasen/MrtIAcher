@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { sanitizeOwnWord, sanitizeReviewLog, sanitizeVocabCard } from './vocab';
+import { newOwnWordId, sanitizeOwnWord, sanitizeReviewLog, sanitizeVocabCard } from './vocab';
 import { makeCard, makeFsrs, makeLog, makeOwnWord } from './vocabRepository.contract';
 
 describe('sanitizeVocabCard', () => {
@@ -77,15 +77,17 @@ describe('sanitizeReviewLog', () => {
 
 describe('sanitizeOwnWord', () => {
   it('accepts a valid own word with and without optional fields', () => {
-    const minimal = makeOwnWord({ id: 'w' });
+    const minimal = makeOwnWord({ id: 'own-w' });
     expect(sanitizeOwnWord(minimal)).toEqual(minimal);
-    const full = makeOwnWord({ id: 'w', definition: 'd', example: 'e', answer: 'a' });
+    const full = makeOwnWord({ id: 'own-w', definition: 'd', example: 'e', answer: 'a' });
     expect(sanitizeOwnWord(full)).toEqual(full);
   });
 
   it('rejects corrupt rows', () => {
-    const base = makeOwnWord({ id: 'w' });
+    const base = makeOwnWord({ id: 'own-w' });
     expect(sanitizeOwnWord(undefined)).toBeUndefined();
+    expect(sanitizeOwnWord({ ...base, id: 'b1-word-0001' })).toBeUndefined();
+    expect(sanitizeOwnWord({ ...base, id: 'w1' })).toBeUndefined();
     expect(sanitizeOwnWord({ ...base, level: 'C1' })).toBeUndefined();
     expect(sanitizeOwnWord({ ...base, word: 3 })).toBeUndefined();
     expect(sanitizeOwnWord({ ...base, translation: null })).toBeUndefined();
@@ -95,5 +97,15 @@ describe('sanitizeOwnWord', () => {
       sanitizeOwnWord({ ...base, createdFrom: { activity: 'writing', taskId: 'x' } }),
     ).toBeUndefined();
     expect(sanitizeOwnWord({ ...base, createdAt: Number.NaN })).toBeUndefined();
+  });
+});
+
+describe('newOwnWordId', () => {
+  it('returns unique ids accepted by sanitizeOwnWord', () => {
+    const a = newOwnWordId();
+    const b = newOwnWordId();
+    expect(a).toMatch(/^own-[0-9a-f-]{36}$/);
+    expect(a).not.toBe(b);
+    expect(sanitizeOwnWord(makeOwnWord({ id: a }))?.id).toBe(a);
   });
 });

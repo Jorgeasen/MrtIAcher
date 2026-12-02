@@ -62,6 +62,20 @@ export function runSettingsRepositoryContract(
       read.vocab.newPerDay = 3;
       expect((await repo.get()).vocab).toEqual(vocab);
     });
+
+    it('merges a partial vocab patch into the stored vocab settings', async () => {
+      const repo = await makeRepo();
+      await repo.update({ vocab: { newPerDay: 20, activeTopics: { B2: ['work'] } } });
+      expect((await repo.update({ vocab: { newPerDay: 5 } })).vocab).toEqual({
+        newPerDay: 5,
+        activeTopics: { B2: ['work'] },
+      });
+      await repo.update({ vocab: { activeTopics: { B1: ['travel'] } } });
+      expect((await repo.get()).vocab).toEqual({
+        newPerDay: 5,
+        activeTopics: { B1: ['travel'] },
+      });
+    });
   });
 }
 
@@ -101,6 +115,12 @@ describe('sanitizeSettings', () => {
 });
 
 describe('sanitizeSettings: vocab', () => {
+  it('keeps DEFAULT_SETTINGS immutable', () => {
+    expect(Object.isFrozen(DEFAULT_SETTINGS)).toBe(true);
+    expect(Object.isFrozen(DEFAULT_SETTINGS.vocab)).toBe(true);
+    expect(Object.isFrozen(DEFAULT_SETTINGS.vocab.activeTopics)).toBe(true);
+  });
+
   it('defaults to 10 new cards a day and no active topics', () => {
     expect(DEFAULT_SETTINGS.vocab).toEqual({ newPerDay: 10, activeTopics: {} });
     expect(sanitizeSettings({}).vocab).toEqual({ newPerDay: 10, activeTopics: {} });
