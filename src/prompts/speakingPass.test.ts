@@ -230,6 +230,13 @@ describe('buildSpeakingPass (transcript)', () => {
     for (const question of monologue.questions) expect(text).toContain(question);
   });
 
+  it('says fluency is only an estimate from a transcript', () => {
+    const text = transcriptPass([passTask(monologue, monologueTranscript)]);
+    expect(text).toMatch(/Fluency[^\n]*can only be estimated from a transcript/);
+    expect(text).toMatch(/hesitation fillers and restarts[^\n]*do not assume[^\n]*smooth/);
+    expect(voicePass([passTask(monologue)])).not.toMatch(/can only be estimated/);
+  });
+
   it('does not ask for phonological control', () => {
     const text = transcriptPass([
       passTask(monologue, monologueTranscript),

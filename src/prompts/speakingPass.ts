@@ -85,6 +85,7 @@ function roleSection(level: Level, tasks: readonly SpeakingPassTask[], mode: Mod
         : `This package contains ${count} speaking tasks from one exam section. Mark each task on its own.`,
       "The transcript comes from the browser's automatic speech recognition: recognition errors (misheard or missing words, punctuation, capital letters) are not the candidate's errors; judge what the candidate most likely said.",
       'Phonological control cannot be judged from a transcript and is not marked here.',
+      'Fluency (pauses, hesitation, restarts) can only be estimated from a transcript, because speech recognition hides most of it: look for hesitation fillers and restarts where they are visible, and do not assume the delivery was smooth.',
     ].join('\n');
   }
   const lines = [
