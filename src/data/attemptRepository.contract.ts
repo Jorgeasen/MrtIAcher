@@ -107,5 +107,43 @@ export function runAttemptRepositoryContract(
       await repo.save(completed('c', 3000, ['t3']));
       expect(await repo.recentTaskIds('reading', 2)).toEqual(['t3', 't2']);
     });
+
+    it('stores writing attempts with text and grading and finds them by activity', async () => {
+      const repo = await makeRepo();
+      const task = {
+        taskId: 'b1-writing-email-0001',
+        answers: {},
+        plays: 0,
+        text: 'Hi Sam',
+        medium: 'typed' as const,
+        grading: {
+          status: 'graded' as const,
+          marks: { 'task-fulfilment': 7 as const },
+          feedback: 'ok',
+          source: 'manual' as const,
+          gradedAt: 9,
+        },
+      };
+      const live = makeAttempt({
+        id: 'wlive',
+        activity: 'writing',
+        status: 'in-progress',
+        finishedAt: undefined,
+        tasks: [{ ...task, taskId: 'live-task' }],
+      });
+      const done = makeAttempt({
+        id: 'wdone',
+        activity: 'writing',
+        finishedAt: 7000,
+        tasks: [task],
+      });
+      await repo.save(live);
+      await repo.save(done);
+      await repo.save(makeAttempt({ id: 'rd', finishedAt: 8000 }));
+      expect(await repo.get('wdone')).toEqual(done);
+      expect(await repo.getInProgress('writing')).toEqual(live);
+      expect((await repo.listRecent('writing', 10)).map((a) => a.id)).toEqual(['wdone']);
+      expect(await repo.recentTaskIds('writing', 10)).toEqual(['b1-writing-email-0001']);
+    });
   });
 }

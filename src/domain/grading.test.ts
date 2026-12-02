@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { ANCHOR_BANDS, BANDS, CRITERION_IDS, isBand, isCriterionId } from './grading';
+import {
+  ANCHOR_BANDS,
+  BANDS,
+  CRITERION_IDS,
+  FEEDBACK_MAX,
+  isBand,
+  isCriterionId,
+  pointsFor,
+  sectionMarkFromPoints,
+  type CriterionId,
+} from './grading';
+import { toScaleMark, type PassRule } from './scoring';
 
 describe('bands', () => {
   it('lists the official scale, anchors included', () => {
@@ -27,5 +38,35 @@ describe('criterion ids', () => {
     expect(isCriterionId('mediation-strategies')).toBe(true);
     expect(isCriterionId('Corrección')).toBe(false);
     expect(isCriterionId(3)).toBe(false);
+  });
+});
+
+const RULE: PassRule = {
+  scale: 10,
+  decimals: 1,
+  minPerActivity: 5,
+  minMean: 6.5,
+  keepThreshold: 6.5,
+};
+const WRITING4: readonly CriterionId[] = ['task-fulfilment', 'organisation', 'range', 'accuracy'];
+
+describe('external grading marks', () => {
+  it('sums the criteria when all are present', () => {
+    expect(FEEDBACK_MAX).toBe(20_000);
+    const grading = {
+      status: 'graded' as const,
+      marks: { 'task-fulfilment': 7, organisation: 6.5, range: 5, accuracy: 6.5 } as const,
+    };
+    expect(pointsFor(grading, WRITING4)).toBe(25);
+  });
+
+  it('is undefined when a criterion is missing or there is no grading', () => {
+    expect(pointsFor({ status: 'pending', marks: { organisation: 5 } }, WRITING4)).toBeUndefined();
+    expect(pointsFor(undefined, WRITING4)).toBeUndefined();
+  });
+
+  it('scales the section mark or stays pending', () => {
+    expect(sectionMarkFromPoints([25, 30], 80, RULE)).toBe(toScaleMark(55, 80, RULE));
+    expect(sectionMarkFromPoints([25, undefined], 80, RULE)).toBe('pending');
   });
 });
