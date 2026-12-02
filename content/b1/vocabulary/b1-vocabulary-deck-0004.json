@@ -1,0 +1,238 @@
+{
+  "id": "b1-vocabulary-deck-0004",
+  "level": "B1",
+  "topic": "travel",
+  "title": "Travel and transport",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "words": [
+    {
+      "id": "b1-word-luggage-noun",
+      "word": "luggage",
+      "partOfSpeech": "noun",
+      "definition": "the bags and suitcases that you take on a journey",
+      "translation": "equipaje",
+      "example": "You can only take one piece of hand ___ on the plane.",
+      "answer": "luggage"
+    },
+    {
+      "id": "b1-word-passport-noun",
+      "word": "passport",
+      "partOfSpeech": "noun",
+      "definition": "an official document with your photo that you need to travel to other countries",
+      "translation": "pasaporte",
+      "example": "Do not forget your ___: you need it to fly to Morocco.",
+      "answer": "passport"
+    },
+    {
+      "id": "b1-word-visa-noun",
+      "word": "visa",
+      "partOfSpeech": "noun",
+      "definition": "an official document or stamp that allows you to enter a country",
+      "translation": "visado",
+      "example": "You need a ___ to visit some countries, so check before you book.",
+      "answer": "visa"
+    },
+    {
+      "id": "b1-word-insurance-noun",
+      "word": "insurance",
+      "partOfSpeech": "noun",
+      "definition": "an agreement in which you pay a company and it pays you if you are ill, have an accident, lose something, etc.",
+      "translation": "seguro",
+      "example": "Make sure you have travel ___ in case you get ill abroad.",
+      "answer": "insurance"
+    },
+    {
+      "id": "b1-word-reservation-noun",
+      "word": "reservation",
+      "partOfSpeech": "noun",
+      "definition": "an arrangement to keep a room, seat or table for you",
+      "translation": "reserva",
+      "example": "I have a ___ for a double room for three nights.",
+      "answer": "reservation"
+    },
+    {
+      "id": "b1-word-check-in-phrase",
+      "word": "check in",
+      "partOfSpeech": "phrase",
+      "definition": "to show your ticket at an airport, or give your name at a hotel, when you arrive",
+      "translation": "facturar, registrarse",
+      "example": "You can ___ online the day before your flight.",
+      "answer": "check in"
+    },
+    {
+      "id": "b1-word-departure-noun",
+      "word": "departure",
+      "partOfSpeech": "noun",
+      "definition": "the act of leaving a place, especially of a plane, train or bus",
+      "translation": "salida",
+      "example": "Check the ___ board to see which gate your flight leaves from.",
+      "answer": "departure"
+    },
+    {
+      "id": "b1-word-arrival-noun",
+      "word": "arrival",
+      "partOfSpeech": "noun",
+      "definition": "the act of getting to a place",
+      "translation": "llegada",
+      "example": "The train's ___ time is 10:45, so we will meet you at the station.",
+      "answer": "arrival"
+    },
+    {
+      "id": "b1-word-delay-noun",
+      "word": "delay",
+      "partOfSpeech": "noun",
+      "definition": "a period of time when you have to wait longer than planned",
+      "translation": "retraso",
+      "example": "There is a two-hour ___ on all flights because of the storm.",
+      "answer": "delay"
+    },
+    {
+      "id": "b1-word-cancel-verb",
+      "word": "cancel",
+      "partOfSpeech": "verb",
+      "definition": "to decide that something that was planned will not happen",
+      "translation": "cancelar",
+      "example": "Our flight was ___ because of the snow, so we stayed another night.",
+      "answer": "cancelled",
+      "accepted": ["canceled"]
+    },
+    {
+      "id": "b1-word-destination-noun",
+      "word": "destination",
+      "partOfSpeech": "noun",
+      "definition": "the place where someone or something is going",
+      "translation": "destino",
+      "example": "Our final ___ was Rome, but we stopped in Florence on the way.",
+      "answer": "destination"
+    },
+    {
+      "id": "b1-word-set-off-phrase",
+      "word": "set off",
+      "partOfSpeech": "phrase",
+      "definition": "to start a journey",
+      "translation": "salir, ponerse en camino",
+      "example": "We ___ early in the morning to avoid the traffic.",
+      "answer": "set off"
+    },
+    {
+      "id": "b1-word-platform-noun",
+      "word": "platform",
+      "partOfSpeech": "noun",
+      "definition": "the area next to the track where you get on and off a train",
+      "translation": "andén",
+      "example": "The train to Seville leaves from ___ 4.",
+      "answer": "platform"
+    },
+    {
+      "id": "b1-word-fare-noun",
+      "word": "fare",
+      "partOfSpeech": "noun",
+      "definition": "the money you pay for a journey by bus, train, plane or taxi",
+      "translation": "tarifa, precio del billete",
+      "example": "The bus ___ to the city centre is one euro fifty.",
+      "answer": "fare"
+    },
+    {
+      "id": "b1-word-crowded-adj",
+      "word": "crowded",
+      "partOfSpeech": "adjective",
+      "definition": "full of people",
+      "translation": "abarrotado, lleno de gente",
+      "example": "The underground is always ___ at eight in the morning.",
+      "answer": "crowded"
+    },
+    {
+      "id": "b1-word-rush-hour-phrase",
+      "word": "rush hour",
+      "partOfSpeech": "phrase",
+      "definition": "the busy time of day when most people travel to or from work",
+      "translation": "hora punta",
+      "example": "Try not to drive into the city during the ___.",
+      "answer": "rush hour"
+    },
+    {
+      "id": "b1-word-traffic-jam-phrase",
+      "word": "traffic jam",
+      "partOfSpeech": "phrase",
+      "definition": "a long line of cars that are moving very slowly or not moving at all",
+      "translation": "atasco",
+      "example": "We were stuck in a ___ for an hour on the motorway.",
+      "answer": "traffic jam"
+    },
+    {
+      "id": "b1-word-ferry-noun",
+      "word": "ferry",
+      "partOfSpeech": "noun",
+      "definition": "a boat that carries people and cars across a short stretch of water",
+      "translation": "ferri, transbordador",
+      "example": "We took the ___ from Algeciras to Tangier.",
+      "answer": "ferry"
+    },
+    {
+      "id": "b1-word-border-noun",
+      "word": "border",
+      "partOfSpeech": "noun",
+      "definition": "the line that divides two countries",
+      "translation": "frontera",
+      "example": "We crossed the ___ between Spain and Portugal without stopping.",
+      "answer": "border"
+    },
+    {
+      "id": "b1-word-abroad-adv",
+      "word": "abroad",
+      "partOfSpeech": "adverb",
+      "definition": "in or to another country",
+      "translation": "en el extranjero, al extranjero",
+      "example": "She is going to study ___ next year, in Ireland.",
+      "answer": "abroad"
+    },
+    {
+      "id": "b1-word-currency-noun",
+      "word": "currency",
+      "partOfSpeech": "noun",
+      "definition": "the money that a country uses",
+      "translation": "moneda, divisa",
+      "example": "The local ___ in Morocco is the dirham.",
+      "answer": "currency"
+    },
+    {
+      "id": "b1-word-hostel-noun",
+      "word": "hostel",
+      "partOfSpeech": "noun",
+      "definition": "a cheap place to stay, often with shared rooms, that is popular with young travellers",
+      "translation": "albergue",
+      "example": "We stayed in a youth ___ and shared a room with six other people.",
+      "answer": "hostel"
+    },
+    {
+      "id": "b1-word-unpack-verb",
+      "word": "unpack",
+      "partOfSpeech": "verb",
+      "definition": "to take things out of a suitcase or bag",
+      "translation": "deshacer la maleta",
+      "example": "When we got to the hotel, we were too tired to ___ our suitcases.",
+      "answer": "unpack"
+    },
+    {
+      "id": "b1-word-sightseeing-noun",
+      "word": "sightseeing",
+      "partOfSpeech": "noun",
+      "definition": "visiting the famous or interesting places of a city or area",
+      "translation": "turismo, visitas turísticas",
+      "example": "We spent the morning ___ and the afternoon at the beach.",
+      "answer": "sightseeing"
+    },
+    {
+      "id": "b1-word-souvenir-noun",
+      "word": "souvenir",
+      "partOfSpeech": "noun",
+      "definition": "a small thing that you buy to remember a place you visited",
+      "translation": "recuerdo (de un viaje)",
+      "example": "I bought a fridge magnet as a ___ of Lisbon.",
+      "answer": "souvenir"
+    }
+  ]
+}

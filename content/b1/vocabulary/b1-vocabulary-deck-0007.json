@@ -1,0 +1,237 @@
+{
+  "id": "b1-vocabulary-deck-0007",
+  "level": "B1",
+  "topic": "free-time",
+  "title": "Free time and sport",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "words": [
+    {
+      "id": "b1-word-leisure-noun",
+      "word": "leisure",
+      "partOfSpeech": "noun",
+      "definition": "time when you are not working and can relax or do things you enjoy",
+      "translation": "ocio, tiempo libre",
+      "example": "The town has a new ___ centre with a swimming pool and a gym.",
+      "answer": "leisure"
+    },
+    {
+      "id": "b1-word-take-up-phrase",
+      "word": "take up",
+      "partOfSpeech": "phrase",
+      "definition": "to start doing a new hobby or activity",
+      "translation": "empezar (una afición)",
+      "example": "I ___ yoga last year, and now I do it every morning.",
+      "answer": "took up"
+    },
+    {
+      "id": "b1-word-sign-up-phrase",
+      "word": "sign up",
+      "partOfSpeech": "phrase",
+      "definition": "to put your name on a list to join a course, a club, etc.",
+      "translation": "apuntarse, inscribirse",
+      "example": "I have ___ for a cooking course on Thursday evenings.",
+      "answer": "signed up"
+    },
+    {
+      "id": "b1-word-membership-noun",
+      "word": "membership",
+      "partOfSpeech": "noun",
+      "definition": "the fact of belonging to a club or group, usually after paying money",
+      "translation": "carné o cuota de socio",
+      "example": "The ___ fee for the sports club is 30 euros a month.",
+      "answer": "membership"
+    },
+    {
+      "id": "b1-word-gym-noun",
+      "word": "gym",
+      "partOfSpeech": "noun",
+      "definition": "a room or building with machines and equipment for doing exercise",
+      "translation": "gimnasio",
+      "example": "I go to the ___ three times a week to lift weights.",
+      "answer": "gym"
+    },
+    {
+      "id": "b1-word-work-out-phrase",
+      "word": "work out",
+      "partOfSpeech": "phrase",
+      "definition": "to do physical exercise to get stronger or fitter",
+      "translation": "hacer ejercicio, entrenar",
+      "example": "He ___ at the gym every day before work.",
+      "answer": "works out"
+    },
+    {
+      "id": "b1-word-equipment-noun",
+      "word": "equipment",
+      "partOfSpeech": "noun",
+      "definition": "the things that you need for a particular activity",
+      "translation": "equipo, material",
+      "example": "You do not need any special ___ to go running: just good shoes.",
+      "answer": "equipment"
+    },
+    {
+      "id": "b1-word-outdoor-adj",
+      "word": "outdoor",
+      "partOfSpeech": "adjective",
+      "definition": "happening or used outside, not in a building",
+      "translation": "al aire libre, exterior",
+      "example": "In summer there is an ___ cinema in the park.",
+      "answer": "outdoor"
+    },
+    {
+      "id": "b1-word-race-noun",
+      "word": "race",
+      "partOfSpeech": "noun",
+      "definition": "a competition to see who is the fastest",
+      "translation": "carrera",
+      "example": "She came first in the ten-kilometre ___ on Sunday.",
+      "answer": "race"
+    },
+    {
+      "id": "b1-word-compete-verb",
+      "word": "compete",
+      "partOfSpeech": "verb",
+      "definition": "to take part in a competition and try to win it",
+      "translation": "competir",
+      "example": "Twenty teams from all over the region will ___ for the cup this weekend.",
+      "answer": "compete"
+    },
+    {
+      "id": "b1-word-tournament-noun",
+      "word": "tournament",
+      "partOfSpeech": "noun",
+      "definition": "a competition with many players or teams that play several games",
+      "translation": "torneo",
+      "example": "Our school won the basketball ___ last year.",
+      "answer": "tournament"
+    },
+    {
+      "id": "b1-word-league-noun",
+      "word": "league",
+      "partOfSpeech": "noun",
+      "definition": "a group of teams that play against each other during a season",
+      "translation": "liga",
+      "example": "Our team finished second in the ___ this season.",
+      "answer": "league"
+    },
+    {
+      "id": "b1-word-referee-noun",
+      "word": "referee",
+      "partOfSpeech": "noun",
+      "definition": "the person who makes sure that the players follow the rules in a game like football",
+      "translation": "árbitro",
+      "example": "The ___ blew the whistle and the match started.",
+      "answer": "referee"
+    },
+    {
+      "id": "b1-word-score-verb",
+      "word": "score",
+      "partOfSpeech": "verb",
+      "definition": "to get a goal or a point in a game",
+      "translation": "marcar (un gol), anotar",
+      "example": "Who ___ the winning goal in the final?",
+      "answer": "scored"
+    },
+    {
+      "id": "b1-word-beat-verb",
+      "word": "beat",
+      "partOfSpeech": "verb",
+      "definition": "to win against someone in a game or competition",
+      "translation": "ganar a, vencer",
+      "example": "We ___ the other team 3-1 in the final.",
+      "answer": "beat"
+    },
+    {
+      "id": "b1-word-supporter-noun",
+      "word": "supporter",
+      "partOfSpeech": "noun",
+      "definition": "a person who likes a sports team and goes to watch it",
+      "translation": "aficionado, hincha",
+      "example": "Thousands of ___ travelled to the capital to watch the final.",
+      "answer": "supporters"
+    },
+    {
+      "id": "b1-word-enthusiastic-adj",
+      "word": "enthusiastic",
+      "partOfSpeech": "adjective",
+      "definition": "very interested in something and excited about it",
+      "translation": "entusiasta, entusiasmado",
+      "example": "The children were very ___ about the trip to the zoo.",
+      "answer": "enthusiastic"
+    },
+    {
+      "id": "b1-word-exhibition-noun",
+      "word": "exhibition",
+      "partOfSpeech": "noun",
+      "definition": "a show of paintings, photos or other objects that people can go and see",
+      "translation": "exposición",
+      "example": "There is an ___ of old photographs at the museum this month.",
+      "answer": "exhibition"
+    },
+    {
+      "id": "b1-word-admission-noun",
+      "word": "admission",
+      "partOfSpeech": "noun",
+      "definition": "the money that you pay to go into a place such as a museum, or the right to go in",
+      "translation": "entrada",
+      "example": "The museum is free on Sundays, but on other days ___ costs 8 euros.",
+      "answer": "admission"
+    },
+    {
+      "id": "b1-word-queue-noun",
+      "word": "queue",
+      "partOfSpeech": "noun",
+      "definition": "a line of people who are waiting for something",
+      "translation": "cola",
+      "example": "There was a long ___ outside the cinema for the new film.",
+      "answer": "queue"
+    },
+    {
+      "id": "b1-word-performance-noun",
+      "word": "performance",
+      "partOfSpeech": "noun",
+      "definition": "the act of singing, dancing, acting or playing music in front of people",
+      "translation": "actuación, función",
+      "example": "The actors gave a great ___, and everybody stood up to clap.",
+      "answer": "performance"
+    },
+    {
+      "id": "b1-word-audience-noun",
+      "word": "audience",
+      "partOfSpeech": "noun",
+      "definition": "the people who watch or listen to a play, concert, etc.",
+      "translation": "público",
+      "example": "The ___ clapped for five minutes at the end of the concert.",
+      "answer": "audience"
+    },
+    {
+      "id": "b1-word-photography-noun",
+      "word": "photography",
+      "partOfSpeech": "noun",
+      "definition": "the activity of taking photos",
+      "translation": "fotografía",
+      "example": "Her hobby is ___: she always takes her camera when she goes out.",
+      "answer": "photography"
+    },
+    {
+      "id": "b1-word-craft-noun",
+      "word": "craft",
+      "partOfSpeech": "noun",
+      "definition": "an activity in which you make things with your hands",
+      "translation": "manualidad, artesanía",
+      "example": "The library has arts and ___ workshops for children on Saturdays.",
+      "answer": "crafts"
+    },
+    {
+      "id": "b1-word-knit-verb",
+      "word": "knit",
+      "partOfSpeech": "verb",
+      "definition": "to make clothes from wool using two long needles",
+      "translation": "tejer, hacer punto",
+      "example": "My grandmother taught me to ___ a scarf.",
+      "answer": "knit"
+    }
+  ]
+}
