@@ -12,6 +12,7 @@ import {
   completeSpeaking,
   protectedRecordingIds,
   recordingFileName,
+  speakingSectionPrepMinutes,
   speakingTaskSpec,
 } from './speakingHelpers';
 
@@ -56,15 +57,25 @@ function objectUrl(result: RecordingResult): string | undefined {
   return URL.createObjectURL(new Blob([result.data], { type: result.mimeType }));
 }
 
+export interface PracticeSessionOptions {
+  /**
+   * Full oral section: the shared preparation of the speaking activity, then one conversation (in
+   * claude.ai) with no end of its own and no transcription; the single recording is linked to
+   * every task of the attempt.
+   */
+  section?: boolean;
+}
+
 /**
- * One solo speaking practice: preparation clock with notes, then a speaking countdown that records
+ * One solo speaking practice (or a full section, see PracticeSessionOptions): preparation clock with notes, then a speaking countdown that records
  * the learner (and transcribes, when the setting is on). The microphone opens only in
  * `startSpeaking`, which must be called from the tap on "Start speaking". The speaking time ends
  * by itself at `speakingMinutesMax`. Stopping saves the recording (or offers a download when it
  * cannot be saved) and completes the attempt with pending grading. If the screen closes while
  * speaking, the microphone is released and what was recorded is still saved.
  */
-export function usePracticeSession(attempt: Attempt) {
+export function usePracticeSession(attempt: Attempt, options: PracticeSessionOptions = {}) {
+  const section = options.section ?? false;
   const content = useContent();
   const { attempts, recordings } = useRepositories();
   const { settings } = useSettings();
@@ -73,9 +84,12 @@ export function usePracticeSession(attempt: Attempt) {
   const entry = attempt.tasks[0];
   const task = entry ? content.getSpeaking(entry.taskId) : undefined;
   const spec = task ? speakingTaskSpec(attempt.level, task) : undefined;
-  const prepMs = (spec?.prepMinutes ?? 0) * MINUTE_MS;
-  const speakMs = (spec?.speakingMinutesMax ?? 0) * MINUTE_MS;
-  const isDialogue = task?.type === 'oral-dialogue';
+  const prepMs =
+    (section ? speakingSectionPrepMinutes(attempt.level) : (spec?.prepMinutes ?? 0)) * MINUTE_MS;
+  // A section has no end of its own: the learner says when the conversation is over.
+  const speakMs = section ? undefined : (spec?.speakingMinutesMax ?? 0) * MINUTE_MS;
+  // A conversation with Claude: no transcript (it would hold one side only) and no metrics.
+  const isConversation = section || task?.type === 'oral-dialogue';
 
   const [phase, setPhase] = useState<PracticePhase>('prep');
   const [now, setNow] = useState(() => Date.now());
@@ -135,7 +149,9 @@ export function usePracticeSession(attempt: Attempt) {
         const linked: Attempt = {
           ...attempt,
           tasks: attempt.tasks.map((t, i) =>
-            i === 0 ? { ...t, recordingId: id, notes: notesRef.current } : t,
+            i === 0
+              ? { ...t, recordingId: id, notes: notesRef.current }
+              : { ...t, recordingId: id },
           ),
         };
         await attempts.save(linked).catch((error: unknown) => {
@@ -194,7 +210,7 @@ export function usePracticeSession(attempt: Attempt) {
     const kept = heard ? text : undefined;
     const durationMs = result?.durationMs ?? Math.max(0, endedAt - speakStartedAt.current);
     const measured =
-      !isDialogue && (result !== undefined || kept !== undefined)
+      !isConversation && (result !== undefined || kept !== undefined)
         ? computeSpeakingMetrics({
             transcript: kept,
             durationMs,
@@ -217,7 +233,7 @@ export function usePracticeSession(attempt: Attempt) {
     phaseRef.current = 'done';
     setPhase('done');
     setStopping(false);
-  }, [attempt, isDialogue, saveDone, saveRecording]);
+  }, [attempt, isConversation, saveDone, saveRecording]);
 
   const stopRef = useRef(stopSpeaking);
   useEffect(() => {
@@ -289,11 +305,12 @@ export function usePracticeSession(attempt: Attempt) {
     phaseRef.current = 'speaking';
     const startedAt = Date.now();
     speakStartedAt.current = startedAt;
-    speakEndsAtRef.current = startedAt + speakMs;
+    const endsAt = speakMs === undefined ? undefined : startedAt + speakMs;
+    speakEndsAtRef.current = endsAt;
     setPhase('speaking');
     setNow(startedAt);
     setPrepEndsAt((ends) => Math.min(ends, startedAt));
-    setSpeakEndsAt(startedAt + speakMs);
+    setSpeakEndsAt(endsAt);
 
     let opened: Promise<RecordingState>;
     if (!record) {
@@ -322,7 +339,7 @@ export function usePracticeSession(attempt: Attempt) {
     // Transcription (audio leaves the device) only when the setting is on; never for the dialogue,
     // whose transcript would hold one side of the conversation. The recorder gets the microphone
     // first: if they clash, the recording wins and the transcript is marked unavailable.
-    if (!settings.transcription || isDialogue) return;
+    if (!settings.transcription || isConversation) return;
     if (!speech.transcriptionSupported) {
       setTranscriptState('unavailable');
       return;
@@ -350,9 +367,14 @@ export function usePracticeSession(attempt: Attempt) {
 
   return {
     phase,
+    now,
     prepRemainingMs: Math.max(0, prepEndsAt - now),
     speakRemainingMs:
-      phase === 'prep' ? speakMs : phase === 'done' ? 0 : Math.max(0, (speakEndsAt ?? now) - now),
+      phase === 'prep'
+        ? (speakMs ?? 0)
+        : phase === 'done'
+          ? 0
+          : Math.max(0, (speakEndsAt ?? now) - now),
     notes,
     setNotes,
     startSpeaking,

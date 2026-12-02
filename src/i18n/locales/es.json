@@ -249,7 +249,8 @@
       "passed": "Nota mínima alcanzada (≥ {{min}})",
       "failed": "Por debajo de {{min}}",
       "feedback": "Comentario de Claude",
-      "back": "Volver a Writing"
+      "back": "Volver a Writing",
+      "suggested": "{{criterion}}: {{band}} (estimación de Claude: la confirmas tú)"
     }
   },
   "speaking": {
@@ -310,6 +311,69 @@
       "connectorsUsed": "Conectores usados: {{list}}",
       "connectorsMissing": "Conectores que podrías probar: {{list}}",
       "none": "ninguno"
+    },
+    "section": {
+      "title": "Speaking: sección completa",
+      "intro": "Las tres tarjetas a la vez con {{minutes}} minutos para preparar las tres tareas y después una sola conversación de voz en claude.ai que las cubre todas.",
+      "start": "Empezar la sección",
+      "starting": "Empezando…",
+      "inProgress": "Tienes una sección de speaking en curso.",
+      "cardHeading": "Tarea {{n}}: {{title}}",
+      "passHint": "Pega el pase de examinador en un chat nuevo de claude.ai y pasa al modo voz: Claude dirige las tres tareas en una conversación.",
+      "startConversation": "Empezar la conversación",
+      "startHint": "Púlsalo cuando empieces a hablar con Claude. El reloj es solo orientativo: pasa de tarea con «Siguiente tarea».",
+      "current": "Tarea {{n}} de {{total}}: {{type}}",
+      "guide": "Tiempo orientativo: {{time}}",
+      "guideOver": "Se ha acabado el tiempo orientativo de esta tarea.",
+      "next": "Siguiente tarea",
+      "finish": "He terminado",
+      "done": "Sección terminada"
+    },
+    "grading": {
+      "notFound": "No se ha encontrado este intento.",
+      "notFinished": "Esta práctica todavía no ha terminado.",
+      "unavailable": "Algunas tareas de este intento ya no existen, así que no se puede corregir.",
+      "intro": "Pega abajo la evaluación completa de Claude en claude.ai o pon las notas tú. El control fonológico lo evalúas tú: Claude no te oye.",
+      "pendingSelf": "Falta tu autoevaluación del control fonológico",
+      "back": "Volver a Speaking"
+    },
+    "self": {
+      "title": "Control fonológico: {{title}}",
+      "intro": "Claude no oye tu pronunciación. Escucha tu grabación, lee la guía y elige tu banda.",
+      "noRecording": "No hay grabación de esta tarea: evalúate de memoria o acepta la estimación de Claude.",
+      "missing": "La grabación no está disponible en este dispositivo.",
+      "loadError": "No se ha podido cargar la grabación.",
+      "guide": "Guía de bandas",
+      "noGuide": "La guía de bandas todavía no está disponible.",
+      "estimate": "Estimación de Claude: {{band}}",
+      "band": "Tu banda",
+      "save": "Guardar mi autoevaluación",
+      "saving": "Guardando…",
+      "saved": "Autoevaluación guardada",
+      "incomplete": "Elige antes una banda.",
+      "saveError": "No se ha podido guardar tu autoevaluación. Inténtalo de nuevo."
+    },
+    "results": {
+      "selfAssessed": "{{criterion}}: {{band}} (autoevaluado)",
+      "doubled": "Contado dos veces (dos examinadores): {{points}}/{{max}}",
+      "oralMediation": "Mediación oral: {{points}}/{{max}}",
+      "speaking": "Speaking: {{points}}/{{max}}",
+      "speakingMark": "Nota de speaking: {{mark}} / 10",
+      "speakingPending": "Nota de speaking: pendiente"
     }
+  },
+  "mediation": {
+    "intro": "La actividad de mediación tiene dos partes, cada una sobre 20: mediación escrita y mediación oral.",
+    "written": "Mediación escrita (Writing)",
+    "writtenHint": "Se practica con la tarea de coproducción y mediación de Writing.",
+    "oral": "Mediación oral (Speaking)",
+    "oralHint": "Un mensaje de voz a partir de una infografía, en Speaking.",
+    "latestOral": "Última mediación oral: {{points}}/{{max}}",
+    "latestWritten": "Última mediación escrita: {{points}}/{{max}}",
+    "noOral": "Todavía no hay ninguna mediación oral corregida.",
+    "noWritten": "Todavía no hay ninguna mediación escrita corregida.",
+    "mark": "Nota de mediación (orientativa): {{mark}} / 10",
+    "pending": "Nota de mediación (orientativa): pendiente",
+    "note": "Orientativa: tu última mediación oral y tu última mediación escrita juntas (/40). El simulacro las combinará formalmente."
   }
 }

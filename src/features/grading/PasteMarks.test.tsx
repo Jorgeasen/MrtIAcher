@@ -190,3 +190,66 @@ it('keeps the preview and says so when the save fails', async () => {
   expect(screen.getByText('Task fulfilment: 7')).toBeInTheDocument();
   expect(screen.getByRole('textbox', { name: "Claude's answer" })).toHaveValue(GOOD_P);
 });
+
+it('reads optional criteria apart: shown as an estimate and saved as a suggestion', async () => {
+  const onSave = vi.fn(() => Promise.resolve(true));
+  const mono = 'b1-speaking-oral-monologue-0001';
+  const tasks: GradingTaskInfo[] = [
+    {
+      taskId: mono,
+      title: 'Weekends',
+      criteria: ['task-fulfilment', 'organisation', 'range', 'accuracy'],
+      optionalCriteria: ['phonological-control'],
+    },
+  ];
+  render(<PasteMarks tasks={tasks} onSave={onSave} />);
+  const block = `MRTIACHER-MARKS
+task: ${mono}
+task-fulfilment: 8
+organisation: 7
+phonological-control: 6.5
+range: 6.5
+accuracy: 5
+END-MARKS`;
+  paste(block);
+  await userEvent.click(screen.getByRole('button', { name: 'Read marks' }));
+  const region = screen.getByRole('region', { name: 'Weekends' });
+  expect(within(region).getByText('Task fulfilment: 8')).toBeInTheDocument();
+  expect(within(region).queryByText('Phonological control: 6.5')).toBeNull();
+  expect(
+    within(region).getByText(
+      "Phonological control: 6.5 (Claude's estimate: you confirm it yourself)",
+    ),
+  ).toBeInTheDocument();
+  await userEvent.click(screen.getByRole('button', { name: 'Save marks' }));
+  expect(onSave).toHaveBeenCalledWith(
+    [
+      {
+        taskId: mono,
+        source: 'parsed',
+        marks: { 'task-fulfilment': 8, organisation: 7, range: 6.5, accuracy: 5 },
+        suggested: { 'phonological-control': 6.5 },
+      },
+    ],
+    block,
+  );
+
+  // A block without the estimate is still read cleanly; a manual entry keeps a parsed estimate.
+  paste(block.replace('accuracy: 5\n', ''));
+  await userEvent.click(screen.getByRole('button', { name: 'Read marks' }));
+  const manual = screen.getByRole('group', { name: 'Marks for Weekends' });
+  expect(within(manual).queryByRole('combobox', { name: 'Phonological control' })).toBeNull();
+  await userEvent.selectOptions(within(manual).getByRole('combobox', { name: 'Accuracy' }), '7');
+  await userEvent.click(within(manual).getByRole('button', { name: 'Save marks' }));
+  expect(onSave).toHaveBeenLastCalledWith(
+    [
+      {
+        taskId: mono,
+        source: 'manual',
+        marks: { 'task-fulfilment': 8, organisation: 7, range: 6.5, accuracy: 7 },
+        suggested: { 'phonological-control': 6.5 },
+      },
+    ],
+    block.replace('accuracy: 5\n', ''),
+  );
+});

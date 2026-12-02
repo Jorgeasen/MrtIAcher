@@ -1,11 +1,17 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createContentCatalog } from '../../content/contentCatalog';
 import type { Attempt } from '../../data/attempts';
-import { speakingFixtureFiles } from '../../test/fixtures/speaking';
+import { speakingFixture, speakingFixtureFiles } from '../../test/fixtures/speaking';
 import { oralRubricFixture } from '../../test/fixtures/speaking/rubric';
 import {
   completeSpeaking,
+  composeSpeakingSection,
+  newSpeakingSectionAttempt,
   newSpeakingTaskAttempt,
+  oralSlots,
+  resolveSpeakingTasks,
+  speakingSectionPrepMinutes,
+  speakingVoicePass,
   recordingFileName,
   protectedRecordingIds,
   speakingAttemptPath,
@@ -141,5 +147,64 @@ describe('speakingHelpers', () => {
       }),
     ).toBeUndefined();
     vi.restoreAllMocks();
+  });
+});
+
+describe('speaking section helpers', () => {
+  it('composes one task per oral slot (monologue, dialogue, oral mediation), fresh ones first', () => {
+    const picked = composeSpeakingSection('B1', catalog, [], () => 0);
+    expect(picked?.map((r) => r.id)).toEqual([MONOLOGUE, DIALOGUE, MEDIATION]);
+    expect(oralSlots('B1').map((s) => s.id)).toEqual([
+      'speaking-1',
+      'speaking-2',
+      'mediation-oral',
+    ]);
+    const second = { ...speakingFixture(MONOLOGUE), id: 'b1-speaking-oral-monologue-0002' };
+    const more = createContentCatalog({
+      ...speakingFixtureFiles,
+      '/content/b1/speaking/b1-speaking-oral-monologue-0002.json': second,
+    });
+    expect(composeSpeakingSection('B1', more, [MONOLOGUE], () => 0)?.[0]?.id).toBe(
+      'b1-speaking-oral-monologue-0002',
+    );
+    const empty = createContentCatalog({});
+    expect(composeSpeakingSection('B1', empty, [], () => 0)).toBeNull();
+  });
+
+  it('creates a section attempt without a deadline', () => {
+    const a = newSpeakingSectionAttempt('B1', [MONOLOGUE, DIALOGUE, MEDIATION], 7);
+    expect(a).toMatchObject({ mode: 'section', activity: 'speaking', status: 'in-progress' });
+    expect(a.deadlineAt).toBeUndefined();
+    expect(a.tasks.map((t) => t.taskId)).toEqual([MONOLOGUE, DIALOGUE, MEDIATION]);
+    expect(speakingSectionPrepMinutes('B1')).toBe(20);
+  });
+
+  it('resolves the tasks of an attempt, or null when one no longer exists', () => {
+    const a = newSpeakingSectionAttempt('B1', [MONOLOGUE, DIALOGUE, MEDIATION], 7);
+    expect(resolveSpeakingTasks(a, catalog)?.map((r) => r.spec.id)).toEqual([
+      'speaking-1',
+      'speaking-2',
+      'mediation-oral',
+    ]);
+    expect(
+      resolveSpeakingTasks({ ...a, tasks: [{ taskId: 'gone', answers: {}, plays: 0 }] }, catalog),
+    ).toBeNull();
+  });
+
+  it('builds one voice pass for several tasks, or nothing without their oral descriptors', () => {
+    const a = newSpeakingSectionAttempt('B1', [MONOLOGUE, DIALOGUE, MEDIATION], 7);
+    const resolved = resolveSpeakingTasks(a, catalog) ?? [];
+    const pass = speakingVoicePass('B1', resolved, oralRubricFixture);
+    expect(pass).toContain(MONOLOGUE);
+    expect(pass).toContain(DIALOGUE);
+    expect(pass).toContain(MEDIATION);
+    expect(
+      speakingVoicePass('B1', resolved, {
+        level: 'B1',
+        written: {},
+        oral: { 'oral-monologue': oralRubricFixture.oral?.['oral-monologue'] },
+      }),
+    ).toBeUndefined();
+    expect(speakingVoicePass('B1', resolved, undefined)).toBeUndefined();
   });
 });

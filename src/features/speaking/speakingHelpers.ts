@@ -5,6 +5,7 @@ import type { Rubric } from '../../content/rubric';
 import type { SpeakingTaskContent } from '../../content/speakingContent';
 import type { Attempt, TaskAttempt } from '../../data/attempts';
 import type { CriterionId } from '../../domain/grading';
+import { composeSection, type TaskRef } from '../../domain/taskSelection';
 import type { Level } from '../../domain/types';
 import { buildSpeakingPass } from '../../prompts/speakingPass';
 
@@ -86,6 +87,121 @@ export function protectedRecordingIds(
   return [...ids];
 }
 
+/** The oral slots in exam order: monologue, dialogue and oral mediation. */
+export function oralSlots(level: Level): TaskSpec[] {
+  const exam = getExamSpec(level);
+  return [
+    ...exam.activities.speaking.tasks,
+    ...exam.activities.mediation.tasks.filter((s) => s.type === 'oral-mediation'),
+  ];
+}
+
+/** Oral tasks of the level: oral mediation lives in the mediation folder but is practised here. */
+export function oralRefs(content: Pick<ContentCatalog, 'listRefs'>, level: Level): TaskRef[] {
+  return [...content.listRefs(level, 'speaking'), ...content.listRefs(level, 'mediation')];
+}
+
+/** One task per oral slot, preferring tasks not done recently; null if a slot has no tasks. */
+export function composeSpeakingSection(
+  level: Level,
+  content: Pick<ContentCatalog, 'listRefs'>,
+  recentIds: readonly string[],
+  random: () => number,
+): TaskRef[] | null {
+  return composeSection(
+    oralSlots(level).map((s) => s.id),
+    oralRefs(content, level),
+    recentIds,
+    random,
+  );
+}
+
+/** Shared preparation of the full oral section (the three cards at once). */
+export function speakingSectionPrepMinutes(level: Level): number {
+  return getExamSpec(level).activities.speaking.prepMinutes ?? 0;
+}
+
+/** A speaking section: no deadline (the conversation happens in claude.ai, with a guide clock). */
+export function newSpeakingSectionAttempt(
+  level: Level,
+  taskIds: readonly string[],
+  now: number,
+): Attempt {
+  return {
+    id: crypto.randomUUID(),
+    mode: 'section',
+    level,
+    activity: 'speaking',
+    status: 'in-progress',
+    startedAt: now,
+    tasks: taskIds.map((taskId) => ({ taskId, answers: {}, plays: 0 })),
+  };
+}
+
+export interface ResolvedSpeakingTask {
+  task: SpeakingTaskContent;
+  spec: TaskSpec;
+}
+
+/** The content and slot of every task of the attempt; null if any of them no longer exists. */
+export function resolveSpeakingTasks(
+  attempt: Attempt,
+  content: Pick<ContentCatalog, 'getSpeaking'>,
+): ResolvedSpeakingTask[] | null {
+  const resolved: ResolvedSpeakingTask[] = [];
+  for (const entry of attempt.tasks) {
+    const task = content.getSpeaking(entry.taskId);
+    const spec = task && speakingTaskSpec(attempt.level, task);
+    if (!task || !spec) return null;
+    resolved.push({ task, spec });
+  }
+  return resolved;
+}
+
+/**
+ * One examiner pass (voice) for several tasks (a section); undefined when the rubric lacks the oral
+ * descriptors of any of them.
+ */
+export function speakingVoicePass(
+  level: Level,
+  tasks: readonly ResolvedSpeakingTask[],
+  rubric: Rubric | undefined,
+): string | undefined {
+  return passFor(
+    level,
+    tasks.map(({ task, spec }) => ({ task, taskSpec: spec })),
+    rubric,
+    'voice',
+  );
+}
+
+function passFor(
+  level: Level,
+  tasks: readonly { task: SpeakingTaskContent; taskSpec: TaskSpec; transcript?: string }[],
+  rubric: Rubric | undefined,
+  mode: 'voice' | 'transcript',
+): string | undefined {
+  if (!rubric || tasks.length === 0) return undefined;
+  if (!tasks.every(({ task }) => rubric.oral?.[task.type])) return undefined;
+  try {
+    return buildSpeakingPass({
+      level,
+      rubric,
+      mode,
+      tasks: tasks.map(({ task, taskSpec, transcript }) => ({
+        content: task,
+        taskSpec,
+        criteria: gradedCriteria(getExamSpec(level), taskSpec).own,
+        ...(transcript !== undefined ? { transcript } : {}),
+      })),
+    });
+  } catch (error) {
+    // A rubric with some oral descriptors missing: treated as "not available yet".
+    console.error('Could not build the speaking pass', error);
+    return undefined;
+  }
+}
+
 /**
  * The examiner pass (voice) or the transcript package of one task; undefined when the level's
  * rubric has no oral descriptors for the task type yet.
@@ -99,24 +215,10 @@ export function speakingPassText(input: {
   transcript?: string;
 }): string | undefined {
   const { level, task, taskSpec, rubric, mode, transcript } = input;
-  if (!rubric?.oral?.[task.type]) return undefined;
-  try {
-    return buildSpeakingPass({
-      level,
-      rubric,
-      mode,
-      tasks: [
-        {
-          content: task,
-          taskSpec,
-          criteria: gradedCriteria(getExamSpec(level), taskSpec).own,
-          ...(transcript !== undefined ? { transcript } : {}),
-        },
-      ],
-    });
-  } catch (error) {
-    // A rubric with some oral descriptors missing: treated as "not available yet".
-    console.error('Could not build the speaking pass', error);
-    return undefined;
-  }
+  return passFor(
+    level,
+    [{ task, taskSpec, ...(transcript !== undefined ? { transcript } : {}) }],
+    rubric,
+    mode,
+  );
 }

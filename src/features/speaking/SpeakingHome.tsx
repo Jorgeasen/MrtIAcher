@@ -3,16 +3,23 @@ import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
 import { useSettings } from '../../app/settings/SettingsProvider';
 import { useContent } from '../../content/ContentProvider';
-import { getExamSpec } from '../../content/examSpecs';
 import type { Attempt } from '../../data/attempts';
 import { useRepositories } from '../../data/RepositoryProvider';
 import { pointsFor } from '../../domain/grading';
-import { composeSection, selectPracticeTask } from '../../domain/taskSelection';
+import { selectPracticeTask } from '../../domain/taskSelection';
 import { ORAL_TASK_TYPES, type OralTaskType } from '../../domain/types';
 import { useSpeech } from '../../speech/SpeechProvider';
 import { abandoned, resumePath } from '../practice/attemptHelpers';
 import { DiscardButton } from '../writing/WritingChrome';
-import { speakingAttemptPath, speakingPracticePath, speakingTaskSpec } from './speakingHelpers';
+import {
+  composeSpeakingSection,
+  oralRefs,
+  oralSlots,
+  speakingAttemptPath,
+  speakingPracticePath,
+  speakingSectionPrepMinutes,
+  speakingTaskSpec,
+} from './speakingHelpers';
 
 const RECENT_RESULTS = 5;
 const RECENT_TASKS = 10;
@@ -51,26 +58,16 @@ export function SpeakingHome() {
   }, [attempts]);
 
   // Oral mediation lives in the mediation folder of the catalog but is practised here.
-  const refs = [...content.listRefs(level, 'speaking'), ...content.listRefs(level, 'mediation')];
-  const exam = getExamSpec(level);
-  const slots = [
-    ...exam.activities.speaking.tasks,
-    ...exam.activities.mediation.tasks.filter((s) => s.type === 'oral-mediation'),
-  ];
+  const refs = oralRefs(content, level);
+  const slots = oralSlots(level);
   const types = ORAL_TASK_TYPES.filter((type) => refs.some((r) => r.type === type));
-  const sectionPossible =
-    composeSection(
-      slots.map((s) => s.id),
-      refs,
-      recentIds,
-      () => 0,
-    ) !== null;
+  const sectionPossible = composeSpeakingSection(level, content, recentIds, () => 0) !== null;
   const missingSlots = slots
     .map((slot, i) => ({ slot, n: i + 1 }))
     .filter(({ slot }) => !refs.some((r) => r.slot === slot.id))
     .map(({ slot, n }) => t('activity.slotLabel', { n, type: t(`taskType.${slot.type}`) }));
   const sectionLabel = t('speaking.fullSection', {
-    minutes: exam.activities.speaking.prepMinutes ?? 0,
+    minutes: speakingSectionPrepMinutes(level),
   });
 
   function start(type?: OralTaskType) {
