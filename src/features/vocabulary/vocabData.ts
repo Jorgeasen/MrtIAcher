@@ -37,9 +37,9 @@ export interface VocabData {
   loadedAt: number;
 }
 
-/** The example with its gap filled with the answer. */
+/** The example with its gap (own words may have several) filled with the answer. */
 export function fillGap(example: string, answer: string): string {
-  return example.replace(GAP, answer);
+  return example.split(GAP).join(answer);
 }
 
 /** Own words of the level, oldest first. */

@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { createContentCatalog } from '../../content/contentCatalog';
 import type { TaskContent } from '../../content/taskContent';
 import type { Attempt } from '../../data/attempts';
@@ -256,4 +256,59 @@ it('shows the add-words controls in Spanish', async () => {
   await user.click(screen.getByRole('button', { name: 'relied' }));
   const dialog = await screen.findByRole('dialog', { name: 'rely' });
   expect(within(dialog).getByRole('button', { name: 'Añadir a mis repasos' })).toBeInTheDocument();
+});
+
+it('opens the sheet as a modal dialog, so the page behind it is inert', async () => {
+  const showModal = vi.spyOn(HTMLDialogElement.prototype, 'showModal');
+  show(readingTask());
+  const user = await turnOnAddWords();
+  await user.click(screen.getByRole('button', { name: 'relied' }));
+  const dialog = await screen.findByRole('dialog', { name: 'rely' });
+  expect(dialog.tagName).toBe('DIALOG');
+  expect(showModal).toHaveBeenCalledTimes(1);
+  expect(showModal.mock.contexts[0]).toBe(dialog);
+  showModal.mockRestore();
+});
+
+it('recognises an own word the learner already has from an inflected form', async () => {
+  const repos = createMemoryRepositories();
+  await repos.vocab.saveOwnWord({
+    id: newOwnWordId(),
+    level: 'B1',
+    word: 'pack',
+    translation: 'hacer la maleta',
+    createdFrom: { activity: 'listening', taskId: 'b1-listening-sentence-completion-0001' },
+    createdAt: 1,
+  });
+  show(fixture('b1-listening-sentence-completion-0001'), repos);
+  const user = await turnOnAddWords();
+  await user.click(screen.getByRole('button', { name: 'packed' }));
+
+  const dialog = await screen.findByRole('dialog', { name: 'packed' });
+  expect(
+    await within(dialog).findByText('This word is already in your reviews.'),
+  ).toBeInTheDocument();
+  expect(within(dialog).queryByRole('button', { name: 'Save' })).toBeNull();
+});
+
+it('switches to the deck word when the confirmed base form is in a deck', async () => {
+  const { repos } = show(fixture('b1-listening-sentence-completion-0001'));
+  const user = await turnOnAddWords();
+  await user.click(screen.getByRole('button', { name: 'packed' }));
+
+  const dialog = await screen.findByRole('dialog', { name: 'packed' });
+  const word = within(dialog).getByLabelText('Word (base form)');
+  await user.clear(word);
+  await user.type(word, 'Rely');
+  await user.type(within(dialog).getByLabelText('Spanish translation'), 'confiar');
+  await user.click(within(dialog).getByRole('button', { name: 'Save' }));
+
+  expect(await within(dialog).findByText('to depend on someone or something')).toBeInTheDocument();
+  expect(await repos.vocab.listOwnWords()).toHaveLength(0);
+  await user.click(within(dialog).getByRole('button', { name: 'Add to my reviews' }));
+  await within(dialog).findByText('Added to your reviews.');
+  const cards = await repos.vocab.listCards();
+  expect(cards).toEqual([
+    expect.objectContaining({ wordId: 'b1-word-rely-verb', source: 'deck', addedByUser: true }),
+  ]);
 });

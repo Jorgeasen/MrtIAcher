@@ -36,10 +36,10 @@ describe('wordPieces', () => {
 describe('exampleFor', () => {
   const text = 'We left early. Everyone relied on the old map! Did it work? Not really.';
 
-  it('takes the sentence of the tapped word and blanks only that occurrence', () => {
+  it('takes the sentence of the tapped word and blanks every whole-word occurrence of it', () => {
     expect(pick(text, 'relied')).toBe('Everyone ___ on the old map!');
-    expect(pick('The map was old, but the map was right.', 'map', 1)).toBe(
-      'The map was old, but the ___ was right.',
+    expect(pick('The map was old, but the Map was right; maps help.', 'Map')).toBe(
+      'The ___ was old, but the ___ was right; maps help.',
     );
   });
 
@@ -54,6 +54,15 @@ describe('exampleFor', () => {
     ).toBe('I met Mr. Brown ___.');
     expect(pick('I met Mr. Brown. He said "Rely on me." Then he left.', 'Rely')).toBe(
       'He said "___ on me."',
+    );
+  });
+
+  it('does not end a sentence at etc., e.g., i.e. or vs., in any case', () => {
+    expect(pick('Bring food, e.g. bread, fruit etc. and drink. Then go.', 'drink')).toBe(
+      'Bring food, e.g. bread, fruit etc. and ___.',
+    );
+    expect(pick('One team vs. Another team, I.E. a match. Done.', 'match')).toBe(
+      'One team vs. Another team, I.E. a ___.',
     );
   });
 

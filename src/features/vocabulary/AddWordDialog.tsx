@@ -1,7 +1,9 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSettings } from '../../app/settings/SettingsProvider';
+import type { DeckWord } from '../../content/vocabulary';
 import { useVocabulary } from '../../content/VocabularyProvider';
+import { lemmaCandidates } from '../../domain/lemma';
 import type { ObjectiveActivity } from '../../domain/types';
 import { useRepositories } from '../../data/RepositoryProvider';
 import { newOwnWordId, type OwnWord } from '../../data/vocab';
@@ -33,9 +35,16 @@ function recogniseCard(wordId: string, source: VocabCard['source'], now: number)
 const sameForm = (a: string | undefined, b: string) => a?.trim().toLowerCase() === b;
 
 /**
- * Sheet shown after tapping a word in a review: a deck word of the learner's level is added to
- * the reviews; any other word becomes an own word (translation required). Either way only the
+ * Modal sheet shown after tapping a word in a review: a deck word of the learner's level is added
+ * to the reviews; any other word becomes an own word (translation required). Either way only the
  * recognise card is created now; the produce card unlocks later.
+ *
+ * The lookup uses the decks of the learner's target level (`settings.targetLevel`), not the
+ * task's level, so the card falls inside that level's daily session. A word that is only in a
+ * deck of another level (e.g. a B2 word tapped by a B1 learner) becomes an own word.
+ *
+ * It is a native `<dialog>` opened with `showModal()`: focus stays inside, the page behind is
+ * inert and Escape closes it; the caller gives focus back to the tapped word on `onClose`.
  */
 export function AddWordDialog({
   pick,
@@ -51,9 +60,12 @@ export function AddWordDialog({
   const { settings, loaded } = useSettings();
   const { findDeckWord } = useVocabulary();
   const id = useId();
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const level = settings.targetLevel;
-  const deckWord = loaded ? findDeckWord(level, pick.surface) : undefined;
+  // Set when the base form the learner confirms turns out to be a deck word.
+  const [confirmedDeckWord, setConfirmedDeckWord] = useState<DeckWord | undefined>();
+  const deckWord = confirmedDeckWord ?? (loaded ? findDeckWord(level, pick.surface) : undefined);
   const surface = pick.surface.toLowerCase();
 
   const [status, setStatus] = useState<Status>('loading');
@@ -65,8 +77,12 @@ export function AddWordDialog({
   const [definition, setDefinition] = useState('');
 
   useEffect(() => {
+    const dialog = dialogRef.current;
+    if (dialog && !dialog.open) dialog.showModal();
     headingRef.current?.focus();
   }, []);
+
+  const close = () => dialogRef.current?.close();
 
   const deckWordId = deckWord?.id;
   useEffect(() => {
@@ -77,9 +93,13 @@ export function AddWordDialog({
         if (!active) return;
         const mine = own.filter((w) => w.level === level);
         setOwnWords(mine);
+        const baseForms = lemmaCandidates(surface);
         const already = deckWordId
           ? cards.some((c) => c.wordId === deckWordId)
-          : mine.some((w) => sameForm(w.word, surface) || sameForm(w.answer, surface));
+          : mine.some(
+              (w) =>
+                baseForms.some((form) => sameForm(w.word, form)) || sameForm(w.answer, surface),
+            );
         setStatus(already ? 'already' : 'ready');
       },
       (error: unknown) => {
@@ -115,6 +135,13 @@ export function AddWordDialog({
     const cleanDefinition = definition.trim();
     if (cleanWord === '' || cleanTranslation === '') {
       setProblem(cleanWord === '' ? 'wordRequired' : 'translationRequired');
+      return;
+    }
+    const deckMatch = findDeckWord(level, cleanWord);
+    if (deckMatch) {
+      // The base form is a deck word: offer it (or say it is already in the reviews) instead.
+      setProblem(undefined);
+      setConfirmedDeckWord(deckMatch);
       return;
     }
     if (ownWords.some((w) => sameForm(w.word, cleanWord.toLowerCase()))) {
@@ -165,13 +192,17 @@ export function AddWordDialog({
             : undefined;
 
   return (
-    <div
-      role="dialog"
+    <dialog
+      ref={dialogRef}
       aria-labelledby={`${id}-title`}
+      onClose={onClose}
       onKeyDown={(event) => {
-        if (event.key === 'Escape') onClose();
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          close();
+        }
       }}
-      className="fixed inset-x-0 bottom-0 z-20 max-h-[85vh] overflow-y-auto border-t border-slate-300 bg-white p-4 shadow-lg"
+      className="fixed inset-x-0 top-auto bottom-0 m-0 max-h-[85vh] w-full max-w-none overflow-y-auto border-t border-slate-300 bg-white p-4 shadow-lg backdrop:bg-slate-900/40"
     >
       <div className="mx-auto max-w-xl min-w-0 space-y-3 break-words">
         <h2
@@ -271,12 +302,12 @@ export function AddWordDialog({
 
         <button
           type="button"
-          onClick={onClose}
+          onClick={close}
           className="rounded border border-slate-300 bg-white px-3 py-2 text-sm"
         >
           {t('vocabulary.close')}
         </button>
       </div>
-    </div>
+    </dialog>
   );
 }

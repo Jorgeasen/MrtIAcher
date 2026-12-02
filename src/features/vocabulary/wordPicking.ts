@@ -28,14 +28,16 @@ export function wordPieces(text: string, offset = 0): WordPiece[] {
 
 /** Sentence ends: terminal punctuation (with closing quotes) before a space or the end, or a new line. */
 const BREAK = /[.!?]+["'”’)]*(?=\s|$)|\n/g;
-const ABBREVIATION = /\b(?:Mr|Mrs|Ms|Dr|Prof|St|Sr|Jr)$/;
+const ABBREVIATION = /\b(?:Mr|Mrs|Ms|Dr|Prof|St|Sr|Jr|etc|e\.g|i\.e|vs)$/i;
 
 /**
- * The sentence of `text` that holds the word at [start, start + length), with that occurrence
- * replaced by `___`; undefined when the sentence has no other word (it would not make a card).
+ * The sentence of `text` that holds the word at [start, start + length), with every whole-word
+ * occurrence of that form (any case) replaced by `___`, so a repeated word does not give the
+ * answer away; undefined when the sentence has no other word (it would not make a card).
  */
 export function exampleFor(text: string, start: number, length: number): string | undefined {
   const end = start + length;
+  const form = text.slice(start, end).toLowerCase();
   let from = 0;
   let to = text.length;
   for (const match of text.matchAll(BREAK)) {
@@ -48,8 +50,8 @@ export function exampleFor(text: string, start: number, length: number): string 
       break;
     }
   }
-  const before = text.slice(from, start).trimStart();
-  const after = text.slice(end, to).trimEnd();
-  if (!/\p{L}/u.test(before + after)) return undefined;
-  return `${before}${BLANK}${after}`;
+  const pieces = wordPieces(text.slice(from, to).trim());
+  const others = pieces.filter((p) => p.isWord && p.text.toLowerCase() !== form);
+  if (others.length === 0) return undefined;
+  return pieces.map((p) => (p.isWord && p.text.toLowerCase() === form ? BLANK : p.text)).join('');
 }
