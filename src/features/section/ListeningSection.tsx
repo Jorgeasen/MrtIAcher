@@ -169,8 +169,7 @@ export function ListeningSection({
           </p>
         )}
         {!unlocked && (
-          <div className="flex flex-wrap items-center gap-2">
-            <p className="text-sm">{t('section.resumeHint')}</p>
+          <div className="space-y-1">
             <button
               type="button"
               className={button}
@@ -181,12 +180,16 @@ export function ListeningSection({
             >
               {t('section.resume')}
             </button>
+            <p className="text-sm">{t('section.resumeHint')}</p>
           </div>
         )}
         {unlocked && blocked && playKey !== null && (
-          <button type="button" className={button} onClick={() => playFromOffset()}>
-            {t('section.resume')}
-          </button>
+          <div className="space-y-1">
+            <button type="button" className={button} onClick={() => playFromOffset()}>
+              {t('section.resume')}
+            </button>
+            <p className="text-sm">{t('section.resumeHint')}</p>
+          </div>
         )}
         {audioFailed && (
           <p role="alert" className="text-sm text-red-700">

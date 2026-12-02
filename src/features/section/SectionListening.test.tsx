@@ -301,3 +301,17 @@ it('ignores the pause of leaving a play phase', async () => {
   setVisibility('visible');
   expect(playCalls).toHaveLength(0);
 });
+
+it('explains under the Resume button that the phone paused the audio', async () => {
+  await startListening();
+  advance(READING + 5);
+  vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(() =>
+    Promise.reject(new DOMException('blocked', 'NotAllowedError')),
+  );
+  externalPause();
+  advance(1);
+  expect(await screen.findByRole('button', { name: 'Resume' })).toBeInTheDocument();
+  expect(
+    screen.getByText('Tap Resume to continue the recording. Your phone paused the audio.'),
+  ).toBeInTheDocument();
+});
