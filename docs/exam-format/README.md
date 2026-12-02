@@ -102,7 +102,7 @@ Las notas no se arrastran de un curso al siguiente (resumen de la investigación
 
 Las rúbricas oficiales son las "Hojas de observación" de la Junta (2025/26, borrador) y las tablas de mediación escrita y oral de B1/B2 (31/01/2023) [S7]. La estructura es común a B1 y B2; los descriptores cambian con el nivel. Aquí solo se recogen los nombres de los criterios.
 
-**Escala de bandas** (todas las hojas): cada criterio se marca en una fila con las columnas `10, 9, 8, 7, 6.5, 5, 4, 2.5, 1, 0`. El 6,5 es el nivel de Apto y el 5 el mínimo para aprobar. Todos los criterios de una actividad pesan lo mismo [S7].
+**Escala de bandas** (todas las hojas): cada criterio se marca en una fila con las columnas `10, 9, 8, 7, 6.5, 5, 4, 2.5, 1, 0`. El 6,5 es el nivel de Apto y el 5 el mínimo para aprobar. Todos los criterios de una actividad pesan lo mismo [S7]. Solo las columnas 10, 8, 6,5, 4 y 1 llevan descriptor; 9, 7, 5 y 2,5 son marcas intermedias entre dos descriptores, y el 0 es un único juicio sobre el texto entero (no alcanza ni la banda más baja o no responde a la tarea). Comprobado en las hojas de observación 2025/26 (producción y coproducción escrita B1, mediación escrita B1/B2) y en la tabla de mediación escrita de 2023 [S7]. La app usa esas bandas ancla (`ANCHOR_BANDS`).
 
 | Actividad                                | Criterios                                                                                            | Puntos                                                        |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
@@ -118,7 +118,6 @@ Fuentes: [S2, apdo. 7.2] para los nombres de criterios y [S7] para escala y punt
 ## 7. Sin confirmar
 
 - Fórmula exacta de conversión bruta a 0-10 y regla de redondeo de la media (ver Suposiciones, apdo. 3).
-- Agrupación exacta de las diez marcas de la escala en bloques de descriptores (los tramos de columnas no se recuperan del texto de los PDF).
 - Versión final (no borrador) de las hojas de observación 2025/26.
 - Calendario y convocatoria del curso 2026/27: no encontrados.
 - Fechas y tasas de matrícula libre de 2025/26 y 2026/27.

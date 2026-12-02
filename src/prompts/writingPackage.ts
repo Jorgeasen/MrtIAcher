@@ -135,6 +135,9 @@ function taskSection(task: PackageTask, index: number, tasks: readonly PackageTa
   if (content.type === 'written-coproduction-mediation') {
     lines.push('', ...inputMessage(content), '', ...infographic(content), '');
     lines.push(`Mediation focus: ${content.mediationFocus}`);
+    if (content.mediationKey !== undefined) {
+      lines.push(`Mediation key (for the marker only): ${content.mediationKey}`);
+    }
   }
   lines.push('', ...candidateText(task, index, photo), '');
   lines.push(
@@ -144,7 +147,7 @@ function taskSection(task: PackageTask, index: number, tasks: readonly PackageTa
   );
   if (task.criteria.mediation.length > 0) {
     lines.push(
-      'The same text is also marked for written mediation: how well the candidate relays the information from the input and the infographic to the reader, following the mediation focus.',
+      'The same text is also marked for written mediation: how well the candidate relays the information from the input and the infographic to the reader, following the mediation focus (and the mediation key, when one is given).',
     );
   }
   return lines.join('\n');
@@ -157,8 +160,9 @@ function rubricSection(rubric: Rubric, criteria: readonly CriterionId[]): string
     'RUBRIC',
     `Band scale for every criterion: ${BANDS.join(', ')}. Use only these ten values.`,
     `Descriptors are given for the anchor bands ${list(ANCHOR_BANDS)}. When a text falls between two anchors, use the band between them: ${list(
-      [between(9, 10, 8), between(7, 8, 6.5), between(4, 5, 2.5), between(1, 2.5, 0)],
+      [between(9, 10, 8), between(7, 8, 6.5), between(5, 6.5, 4), between(2.5, 4, 1)],
     )}.`,
+    'Band 0 is one verdict on the whole text: it is not good enough even for band 1, or it ignores the task. A 0 in one of the four writing criteria normally means 0 in all four. The two mediation criteria are judged separately: a reply that uses nothing from the source can get 0 in mediation and still be marked normally for writing.',
     'A text clearly outside the word range must be reflected in Task fulfilment, as its descriptors say; for a handwritten text, estimate the word count from the photo.',
   ];
   for (const id of criteria) {

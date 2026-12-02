@@ -80,7 +80,8 @@ Carpeta `content/<level>/writing/`. Dos tipos de tarea, con el mismo `type` que 
 - **`written-coproduction-mediation`** (writing-2): lo anterior más
   - `input`: el mensaje al que se responde (`kind: 'email' | 'chat'`, remitente, asunto opcional, cuerpo);
   - `infographic`: tarjeta de datos estructurados (título, fuente ficticia, secciones con cifras y frases cortas) que se pinta como componente, no como imagen;
-  - `mediationFocus`: qué información de la infografía debe transmitirse y para quién (alimenta la rúbrica de mediación del paquete).
+  - `mediationFocus`: qué información de la infografía debe transmitirse y para quién ; se muestra al candidato, así que es una pauta breve y genérica (qué tipo de información y para quién) que no da la selección hecha;
+  - `mediationKey` (opcional, solo para el corrector): la selección esperada de la fuente, lo que no hace falta y las alternativas aceptables. Va en el paquete como "Mediation key (for the marker only)" y la pantalla del candidato no lo muestra.
 
 Ids: `b1-writing-written-production-0001`, `b1-writing-written-coproduction-mediation-0001` (convención actual; el `type` del id es el del hueco).
 
@@ -123,7 +124,7 @@ Dexie `version(3)`: añade lo necesario para listar intentos de writing (índice
 2. La tarea completa (consigna, pautas, mensaje de entrada, infografía en texto, intervalo de palabras).
 3. El texto de Jorge con su recuento de palabras, o "the candidate's handwritten text is in the attached photo".
 4. La rúbrica: cada criterio con su escala `10, 9, 8, 7, 6.5, 5, 4, 2.5, 1, 0` y descriptores escritos con palabras propias. Los archivos de rúbrica van en `content/rubrics/<level>.json` y se validan con Zod. *Decisión del controlador:*
-   - **Bandas descritas:** solo las bandas ancla **10, 8, 6.5, 5, 2.5 y 0**. El paquete indica a Claude que use las bandas intermedias (9, 7, 4, 1) cuando el texto quede entre dos anclas. Así se evita escribir diez descriptores por criterio cuando el reparto oficial de las marcas en descriptores no está confirmado (`docs/exam-format/README.md`, "Sin confirmar"). El esquema exige que estén las seis anclas.
+   - **Bandas descritas:** las bandas ancla oficiales **10, 8, 6.5, 4 y 1**, más un descriptor para **0** (un único juicio sobre el texto entero: no alcanza ni la banda 1 o no responde a la tarea). El paquete indica a Claude que use las bandas intermedias (9 entre 10 y 8, 7 entre 8 y 6.5, 5 entre 6.5 y 4, 2.5 entre 4 y 1) cuando el texto quede entre dos anclas. Fuente: las hojas de observación 2025/26 (producción y coproducción escrita B1, mediación escrita B1/B2) y la tabla de mediación escrita de 2023 [S7] solo llevan descriptor en esas columnas (revisión del examinador, M4 Task 7; `docs/exam-format/README.md`, apdo. 6). El esquema exige que estén las seis claves.
    - **Fuente:** el constructor consulta las hojas de observación y las tablas de mediación enlazadas como [S7] en `docs/exam-format/README.md`, y las parafrasea sin copiarlas.
    - **Nivel:** en M4 solo se escribe la rúbrica **B1**. La de B2 llega con el contenido B2 (M8). Si se pide un paquete de un nivel sin rúbrica, es un error de contenido que detecta `validate:content`, no la pantalla.
 5. Qué devolver: comentario en inglés (puntos fuertes, errores con su corrección, cómo subir de banda) y, **al final**, el bloque:

@@ -1,0 +1,54 @@
+{
+  "id": "b1-writing-written-coproduction-mediation-0002",
+  "level": "B1",
+  "activity": "writing",
+  "type": "written-coproduction-mediation",
+  "slot": "writing-2",
+  "topic": "volunteering",
+  "title": "A weekend helping in town",
+  "instructions": "Your friend Ben wants to do some volunteer work and has sent you a message. Read his message and the poster about volunteering in your town. Then write a reply to Ben's message.",
+  "points": [
+    "Tell Ben what you think of his idea and why.",
+    "Tell him which activity is best for him and what he needs to know to take part.",
+    "Offer to go with him and explain how you can both get there and where to meet."
+  ],
+  "input": {
+    "kind": "chat",
+    "from": "Ben",
+    "body": "Hey! I want to do some volunteer work this year. My cousin says there's a volunteer weekend in town soon. Do you know anything about it? I play football every Saturday, so I'm busy then. I'd love to do something outside, not in an office. The problem is I don't have a car. Any ideas?"
+  },
+  "infographic": {
+    "title": "Help your town: Volunteer Weekend",
+    "source": "Northfield Volunteer Centre",
+    "sections": [
+      {
+        "heading": "Saturday",
+        "facts": [
+          "Painting the walls of the primary school, 9:00 to 13:00.",
+          "Sorting clothes for families in need at the town hall, 10:00 to 14:00."
+        ]
+      },
+      {
+        "heading": "Sunday",
+        "facts": [
+          "Cleaning the river path, 9:00 to 12:00. Wear old clothes and boots.",
+          "Reading stories to older people at the Rosewood centre, 17:00 to 18:30."
+        ]
+      },
+      {
+        "heading": "Useful information",
+        "facts": [
+          "The weekend is on Saturday 22 and Sunday 23 March.",
+          "Free bus to the river from the bus station at 8:30.",
+          "Lunch and drinks for all volunteers.",
+          "Sign up on our website before 10 March.",
+          "People under 16 must come with an adult."
+        ]
+      }
+    ]
+  },
+  "mediationFocus": "Ben needs to know which activity suits him and what he has to do to take part. Pass on only the information from the poster that is useful for him, in your own words.",
+  "mediationKey": "Expected selection: cleaning the river path on Sunday 23 March, 9:00 to 12:00 (the only activity on Sunday that is outside); wear old clothes and boots; lunch and drinks are free; sign up on the website before 10 March; for point 3, the free bus to the river leaves the bus station at 8:30, so a natural place to meet is the bus station before 8:30. Not relevant: the Saturday activities (he plays football), the reading at the Rosewood centre (indoors) and the rule for people under 16.",
+  "properNouns": ["Ben", "Northfield", "Rosewood"],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

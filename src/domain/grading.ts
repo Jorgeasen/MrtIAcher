@@ -4,8 +4,8 @@ import { toScaleMark, type PassRule } from './scoring';
 export const BANDS = [10, 9, 8, 7, 6.5, 5, 4, 2.5, 1, 0] as const;
 export type Band = (typeof BANDS)[number];
 
-/** Bandas con descriptor propio en las rúbricas; las intermedias (9, 7, 4, 1) quedan entre dos anclas. */
-export const ANCHOR_BANDS = [10, 8, 6.5, 5, 2.5, 0] as const;
+/** Bandas con descriptor en las hojas de observación oficiales (2025/26); las intermedias (9, 7, 5, 2.5) quedan entre dos anclas. */
+export const ANCHOR_BANDS = [10, 8, 6.5, 4, 1, 0] as const;
 export type AnchorBand = (typeof ANCHOR_BANDS)[number];
 
 export function isBand(value: unknown): value is Band {

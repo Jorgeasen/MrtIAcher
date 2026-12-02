@@ -28,7 +28,8 @@ export interface WritingCoproductionContent extends WritingTaskBase {
   type: 'written-coproduction-mediation';
   input: { kind: 'email' | 'chat'; from: string; subject?: string; body: string }; // mensaje al que se responde
   infographic: { title: string; source: string; sections: { heading: string; facts: string[] }[] };
-  mediationFocus: string; // qué información de la infografía hay que transmitir y para quién
+  mediationFocus: string; // pauta breve para el candidato: qué tipo de información y para quién
+  mediationKey?: string; // solo para el corrector (va en el paquete, nunca en pantalla): selección esperada
 }
 
 export type WritingTaskContent = WritingProductionContent | WritingCoproductionContent;
@@ -72,6 +73,7 @@ const coproductionSchema = z.strictObject({
       .min(1),
   }),
   mediationFocus: nonBlank,
+  mediationKey: nonBlank.optional(),
 });
 
 export const writingTaskSchema: z.ZodType<WritingTaskContent> = z

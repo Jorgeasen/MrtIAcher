@@ -140,7 +140,7 @@ describe('validateContent (writing and rubrics)', () => {
         id,
         {
           anchors: Object.fromEntries(
-            ['10', '8', '6.5', '5', '2.5', '0'].map((band) => [band, `Band ${band}.`]),
+            ['10', '8', '6.5', '4', '1', '0'].map((band) => [band, `Band ${band}.`]),
           ),
         },
       ]),

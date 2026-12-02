@@ -19,6 +19,7 @@ function messages(input: unknown): string[] {
 describe('rubricSchema', () => {
   it('uses the anchor bands as anchor keys', () => {
     expect([...ANCHOR_KEYS]).toEqual(ANCHOR_BANDS.map(String));
+    expect([...ANCHOR_KEYS]).toEqual(['10', '8', '6.5', '4', '1', '0']);
   });
 
   it('accepts a rubric with the six anchors', () => {
@@ -33,7 +34,7 @@ describe('rubricSchema', () => {
 
   it('rejects an extra anchor', () => {
     const rubric = validRubric();
-    rubric.criteria.accuracy.anchors['7'] = 'Between two anchors.';
+    rubric.criteria.accuracy.anchors['5'] = 'Between two anchors.';
     expect(messages(rubric).length).toBeGreaterThan(0);
   });
 

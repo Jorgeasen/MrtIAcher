@@ -33,5 +33,6 @@
     ]
   },
   "mediationFocus": "Tell Sam the price and times of the buses in simple words, choosing only what Sam needs for the trip.",
+  "mediationKey": "Expected: a single ticket costs 1.50 euros and buses leave every 15 minutes. Not needed: the day ticket.",
   "source": { "origin": "original", "author": "MrtIAcher test fixture" }
 }

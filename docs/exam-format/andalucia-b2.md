@@ -73,6 +73,6 @@ El 60 que aparece para el COMTE de B2 en BOJA 2025/29 es un horario escolar de l
 
 - Contenido de las tarjetas orales de 2024-2026 (no publicadas) y de los modelos B2 de 2021-2023 (7z con audio, no abiertos).
 - Método oficial de recuento de palabras del COMTE (los textos recientes parecen superar el máximo de 2250 con un recuento aproximado).
-- Agrupación de las marcas de la escala de bandas en descriptores y versión final de las hojas de observación 2025/26 (ver `README.md`).
+- Versión final (no borrador) de las hojas de observación 2025/26 (ver `README.md`).
 - Recuento de palabras propio de la mediación escrita: no existe en las fuentes (un único intervalo por tarea).
 - Duración exacta de cada audio de COMTO más allá del máximo de 15 min por tarea.
