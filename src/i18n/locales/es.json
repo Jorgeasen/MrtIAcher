@@ -448,6 +448,10 @@
     "doneTitle": "Sesión terminada",
     "doneCount_one": "Has repasado {{count}} tarjeta.",
     "doneCount_other": "Has repasado {{count}} tarjetas.",
-    "ratingCount": "{{rating}}: {{count}}"
+    "ratingCount": "{{rating}}: {{count}}",
+    "loadError": "No se ha podido leer tu vocabulario. Recarga la página para intentarlo de nuevo.",
+    "settingsError": "No se han podido leer tus ajustes. Recarga la página para intentarlo de nuevo.",
+    "doneAnswers_one": "{{count}} respuesta en total.",
+    "doneAnswers_other": "{{count}} respuestas en total."
   }
 }

@@ -67,7 +67,8 @@ it('recognise: word, category and example; then the meaning and four ratings', a
   }
   await user.click(screen.getByRole('button', { name: 'Good' }));
   expect(await screen.findByRole('heading', { level: 2, name: 'company' })).toBeInTheDocument();
-  expect(screen.getByText('2 / 2')).toBeInTheDocument();
+  // Rated Good, the new card is still learning: it comes back at the end of the queue.
+  expect(screen.getByText('2 / 3')).toBeInTheDocument();
   expect((await repos.vocab.listLogs()).map((l) => l.rating)).toEqual([3]);
 });
 
@@ -121,6 +122,8 @@ it('produce: a wrong answer can be rated Again', async () => {
     r.vocab.saveCard(dueCard('b1-word-rely-verb', 'produce')),
   );
   await user.click(await screen.findByRole('button', { name: 'Check' }));
+  // Nothing typed: there is no typo to forgive.
+  expect(screen.queryByRole('button', { name: 'It was a typo' })).not.toBeInTheDocument();
   await user.click(screen.getByRole('button', { name: 'Again' }));
   await screen.findByRole('heading', { level: 2, name: 'company' });
   expect((await repos.vocab.listLogs()).map((l) => l.rating)).toEqual([1]);
@@ -162,10 +165,16 @@ it('ends with a summary', async () => {
   await user.click(screen.getByRole('button', { name: 'Again' }));
   await user.click(await screen.findByRole('button', { name: 'Show meaning' }));
   await user.click(screen.getByRole('button', { name: 'Easy' }));
+  // "rely" (rated Again) comes back once more at the end.
+  expect(await screen.findByRole('heading', { level: 2, name: 'rely' })).toBeInTheDocument();
+  expect(screen.getByText('3 / 3')).toBeInTheDocument();
+  await user.click(screen.getByRole('button', { name: 'Show meaning' }));
+  await user.click(screen.getByRole('button', { name: 'Easy' }));
   expect(await screen.findByRole('heading', { name: 'Session complete' })).toBeInTheDocument();
   expect(screen.getByText('You reviewed 2 cards.')).toBeInTheDocument();
+  expect(screen.getByText('3 answers in all.')).toBeInTheDocument();
   expect(screen.getByText('Again: 1')).toBeInTheDocument();
-  expect(screen.getByText('Easy: 1')).toBeInTheDocument();
+  expect(screen.getByText('Easy: 2')).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Back to Vocabulary' })).toHaveAttribute(
     'href',
     '/vocabulary',
@@ -187,4 +196,15 @@ it('a failed save shows a warning and keeps the card', async () => {
     'Your answer could not be saved. Try again.',
   );
   expect(screen.getByRole('heading', { level: 2, name: 'rely' })).toBeInTheDocument();
+});
+
+it('says when the vocabulary cannot be read', async () => {
+  await setup(['work'], (r) => {
+    r.vocab.listCards = () => Promise.reject(new Error('blocked'));
+    return Promise.resolve();
+  });
+  expect(await screen.findByRole('alert')).toHaveTextContent(
+    'Your vocabulary could not be read. Reload the page to try again.',
+  );
+  expect(screen.queryByText('Nothing to review today.')).not.toBeInTheDocument();
 });

@@ -448,6 +448,10 @@
     "doneTitle": "Session complete",
     "doneCount_one": "You reviewed {{count}} card.",
     "doneCount_other": "You reviewed {{count}} cards.",
-    "ratingCount": "{{rating}}: {{count}}"
+    "ratingCount": "{{rating}}: {{count}}",
+    "loadError": "Your vocabulary could not be read. Reload the page to try again.",
+    "settingsError": "Your settings could not be read. Reload the page to try again.",
+    "doneAnswers_one": "{{count}} answer in all.",
+    "doneAnswers_other": "{{count}} answers in all."
   }
 }

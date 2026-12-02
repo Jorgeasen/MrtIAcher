@@ -141,3 +141,28 @@ it('says when there are no own words', async () => {
   show(await withTopics(['work']));
   expect(await screen.findByText(/You have not added any words yet/)).toBeInTheDocument();
 });
+
+it('says when the vocabulary cannot be read', async () => {
+  const repos = await withTopics(['work']);
+  repos.vocab.listOwnWords = () => Promise.reject(new Error('blocked'));
+  show(repos);
+  expect(await screen.findByRole('alert')).toHaveTextContent(
+    'Your vocabulary could not be read. Reload the page to try again.',
+  );
+  expect(screen.queryByText('Loading…')).not.toBeInTheDocument();
+});
+
+it('does not offer the topic picker when the settings could not be read', async () => {
+  const repos = createMemoryRepositories();
+  await repos.settings.update({ vocab: { activeTopics: { B1: ['work'] } } });
+  repos.settings.get = () => Promise.reject(new Error('blocked'));
+  show(repos);
+  expect(await screen.findByRole('alert')).toHaveTextContent(
+    'Your settings could not be read. Reload the page to try again.',
+  );
+  expect(
+    screen.queryByRole('heading', { name: 'Choose the topics you want to learn' }),
+  ).not.toBeInTheDocument();
+  expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
+  expect((await repos.settings.update({})).vocab.activeTopics.B1).toEqual(['work']);
+});

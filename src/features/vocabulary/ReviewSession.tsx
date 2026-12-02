@@ -21,11 +21,21 @@ function BackLink() {
 export function ReviewSession() {
   const { t } = useTranslation();
   const session = useVocabSession();
-  const { status, items, index, current, done, ratings, saving, saveError, rate } = session;
+  const { status, items, index, current, done, ratings, reviewedCards, saving, saveError, rate } =
+    session;
 
   let body;
   if (status === 'loading') {
     body = <p>{t('vocabulary.loading')}</p>;
+  } else if (status === 'error') {
+    body = (
+      <div className="space-y-3">
+        <p role="alert" className="text-red-700">
+          {t('vocabulary.loadError')}
+        </p>
+        <BackLink />
+      </div>
+    );
   } else if (items.length === 0) {
     body = (
       <div className="space-y-3">
@@ -39,7 +49,8 @@ export function ReviewSession() {
         <h2 id="session-done" className="text-xl font-semibold">
           {t('vocabulary.doneTitle')}
         </h2>
-        <p>{t('vocabulary.doneCount', { count: ratings.length })}</p>
+        <p>{t('vocabulary.doneCount', { count: reviewedCards })}</p>
+        <p>{t('vocabulary.doneAnswers', { count: ratings.length })}</p>
         <ul className="space-y-1">
           {RATINGS.map((rating) => (
             <li key={rating}>

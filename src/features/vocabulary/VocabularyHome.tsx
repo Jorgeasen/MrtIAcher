@@ -14,9 +14,9 @@ import { activeTopicsOf, learnedCount, ownWordsOf } from './vocabData';
  */
 export function VocabularyHome() {
   const { t } = useTranslation();
-  const { settings, loaded, update } = useSettings();
+  const { settings, loaded, error: settingsError, update } = useSettings();
   const vocabulary = useVocabulary();
-  const { data, dueCount, reload } = useVocabOverview();
+  const { data, error: dataError, dueCount, reload } = useVocabOverview();
   const [saveFailed, setSaveFailed] = useState(false);
 
   const level = settings.targetLevel;
@@ -41,7 +41,15 @@ export function VocabularyHome() {
   }
 
   let body;
-  if (!loaded || !data) {
+  if (dataError || settingsError) {
+    // With unreadable settings the topics shown would be the defaults: saving them could
+    // overwrite the stored choice, so nothing is offered.
+    body = (
+      <p role="alert" className="text-red-700">
+        {dataError ? t('vocabulary.loadError') : t('vocabulary.settingsError')}
+      </p>
+    );
+  } else if (!loaded || !data) {
     body = <p>{t('vocabulary.loading')}</p>;
   } else if (active === undefined && decks.length > 0) {
     body = <TopicPicker decks={decks} onSave={saveTopics} />;

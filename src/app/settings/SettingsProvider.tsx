@@ -12,6 +12,11 @@ interface SettingsContextValue {
   settings: Settings;
   /** False until the stored settings have been read (until then `settings` are the defaults). */
   loaded: boolean;
+  /**
+   * The stored settings could not be read: `settings` are the defaults, not what is stored.
+   * Screens must not offer first-run choices (e.g. the vocabulary topics) that would overwrite them.
+   */
+  error: boolean;
   /** Optimistic: shows the patch, persists, and rolls back (returning false) on failure. */
   update: (patch: SettingsPatch) => Promise<boolean>;
 }
@@ -22,6 +27,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const { settings: repo } = useRepositories();
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
   const [loaded, setLoaded] = useState(false);
+  const [error, setError] = useState(false);
   const latest = useRef(settings);
 
   useEffect(() => {
@@ -38,7 +44,9 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       },
       (error: unknown) => {
         console.error('Could not read settings', error);
-        if (active) setLoaded(true);
+        if (!active) return;
+        setError(true);
+        setLoaded(true);
       },
     );
     return () => {
@@ -60,7 +68,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <SettingsContext.Provider value={{ settings, loaded, update }}>
+    <SettingsContext.Provider value={{ settings, loaded, error, update }}>
       {children}
     </SettingsContext.Provider>
   );

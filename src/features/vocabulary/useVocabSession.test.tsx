@@ -91,10 +91,14 @@ it('puts due cards first and ends with the ratings given', async () => {
     repos.vocab.saveCard(reviewedCard('b1-word-company-noun', 3)),
   );
   expect(result.current.items.map((i) => i.word.word)).toEqual(['company', 'rely']);
-  await act(() => result.current.rate(1));
+  await act(() => result.current.rate(1)); // company lapses: relearning, back at the end
+  await act(() => result.current.rate(4)); // rely: easy, straight to review
+  expect(result.current.done).toBe(false);
+  expect(result.current.current?.word.word).toBe('company');
   await act(() => result.current.rate(4));
   expect(result.current.done).toBe(true);
-  expect(result.current.ratings).toEqual([1, 4]);
+  expect(result.current.ratings).toEqual([1, 4, 4]);
+  expect(result.current.reviewedCards).toBe(2);
 });
 
 it('a recognise card that becomes stable for a week creates its produce card for later sessions', async () => {
@@ -161,4 +165,65 @@ it('a failed save shows a warning and does not move on', async () => {
   expect(result.current.saveError).toBe(true);
   expect(result.current.index).toBe(0);
   expect(await repos.vocab.listCards()).toEqual([]);
+});
+
+it('a new card rated Good comes back once at the end of the queue, then graduates', async () => {
+  const { result } = await setup();
+  await act(() => result.current.rate(3)); // rely: learning
+  await act(() => result.current.rate(3)); // company: learning
+  expect(result.current.items.map((i) => i.word.word)).toEqual([
+    'rely',
+    'company',
+    'rely',
+    'company',
+  ]);
+  const again = result.current.current;
+  expect(again?.word.word).toBe('rely');
+  expect(again?.card.introducedAt).toBe(NOW);
+  await act(() => result.current.rate(3)); // rely: review
+  await act(() => result.current.rate(3)); // company: review
+  expect(result.current.items).toHaveLength(4);
+  expect(result.current.done).toBe(true);
+  expect(result.current.reviewedCards).toBe(2);
+  expect(result.current.ratings).toHaveLength(4);
+});
+
+it('a card shows at most twice more in a session; after that it waits for the next one', async () => {
+  const { result, repos } = await setup();
+  await act(() => result.current.rate(1)); // rely
+  await act(() => result.current.rate(4)); // company: review
+  await act(() => result.current.rate(1)); // rely, 1st extra showing
+  await act(() => result.current.rate(1)); // rely, 2nd extra showing: no more
+  expect(result.current.items.map((i) => i.word.word)).toEqual(['rely', 'company', 'rely', 'rely']);
+  expect(result.current.done).toBe(true);
+  expect(result.current.ratings).toEqual([1, 4, 1, 1]);
+  expect(result.current.reviewedCards).toBe(2);
+  const logs = await repos.vocab.listLogs();
+  expect(logs).toHaveLength(4);
+  // Every showing of "rely" updated the same stored card.
+  const relyCards = logs.filter((l) => l.wordId === 'b1-word-rely-verb').map((l) => l.cardId);
+  expect(new Set(relyCards).size).toBe(1);
+});
+
+it('ignores a second rating while the first is being saved', async () => {
+  const { result, repos } = await setup();
+  await act(async () => {
+    await Promise.all([result.current.rate(4), result.current.rate(4)]);
+  });
+  expect(await repos.vocab.listLogs()).toHaveLength(1);
+  expect(result.current.index).toBe(1);
+});
+
+it('reports a read failure instead of an empty session', async () => {
+  const repos = createMemoryRepositories();
+  repos.vocab.listCards = () => Promise.reject(new Error('blocked'));
+  const wrapper = ({ children }: { children: ReactNode }) => (
+    <RepositoryProvider repos={repos}>
+      <VocabularyProvider vocabulary={vocabularyOf(deckFixture())}>
+        <SettingsProvider>{children}</SettingsProvider>
+      </VocabularyProvider>
+    </RepositoryProvider>
+  );
+  const { result } = renderHook(() => useVocabSession({ now }), { wrapper });
+  await waitFor(() => expect(result.current.status).toBe('error'));
 });

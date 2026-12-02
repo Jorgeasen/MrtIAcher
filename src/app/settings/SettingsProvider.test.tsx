@@ -77,3 +77,21 @@ it('reports when the stored settings have been read', async () => {
   expect(screen.getByLabelText('loaded')).toHaveTextContent('false');
   expect(await screen.findByText('true')).toBeInTheDocument();
 });
+
+function ErrorProbe() {
+  const { loaded, error } = useSettings();
+  return <output aria-label="state">{`${String(loaded)}/${String(error)}`}</output>;
+}
+
+it('reports a failed read: loaded with the defaults, and error set', async () => {
+  const repos = createMemoryRepositories();
+  repos.settings.get = () => Promise.reject(new Error('blocked'));
+  render(
+    <RepositoryProvider repos={repos}>
+      <SettingsProvider>
+        <ErrorProbe />
+      </SettingsProvider>
+    </RepositoryProvider>,
+  );
+  expect(await screen.findByText('true/true')).toBeInTheDocument();
+});

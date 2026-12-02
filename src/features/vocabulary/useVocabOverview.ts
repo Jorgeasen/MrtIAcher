@@ -8,6 +8,8 @@ import { sessionInputFor, type VocabData } from './vocabData';
 export interface VocabOverview {
   /** Undefined while loading. */
   data: VocabData | undefined;
+  /** The stored vocabulary could not be read. */
+  error: boolean;
   /** Cards for today's session (due + new); undefined while the data or settings load. */
   dueCount: number | undefined;
   /** Reads the stored data again (after a change). */
@@ -20,14 +22,20 @@ export function useVocabOverview(): VocabOverview {
   const vocabulary = useVocabulary();
   const [data, setData] = useState<VocabData | undefined>();
   const [version, setVersion] = useState(0);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     let active = true;
     Promise.all([vocab.listCards(), vocab.listOwnWords()]).then(
       ([cards, ownWords]) => {
-        if (active) setData({ cards, ownWords, loadedAt: Date.now() });
+        if (!active) return;
+        setData({ cards, ownWords, loadedAt: Date.now() });
+        setError(false);
       },
-      (error: unknown) => console.error('Could not read the vocabulary', error),
+      (reason: unknown) => {
+        console.error('Could not read the vocabulary', reason);
+        if (active) setError(true);
+      },
     );
     return () => {
       active = false;
@@ -44,7 +52,7 @@ export function useVocabOverview(): VocabOverview {
     );
     dueCount = session.due.length + session.fresh.length;
   }
-  return { data, dueCount, reload };
+  return { data, error, dueCount, reload };
 }
 
 /** Cards for today's vocabulary session; undefined while loading. */
