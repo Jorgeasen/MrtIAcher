@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { Attempt } from '../../data/attempts';
 import { phaseAt, type Phase } from '../../domain/listeningTimeline';
 import { audioUrl } from '../listening/audioUrl';
-import { sharedAudio, unlockAudio } from '../listening/sharedAudio';
+import { hasUnlockSource, sharedAudio, unlockAudio } from '../listening/sharedAudio';
 import { TaskView } from '../tasks/TaskView';
 import { AnswerSaveWarning, ClockBadge, SubmitProblem } from './SectionChrome';
 import { guidedTimeline, type SectionTask } from './sectionHelpers';
@@ -109,6 +109,9 @@ export function ListeningSection({
     const el = sharedAudio();
     const onPause = () => {
       // Our own pause() runs when leaving a play phase: by then the refs no longer say "play".
+      // The unlock's pause() event arrives asynchronously, maybe inside a play phase: ignore it,
+      // and any pause event that arrives once the element is already playing again.
+      if (hasUnlockSource(el) || !el.paused) return;
       if (activeRef.current && playKeyRef.current !== null && !el.ended) {
         externallyPaused.current = true;
       }

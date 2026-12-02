@@ -12,6 +12,11 @@ export function sharedAudio(): HTMLAudioElement {
   return element;
 }
 
+/** Whether the element holds the unlock's silent source (recordings are never `data:` URIs). */
+export function hasUnlockSource(el: HTMLMediaElement): boolean {
+  return (el.getAttribute('src') ?? '').startsWith('data:');
+}
+
 /** Call synchronously from a click handler: plays and immediately pauses the shared element.
  * It leaves a silent source behind, so the caller must set the recording afterwards. */
 export function unlockAudio(): void {

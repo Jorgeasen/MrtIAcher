@@ -315,3 +315,29 @@ it('explains under the Resume button that the phone paused the audio', async () 
     screen.getByText('Tap Resume to continue the recording. Your phone paused the audio.'),
   ).toBeInTheDocument();
 });
+
+it('ignores the pause of the silent unlock source during a play phase', async () => {
+  await startListening();
+  advance(READING + 5);
+  playCalls = [];
+  const el = sharedAudio();
+  const recording = el.getAttribute('src') ?? '';
+  // The unlock's pause() event arrives asynchronously, while the silent source is still set.
+  el.setAttribute('src', 'data:audio/wav;base64,AAAA');
+  externalPause();
+  el.setAttribute('src', recording);
+  advance(1);
+  expect(playCalls).toHaveLength(0);
+});
+
+it('ignores a stale pause event that arrives after the recording is already playing', async () => {
+  await startListening();
+  advance(READING + 5);
+  playCalls = [];
+  const el = sharedAudio();
+  Object.defineProperty(el, 'paused', { configurable: true, get: () => false });
+  externalPause();
+  Reflect.deleteProperty(el, 'paused');
+  advance(1);
+  expect(playCalls).toHaveLength(0);
+});
