@@ -15,6 +15,44 @@
   "placeholder": {
     "comingSoon": "Coming soon"
   },
+  "mock": {
+    "title": "Mock exam",
+    "intro": "A full exam with the official order and times.",
+    "writtenPart": "Written part: reading, listening and writing, one after another. You can take a break between activities: closing the app loses nothing.",
+    "oralPart": "Oral part: speaking (monologue, dialogue and oral mediation), right after the written part or another day.",
+    "start": "Start",
+    "starting": "Starting…",
+    "inProgress": "You have a mock exam in progress, started on {{date}}.",
+    "continue": "Continue",
+    "abandon": "Abandon the mock exam",
+    "abandonConfirm": "Abandon this mock exam? An activity in progress is discarded too. This can't be undone.",
+    "abandonYes": "Yes, abandon",
+    "abandonNo": "Keep it",
+    "saveError": "The change could not be saved. Try again.",
+    "notFound": "This mock exam was not found",
+    "stepsLabel": "Activities",
+    "status": {
+      "done": "Done",
+      "absent": "Not taken",
+      "inProgress": "In progress",
+      "interrupted": "Not handed in",
+      "next": "Next",
+      "pending": "Pending"
+    },
+    "next": "Next activity: {{activity}}",
+    "stepInProgress": "{{activity}} is in progress.",
+    "interrupted": "{{activity}} was not handed in. Repeat it with a new section or count it as not taken (the mock exam is then a fail, as at the EOI).",
+    "repeat": "Repeat this activity",
+    "countAbsent": "Count it as not taken",
+    "writtenDone": "The written part is finished. Do the oral part now or another day.",
+    "oralNow": "Do the oral part now",
+    "oralLater": "Leave it for another day",
+    "completed": "Mock exam finished.",
+    "abandoned": "This mock exam was abandoned.",
+    "backToMock": "Back to the mock exam",
+    "stepBanner": "Mock exam · activity {{n}} of {{total}}",
+    "toHome": "Mock exams"
+  },
   "storage": {
     "warning": "Your browser is not saving data on this device. Your progress will be lost when you close the app."
   },

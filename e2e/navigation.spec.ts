@@ -29,6 +29,7 @@ test.describe('no horizontal scroll at 360px', () => {
     '#/mediation',
     '#/vocabulary',
     '#/vocabulary/review',
+    '#/mock',
   ]) {
     test(`route ${route}`, async ({ page }) => {
       await page.goto(route);

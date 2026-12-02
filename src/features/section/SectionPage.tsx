@@ -6,12 +6,13 @@ import { useContent } from '../../content/ContentProvider';
 import { getExamSpec } from '../../content/examSpecs';
 import type { Attempt } from '../../data/attempts';
 import { useRepositories } from '../../data/RepositoryProvider';
-import type { ObjectiveActivity } from '../../domain/types';
+import type { Level, ObjectiveActivity } from '../../domain/types';
 import { unlockAudio } from '../listening/sharedAudio';
 import { abandoned, resumePath } from '../practice/attemptHelpers';
 import { ListeningSection } from './ListeningSection';
 import { ReadingSection } from './ReadingSection';
 import { resolveSectionTasks, resultsPath } from './sectionHelpers';
+import { forMock, sectionInProgress, type MockSectionMode } from './sectionMock';
 import { useSectionStart } from './useSectionStart';
 
 type View =
@@ -22,13 +23,13 @@ type View =
   | { phase: 'resume'; existing: Attempt }
   | { phase: 'run'; attempt: Attempt; audioUnlocked: boolean };
 
-function Message({ text, activity }: { text: string; activity?: ObjectiveActivity }) {
+function Message({ text, backPath }: { text: string; backPath?: string }) {
   const { t } = useTranslation();
   return (
     <div className="space-y-3">
       <p>{text}</p>
-      {activity && (
-        <Link to={`/${activity}`} className="text-indigo-700 underline">
+      {backPath && (
+        <Link to={backPath} className="text-indigo-700 underline">
           {t('practice.back')}
         </Link>
       )}
@@ -36,28 +37,43 @@ function Message({ text, activity }: { text: string; activity?: ObjectiveActivit
   );
 }
 
-export function SectionPage() {
+/** Reading or listening section; `activity` comes from the route unless given (mock mode). */
+export function SectionPage({
+  activity: given,
+  mock,
+}: {
+  activity?: ObjectiveActivity;
+  mock?: MockSectionMode;
+}) {
   const { t } = useTranslation();
-  const { activity } = useParams();
+  const params = useParams();
+  const activity = given ?? params.activity;
   if (activity !== 'reading' && activity !== 'listening') {
     return <Message text={t('activity.notFound')} />;
   }
-  return <SectionFlow key={activity} activity={activity} />;
+  return <SectionFlow key={activity} activity={activity} mock={mock} />;
 }
 
-function SectionFlow({ activity }: { activity: ObjectiveActivity }) {
+function SectionFlow({ activity, mock }: { activity: ObjectiveActivity; mock?: MockSectionMode }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const content = useContent();
   const { attempts } = useRepositories();
   const [view, setView] = useState<View>({ phase: 'loading' });
-  const { start, starting, problem } = useSectionStart(activity, (attempt) =>
-    setView({ phase: 'run', attempt, audioUnlocked: true }),
+  const { start, starting, problem } = useSectionStart(
+    activity,
+    (attempt) => {
+      setView({ phase: 'run', attempt, audioUnlocked: true });
+      mock?.onStarted(attempt);
+    },
+    mock?.level,
   );
+  const backPath = mock?.backPath ?? `/${activity}`;
+  const mockExamId = mock?.mockExamId;
 
   useEffect(() => {
     let active = true;
-    attempts.getInProgress(activity).then(
+    sectionInProgress(attempts, activity, mockExamId).then(
       (existing) => {
         if (!active) return;
         if (!existing) setView({ phase: 'idle' });
@@ -75,12 +91,13 @@ function SectionFlow({ activity }: { activity: ObjectiveActivity }) {
     return () => {
       active = false;
     };
-  }, [attempts, activity]);
+  }, [attempts, activity, mockExamId]);
 
   async function discard(existing: Attempt) {
     try {
       await attempts.save(abandoned(existing));
-      setView({ phase: 'idle' });
+      if (mock) mock.onLeave();
+      else setView({ phase: 'idle' });
     } catch (error) {
       console.error('Could not discard the attempt', error);
       setView({ phase: 'error' });
@@ -94,7 +111,7 @@ function SectionFlow({ activity }: { activity: ObjectiveActivity }) {
     case 'loading':
       return <p>{t('practice.loading')}</p>;
     case 'error':
-      return <Message text={t('practice.loadError')} activity={activity} />;
+      return <Message text={t('practice.loadError')} backPath={backPath} />;
     case 'conflict':
       return (
         <div className="space-y-3">
@@ -137,8 +154,9 @@ function SectionFlow({ activity }: { activity: ObjectiveActivity }) {
     }
     case 'run': {
       const tasks = resolveSectionTasks(view.attempt, content);
-      if (!tasks) return <Message text={t('section.unavailableTasks')} activity={activity} />;
-      const finished = (done: Attempt) => void navigate(resultsPath(done), { replace: true });
+      if (!tasks) return <Message text={t('section.unavailableTasks')} backPath={backPath} />;
+      const finished = (done: Attempt) =>
+        mock ? mock.onFinished(done) : void navigate(resultsPath(done), { replace: true });
       return view.attempt.activity === 'listening' ? (
         <ListeningSection
           key={view.attempt.id}
@@ -160,9 +178,10 @@ function SectionFlow({ activity }: { activity: ObjectiveActivity }) {
       return (
         <IdleScreen
           activity={activity}
+          level={mock?.level}
           onStart={() => {
             if (activity === 'listening') unlockAudio();
-            void start();
+            void start((attempt) => forMock(attempt, mock));
           }}
           starting={starting}
           problem={problem}
@@ -173,18 +192,21 @@ function SectionFlow({ activity }: { activity: ObjectiveActivity }) {
 
 function IdleScreen({
   activity,
+  level,
   onStart,
   starting,
   problem,
 }: {
   activity: ObjectiveActivity;
+  level?: Level;
   onStart: () => void;
   starting: boolean;
   problem: ReturnType<typeof useSectionStart>['problem'];
 }) {
   const { t } = useTranslation();
   const { settings } = useSettings();
-  const minutes = getExamSpec(settings.targetLevel).activities[activity].durationMinutes ?? 0;
+  const minutes =
+    getExamSpec(level ?? settings.targetLevel).activities[activity].durationMinutes ?? 0;
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">{t(`nav.${activity}`)}</h1>

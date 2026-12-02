@@ -1,0 +1,139 @@
+import { useTranslation } from 'react-i18next';
+import { Link, useNavigate, useParams } from 'react-router';
+import type { Attempt } from '../../data/attempts';
+import { isOpenMock, type MockExam } from '../../data/mockExams';
+import { AbandonButton } from './MockHome';
+import { mockStepPath, stepState } from './mockHelpers';
+import { useMockExam } from './useMockExam';
+
+const primary = 'inline-block rounded bg-indigo-600 px-4 py-2 text-white disabled:opacity-60';
+const secondary = 'rounded border border-slate-300 bg-white px-3 py-2 text-sm';
+const link = 'text-indigo-700 underline';
+
+type StepLabel = 'done' | 'absent' | 'inProgress' | 'interrupted' | 'next' | 'pending';
+
+function stepLabel(mock: MockExam, index: number, stepAttempt: Attempt | undefined): StepLabel {
+  const step = mock.steps[index];
+  const finished = index < mock.current || (mock.status === 'completed' && index === mock.current);
+  if (finished) return step?.absent ? 'absent' : 'done';
+  if (index > mock.current || !isOpenMock(mock)) return 'pending';
+  const state = stepState(stepAttempt);
+  if (state === 'in-progress') return 'inProgress';
+  if (state === 'interrupted') return 'interrupted';
+  return 'next';
+}
+
+/** `/mock/:mockId`: the screen between activities (what is done, what comes next). */
+export function MockStepScreen() {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { mockId } = useParams();
+  const { view, failed, countAbsent, startOral, abandon } = useMockExam(mockId);
+
+  if (view.phase === 'loading') return <p>{t('practice.loading')}</p>;
+  if (view.phase !== 'ready') {
+    return (
+      <div className="space-y-3">
+        <h1 className="text-2xl font-bold">{t('mock.title')}</h1>
+        <p>{t(view.phase === 'notFound' ? 'mock.notFound' : 'practice.loadError')}</p>
+        <Link to="/mock" className={link}>
+          {t('practice.back')}
+        </Link>
+      </div>
+    );
+  }
+
+  const { mock, stepAttempt } = view;
+  const current = mock.steps[mock.current];
+  const activity = current ? t(`nav.${current.activity}`) : '';
+  const state = stepState(stepAttempt);
+  const canContinue =
+    (mock.status === 'written' || mock.status === 'oral') && state !== 'interrupted';
+
+  return (
+    <div className="space-y-4">
+      <h1 className="text-2xl font-bold">{t('mock.title')}</h1>
+      <ol aria-label={t('mock.stepsLabel')} className="space-y-1">
+        {mock.steps.map((step, i) => {
+          const label = stepLabel(mock, i, stepAttempt);
+          return (
+            <li key={step.activity} className="flex flex-wrap justify-between gap-2">
+              <span>{`${i + 1}. ${t(`nav.${step.activity}`)}`}</span>
+              <span
+                className={label === 'done' ? 'font-semibold text-green-700' : 'text-slate-600'}
+              >
+                {t(`mock.status.${label}`)}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+
+      {failed && (
+        <p role="alert" className="text-sm text-red-700">
+          {t('mock.saveError')}
+        </p>
+      )}
+
+      {canContinue && (
+        <section className="space-y-3">
+          <p>
+            {state === 'in-progress'
+              ? t('mock.stepInProgress', { activity })
+              : t('mock.next', { activity })}
+          </p>
+          <Link to={mockStepPath(mock.id, mock.current)} className={primary}>
+            {t('mock.continue')}
+          </Link>
+        </section>
+      )}
+
+      {isOpenMock(mock) && mock.status !== 'oral-pending' && state === 'interrupted' && (
+        <section className="space-y-3">
+          <p>{t('mock.interrupted', { activity })}</p>
+          <div className="flex flex-wrap gap-2">
+            <Link to={mockStepPath(mock.id, mock.current)} className={primary}>
+              {t('mock.repeat')}
+            </Link>
+            <button type="button" className={secondary} onClick={() => void countAbsent()}>
+              {t('mock.countAbsent')}
+            </button>
+          </div>
+        </section>
+      )}
+
+      {mock.status === 'oral-pending' && (
+        <section className="space-y-3">
+          <p>{t('mock.writtenDone')}</p>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              className={primary}
+              onClick={() => {
+                void startOral().then((ok) => {
+                  if (ok) void navigate(mockStepPath(mock.id, mock.current));
+                });
+              }}
+            >
+              {t('mock.oralNow')}
+            </button>
+            <button type="button" className={secondary} onClick={() => void navigate('/mock')}>
+              {t('mock.oralLater')}
+            </button>
+          </div>
+        </section>
+      )}
+
+      {mock.status === 'completed' && <p>{t('mock.completed')}</p>}
+      {mock.status === 'abandoned' && <p>{t('mock.abandoned')}</p>}
+
+      {isOpenMock(mock) ? (
+        <AbandonButton onConfirm={() => void abandon()} />
+      ) : (
+        <Link to="/mock" className={link}>
+          {t('mock.toHome')}
+        </Link>
+      )}
+    </div>
+  );
+}

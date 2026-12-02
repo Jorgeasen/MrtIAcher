@@ -4,6 +4,7 @@ import { useContent } from '../../content/ContentProvider';
 import { getExamSpec } from '../../content/examSpecs';
 import type { TaskContent } from '../../content/taskContent';
 import type { Attempt, AttemptActivity } from '../../data/attempts';
+import type { Level } from '../../domain/types';
 import { requestPersistentStorage } from '../../data/requestPersistentStorage';
 import { useRepositories } from '../../data/RepositoryProvider';
 import { composeSection } from '../../domain/taskSelection';
@@ -16,9 +17,14 @@ export type StartProblem =
 
 /**
  * Composes the section, checks the recordings (listening) and creates the attempt. `prepare`
- * adjusts the new attempt before it is saved (writing: the typed/paper choice).
+ * adjusts the new attempt before it is saved (writing: the typed/paper choice; a mock exam step:
+ * its `mockExamId`). `level` overrides the target level (a mock exam keeps its own).
  */
-export function useSectionStart(activity: AttemptActivity, onStarted: (a: Attempt) => void) {
+export function useSectionStart(
+  activity: AttemptActivity,
+  onStarted: (a: Attempt) => void,
+  level?: Level,
+) {
   const content = useContent();
   const { attempts } = useRepositories();
   const { settings } = useSettings();
@@ -30,10 +36,15 @@ export function useSectionStart(activity: AttemptActivity, onStarted: (a: Attemp
     setStarting(true);
     setProblem(undefined);
     try {
-      const level = settings.targetLevel;
-      const slots = getExamSpec(level).activities[activity].tasks.map((s) => s.id);
+      const sectionLevel = level ?? settings.targetLevel;
+      const slots = getExamSpec(sectionLevel).activities[activity].tasks.map((s) => s.id);
       const recent = await attempts.recentTaskIds(activity, RECENT_TASKS);
-      const picked = composeSection(slots, content.listRefs(level, activity), recent, Math.random);
+      const picked = composeSection(
+        slots,
+        content.listRefs(sectionLevel, activity),
+        recent,
+        Math.random,
+      );
       if (!picked) {
         setProblem({ kind: 'noContent' });
         return;
@@ -58,7 +69,7 @@ export function useSectionStart(activity: AttemptActivity, onStarted: (a: Attemp
           }
         }
       }
-      const attempt = prepare(newSectionAttempt(level, activity, ids, Date.now()));
+      const attempt = prepare(newSectionAttempt(sectionLevel, activity, ids, Date.now()));
       await attempts.save(attempt);
       void requestPersistentStorage();
       onStarted(attempt);

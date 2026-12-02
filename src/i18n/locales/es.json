@@ -15,6 +15,44 @@
   "placeholder": {
     "comingSoon": "Próximamente"
   },
+  "mock": {
+    "title": "Simulacro",
+    "intro": "Un examen completo con el orden y los tiempos oficiales.",
+    "writtenPart": "Parte escrita: lectura, comprensión oral y escritura, una tras otra. Puedes descansar entre actividades: cerrar la aplicación no pierde nada.",
+    "oralPart": "Parte oral: expresión oral (monólogo, diálogo y mediación oral), justo después de la escrita u otro día.",
+    "start": "Empezar",
+    "starting": "Empezando…",
+    "inProgress": "Tienes un simulacro en curso, empezado el {{date}}.",
+    "continue": "Continuar",
+    "abandon": "Abandonar el simulacro",
+    "abandonConfirm": "¿Abandonar este simulacro? También se descarta la actividad en curso. No se puede deshacer.",
+    "abandonYes": "Sí, abandonar",
+    "abandonNo": "Mantenerlo",
+    "saveError": "No se pudo guardar el cambio. Inténtalo de nuevo.",
+    "notFound": "No se encontró este simulacro",
+    "stepsLabel": "Actividades",
+    "status": {
+      "done": "Hecha",
+      "absent": "No presentada",
+      "inProgress": "En curso",
+      "interrupted": "Sin entregar",
+      "next": "Siguiente",
+      "pending": "Pendiente"
+    },
+    "next": "Siguiente actividad: {{activity}}",
+    "stepInProgress": "{{activity}}: en curso.",
+    "interrupted": "{{activity}} quedó sin entregar. Repítela con una sección nueva o cuéntala como no presentada (entonces el simulacro sale no apto, como en la EOI).",
+    "repeat": "Repetir esta actividad",
+    "countAbsent": "Contarla como no presentada",
+    "writtenDone": "Has terminado la parte escrita. Haz la parte oral ahora u otro día.",
+    "oralNow": "Hacer ahora la parte oral",
+    "oralLater": "Dejarla para otro día",
+    "completed": "Simulacro terminado.",
+    "abandoned": "Este simulacro se abandonó.",
+    "backToMock": "Volver al simulacro",
+    "stepBanner": "Simulacro · actividad {{n}} de {{total}}",
+    "toHome": "Simulacros"
+  },
   "storage": {
     "warning": "Tu navegador no está guardando datos en este dispositivo. Perderás tu progreso al cerrar la aplicación."
   },

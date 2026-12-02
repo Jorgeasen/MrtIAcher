@@ -66,6 +66,15 @@ const VocabularyHome = lazy(() =>
 const ReviewSession = lazy(() =>
   import('../features/vocabulary/ReviewSession').then((m) => ({ default: m.ReviewSession })),
 );
+const MockHome = lazy(() =>
+  import('../features/mock/MockHome').then((m) => ({ default: m.MockHome })),
+);
+const MockStepScreen = lazy(() =>
+  import('../features/mock/MockStepScreen').then((m) => ({ default: m.MockStepScreen })),
+);
+const MockStepPage = lazy(() =>
+  import('../features/mock/MockStepPage').then((m) => ({ default: m.MockStepPage })),
+);
 const SectionResultsPage = lazy(() =>
   import('../features/section/SectionResults').then((m) => ({ default: m.SectionResultsPage })),
 );
@@ -86,6 +95,7 @@ const COMING_SOON_ITEMS = NAV_ITEMS.filter(
       '/speaking',
       '/mediation',
       '/vocabulary',
+      '/mock',
     ].includes(i.path),
 );
 
@@ -126,6 +136,9 @@ export function App({
                     <Route path="mediation" element={<MediationHub />} />
                     <Route path="vocabulary" element={<VocabularyHome />} />
                     <Route path="vocabulary/review" element={<ReviewSession />} />
+                    <Route path="mock" element={<MockHome />} />
+                    <Route path="mock/:mockId" element={<MockStepScreen />} />
+                    <Route path="mock/:mockId/step/:index" element={<MockStepPage />} />
                     <Route path=":activity/practice/:taskId" element={<PracticePage />} />
                     <Route
                       path=":activity/practice/:taskId/review/:attemptId"
