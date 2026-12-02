@@ -147,6 +147,7 @@ test('section: three cards, 20 minutes to prepare, the guide clock and the marks
 
   await expect(page).toHaveURL(/#\/speaking\/attempt\//);
   const ids = [...pass.matchAll(/=== TASK \d of 3: (\S+) ===/g)].map((m) => m[1] ?? '');
+  expect(ids).toHaveLength(3);
   const [monologue, dialogue, mediation] = ids;
   const five = (interaction: boolean) => ({
     'task-fulfilment': '8',
@@ -165,9 +166,16 @@ test('section: three cards, 20 minutes to prepare, the guide clock and the marks
   );
 
   // No recording in the section: assess from memory, starting from Claude's estimate.
-  for (const self of await page.getByRole('region', { name: /^Phonological control: / }).all()) {
+  // Each save remounts the regions, so they are re-queried by position rather than snapshotted.
+  const regions = page.getByRole('region', { name: /^Phonological control: / });
+  const waiting = page.getByText('Waiting for your phonological control self-assessment');
+  await expect(regions).toHaveCount(2);
+  await expect(waiting).toHaveCount(2);
+  for (const i of [0, 1]) {
+    const self = regions.nth(i);
     await expect(self.getByText('There is no recording of this task')).toBeVisible();
     await self.getByRole('button', { name: 'Save my assessment' }).click();
+    if (i === 0) await expect(waiting).toHaveCount(1);
   }
 
   await expect(page.getByRole('heading', { level: 1, name: 'Results' })).toBeVisible();
