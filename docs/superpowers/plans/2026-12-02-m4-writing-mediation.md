@@ -25,7 +25,7 @@ Todas con el milestone `M4 · Writing y mediación` y `Closes #N` de sus issues.
 
 - `CLAUDE.md` íntegro: `src/domain/` puro; la UI sin Dexie; todo texto visible de la app por i18n en/es; `HashRouter`; sin scroll horizontal a 360 px; coste cero; Conventional Commits; reglas de la capa de datos.
 - **Escala de bandas:** `10, 9, 8, 7, 6.5, 5, 4, 2.5, 1, 0` (igual que `rubricBands` de `exam-specs`). Ninguna otra nota por criterio es válida.
-- **Bandas ancla de la rúbrica:** `10, 8, 6.5, 5, 2.5, 0`.
+- **Bandas ancla de la rúbrica:** `10, 8, 6.5, 4, 1, 0` (las oficiales de las hojas de observación 2025/26 y la tabla de mediación de 2023; 0 = juicio único sobre el texto entero). Antes eran `10, 8, 6.5, 5, 2.5, 0`; cambiadas tras la revisión del examinador de la Task 7.
 - **Criterios (ids estables):** `task-fulfilment`, `organisation`, `range`, `accuracy`, `interaction`, `phonological-control`, `mediation-task`, `mediation-strategies`. Nombres es oficiales: "Cumplimiento de la tarea", "Organización del texto", "Riqueza y variedad", "Corrección", "Interacción", "Control fonológico", "Cumplimiento de la tarea (mediación)", "Estrategias de mediación".
 - **Puntos:** cada tarea escrita /40 (4 criterios × 10); mediación escrita /20 (2 × 10) sobre el texto de la coproducción; nota de writing = `toScaleMark(suma de las dos tareas, 80, passRule)`; con alguna tarea sin corregir, la sección es `'pending'`.
 - **Bloque de notas**, formato exacto (una línea por clave, `<criterio>: <banda>`):
