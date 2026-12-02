@@ -1,5 +1,6 @@
 import { newestCompleted, taskIdsNewestFirst, type Attempt } from '../attempts';
 import type { Repositories } from '../repositories';
+import { createMemoryRecordingRepository } from './recordingRepository';
 import { DEFAULT_SETTINGS, sanitizeSettings, type Settings } from '../settings';
 
 export function createMemoryRepositories(): Repositories {
@@ -38,5 +39,6 @@ export function createMemoryRepositories(): Repositories {
           ),
         ),
     },
+    recordings: createMemoryRecordingRepository(),
   };
 }

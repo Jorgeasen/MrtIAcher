@@ -2,6 +2,8 @@ import 'fake-indexeddb/auto';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { Attempt } from '../attempts';
 import { makeAttempt, runAttemptRepositoryContract } from '../attemptRepository.contract';
+import { makeRecording, runRecordingRepositoryContract } from '../recordingRepository.contract';
+import type { Recording } from '../recordings';
 import { DEFAULT_SETTINGS } from '../settings';
 import { runSettingsRepositoryContract } from '../settingsRepository.contract';
 import { createDexieRepositories } from './createDexieRepositories';
@@ -37,6 +39,10 @@ runAttemptRepositoryContract('dexie', () =>
   Promise.resolve(createDexieRepositories(openDb(uniqueName())).attempts),
 );
 
+runRecordingRepositoryContract('dexie', () =>
+  Promise.resolve(createDexieRepositories(openDb(uniqueName())).recordings),
+);
+
 describe('Dexie specifics', () => {
   it('ignores corrupt attempt rows written directly to the table', async () => {
     const db = openDb(uniqueName());
@@ -52,6 +58,22 @@ describe('Dexie specifics', () => {
     expect(await repo.get('bad')).toBeUndefined();
     expect((await repo.listRecent('reading', 10)).map((a) => a.id)).toEqual(['good']);
     expect(await repo.recentTaskIds('reading', 10)).toEqual(['task-good']);
+  });
+
+  it('ignores corrupt recording rows written directly to the table', async () => {
+    const db = openDb(uniqueName());
+    const repo = createDexieRepositories(db).recordings;
+    await repo.save(makeRecording('good', 100), []);
+    await db.recordings.put({
+      id: 'bad',
+      attemptId: 'a',
+      createdAt: 200,
+      mimeType: 'audio/webm',
+      durationMs: 1,
+      data: 'not bytes',
+    } as unknown as Recording);
+    expect(await repo.get('bad')).toBeUndefined();
+    expect((await repo.listRecent(10)).map((r) => r.id)).toEqual(['good']);
   });
 
   it('sanitizes invalid rows written directly to the table', async () => {

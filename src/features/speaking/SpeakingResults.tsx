@@ -1,0 +1,218 @@
+import { useEffect, useId, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useContent } from '../../content/ContentProvider';
+import { getExamSpec } from '../../content/examSpecs';
+import type { Attempt } from '../../data/attempts';
+import { useRepositories } from '../../data/RepositoryProvider';
+import { pointsFor, type ExternalGrading } from '../../domain/grading';
+import {
+  SPEAKING_MARKERS,
+  SPEAKING_SECTION_MAX,
+  speakingSectionMark,
+} from '../../domain/speakingScore';
+import { formatMark } from '../../ui/formatMark';
+import { BandList } from '../grading/PasteMarks';
+import { MEDIATION_PART_MAX, MediationMark } from '../mediation/MediationMark';
+import { gradedPoints, latestWrittenMediation, type SpeakingGradingTask } from './speakingGrading';
+
+/** Every criterion is marked out of 10. */
+const BAND_MAX = 10;
+/** Writing attempts read to find the latest graded written mediation. */
+const WRITTEN_LOOKBACK = 100;
+
+/**
+ * Bands per criterion (phonological control flagged as self-assessed); monologue and dialogue /50
+ * and counted twice /100, oral mediation /20. With monologue and dialogue, speaking /200 and its
+ * mark; with oral mediation, the orientative mediation mark with the latest written mediation.
+ * Any missing part makes its mark "Pending".
+ */
+export function SpeakingResults({
+  attempt,
+  tasks,
+}: {
+  attempt: Attempt;
+  tasks: SpeakingGradingTask[];
+}) {
+  const { t, i18n } = useTranslation();
+  const id = useId();
+  const exam = getExamSpec(attempt.level);
+  const number = (n: number) => formatMark(i18n.language, n);
+
+  const rows = tasks.map((task) => {
+    const grading = attempt.tasks.find((e) => e.taskId === task.taskId)?.grading;
+    return { task, grading, points: gradedPoints(grading, task.criteria) };
+  });
+  const part = (type: SpeakingGradingTask['type']) => rows.find((r) => r.task.type === type);
+  const monologue = part('oral-monologue');
+  const dialogue = part('oral-dialogue');
+  const mediation = part('oral-mediation');
+  const speakingMark =
+    monologue && dialogue
+      ? speakingSectionMark([monologue.points, dialogue.points], exam.passRule)
+      : undefined;
+  const min = exam.passRule.minPerActivity;
+
+  return (
+    <div className="space-y-4">
+      {rows.map(({ task, grading, points }, i) => {
+        const headingId = `${id}-task-${i}`;
+        const max = task.criteria.length * BAND_MAX;
+        return (
+          <section
+            key={task.taskId}
+            aria-labelledby={headingId}
+            className="space-y-2 rounded border border-slate-200 p-3"
+          >
+            <h2 id={headingId} className="text-lg font-semibold">
+              {task.title}
+            </h2>
+            {points === undefined || !grading ? (
+              <>
+                <p className="text-slate-600">{t('writing.grading.pending')}</p>
+                {waitsForSelf(task, grading) && (
+                  <p className="text-sm text-amber-800">{t('speaking.grading.pendingSelf')}</p>
+                )}
+              </>
+            ) : (
+              <>
+                <BandList
+                  criteria={task.criteria.filter((c) => !isSelf(task, grading, c))}
+                  marks={grading.marks}
+                />
+                <SelfAssessedList task={task} grading={grading} />
+                {task.type === 'oral-mediation' ? (
+                  <p className="font-medium">
+                    {t('speaking.results.oralMediation', {
+                      points: number(points),
+                      max: MEDIATION_PART_MAX,
+                    })}
+                  </p>
+                ) : (
+                  <>
+                    <p className="font-medium">
+                      {t('writing.grading.total', { points: number(points), max })}
+                    </p>
+                    <p className="font-medium">
+                      {t('speaking.results.doubled', {
+                        points: number(points * SPEAKING_MARKERS),
+                        max: max * SPEAKING_MARKERS,
+                      })}
+                    </p>
+                  </>
+                )}
+                {grading.feedback && (
+                  <details className="rounded border border-slate-200 p-2">
+                    <summary className="cursor-pointer font-medium">
+                      {t('writing.grading.feedback')}
+                    </summary>
+                    <p className="mt-2 text-sm break-words whitespace-pre-wrap">
+                      {grading.feedback}
+                    </p>
+                  </details>
+                )}
+              </>
+            )}
+          </section>
+        );
+      })}
+
+      {speakingMark !== undefined && monologue && dialogue && (
+        <div className="space-y-1 rounded border border-slate-300 bg-slate-50 p-3">
+          {speakingMark === 'pending' ? (
+            <p className="text-lg font-semibold">{t('speaking.results.speakingPending')}</p>
+          ) : (
+            <>
+              <p>
+                {t('speaking.results.speaking', {
+                  points: number(
+                    ((monologue.points ?? 0) + (dialogue.points ?? 0)) * SPEAKING_MARKERS,
+                  ),
+                  max: SPEAKING_SECTION_MAX,
+                })}
+              </p>
+              <p className="text-lg font-semibold">
+                {t('speaking.results.speakingMark', { mark: number(speakingMark) })}
+              </p>
+              <p className={speakingMark >= min ? 'text-green-800' : 'text-red-700'}>
+                {speakingMark >= min
+                  ? t('writing.grading.passed', { min: number(min) })
+                  : t('writing.grading.failed', { min: number(min) })}
+              </p>
+            </>
+          )}
+        </div>
+      )}
+
+      {mediation && <CombinedMediation level={attempt.level} oral={mediation.points} />}
+    </div>
+  );
+}
+
+function isSelf(
+  task: SpeakingGradingTask,
+  grading: ExternalGrading,
+  criterion: SpeakingGradingTask['criteria'][number],
+): boolean {
+  return task.selfAssessed.includes(criterion) && (grading.selfAssessed ?? []).includes(criterion);
+}
+
+/** Every criterion but the self-assessed ones has a band: only the learner's band is missing. */
+function waitsForSelf(task: SpeakingGradingTask, grading: ExternalGrading | undefined): boolean {
+  if (!grading || task.selfAssessed.length === 0) return false;
+  const others = task.criteria.filter((c) => !task.selfAssessed.includes(c));
+  return pointsFor(grading, others) !== undefined;
+}
+
+function SelfAssessedList({
+  task,
+  grading,
+}: {
+  task: SpeakingGradingTask;
+  grading: ExternalGrading;
+}) {
+  const { t, i18n } = useTranslation();
+  const criteria = task.criteria.filter((c) => isSelf(task, grading, c));
+  if (criteria.length === 0) return null;
+  return (
+    <ul className="space-y-1 text-sm">
+      {criteria.map((criterion) => {
+        const band = grading.marks[criterion];
+        if (band === undefined) return null;
+        return (
+          <li key={criterion}>
+            {t('speaking.results.selfAssessed', {
+              criterion: t(`criteria.${criterion}`),
+              band: formatMark(i18n.language, band),
+            })}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** The orientative mediation mark of this oral mediation with the latest written one. */
+function CombinedMediation({ level, oral }: { level: Attempt['level']; oral: number | undefined }) {
+  const content = useContent();
+  const { attempts } = useRepositories();
+  const [written, setWritten] = useState<{ points: number | undefined } | undefined>();
+
+  useEffect(() => {
+    let active = true;
+    attempts.listRecent('writing', WRITTEN_LOOKBACK).then(
+      (list) => {
+        if (active) setWritten({ points: latestWrittenMediation(list, content) });
+      },
+      (error: unknown) => {
+        console.error('Could not load the written mediation', error);
+        if (active) setWritten({ points: undefined });
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, [attempts, content]);
+
+  if (!written) return null;
+  return <MediationMark level={level} oral={oral} written={written.points} />;
+}

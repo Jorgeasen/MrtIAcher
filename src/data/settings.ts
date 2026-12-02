@@ -7,9 +7,15 @@ export type UiLanguage = (typeof UI_LANGUAGES)[number];
 export interface Settings {
   uiLanguage: UiLanguage | null;
   targetLevel: Level;
+  /** Speaking: transcribe recordings in the browser (off by default). */
+  transcription: boolean;
 }
 
-export const DEFAULT_SETTINGS: Settings = { uiLanguage: null, targetLevel: 'B1' };
+export const DEFAULT_SETTINGS: Settings = {
+  uiLanguage: null,
+  targetLevel: 'B1',
+  transcription: false,
+};
 
 function isUiLanguage(value: unknown): value is UiLanguage {
   return UI_LANGUAGES.some((lang) => lang === value);
@@ -22,6 +28,10 @@ export function sanitizeSettings(raw: unknown): Settings {
   return {
     uiLanguage: isUiLanguage(source.uiLanguage) ? source.uiLanguage : DEFAULT_SETTINGS.uiLanguage,
     targetLevel: isLevel(source.targetLevel) ? source.targetLevel : DEFAULT_SETTINGS.targetLevel,
+    transcription:
+      typeof source.transcription === 'boolean'
+        ? source.transcription
+        : DEFAULT_SETTINGS.transcription,
   };
 }
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { fixtureFiles } from '../test/fixtures/content';
+import { speakingFixture, speakingFixtureFiles } from '../test/fixtures/speaking';
 import { writingFixture, writingFixtureFiles } from '../test/fixtures/writing';
 import { createContentCatalog, defaultCatalog } from './contentCatalog';
 
@@ -51,6 +52,51 @@ describe('createContentCatalog (writing)', () => {
   it('throws when the writing id does not match the file name', () => {
     const files = { [writingPath(PRODUCTION.replace('0001', '0009'))]: writingFixture(PRODUCTION) };
     expect(() => createContentCatalog(files)).toThrow(/id/);
+  });
+});
+
+describe('createContentCatalog (speaking and oral mediation)', () => {
+  const MONOLOGUE = 'b1-speaking-oral-monologue-0001';
+  const DIALOGUE = 'b1-speaking-oral-dialogue-0001';
+  const MEDIATION = 'b1-mediation-oral-mediation-0001';
+  const catalog = createContentCatalog({
+    ...fixtureFiles,
+    ...writingFixtureFiles,
+    ...speakingFixtureFiles,
+  });
+
+  it('lists speaking and mediation refs by level, sorted by id', () => {
+    expect(catalog.listRefs('B1', 'speaking')).toEqual([
+      { id: DIALOGUE, slot: 'speaking-2', type: 'oral-dialogue', topic: 'celebrations' },
+      { id: MONOLOGUE, slot: 'speaking-1', type: 'oral-monologue', topic: 'free time' },
+    ]);
+    expect(catalog.listRefs('B1', 'mediation')).toEqual([
+      { id: MEDIATION, slot: 'mediation-oral', type: 'oral-mediation', topic: 'sport' },
+    ]);
+    expect(catalog.listRefs('B2', 'speaking')).toEqual([]);
+    expect(catalog.listRefs('B1', 'writing').map((r) => r.id)).not.toContain(MONOLOGUE);
+  });
+
+  it('gets an oral task with getSpeaking, never with get or getWriting', () => {
+    const task = catalog.getSpeaking(MEDIATION);
+    expect(task?.type === 'oral-mediation' && task.infographic.title).toBe('Town Swimming Pool');
+    expect(catalog.getSpeaking(MONOLOGUE)?.type).toBe('oral-monologue');
+    expect(catalog.get(MONOLOGUE)).toBeUndefined();
+    expect(catalog.getWriting(MONOLOGUE)).toBeUndefined();
+    expect(catalog.getSpeaking('b1-writing-written-production-0001')).toBeUndefined();
+  });
+
+  it('throws when an oral mediation sits in the speaking folder', () => {
+    const files = { [`/content/b1/speaking/${MEDIATION}.json`]: speakingFixture(MEDIATION) };
+    expect(() => createContentCatalog(files)).toThrow(/activity/);
+  });
+
+  it('throws naming the path when an oral task is invalid', () => {
+    const task = speakingFixture(MONOLOGUE);
+    task.questions = ['Only one?'];
+    expect(() =>
+      createContentCatalog({ [`/content/b1/speaking/${MONOLOGUE}.json`]: task }),
+    ).toThrow(/b1-speaking-oral-monologue-0001\.json: questions/);
   });
 });
 

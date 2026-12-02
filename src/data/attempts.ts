@@ -1,8 +1,9 @@
 import type { Answers, TaskScore } from '../domain/taskScoring';
 import { FEEDBACK_MAX, isBand, isCriterionId, type ExternalGrading } from '../domain/grading';
+import type { SpeakingMetrics } from '../domain/speakingMetrics';
 import { isLevel, type Level, type ObjectiveActivity } from '../domain/types';
 
-export type AttemptActivity = ObjectiveActivity | 'writing';
+export type AttemptActivity = ObjectiveActivity | 'writing' | 'speaking';
 export type AttemptMode = 'task' | 'section';
 export type AttemptStatus = 'in-progress' | 'completed' | 'abandoned';
 
@@ -14,8 +15,13 @@ export interface TaskAttempt {
   /** Writing: the learner's answer and how it was produced. */
   text?: string;
   medium?: 'typed' | 'paper';
-  /** Writing (and later speaking): correction done outside the app. */
+  /** Writing and speaking: correction done outside the app (or self-assessed). */
   grading?: ExternalGrading;
+  /** Speaking: the recording kept on the device (RecordingRepository id). */
+  recordingId?: string;
+  transcript?: string;
+  metrics?: SpeakingMetrics;
+  notes?: string;
 }
 
 export interface Attempt {
@@ -45,18 +51,56 @@ export interface AttemptRepository {
 
 const MODES: readonly string[] = ['task', 'section'];
 const STATUSES: readonly string[] = ['in-progress', 'completed', 'abandoned'];
-const ACTIVITIES: readonly string[] = ['reading', 'listening', 'writing'];
+const ACTIVITIES: readonly string[] = ['reading', 'listening', 'writing', 'speaking'];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+function isFiniteNumber(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value);
+}
+
+function isOptional(value: unknown, check: (v: unknown) => boolean): boolean {
+  return value === undefined || check(value);
+}
+
+const isString = (value: unknown): value is string => typeof value === 'string';
+
+function isStringArray(value: unknown): boolean {
+  return Array.isArray(value) && value.every(isString);
+}
+
+function isBandRecord(value: unknown): boolean {
+  if (!isRecord(value)) return false;
+  return Object.entries(value).every(([id, band]) => isCriterionId(id) && isBand(band));
+}
+
+function isNonNegativeNumber(value: unknown): boolean {
+  return isFiniteNumber(value) && value >= 0;
+}
+
+function isSpeakingMetrics(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    isNonNegativeNumber(value.words) &&
+    isNonNegativeNumber(value.durationMs) &&
+    isNonNegativeNumber(value.wordsPerMinute) &&
+    isNonNegativeNumber(value.longPauses) &&
+    isStringArray(value.connectorsUsed) &&
+    isStringArray(value.connectorsMissing)
+  );
+}
+
 function isExternalGrading(value: unknown): boolean {
   if (!isRecord(value)) return false;
   if (value.status !== 'pending' && value.status !== 'graded') return false;
-  if (!isRecord(value.marks)) return false;
-  for (const [id, band] of Object.entries(value.marks)) {
-    if (!isCriterionId(id) || !isBand(band)) return false;
+  if (!isBandRecord(value.marks)) return false;
+  if (!isOptional(value.suggested, isBandRecord)) return false;
+  if (
+    !isOptional(value.selfAssessed, (v) => Array.isArray(v) && v.every((id) => isCriterionId(id)))
+  ) {
+    return false;
   }
   if (value.feedback !== undefined) {
     if (typeof value.feedback !== 'string' || value.feedback.length > FEEDBACK_MAX) return false;
@@ -64,7 +108,7 @@ function isExternalGrading(value: unknown): boolean {
   if (value.source !== undefined && value.source !== 'parsed' && value.source !== 'manual') {
     return false;
   }
-  return value.gradedAt === undefined || typeof value.gradedAt === 'number';
+  return isOptional(value.gradedAt, isFiniteNumber);
 }
 
 function isTaskAttempt(value: unknown): boolean {
@@ -72,10 +116,14 @@ function isTaskAttempt(value: unknown): boolean {
     isRecord(value) &&
     typeof value.taskId === 'string' &&
     isRecord(value.answers) &&
-    typeof value.plays === 'number' &&
-    (value.text === undefined || typeof value.text === 'string') &&
+    isFiniteNumber(value.plays) &&
+    isOptional(value.text, isString) &&
     (value.medium === undefined || value.medium === 'typed' || value.medium === 'paper') &&
-    (value.grading === undefined || isExternalGrading(value.grading))
+    isOptional(value.grading, isExternalGrading) &&
+    isOptional(value.recordingId, isString) &&
+    isOptional(value.transcript, isString) &&
+    isOptional(value.metrics, isSpeakingMetrics) &&
+    isOptional(value.notes, isString)
   );
 }
 
@@ -91,14 +139,14 @@ export function sanitizeAttempt(raw: unknown): Attempt | undefined {
     !ACTIVITIES.includes(raw.activity) ||
     typeof raw.status !== 'string' ||
     !STATUSES.includes(raw.status) ||
-    typeof raw.startedAt !== 'number' ||
+    !isFiniteNumber(raw.startedAt) ||
     !Array.isArray(raw.tasks) ||
     !raw.tasks.every(isTaskAttempt)
   ) {
     return undefined;
   }
   for (const key of ['deadlineAt', 'finishedAt', 'sectionMark'] as const) {
-    if (raw[key] !== undefined && typeof raw[key] !== 'number') return undefined;
+    if (!isOptional(raw[key], isFiniteNumber)) return undefined;
   }
   if (raw.timedOut !== undefined && typeof raw.timedOut !== 'boolean') return undefined;
   return raw as unknown as Attempt;

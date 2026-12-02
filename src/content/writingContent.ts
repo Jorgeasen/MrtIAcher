@@ -5,6 +5,13 @@ import type { ExamSpec } from './examSpec';
 
 export type WritingType = WritingTaskType;
 
+/** Infografía de una tarea de mediación (escrita u oral): el candidato selecciona y transmite datos. */
+export interface Infographic {
+  title: string;
+  source: string;
+  sections: { heading: string; facts: string[] }[];
+}
+
 interface WritingTaskBase {
   id: string;
   level: Level;
@@ -27,7 +34,7 @@ export interface WritingProductionContent extends WritingTaskBase {
 export interface WritingCoproductionContent extends WritingTaskBase {
   type: 'written-coproduction-mediation';
   input: { kind: 'email' | 'chat'; from: string; subject?: string; body: string }; // mensaje al que se responde
-  infographic: { title: string; source: string; sections: { heading: string; facts: string[] }[] };
+  infographic: Infographic;
   mediationFocus: string; // pauta breve para el candidato: qué tipo de información y para quién
   mediationKey?: string; // solo para el corrector (va en el paquete, nunca en pantalla): selección esperada
 }
@@ -35,6 +42,12 @@ export interface WritingCoproductionContent extends WritingTaskBase {
 export type WritingTaskContent = WritingProductionContent | WritingCoproductionContent;
 
 const nonBlank = z.string().refine((s) => s.trim().length > 0, 'must not be blank');
+
+export const infographicSchema: z.ZodType<Infographic> = z.strictObject({
+  title: nonBlank,
+  source: nonBlank,
+  sections: z.array(z.strictObject({ heading: nonBlank, facts: z.array(nonBlank).min(1) })).min(1),
+});
 
 const base = {
   id: z.string().min(1),
@@ -65,13 +78,7 @@ const coproductionSchema = z.strictObject({
     subject: nonBlank.optional(),
     body: nonBlank,
   }),
-  infographic: z.strictObject({
-    title: nonBlank,
-    source: nonBlank,
-    sections: z
-      .array(z.strictObject({ heading: nonBlank, facts: z.array(nonBlank).min(1) }))
-      .min(1),
-  }),
+  infographic: infographicSchema,
   mediationFocus: nonBlank,
   mediationKey: nonBlank.optional(),
 });

@@ -1,26 +1,22 @@
 import type { TaskSpec } from '../content/examSpec';
-import { ANCHOR_KEYS } from '../content/rubric';
 import type { Rubric } from '../content/rubric';
 import type { WritingTaskContent } from '../content/writingContent';
-import { ANCHOR_BANDS, BANDS, CRITERION_IDS } from '../domain/grading';
+import { CRITERION_IDS } from '../domain/grading';
 import type { CriterionId } from '../domain/grading';
 import type { Level } from '../domain/types';
 import { countWords } from '../domain/wordCount';
-import { formatMarksBlock } from './marksBlock';
+import {
+  bandScaleLines,
+  criterionLines,
+  CRITERION_NAMES,
+  exampleMarksBlock,
+  infographicLines,
+  marksFormatSentence,
+} from './passWording';
 
 // El paquete es un documento para Claude, no texto de la app: va en inglés aquí, no en i18n.
 
-/** Nombres en inglés de los criterios para el paquete (el id va al lado y en el bloque de notas). */
-export const CRITERION_NAMES: Record<CriterionId, string> = {
-  'task-fulfilment': 'Task fulfilment',
-  organisation: 'Organisation',
-  range: 'Range and variety',
-  accuracy: 'Accuracy',
-  interaction: 'Interaction',
-  'phonological-control': 'Phonological control',
-  'mediation-task': 'Mediation: task fulfilment',
-  'mediation-strategies': 'Mediation strategies',
-};
+export { CRITERION_NAMES };
 
 export interface PackageTask {
   content: WritingTaskContent;
@@ -34,13 +30,6 @@ const TYPE_NAMES: Record<WritingTaskContent['type'], string> = {
   'written-production': 'Written production',
   'written-coproduction-mediation': 'Written coproduction with mediation',
 };
-
-const BAND_PLACEHOLDER = '<band>';
-
-function list(values: readonly (string | number)[], last = 'and'): string {
-  if (values.length <= 1) return values.join('');
-  return `${values.slice(0, -1).join(', ')} ${last} ${values[values.length - 1]}`;
-}
 
 function taskCriteria(task: PackageTask): CriterionId[] {
   return [...task.criteria.own, ...task.criteria.mediation];
@@ -69,18 +58,6 @@ function inputMessage(
   ];
   if (input.subject !== undefined) lines.push(`Subject: ${input.subject}`);
   lines.push(input.body);
-  return lines;
-}
-
-function infographic(
-  task: Extract<WritingTaskContent, { type: 'written-coproduction-mediation' }>,
-): string[] {
-  const { title, source, sections } = task.infographic;
-  const lines = [`Infographic (text version): "${title}" (source: ${source})`];
-  for (const section of sections) {
-    lines.push(`- ${section.heading}`);
-    for (const fact of section.facts) lines.push(`  - ${fact}`);
-  }
   return lines;
 }
 
@@ -133,7 +110,7 @@ function taskSection(task: PackageTask, index: number, tasks: readonly PackageTa
     lines.push(`Word range: ${taskSpec.wordsMin}-${taskSpec.wordsMax} words.`);
   }
   if (content.type === 'written-coproduction-mediation') {
-    lines.push('', ...inputMessage(content), '', ...infographic(content), '');
+    lines.push('', ...inputMessage(content), '', ...infographicLines(content.infographic), '');
     lines.push(`Mediation focus: ${content.mediationFocus}`);
     if (content.mediationKey !== undefined) {
       lines.push(`Mediation key (for the marker only): ${content.mediationKey}`);
@@ -154,42 +131,28 @@ function taskSection(task: PackageTask, index: number, tasks: readonly PackageTa
 }
 
 function rubricSection(rubric: Rubric, criteria: readonly CriterionId[]): string {
-  const between = (band: number, upper: number, lower: number) =>
-    `${band} (between ${upper} and ${lower})`;
   const lines = [
     'RUBRIC',
-    `Band scale for every criterion: ${BANDS.join(', ')}. Use only these ten values.`,
-    `Descriptors are given for the anchor bands ${list(ANCHOR_BANDS)}. When a text falls between two anchors, use the band between them: ${list(
-      [between(9, 10, 8), between(7, 8, 6.5), between(5, 6.5, 4), between(2.5, 4, 1)],
-    )}.`,
+    ...bandScaleLines(),
     'Band 0 is one verdict on the whole text: it is not good enough even for band 1, or it ignores the task. A 0 in one of the four writing criteria normally means 0 in all four. The two mediation criteria are judged separately: a reply that uses nothing from the source can get 0 in mediation and still be marked normally for writing.',
     'A text clearly outside the word range must be reflected in Task fulfilment, as its descriptors say; for a handwritten text, estimate the word count from the photo.',
   ];
   for (const id of criteria) {
-    const criterion = rubric.criteria[id];
+    const criterion = rubric.written[id];
     if (!criterion)
       throw new Error(`rubric ${rubric.level} has no descriptors for criterion '${id}'`);
-    lines.push('', `${CRITERION_NAMES[id]} (${id})`);
-    for (const key of ANCHOR_KEYS) lines.push(`  ${key}: ${criterion.anchors[key]}`);
+    lines.push(...criterionLines(id, criterion));
   }
   return lines.join('\n');
 }
 
 function returnSection(tasks: readonly PackageTask[]): string {
-  const blocks = tasks.map(
-    (task) =>
-      '```\n' +
-      formatMarksBlock(
-        task.content.id,
-        Object.fromEntries(taskCriteria(task).map((id) => [id, BAND_PLACEHOLDER])),
-      ) +
-      '\n```',
-  );
+  const blocks = tasks.map((task) => exampleMarksBlock(task.content.id, taskCriteria(task)));
   const perTask = tasks.length === 1 ? 'the task' : 'each task';
   return [
     'WHAT TO RETURN',
     `Write your feedback in English. For ${perTask}: the strengths of the text, the main errors each with its correction, and what the candidate should do to reach a higher band in each criterion.`,
-    `Then, at the very end of your answer, write one marks block for ${perTask}, exactly in this format, each block inside its own \`\`\` code block so that its line breaks survive copying: one key per line, the task id as given, each criterion id followed by one band from the scale (replace ${BAND_PLACEHOLDER}), and nothing after the last END-MARKS except the closing \`\`\`.`,
+    marksFormatSentence(perTask),
     '',
     blocks.join('\n\n'),
   ].join('\n');

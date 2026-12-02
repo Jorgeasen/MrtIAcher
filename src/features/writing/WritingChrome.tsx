@@ -17,10 +17,17 @@ export function DiscardButton({
   onConfirm,
   className,
   children,
+  confirmKey = 'writing.discardConfirm',
+  yesKey = 'writing.discardYes',
+  noKey = 'writing.discardNo',
 }: {
   onConfirm: () => void;
   className?: string;
   children: ReactNode;
+  /** i18n keys of the confirmation text and its two buttons (default: discarding a text). */
+  confirmKey?: string;
+  yesKey?: string;
+  noKey?: string;
 }) {
   const { t } = useTranslation();
   const [confirming, setConfirming] = useState(false);
@@ -40,7 +47,7 @@ export function DiscardButton({
   }
   return (
     <div role="group" className="space-y-2 rounded border border-red-300 bg-red-50 p-3">
-      <p>{t('writing.discardConfirm')}</p>
+      <p>{t(confirmKey)}</p>
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
@@ -50,14 +57,14 @@ export function DiscardButton({
             onConfirm();
           }}
         >
-          {t('writing.discardYes')}
+          {t(yesKey)}
         </button>
         <button
           type="button"
           className="rounded border border-slate-300 bg-white px-3 py-2 text-sm"
           onClick={() => setConfirming(false)}
         >
-          {t('writing.discardNo')}
+          {t(noKey)}
         </button>
       </div>
     </div>

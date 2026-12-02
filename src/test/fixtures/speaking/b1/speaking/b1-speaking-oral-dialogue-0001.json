@@ -1,0 +1,17 @@
+{
+  "id": "b1-speaking-oral-dialogue-0001",
+  "level": "B1",
+  "activity": "speaking",
+  "type": "oral-dialogue",
+  "slot": "speaking-2",
+  "topic": "celebrations",
+  "title": "A party for a friend",
+  "instructions": "Talk with your partner and plan a small party for a friend.",
+  "situation": "A good friend from your English class is moving to another city next month.",
+  "roles": {
+    "candidateA": "You want to have the party at your house on Saturday evening.",
+    "candidateB": "Prefers a picnic in the park on Sunday because it is cheaper; accepts the house only if the other candidate offers to cook."
+  },
+  "goals": ["Agree on the place and the day.", "Decide what food to bring."],
+  "source": { "origin": "original", "author": "MrtIAcher test fixture" }
+}

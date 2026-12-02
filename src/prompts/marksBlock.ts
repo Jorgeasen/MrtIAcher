@@ -22,6 +22,11 @@ export function formatMarksBlock(
 export interface ExpectedTask {
   taskId: string;
   criteria: readonly CriterionId[];
+  /**
+   * Criterios que se leen si el bloque los trae (p. ej. la estimación de `phonological-control`): sin
+   * esa línea no hay error; con una banda no válida, sí (`invalid-band`).
+   */
+  optionalCriteria?: readonly CriterionId[];
 }
 
 export type MarksError =
@@ -30,7 +35,7 @@ export type MarksError =
   | { code: 'invalid-band'; criterion: CriterionId; value: string };
 
 export type ParsedTask =
-  | { taskId: string; ok: true; marks: Record<CriterionId, Band> } // solo las claves esperadas
+  | { taskId: string; ok: true; marks: Record<CriterionId, Band> } // las claves esperadas y las opcionales presentes
   | {
       taskId: string;
       ok: false;
@@ -132,8 +137,16 @@ function evaluate(expected: ExpectedTask, block: RawBlock | undefined): ParsedTa
     if (band === undefined) errors.push({ code: 'invalid-band', criterion, value });
     else partial[criterion] = band;
   }
+  for (const criterion of expected.optionalCriteria ?? []) {
+    if (expected.criteria.includes(criterion)) continue;
+    const value = block.values.get(criterion);
+    if (value === undefined || value === '') continue;
+    const band = parseBand(value);
+    if (band === undefined) errors.push({ code: 'invalid-band', criterion, value });
+    else partial[criterion] = band;
+  }
   if (errors.length > 0) return { taskId: expected.taskId, ok: false, partial, errors };
-  // Sin errores, `partial` tiene todos los criterios esperados (y solo esos).
+  // Sin errores, `partial` tiene todos los criterios esperados (y solo esos, más los opcionales presentes).
   return { taskId: expected.taskId, ok: true, marks: partial as Record<CriterionId, Band> };
 }
 

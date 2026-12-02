@@ -4,6 +4,7 @@ import { UI_LANGUAGES, type UiLanguage } from '../../data/settings';
 import { LEVELS } from '../../domain/types';
 import { initI18n } from '../../i18n';
 import { resolveInitialLanguage } from '../../i18n/resolveInitialLanguage';
+import { useSpeech } from '../../speech/SpeechProvider';
 
 const AUTO = 'auto';
 
@@ -17,6 +18,7 @@ const CREDIT_LINKS = [
 export function SettingsPage() {
   const { t } = useTranslation();
   const { settings, update: persist } = useSettings();
+  const { transcriptionSupported } = useSpeech();
 
   async function changeLanguage(value: string) {
     const uiLanguage = UI_LANGUAGES.find((l) => l === value) ?? null;
@@ -72,6 +74,21 @@ export function SettingsPage() {
             </option>
           ))}
         </select>
+      </div>
+      <div className="space-y-1">
+        <label className="flex items-center gap-2 font-medium">
+          <input
+            type="checkbox"
+            checked={settings.transcription}
+            onChange={(e) => void persist({ transcription: e.target.checked })}
+            className="h-5 w-5"
+          />
+          {t('settings.transcription')}
+        </label>
+        <p className="text-sm text-slate-600">{t('settings.transcriptionNotice')}</p>
+        {!transcriptionSupported && (
+          <p className="text-sm text-amber-800">{t('settings.transcriptionUnsupported')}</p>
+        )}
       </div>
       <section aria-labelledby="credits-title" className="space-y-1 text-sm text-slate-600">
         <h2 id="credits-title" className="text-base font-semibold text-slate-900">

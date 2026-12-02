@@ -7,7 +7,7 @@ import { createMemoryRepositories } from '../../data/memory/createMemoryReposito
 import type { Repositories } from '../../data/repositories';
 import { writingFixtureFiles } from '../../test/fixtures/writing';
 import { renderRoute } from '../../test/renderRoute';
-import { applyGrading } from './gradingHelpers';
+import { applyGrading } from '../grading/gradingHelpers';
 import { WritingAttemptPage } from './WritingAttemptPage';
 
 const catalog = createContentCatalog(writingFixtureFiles);

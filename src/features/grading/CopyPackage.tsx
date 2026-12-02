@@ -4,10 +4,20 @@ import { useTranslation } from 'react-i18next';
 type CopyState = 'idle' | 'copied' | 'failed';
 
 /**
- * "Copy package". When the clipboard is missing or refuses, the package is shown in a read-only box
+ * "Copy package" (or another label). When the clipboard is missing or refuses, the package is shown in a read-only box
  * with "Select all", so it can still be copied by hand.
  */
-export function CopyPackage({ text }: { text: string }) {
+export function CopyPackage({
+  text,
+  label,
+  boxLabel,
+}: {
+  text: string;
+  /** Button text; "Copy package" by default. */
+  label?: string;
+  /** Label of the fallback box; "Correction package" by default. */
+  boxLabel?: string;
+}) {
   const { t } = useTranslation();
   const [state, setState] = useState<CopyState>('idle');
   const box = useRef<HTMLTextAreaElement>(null);
@@ -32,7 +42,7 @@ export function CopyPackage({ text }: { text: string }) {
         className="rounded bg-indigo-600 px-4 py-2 text-white"
         onClick={() => void copy()}
       >
-        {t('writing.grading.copy')}
+        {label ?? t('writing.grading.copy')}
       </button>
       {state === 'copied' && (
         <p role="status" className="text-sm text-green-800">
@@ -43,7 +53,9 @@ export function CopyPackage({ text }: { text: string }) {
         <div className="space-y-2">
           <p className="text-sm text-amber-800">{t('writing.grading.copyFailed')}</p>
           <label className="block space-y-1">
-            <span className="text-sm font-medium">{t('writing.grading.packageLabel')}</span>
+            <span className="text-sm font-medium">
+              {boxLabel ?? t('writing.grading.packageLabel')}
+            </span>
             <textarea
               ref={box}
               readOnly

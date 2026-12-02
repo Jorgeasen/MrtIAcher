@@ -9,10 +9,10 @@ import type { Attempt } from '../../data/attempts';
 import { useRepositories } from '../../data/RepositoryProvider';
 import { buildWritingPackage } from '../../prompts/writingPackage';
 import { resumePath } from '../practice/attemptHelpers';
-import { CopyPackage } from './CopyPackage';
-import { applyGrading, gradingTasks } from './gradingHelpers';
-import { ManualMarks } from './ManualMarks';
-import { PasteMarks, type SaveGrading } from './PasteMarks';
+import { CopyPackage } from '../grading/CopyPackage';
+import { applyGrading, gradingTasks } from '../grading/gradingHelpers';
+import { ManualMarks } from '../grading/ManualMarks';
+import { PasteMarks, type SaveGrading } from '../grading/PasteMarks';
 import { WritingResults } from './WritingResults';
 import { resolveWritingTasks, type WritingSectionTask } from './writingHelpers';
 
@@ -100,7 +100,10 @@ function AttemptGrading({ initial }: { initial: Attempt }) {
   const resolved = resolveWritingTasks(attempt, content);
   if (!resolved) return <Message text={t('writing.grading.unavailable')} />;
   const exam = getExamSpec(attempt.level);
-  const tasks = gradingTasks(exam, resolved);
+  const tasks = gradingTasks(
+    exam,
+    resolved.map(({ task, spec }) => ({ id: task.id, title: task.title, spec })),
+  );
 
   const criteriaOf = (taskId: string) => {
     const task = tasks.find((x) => x.taskId === taskId);

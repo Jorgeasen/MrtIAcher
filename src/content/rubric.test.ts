@@ -8,7 +8,7 @@ function anchors(): Record<string, string> {
 }
 
 function validRubric() {
-  return { level: 'B1', criteria: { accuracy: { anchors: anchors() } } };
+  return { level: 'B1', written: { accuracy: { anchors: anchors() } } };
 }
 
 function messages(input: unknown): string[] {
@@ -28,25 +28,41 @@ describe('rubricSchema', () => {
 
   it('rejects a missing anchor', () => {
     const rubric = validRubric();
-    delete rubric.criteria.accuracy.anchors['6.5'];
-    expect(messages(rubric).join('\n')).toContain('criteria.accuracy.anchors.6.5');
+    delete rubric.written.accuracy.anchors['6.5'];
+    expect(messages(rubric).join('\n')).toContain('written.accuracy.anchors.6.5');
   });
 
   it('rejects an extra anchor', () => {
     const rubric = validRubric();
-    rubric.criteria.accuracy.anchors['5'] = 'Between two anchors.';
+    rubric.written.accuracy.anchors['5'] = 'Between two anchors.';
     expect(messages(rubric).length).toBeGreaterThan(0);
   });
 
   it('rejects an unknown criterion and a display name', () => {
-    expect(messages({ level: 'B1', criteria: { Corrección: { anchors: anchors() } } }).length).toBe(
+    expect(messages({ level: 'B1', written: { Corrección: { anchors: anchors() } } }).length).toBe(
       1,
     );
   });
 
+  it('accepts oral criteria per oral task type', () => {
+    const oral = { 'oral-monologue': { accuracy: { anchors: anchors() } } };
+    expect(messages({ ...validRubric(), oral })).toEqual([]);
+  });
+
+  it('rejects an oral key that is not an oral task type', () => {
+    const oral = { 'written-production': { accuracy: { anchors: anchors() } } };
+    expect(messages({ ...validRubric(), oral }).length).toBeGreaterThan(0);
+  });
+
+  it('rejects the old shape with criteria', () => {
+    expect(
+      messages({ level: 'B1', criteria: { accuracy: { anchors: anchors() } } }).length,
+    ).toBeGreaterThan(0);
+  });
+
   it('rejects a blank descriptor', () => {
     const rubric = validRubric();
-    rubric.criteria.accuracy.anchors['10'] = '  ';
+    rubric.written.accuracy.anchors['10'] = '  ';
     expect(messages(rubric).join('\n')).toContain('anchors.10');
   });
 });
@@ -54,7 +70,7 @@ describe('rubricSchema', () => {
 describe('createRubrics', () => {
   it('indexes rubrics by level', () => {
     const rubrics = createRubrics({ '/content/rubrics/b1.json': validRubric() });
-    expect(rubrics.B1?.criteria.accuracy?.anchors['10']).toBe('Descriptor 10.');
+    expect(rubrics.B1?.written.accuracy?.anchors['10']).toBe('Descriptor 10.');
     expect(rubrics.B2).toBeUndefined();
   });
 
@@ -71,7 +87,7 @@ describe('createRubrics', () => {
 
 describe('getRubric', () => {
   it('has the B1 writing and written mediation criteria', () => {
-    expect(Object.keys(getRubric('B1')?.criteria ?? {}).sort()).toEqual(
+    expect(Object.keys(getRubric('B1')?.written ?? {}).sort()).toEqual(
       [
         'accuracy',
         'mediation-strategies',

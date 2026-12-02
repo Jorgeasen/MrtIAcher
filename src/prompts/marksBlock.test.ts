@@ -315,3 +315,58 @@ describe('parseMarksBlocks', () => {
     ]);
   });
 });
+
+describe('parseMarksBlocks with optional criteria', () => {
+  const MONO_ID = 'b1-speaking-oral-monologue-0001';
+  const MONOLOGUE: readonly CriterionId[] = [
+    'task-fulfilment',
+    'organisation',
+    'range',
+    'accuracy',
+  ];
+  const expected: readonly ExpectedTask[] = [
+    { taskId: MONO_ID, criteria: MONOLOGUE, optionalCriteria: ['phonological-control'] },
+  ];
+  const marks = { 'task-fulfilment': 7, organisation: 6.5, range: 5, accuracy: 8 };
+  const block = (extra: string) =>
+    [
+      'MRTIACHER-MARKS',
+      `task: ${MONO_ID}`,
+      'task-fulfilment: 7',
+      'organisation: 6.5',
+      'range: 5',
+      'accuracy: 8',
+      ...(extra ? [extra] : []),
+      'END-MARKS',
+    ].join('\n');
+
+  it('accepts a block without the optional criterion', () => {
+    expect(parseMarksBlocks(block(''), expected).tasks).toEqual([
+      { taskId: MONO_ID, ok: true, marks },
+    ]);
+  });
+
+  it('reads the optional criterion when it is there', () => {
+    expect(parseMarksBlocks(block('phonological-control: 6.5'), expected).tasks).toEqual([
+      { taskId: MONO_ID, ok: true, marks: { ...marks, 'phonological-control': 6.5 } },
+    ]);
+  });
+
+  it('reports an invalid band for the optional criterion', () => {
+    expect(parseMarksBlocks(block('phonological-control: 6'), expected).tasks).toEqual([
+      {
+        taskId: MONO_ID,
+        ok: false,
+        partial: marks,
+        errors: [{ code: 'invalid-band', criterion: 'phonological-control', value: '6' }],
+      },
+    ]);
+  });
+
+  it('ignores the optional criterion when the task does not expect it', () => {
+    const plain: readonly ExpectedTask[] = [{ taskId: MONO_ID, criteria: MONOLOGUE }];
+    expect(parseMarksBlocks(block('phonological-control: 6.5'), plain).tasks).toEqual([
+      { taskId: MONO_ID, ok: true, marks },
+    ]);
+  });
+});

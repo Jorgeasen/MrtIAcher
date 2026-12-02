@@ -59,3 +59,12 @@ it('shows the package to select by hand when there is no clipboard', async () =>
   expect(await screen.findByRole('textbox', { name: 'Correction package' })).toHaveValue(PACKAGE);
   expect(screen.getByRole('button', { name: 'Select all' })).toBeInTheDocument();
 });
+
+it('takes another label for the button and the fallback box', async () => {
+  const user = userEvent.setup();
+  vi.spyOn(console, 'error').mockImplementation(() => {});
+  setClipboard(undefined);
+  render(<CopyPackage text={PACKAGE} label="Copy examiner pass" boxLabel="Examiner pass" />);
+  await user.click(screen.getByRole('button', { name: 'Copy examiner pass' }));
+  expect(await screen.findByRole('textbox', { name: 'Examiner pass' })).toHaveValue(PACKAGE);
+});

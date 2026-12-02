@@ -10,12 +10,34 @@ export interface GradingTaskInfo {
   taskId: string;
   title: string;
   criteria: readonly CriterionId[];
+  /**
+   * Read when the block has them, never required (speaking: Claude's phonological-control
+   * estimate). They are shown as an estimate and handed over apart, in `GradingEntry.suggested`.
+   */
+  optionalCriteria?: readonly CriterionId[];
 }
 
 export interface GradingEntry {
   taskId: string;
+  /** Bands of the task's `criteria` only. */
   marks: BandMarks;
   source: GradingSource;
+  /** Bands read for the task's `optionalCriteria`; absent when there were none. */
+  suggested?: BandMarks;
+}
+
+/** Splits what was read into the bands of `criteria` and those of `optionalCriteria`. */
+function splitBands(
+  task: GradingTaskInfo,
+  read: BandMarks,
+): { marks: BandMarks; suggested?: BandMarks } {
+  const marks: BandMarks = {};
+  for (const c of task.criteria) if (read[c] !== undefined) marks[c] = read[c];
+  const suggested: BandMarks = {};
+  for (const c of task.optionalCriteria ?? []) {
+    if (!task.criteria.includes(c) && read[c] !== undefined) suggested[c] = read[c];
+  }
+  return Object.keys(suggested).length > 0 ? { marks, suggested } : { marks };
 }
 
 /** Saves the entries with the pasted answer as feedback; resolves false when nothing was stored. */
@@ -47,7 +69,11 @@ export function PasteMarks({ tasks, onSave }: { tasks: GradingTaskInfo[]; onSave
     setReading(
       parseMarksBlocks(
         text,
-        tasks.map((task) => ({ taskId: task.taskId, criteria: task.criteria })),
+        tasks.map((task) => ({
+          taskId: task.taskId,
+          criteria: task.criteria,
+          ...(task.optionalCriteria ? { optionalCriteria: task.optionalCriteria } : {}),
+        })),
       ),
     );
     setSaved(new Set());
@@ -68,9 +94,12 @@ export function PasteMarks({ tasks, onSave }: { tasks: GradingTaskInfo[]; onSave
     setSaveFailed(!ok);
   }
 
-  const parsedEntries: GradingEntry[] = (reading?.tasks ?? []).flatMap((p) =>
-    p.ok ? [{ taskId: p.taskId, marks: p.marks, source: 'parsed' as const }] : [],
-  );
+  const parsedEntries: GradingEntry[] = (reading?.tasks ?? []).flatMap((p, i) => {
+    const task = tasks[i];
+    return p.ok && task
+      ? [{ taskId: p.taskId, ...splitBands(task, p.marks), source: 'parsed' }]
+      : [];
+  });
   const parsedSaved = parsedEntries.length > 0 && parsedEntries.every((e) => saved.has(e.taskId));
 
   return (
@@ -117,7 +146,10 @@ export function PasteMarks({ tasks, onSave }: { tasks: GradingTaskInfo[]; onSave
                   {task.title}
                 </h3>
                 {parsed.ok ? (
-                  <BandList criteria={task.criteria} marks={parsed.marks} />
+                  <>
+                    <BandList criteria={task.criteria} marks={parsed.marks} />
+                    <SuggestedList task={task} marks={parsed.marks} />
+                  </>
                 ) : (
                   <>
                     <p className="text-sm text-amber-800">{t('writing.grading.notReadCleanly')}</p>
@@ -137,7 +169,18 @@ export function PasteMarks({ tasks, onSave }: { tasks: GradingTaskInfo[]; onSave
                         title={task.title}
                         criteria={task.criteria}
                         initial={parsed.partial}
-                        onSave={(marks) => save([{ taskId: task.taskId, marks, source: 'manual' }])}
+                        onSave={(marks) => {
+                          // An estimate read before the error is kept as a suggestion.
+                          const { suggested } = splitBands(task, parsed.partial);
+                          return save([
+                            {
+                              taskId: task.taskId,
+                              marks,
+                              source: 'manual',
+                              ...(suggested ? { suggested } : {}),
+                            },
+                          ]);
+                        }}
                       />
                     )}
                   </>
@@ -168,6 +211,25 @@ export function PasteMarks({ tasks, onSave }: { tasks: GradingTaskInfo[]; onSave
         </div>
       )}
     </div>
+  );
+}
+
+/** The bands read for optional criteria, labelled as Claude's estimate. */
+function SuggestedList({ task, marks }: { task: GradingTaskInfo; marks: BandMarks }) {
+  const { t, i18n } = useTranslation();
+  const { suggested } = splitBands(task, marks);
+  if (!suggested) return null;
+  return (
+    <ul className="space-y-1 text-sm text-slate-700">
+      {Object.entries(suggested).map(([criterion, band]) => (
+        <li key={criterion}>
+          {t('writing.grading.suggested', {
+            criterion: t(`criteria.${criterion}`),
+            band: formatMark(i18n.language, band),
+          })}
+        </li>
+      ))}
+    </ul>
   );
 }
 

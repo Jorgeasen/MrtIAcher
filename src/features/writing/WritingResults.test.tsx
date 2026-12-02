@@ -4,7 +4,7 @@ import { expect, it } from 'vitest';
 import type { Attempt, TaskAttempt } from '../../data/attempts';
 import { initI18n } from '../../i18n';
 import type { Band, CriterionId, ExternalGrading } from '../../domain/grading';
-import type { GradingTask } from './gradingHelpers';
+import type { GradingTask } from '../grading/gradingHelpers';
 import { WritingResults } from './WritingResults';
 
 const P = 'b1-writing-written-production-0001';

@@ -212,3 +212,21 @@ describe('gradedCriteria', () => {
     expect(gradedCriteria(b1, b1.activities.reading.tasks[0]!)).toEqual({ own: [], mediation: [] });
   });
 });
+
+describe('examSpecSchema (preparation time)', () => {
+  it('accepts prepMinutes on a task and on an activity', () => {
+    const spec = validSpec();
+    spec.activities.speaking.prepMinutes = 20;
+    spec.activities.speaking.tasks[0]!.prepMinutes = 8;
+    expect(examSpecSchema.safeParse(spec).success).toBe(true);
+  });
+
+  it('rejects a non-positive prepMinutes', () => {
+    const spec = validSpec();
+    spec.activities.speaking.tasks[0]!.prepMinutes = 0;
+    expect(messages(spec).join('\n')).toContain('prepMinutes');
+    const other = validSpec();
+    other.activities.speaking.prepMinutes = -1;
+    expect(messages(other).join('\n')).toContain('prepMinutes');
+  });
+});

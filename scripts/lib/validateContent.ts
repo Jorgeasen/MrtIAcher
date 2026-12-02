@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { examSpecSchema, gradedCriteria } from '../../src/content/examSpec.ts';
+import { connectorsSchema } from '../../src/content/connectorList.ts';
 import { rubricSchema } from '../../src/content/rubric.ts';
 import type { Rubric } from '../../src/content/rubric.ts';
 import {
@@ -8,13 +9,18 @@ import {
   writingTaskSchema,
 } from '../../src/content/writingContent.ts';
 import type { WritingTaskContent } from '../../src/content/writingContent.ts';
+import {
+  checkSpeakingAgainstExamSpec,
+  speakingTaskSchema,
+} from '../../src/content/speakingContent.ts';
+import type { SpeakingTaskContent } from '../../src/content/speakingContent.ts';
 import type { ExamSpec } from '../../src/content/examSpec.ts';
 import { checkAgainstExamSpec, taskContentSchema } from '../../src/content/taskContent.ts';
 import type { MatchingContent, TaskContent } from '../../src/content/taskContent.ts';
 import { audioScriptHash } from './audioPlan.ts';
 import { checkCefrLevel, joinTurns } from './cefrLevel.ts';
 import { LEVELS } from '../../src/domain/types.ts';
-import type { Level, ObjectiveActivity } from '../../src/domain/types.ts';
+import type { Level, ObjectiveActivity, OralTaskType } from '../../src/domain/types.ts';
 
 export interface ValidateOptions {
   contentDir: string;
@@ -28,6 +34,7 @@ export interface ValidateResult {
   examSpecs: number;
   taskFiles: number;
   rubrics: number;
+  connectors: number;
 }
 
 const repoRoot = join(import.meta.dirname, '..', '..');
@@ -73,6 +80,29 @@ export const writingLevelText = (task: WritingTaskContent): string => {
     const { input, infographic } = task;
     parts.push(input.body, infographic.title, infographic.source);
     for (const section of infographic.sections) parts.push(section.heading, ...section.facts);
+  }
+  return joinTurns(parts);
+};
+/**
+ * What a candidate reads in an oral task, one sentence per line, for the level check. Leaves out
+ * `roles.candidateB` and `mediationKey`: only Claude (partner and examiner) reads them.
+ */
+export const speakingLevelText = (task: SpeakingTaskContent): string => {
+  const parts: string[] = [task.instructions];
+  switch (task.type) {
+    case 'oral-monologue':
+      parts.push(...task.questions);
+      break;
+    case 'oral-dialogue':
+      parts.push(task.situation, task.roles.candidateA, ...task.goals);
+      break;
+    case 'oral-mediation': {
+      const { infographic } = task;
+      parts.push(task.recipient, task.situation, infographic.title, infographic.source);
+      for (const section of infographic.sections) parts.push(section.heading, ...section.facts);
+      parts.push(task.mediationFocus);
+      break;
+    }
   }
   return joinTurns(parts);
 };
@@ -284,8 +314,8 @@ export function validateContent(options: ValidateOptions): ValidateResult {
     for (const slot of spec.activities.writing.tasks) {
       const { own, mediation } = gradedCriteria(spec, slot);
       for (const id of [...own, ...mediation]) {
-        if (!rubric.criteria[id]) {
-          errors.push(`${label}: criteria — missing '${id}', graded in writing slot '${slot.id}'`);
+        if (!rubric.written[id]) {
+          errors.push(`${label}: written — missing '${id}', graded in writing slot '${slot.id}'`);
         }
       }
     }
@@ -337,5 +367,108 @@ export function validateContent(options: ValidateOptions): ValidateResult {
     }
   }
 
-  return { errors, examSpecs: files.length, taskFiles, rubrics: rubrics.size };
+  // ---- Oral tasks: content/<level>/speaking/<id>.json and content/<level>/mediation/<id>.json ----
+  for (const level of LEVELS) {
+    const spec = specs.get(level);
+    // Oral types with content in this level → the spec slots that need their rubric.
+    const oralSlots = new Map<OralTaskType, string>();
+    for (const activity of ['speaking', 'mediation'] as const) {
+      const activityDir = join(contentDir, level.toLowerCase(), activity);
+      if (!existsSync(activityDir)) continue;
+      const names = readdirSync(activityDir)
+        .filter((name) => name.endsWith('.json'))
+        .sort();
+      if (names.length > 0 && !rubrics.has(level)) {
+        errors.push(
+          `${level.toLowerCase()}/${activity}: rubric — there is oral content for ${level} but no valid content/rubrics/${level.toLowerCase()}.json`,
+        );
+      }
+      for (const name of names) {
+        taskFiles += 1;
+        const label = `${level.toLowerCase()}/${activity}/${name}`;
+        const fail = (message: string) => errors.push(`${label}: ${message}`);
+        const json = readJson(join(activityDir, name));
+        if ('error' in json) {
+          fail(json.error);
+          continue;
+        }
+        const parsed = speakingTaskSchema.safeParse(json.data);
+        if (!parsed.success) {
+          for (const issue of parsed.error.issues) {
+            fail(`${issue.path.join('.') || '(root)'} — ${issue.message}`);
+          }
+          continue;
+        }
+        const task = parsed.data;
+        const firstFile = idFiles.get(task.id);
+        if (firstFile) fail(`id — duplicate id '${task.id}' (also in ${firstFile})`);
+        else idFiles.set(task.id, label);
+        if (name !== `${task.id}.json`) fail(`id — '${task.id}' must match the file name`);
+        if (task.level !== level)
+          fail(`level — '${task.level}' does not match the folder '${level.toLowerCase()}'`);
+        if (task.activity !== activity)
+          fail(`activity — '${task.activity}' does not match the folder '${activity}'`);
+        oralSlots.set(task.type, task.slot);
+        if (!spec) continue;
+        for (const message of checkSpeakingAgainstExamSpec(task, spec)) fail(message);
+        const levelCheck = checkCefrLevel(speakingLevelText(task), level, {
+          properNouns: task.properNouns,
+          allowedWords: task.allowedWords,
+        });
+        if (!levelCheck.ok) fail(`level — text too hard for ${level}: ${levelCheck.details}`);
+      }
+    }
+    // The oral rubric is only required for the oral types that have content.
+    const rubric = rubrics.get(level);
+    if (!rubric || !spec) continue;
+    const label = `rubrics/${level.toLowerCase()}.json`;
+    for (const [type, slotId] of oralSlots) {
+      const criteria = rubric.oral?.[type];
+      if (!criteria) {
+        errors.push(`${label}: oral — missing '${type}', needed by the oral content of ${level}`);
+        continue;
+      }
+      const slot = [...spec.activities.speaking.tasks, ...spec.activities.mediation.tasks].find(
+        (t) => t.id === slotId,
+      );
+      for (const id of slot?.rubric?.criteria ?? []) {
+        if (!criteria[id]) {
+          errors.push(`${label}: oral.${type} — missing '${id}', graded in oral slot '${slotId}'`);
+        }
+      }
+    }
+  }
+
+  // ---- Connectors: content/connectors/<level>.json ----
+  const connectorsDir = join(contentDir, 'connectors');
+  const connectorNames = existsSync(connectorsDir)
+    ? readdirSync(connectorsDir)
+        .filter((name) => name.endsWith('.json'))
+        .sort()
+    : [];
+  let connectors = 0;
+  for (const name of connectorNames) {
+    const label = `connectors/${name}`;
+    const json = readJson(join(connectorsDir, name));
+    if ('error' in json) {
+      errors.push(`${label}: ${json.error}`);
+      continue;
+    }
+    const parsed = connectorsSchema.safeParse(json.data);
+    if (!parsed.success) {
+      for (const issue of parsed.error.issues) {
+        errors.push(`${label}: ${issue.path.join('.') || '(root)'} — ${issue.message}`);
+      }
+      continue;
+    }
+    if (name !== `${parsed.data.level.toLowerCase()}.json`) {
+      errors.push(
+        `${label}: level — file name must be '${parsed.data.level.toLowerCase()}.json' for level ${parsed.data.level}`,
+      );
+      continue;
+    }
+    connectors += 1;
+  }
+
+  return { errors, examSpecs: files.length, taskFiles, rubrics: rubrics.size, connectors };
 }
