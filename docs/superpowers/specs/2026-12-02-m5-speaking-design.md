@@ -82,7 +82,7 @@ Jorge eligió **A**. Antes eligió: **sin compañero guionizado** (conversación
 - Ids: `b1-speaking-oral-monologue-0001`, `b1-speaking-oral-dialogue-0001`, `b1-mediation-oral-mediation-0001`.
 - El validador aplica esquema, hueco, ids únicos, nivel CEFR a los textos que ve el candidato y la rúbrica.
 - **Tiempo de preparación en práctica** (*decisión del controlador*, supuesto documentado en `exam-specs` con `assumption`): el examen da 20 min para las tres tareas; en práctica de una tarea se proponen **8 min para el monólogo, 7 para el diálogo y 5 para la mediación** (suman 20), con opción de saltar la preparación.
-- **Conectores de referencia** por nivel en `content/<level>/speaking/connectors.json` (lista propia de conectores B1), validada.
+- **Conectores de referencia** por nivel en `content/connectors/<level>.json` (lista propia de conectores B1, fuera de `content/<level>/` para que el catálogo no la lea como tarea), validada.
 
 ### 7.2 Rúbrica
 
@@ -92,7 +92,7 @@ Jorge eligió **A**. Antes eligió: **sin compañero guionizado** (conversación
 
 - `AttemptActivity` añade `'speaking'`. *Decisión del controlador:* toda la práctica oral, incluida la mediación oral, son intentos `speaking`; una sección es **un solo intento** con tres tareas (monólogo, diálogo, mediación oral). La nota de mediación se calcula buscando las tareas de tipo `oral-mediation` (en intentos `speaking`) y `written-coproduction-mediation` (en intentos `writing`). `TaskAttempt` añade `recordingId?: string`, `transcript?: string` y `metrics?: SpeakingMetrics`.
 - `ExternalGrading` añade `selfAssessed?: CriterionId[]` (criterios puestos por Jorge, hoy solo `phonological-control`) y `suggested?: Partial<Record<CriterionId, Band>>` (la estimación de Claude, guardada aparte de la nota).
-- **Grabaciones:** repositorio nuevo `RecordingRepository` (interfaz en `src/data/`, memoria y Dexie, contrato compartido): `save(rec)`, `get(id)`, `delete(id)`, `listRecent(limit)`; `Recording { id, attemptId, taskId, createdAt, mimeType, durationMs, blob }`. Dexie `version(3)` añade `recordings: '&id, attemptId, createdAt'`; al guardar, se borran las más antiguas por encima de 20 (en la misma transacción), **excepto** las de tareas cuyo control fonológico sigue pendiente (*decisión del controlador*: el límite es blando; `save` recibe los ids protegidos). Prueba de migración desde la versión 2.
+- **Grabaciones:** repositorio nuevo `RecordingRepository` (interfaz en `src/data/`, memoria y Dexie, contrato compartido): `save(rec)`, `get(id)`, `delete(id)`, `listRecent(limit)`; `Recording { id, attemptId, createdAt, mimeType, durationMs, data: ArrayBuffer }` (ArrayBuffer en lugar de Blob por compatibilidad de IndexedDB en Safari y en los tests). Dexie `version(3)` añade `recordings: '&id, attemptId, createdAt'`; al guardar, se borran las más antiguas por encima de 20 (en la misma transacción), **excepto** las de tareas cuyo control fonológico sigue pendiente (*decisión del controlador*: el límite es blando; `save` recibe los ids protegidos). Prueba de migración desde la versión 2.
 - **Sección:** una sola grabación para toda la conversación, enlazada a las tres tareas (mismo `recordingId`).
 
 ### 7.4 Voz (`src/speech/`)
