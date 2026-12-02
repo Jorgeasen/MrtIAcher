@@ -10,9 +10,22 @@ import type { WritingSectionTask } from './writingHelpers';
 
 export type GradingSource = NonNullable<ExternalGrading['source']>;
 
+/** Marks without a band for every criterion of the task: they are never stored as graded. */
+export class IncompleteMarksError extends Error {
+  constructor(
+    readonly taskId: string,
+    readonly missing: readonly CriterionId[],
+  ) {
+    super(`Marks for ${taskId} are missing: ${missing.join(', ')}`);
+    this.name = 'IncompleteMarksError';
+  }
+}
+
 /**
  * Marks one task of the attempt as graded (overwriting any earlier grading). The feedback is
  * stored trimmed and cut to FEEDBACK_MAX; blank feedback is left out. Other tasks stay as they are.
+ * With `required` (the task's own and mediation criteria), throws IncompleteMarksError when any of
+ * them has no band.
  */
 export function applyGrading(
   attempt: Attempt,
@@ -21,7 +34,10 @@ export function applyGrading(
   source: GradingSource,
   feedback: string | undefined,
   now: number,
+  required: readonly CriterionId[] = [],
 ): Attempt {
+  const missing = required.filter((c) => marks[c] === undefined);
+  if (missing.length > 0) throw new IncompleteMarksError(taskId, missing);
   const text = feedback?.trim().slice(0, FEEDBACK_MAX);
   const grading: ExternalGrading = {
     status: 'graded',

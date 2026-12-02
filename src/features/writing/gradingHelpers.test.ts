@@ -4,7 +4,7 @@ import { getExamSpec } from '../../content/examSpecs';
 import type { Attempt } from '../../data/attempts';
 import { FEEDBACK_MAX } from '../../domain/grading';
 import { writingFixtureFiles } from '../../test/fixtures/writing';
-import { applyGrading, gradingTasks } from './gradingHelpers';
+import { applyGrading, gradingTasks, IncompleteMarksError } from './gradingHelpers';
 import { resolveWritingTasks } from './writingHelpers';
 
 const P_ID = 'b1-writing-written-production-0001';
@@ -107,5 +107,27 @@ describe('gradingTasks', () => {
         mediationMax: 20,
       },
     ]);
+  });
+});
+
+describe('applyGrading with the required criteria', () => {
+  const OWN = ['task-fulfilment', 'organisation', 'range', 'accuracy'] as const;
+
+  it('grades when every required criterion has a band', () => {
+    const after = applyGrading(sectionAttempt(), 'p', { ...MARKS }, 'manual', undefined, T, OWN);
+    expect(after.tasks[0]?.grading?.status).toBe('graded');
+  });
+
+  it('refuses to mark a task graded when a required criterion is missing', () => {
+    const three = { 'task-fulfilment': 7, organisation: 6.5, range: 5 } as const;
+    expect(() => applyGrading(sectionAttempt(), 'p', three, 'manual', undefined, T, OWN)).toThrow(
+      IncompleteMarksError,
+    );
+    expect(() =>
+      applyGrading(sectionAttempt(), 'c', { ...MARKS }, 'parsed', undefined, T, [
+        ...OWN,
+        'mediation-task',
+      ]),
+    ).toThrow(/mediation-task/);
   });
 });

@@ -13,19 +13,22 @@ export function ManualMarks({
   title,
   criteria,
   initial = {},
+  initialFeedback = '',
   withFeedback = false,
   onSave,
 }: {
   title: string;
   criteria: readonly CriterionId[];
   initial?: BandMarks;
+  /** Starting comment, e.g. Claude's earlier feedback, so a manual correction keeps it. */
+  initialFeedback?: string;
   withFeedback?: boolean;
   onSave: (marks: BandMarks, feedback: string | undefined) => Promise<boolean>;
 }) {
   const { t, i18n } = useTranslation();
   const id = useId();
   const [marks, setMarks] = useState<BandMarks>(() => ({ ...initial }));
-  const [feedback, setFeedback] = useState('');
+  const [feedback, setFeedback] = useState(initialFeedback);
   const [problem, setProblem] = useState<'incomplete' | 'save' | undefined>();
   const [saving, setSaving] = useState(false);
 

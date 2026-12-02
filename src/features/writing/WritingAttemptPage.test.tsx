@@ -186,3 +186,92 @@ it('keeps what was entered and says so when the marks cannot be saved', async ()
   expect(screen.getByRole('textbox', { name: "Claude's answer" })).toHaveValue(ANSWER);
   expect((await repos.attempts.get('att-1'))?.tasks[0]?.grading?.status).toBe('pending');
 });
+
+it("keeps Claude's feedback when a pasted mark is corrected by hand", async () => {
+  const user = userEvent.setup();
+  const { repos } = await open(handedIn());
+  fireEvent.change(await screen.findByRole('textbox', { name: "Claude's answer" }), {
+    target: { value: ANSWER },
+  });
+  await user.click(screen.getByRole('button', { name: 'Read marks' }));
+  await user.click(screen.getByRole('button', { name: 'Save marks' }));
+  await user.click(await screen.findByRole('button', { name: 'Re-grade' }));
+  await user.click(screen.getByRole('button', { name: 'Enter marks manually' }));
+  const group = screen.getByRole('group', { name: 'Marks for A new hobby' });
+  await user.selectOptions(within(group).getByRole('combobox', { name: 'Accuracy' }), '2.5');
+  await user.click(within(group).getByRole('button', { name: 'Save marks' }));
+  await user.click(screen.getByRole('button', { name: 'Back to the results' }));
+
+  const saved = (await repos.attempts.get('att-1'))?.tasks[0]?.grading;
+  expect(saved).toMatchObject({ source: 'manual', feedback: ANSWER });
+  expect(saved?.marks.accuracy).toBe(2.5);
+  const first = screen.getByRole('region', { name: 'A new hobby' });
+  await user.click(within(first).getByText("Claude's feedback"));
+  expect(within(first).getByText(/Good effort\./)).toBeInTheDocument();
+});
+
+it('keeps both marks when two saves run back to back', async () => {
+  const user = userEvent.setup();
+  const repos = createMemoryRepositories();
+  const { repos: r } = await open(handedIn(), repos);
+  const realSave = r.attempts.save.bind(r.attempts);
+  let releaseFirst: () => void = () => {};
+  const firstDone = new Promise<void>((resolve) => {
+    releaseFirst = resolve;
+  });
+  let calls = 0;
+  vi.spyOn(r.attempts, 'save').mockImplementation(async (a) => {
+    calls += 1;
+    if (calls === 1) await firstDone;
+    await realSave(a);
+  });
+
+  await user.click(await screen.findByRole('button', { name: 'Enter marks manually' }));
+  for (const title of ['A new hobby', 'Getting to the city centre']) {
+    const group = screen.getByRole('group', { name: `Marks for ${title}` });
+    for (const select of within(group).getAllByRole('combobox')) {
+      await user.selectOptions(select, '8');
+    }
+  }
+  await user.click(
+    within(screen.getByRole('group', { name: 'Marks for A new hobby' })).getByRole('button', {
+      name: 'Save marks',
+    }),
+  );
+  await user.click(
+    within(screen.getByRole('group', { name: 'Marks for Getting to the city centre' })).getByRole(
+      'button',
+      { name: 'Save marks' },
+    ),
+  );
+  releaseFirst();
+
+  expect(await screen.findByText('Section mark: 8 / 10')).toBeInTheDocument();
+  const saved = await repos.attempts.get('att-1');
+  expect(saved?.tasks.map((t) => t.grading?.status)).toEqual(['graded', 'graded']);
+});
+
+it('shows the newly pasted bands in an open manual entry', async () => {
+  const user = userEvent.setup();
+  await open(handedIn());
+  await user.click(await screen.findByRole('button', { name: 'Enter marks manually' }));
+  const before = screen.getByRole('group', { name: 'Marks for A new hobby' });
+  expect(within(before).getByRole('combobox', { name: 'Accuracy' })).toHaveValue('');
+  // Only the first task is read cleanly, so the screen stays in grading mode.
+  const onlyFirst = ANSWER.slice(0, ANSWER.lastIndexOf('MRTIACHER-MARKS'));
+  fireEvent.change(screen.getByRole('textbox', { name: "Claude's answer" }), {
+    target: { value: onlyFirst },
+  });
+  await user.click(screen.getByRole('button', { name: 'Read marks' }));
+  const saveParsed = screen
+    .getAllByRole('button', { name: 'Save marks' })
+    .find((b) => !b.closest('fieldset'));
+  if (!saveParsed) throw new Error('no save button for the parsed marks');
+  await user.click(saveParsed);
+  await screen.findByText('Marks saved');
+  const manual = screen
+    .getAllByRole('group', { name: 'Marks for A new hobby' })
+    .find((g) => !g.closest('section[aria-labelledby]'));
+  if (!manual) throw new Error('no manual entry');
+  expect(within(manual).getByRole('combobox', { name: 'Accuracy' })).toHaveValue('8');
+});

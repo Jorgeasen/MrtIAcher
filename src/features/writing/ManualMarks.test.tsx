@@ -70,3 +70,25 @@ it('starts from the marks it is given and keeps them when the save fails', async
   expect(await screen.findByRole('alert')).toHaveTextContent('The marks could not be saved');
   expect(screen.getByRole('combobox', { name: 'Accuracy' })).toHaveValue('1');
 });
+
+it('starts the comment from the feedback it is given and saves it unchanged', async () => {
+  const onSave = vi.fn(() => Promise.resolve(true));
+  render(
+    <ManualMarks
+      title="Task"
+      criteria={CRITERIA.slice(0, 4)}
+      initial={{ 'task-fulfilment': 9, organisation: 8, range: 2.5, accuracy: 5 }}
+      initialFeedback="Claude says: good work."
+      withFeedback
+      onSave={onSave}
+    />,
+  );
+  expect(screen.getByRole('textbox', { name: 'Comment (optional)' })).toHaveValue(
+    'Claude says: good work.',
+  );
+  await userEvent.click(screen.getByRole('button', { name: 'Save marks' }));
+  expect(onSave).toHaveBeenCalledWith(
+    { 'task-fulfilment': 9, organisation: 8, range: 2.5, accuracy: 5 },
+    'Claude says: good work.',
+  );
+});

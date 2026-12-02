@@ -89,8 +89,10 @@ function AttemptGrading({ initial }: { initial: Attempt }) {
   const content = useContent();
   const { attempts } = useRepositories();
   const [attempt, setAttempt] = useState(initial);
-  // Saves read the newest attempt, so a second save never undoes the first one.
+  // Saves run one after another and each builds on the attempt the previous one stored, so a save
+  // started while another is in flight never undoes it.
   const latest = useRef(initial);
+  const queue = useRef<Promise<unknown>>(Promise.resolve());
   const [regrading, setRegrading] = useState(false);
   const [savedThisRound, setSavedThisRound] = useState<ReadonlySet<string>>(new Set());
   const [manualOpen, setManualOpen] = useState(false);
@@ -100,22 +102,32 @@ function AttemptGrading({ initial }: { initial: Attempt }) {
   const exam = getExamSpec(attempt.level);
   const tasks = gradingTasks(exam, resolved);
 
-  const save: SaveGrading = async (entries, feedback) => {
-    const now = Date.now();
-    const next = entries.reduce(
-      (a, e) => applyGrading(a, e.taskId, e.marks, e.source, feedback, now),
-      latest.current,
-    );
-    try {
-      await attempts.save(next);
-    } catch (error) {
-      console.error('Could not save the marks', error);
-      return false;
-    }
-    latest.current = next;
-    setAttempt(next);
-    setSavedThisRound((s) => new Set([...s, ...entries.map((e) => e.taskId)]));
-    return true;
+  const criteriaOf = (taskId: string) => {
+    const task = tasks.find((x) => x.taskId === taskId);
+    return task ? [...task.own, ...task.mediation] : [];
+  };
+
+  const save: SaveGrading = (entries, feedback) => {
+    const run = queue.current.then(async () => {
+      try {
+        const now = Date.now();
+        const next = entries.reduce(
+          (a, e) =>
+            applyGrading(a, e.taskId, e.marks, e.source, feedback, now, criteriaOf(e.taskId)),
+          latest.current,
+        );
+        await attempts.save(next);
+        latest.current = next;
+        setAttempt(next);
+        setSavedThisRound((s) => new Set([...s, ...entries.map((e) => e.taskId)]));
+        return true;
+      } catch (error) {
+        console.error('Could not save the marks', error);
+        return false;
+      }
+    });
+    queue.current = run;
+    return run;
   };
 
   const allGraded = attempt.tasks.every((e) => e.grading?.status === 'graded');
@@ -177,10 +189,12 @@ function AttemptGrading({ initial }: { initial: Attempt }) {
             const grading = attempt.tasks.find((e) => e.taskId === task.taskId)?.grading;
             return (
               <ManualMarks
-                key={task.taskId}
+                // A new save (pasted or manual) remounts the form with the stored bands.
+                key={`${task.taskId}-${grading?.gradedAt ?? 'none'}`}
                 title={task.title}
                 criteria={[...task.own, ...task.mediation]}
                 initial={grading?.marks}
+                initialFeedback={grading?.feedback}
                 withFeedback
                 onSave={(marks, feedback) =>
                   save([{ taskId: task.taskId, marks, source: 'manual' }], feedback)
