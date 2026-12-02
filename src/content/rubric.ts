@@ -18,7 +18,11 @@ export type RubricCriteria = Partial<Record<CriterionId, RubricCriterion>>;
 export const ORAL_TASK_TYPES = ['oral-monologue', 'oral-dialogue', 'oral-mediation'] as const;
 export type OralTaskType = (typeof ORAL_TASK_TYPES)[number];
 
-/** Rúbrica de un nivel: `content/rubrics/<level>.json`. Solo los criterios que el nivel ya califica. */
+/**
+ * Rúbrica de un nivel: `content/rubrics/<level>.json`. Solo los criterios que el nivel ya califica.
+ * `written` son los criterios de writing (y mediación escrita); `oral`, opcional, trae los de cada
+ * tipo de tarea oral (`oral-monologue`, `oral-dialogue`, `oral-mediation`).
+ */
 export interface Rubric {
   level: Level;
   written: RubricCriteria;

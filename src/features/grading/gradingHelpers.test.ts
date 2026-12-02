@@ -1,11 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { createContentCatalog } from '../../content/contentCatalog';
 import { getExamSpec } from '../../content/examSpecs';
 import type { Attempt } from '../../data/attempts';
 import { FEEDBACK_MAX } from '../../domain/grading';
-import { writingFixtureFiles } from '../../test/fixtures/writing';
 import { applyGrading, gradingTasks, IncompleteMarksError } from './gradingHelpers';
-import { resolveWritingTasks } from '../writing/writingHelpers';
 
 const P_ID = 'b1-writing-written-production-0001';
 const C_ID = 'b1-writing-written-coproduction-mediation-0001';
@@ -88,15 +85,18 @@ describe('applyGrading', () => {
 
 describe('gradingTasks', () => {
   it('gives each task its criteria and maxima, with written mediation on the coproduction', () => {
-    const catalog = createContentCatalog(writingFixtureFiles);
-    const attempt: Attempt = {
-      ...sectionAttempt(),
-      tasks: [P_ID, C_ID].map((taskId) => ({ taskId, answers: {}, plays: 0 })),
+    const exam = getExamSpec('B1');
+    const slot = (id: string) => {
+      const found = exam.activities.writing.tasks.find((s) => s.id === id);
+      if (!found) throw new Error(`no slot ${id}`);
+      return found;
     };
-    const resolved = resolveWritingTasks(attempt, catalog);
-    if (!resolved) throw new Error('fixtures missing');
+    const resolved = [
+      { id: P_ID, title: 'A new hobby', spec: slot('writing-1') },
+      { id: C_ID, title: 'Getting to the city centre', spec: slot('writing-2') },
+    ];
     const own = ['task-fulfilment', 'organisation', 'range', 'accuracy'];
-    expect(gradingTasks(getExamSpec('B1'), resolved)).toEqual([
+    expect(gradingTasks(exam, resolved)).toEqual([
       { taskId: P_ID, title: 'A new hobby', own, ownMax: 40, mediation: [], mediationMax: 0 },
       {
         taskId: C_ID,

@@ -100,7 +100,10 @@ function AttemptGrading({ initial }: { initial: Attempt }) {
   const resolved = resolveWritingTasks(attempt, content);
   if (!resolved) return <Message text={t('writing.grading.unavailable')} />;
   const exam = getExamSpec(attempt.level);
-  const tasks = gradingTasks(exam, resolved);
+  const tasks = gradingTasks(
+    exam,
+    resolved.map(({ task, spec }) => ({ id: task.id, title: task.title, spec })),
+  );
 
   const criteriaOf = (taskId: string) => {
     const task = tasks.find((x) => x.taskId === taskId);

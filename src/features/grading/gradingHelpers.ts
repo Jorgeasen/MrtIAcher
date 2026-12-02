@@ -1,12 +1,11 @@
 import type { Attempt } from '../../data/attempts';
-import { gradedCriteria, type ExamSpec } from '../../content/examSpec';
+import { gradedCriteria, type ExamSpec, type TaskSpec } from '../../content/examSpec';
 import {
   FEEDBACK_MAX,
   type Band,
   type CriterionId,
   type ExternalGrading,
 } from '../../domain/grading';
-import type { WritingSectionTask } from '../writing/writingHelpers';
 
 export type GradingSource = NonNullable<ExternalGrading['source']>;
 
@@ -64,16 +63,20 @@ export interface GradingTask {
   mediationMax: number;
 }
 
-export function gradingTasks(
-  spec: ExamSpec,
-  resolved: readonly WritingSectionTask[],
-): GradingTask[] {
-  return resolved.map(({ task, spec: taskSpec }) => {
+/** Neutral input of gradingTasks: a task of the attempt with its exam-spec slot. */
+export interface GradingTaskInput {
+  id: string;
+  title: string;
+  spec: TaskSpec;
+}
+
+export function gradingTasks(spec: ExamSpec, resolved: readonly GradingTaskInput[]): GradingTask[] {
+  return resolved.map(({ id, title, spec: taskSpec }) => {
     const { own, mediation } = gradedCriteria(spec, taskSpec);
     const shared = spec.activities.mediation.tasks.find((t) => t.sharedWith === taskSpec.id);
     return {
-      taskId: task.id,
-      title: task.title,
+      taskId: id,
+      title,
       own,
       ownMax: taskSpec.maxScore,
       mediation,
