@@ -32,17 +32,17 @@
       "partOfSpeech": "phrase",
       "definition": "the way the world's weather is changing, partly because of what people do",
       "translation": "cambio climático",
-      "example": "Many scientists say that ___ is making our summers hotter and drier.",
+      "example": "Scientists say that ___ will bring longer dry periods in some places and more floods in others.",
       "answer": "climate change"
     },
     {
-      "id": "b1-word-global-warming-phrase",
-      "word": "global warming",
-      "partOfSpeech": "phrase",
-      "definition": "the slow increase in the temperature of the Earth",
-      "translation": "calentamiento global",
-      "example": "Because of ___, the ice at the North Pole is melting.",
-      "answer": "global warming"
+      "id": "b1-word-melt-verb",
+      "word": "melt",
+      "partOfSpeech": "verb",
+      "definition": "to change from something solid, like ice, into a liquid because of heat",
+      "translation": "derretirse, fundirse",
+      "example": "As the Earth gets warmer, the ice at the North Pole is starting to ___.",
+      "answer": "melt"
     },
     {
       "id": "b1-word-fuel-noun",
@@ -50,7 +50,7 @@
       "partOfSpeech": "noun",
       "definition": "something such as petrol, gas or coal that is burned to make heat or power",
       "translation": "combustible",
-      "example": "Electric cars do not burn any ___: they use electricity.",
+      "example": "Planes use a lot of ___, so flying is bad for the environment.",
       "answer": "fuel"
     },
     {
@@ -96,7 +96,8 @@
       "definition": "to put something in the bin because you do not want it",
       "translation": "tirar (a la basura)",
       "example": "Do not ___ your old clothes: give them to a charity shop.",
-      "answer": "throw away"
+      "answer": "throw away",
+      "accepted": ["throw out"]
     },
     {
       "id": "b1-word-rubbish-noun",
@@ -105,13 +106,14 @@
       "definition": "things that you throw away because you do not want them",
       "translation": "basura",
       "example": "Please take your ___ home with you after the picnic.",
-      "answer": "rubbish"
+      "answer": "rubbish",
+      "accepted": ["litter"]
     },
     {
       "id": "b1-word-bin-noun",
       "word": "bin",
       "partOfSpeech": "noun",
-      "definition": "a container for rubbish",
+      "definition": "a thing, often with a lid, that you put rubbish in",
       "translation": "cubo de basura, papelera",
       "example": "Put the empty bottles in the green ___ for glass.",
       "answer": "bin"
@@ -138,7 +140,7 @@
       "id": "b1-word-harmful-adj",
       "word": "harmful",
       "partOfSpeech": "adjective",
-      "definition": "causing harm or damage",
+      "definition": "able to hurt people or animals or damage the environment",
       "translation": "perjudicial, dañino",
       "example": "Smoke from factories is ___ to people's health.",
       "answer": "harmful"
@@ -176,7 +178,7 @@
       "partOfSpeech": "noun",
       "definition": "the natural home of an animal or plant",
       "translation": "hábitat",
-      "example": "When forests are cut down, many animals lose their ___.",
+      "example": "Wetlands like Doñana are an important ___ for birds.",
       "answer": "habitat"
     },
     {
@@ -195,7 +197,7 @@
       "partOfSpeech": "adjective",
       "definition": "in danger of disappearing from the world for ever",
       "translation": "en peligro de extinción",
-      "example": "The Iberian lynx is an ___ animal, but its numbers are growing again.",
+      "example": "The Iberian lynx is still ___, but its numbers are growing again.",
       "answer": "endangered"
     },
     {

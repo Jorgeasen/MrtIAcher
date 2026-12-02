@@ -15,7 +15,7 @@
       "partOfSpeech": "noun",
       "definition": "a formal written request for a job or for a place on a course",
       "translation": "solicitud",
-      "example": "I sent my ___ for the job last week, and now they want to interview me.",
+      "example": "Fill in the ___ form and send it before Friday.",
       "answer": "application"
     },
     {
@@ -24,7 +24,7 @@
       "partOfSpeech": "phrase",
       "definition": "to ask formally, usually in writing, for a job or a place on a course",
       "translation": "solicitar, presentarse a",
-      "example": "She is going to ___ a job at the new hotel.",
+      "example": "She saw the advert yesterday, and she is going to ___ the job of receptionist.",
       "answer": "apply for"
     },
     {
@@ -32,15 +32,16 @@
       "word": "CV",
       "partOfSpeech": "noun",
       "definition": "a document with your education and work experience that you send when you look for a job",
-      "translation": "currículum",
+      "translation": "currículum (vítae), CV",
       "example": "Send your ___ and a short letter to the restaurant manager.",
-      "answer": "CV"
+      "answer": "CV",
+      "accepted": ["curriculum vitae", "résumé", "resume"]
     },
     {
       "id": "b1-word-vacancy-noun",
       "word": "vacancy",
       "partOfSpeech": "noun",
-      "definition": "a job in a company that is free for someone to do",
+      "definition": "a job that is available because nobody is doing it yet",
       "translation": "vacante, puesto libre",
       "example": "There is a ___ for a receptionist at the hotel.",
       "answer": "vacancy"
@@ -49,7 +50,7 @@
       "id": "b1-word-requirement-noun",
       "word": "requirement",
       "partOfSpeech": "noun",
-      "definition": "something that you must have or do",
+      "definition": "something that you need to have or do, for example to get a job or a place on a course",
       "translation": "requisito",
       "example": "Speaking English is a ___ for this job.",
       "answer": "requirement"
@@ -69,17 +70,18 @@
       "partOfSpeech": "adjective",
       "definition": "having done a job or activity many times, so you know it well",
       "translation": "con experiencia, experimentado",
-      "example": "We are looking for an ___ driver who knows the city well.",
+      "example": "Our new driver is very ___: he has done this job for twenty years.",
       "answer": "experienced"
     },
     {
       "id": "b1-word-hire-verb",
       "word": "hire",
       "partOfSpeech": "verb",
-      "definition": "to give someone a job",
-      "translation": "contratar",
+      "definition": "to pay someone to work for you, often for a short time",
+      "translation": "contratar (en BrE también alquilar: hire a car)",
       "example": "The restaurant is going to ___ three new waiters for the summer.",
-      "answer": "hire"
+      "answer": "hire",
+      "accepted": ["employ", "take on"]
     },
     {
       "id": "b1-word-permanent-adj",
@@ -133,8 +135,9 @@
       "partOfSpeech": "noun",
       "definition": "a person you work with",
       "translation": "compañero de trabajo",
-      "example": "I usually have lunch with my ___ from the office.",
-      "answer": "colleagues"
+      "example": "I usually have lunch with two of my ___ from the office.",
+      "answer": "colleagues",
+      "accepted": ["co-workers", "workmates"]
     },
     {
       "id": "b1-word-teamwork-noun",
@@ -167,7 +170,7 @@
       "id": "b1-word-salary-noun",
       "word": "salary",
       "partOfSpeech": "noun",
-      "definition": "the money that you get every month for your job",
+      "definition": "the fixed amount of money that you get every month for your job, often in an office",
       "translation": "sueldo, salario",
       "example": "The job is interesting, but the ___ is quite low.",
       "answer": "salary"
@@ -178,7 +181,7 @@
       "partOfSpeech": "noun",
       "definition": "the money that you get from work or from other things",
       "translation": "ingresos",
-      "example": "With two jobs, his monthly ___ is much better now.",
+      "example": "Tourism is the main source of ___ for many families on the coast.",
       "answer": "income"
     },
     {
@@ -187,8 +190,9 @@
       "partOfSpeech": "phrase",
       "definition": "to make the money that you need to live",
       "translation": "ganarse la vida",
-      "example": "She ___ by teaching the guitar.",
-      "answer": "earns a living"
+      "example": "She ___ by giving guitar lessons.",
+      "answer": "earns a living",
+      "accepted": ["makes a living"]
     },
     {
       "id": "b1-word-promotion-noun",
@@ -205,7 +209,7 @@
       "partOfSpeech": "noun",
       "definition": "something good that you have done after a lot of effort",
       "translation": "logro",
-      "example": "Getting my degree while I was working full-time was a real ___.",
+      "example": "Learning to swim at fifty was her greatest ___.",
       "answer": "achievement"
     },
     {

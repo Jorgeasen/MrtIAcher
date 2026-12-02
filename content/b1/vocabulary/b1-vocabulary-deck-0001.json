@@ -14,7 +14,7 @@
       "word": "landlord",
       "partOfSpeech": "noun",
       "definition": "a person who owns a house or flat and lets other people live in it for money",
-      "translation": "casero, arrendador",
+      "translation": "casero/a, arrendador/a",
       "example": "We called the ___ because the heating was not working.",
       "answer": "landlord"
     },
@@ -41,9 +41,10 @@
       "word": "flatmate",
       "partOfSpeech": "noun",
       "definition": "a person who shares a flat with you",
-      "translation": "compañero de piso",
+      "translation": "compañero/a de piso",
       "example": "My ___ and I take turns to cook dinner.",
-      "answer": "flatmate"
+      "answer": "flatmate",
+      "accepted": ["housemate"]
     },
     {
       "id": "b1-word-complaint-noun",
@@ -58,7 +59,7 @@
       "id": "b1-word-neighbourhood-noun",
       "word": "neighbourhood",
       "partOfSpeech": "noun",
-      "definition": "the area of a town where you live, and the people who live there",
+      "definition": "a part of a town or city, and the people who live there",
       "translation": "barrio, vecindario",
       "example": "It is a quiet ___ with a park and a few small shops.",
       "answer": "neighbourhood",
@@ -87,16 +88,16 @@
       "word": "household",
       "partOfSpeech": "noun",
       "definition": "all the people who live together in one house or flat",
-      "translation": "hogar (las personas que viven en una casa)",
-      "example": "In our ___, everyone does some of the cleaning.",
+      "translation": "hogar, unidad familiar (las personas que viven juntas)",
+      "example": "Our ___ is not a family: it is three students who share a flat.",
       "answer": "household"
     },
     {
       "id": "b1-word-housework-noun",
       "word": "housework",
       "partOfSpeech": "noun",
-      "definition": "the jobs you do to keep a home clean and tidy, like cleaning and washing",
-      "translation": "tareas domésticas",
+      "definition": "work such as cleaning, washing and ironing that you do in your home",
+      "translation": "tareas domésticas (≠ homework, deberes)",
       "example": "We share the ___: I cook and my partner does the cleaning.",
       "answer": "housework"
     },
@@ -113,19 +114,19 @@
       "id": "b1-word-messy-adj",
       "word": "messy",
       "partOfSpeech": "adjective",
-      "definition": "untidy, with things all over the place",
+      "definition": "with a lot of things in the wrong places, or dirty",
       "translation": "desordenado",
-      "example": "My brother's room is always ___: there are clothes all over the floor.",
+      "example": "Painting with small children is always ___: there is paint everywhere!",
       "answer": "messy"
     },
     {
-      "id": "b1-word-noisy-adj",
-      "word": "noisy",
+      "id": "b1-word-central-adj",
+      "word": "central",
       "partOfSpeech": "adjective",
-      "definition": "making a lot of loud sound",
-      "translation": "ruidoso",
-      "example": "Our street is very ___ at weekends because of the bars.",
-      "answer": "noisy"
+      "definition": "in or near the centre of a town or city",
+      "translation": "céntrico",
+      "example": "The flat is very ___: we can walk to the cathedral, the market and the station.",
+      "answer": "central"
     },
     {
       "id": "b1-word-basement-noun",
@@ -133,7 +134,7 @@
       "partOfSpeech": "noun",
       "definition": "a room or floor of a building that is below the level of the street",
       "translation": "sótano",
-      "example": "We keep our bikes and some old boxes in the ___, under the house.",
+      "example": "Their flat is in the ___, so it does not get much light.",
       "answer": "basement"
     },
     {
@@ -151,7 +152,7 @@
       "partOfSpeech": "noun",
       "definition": "a thick, soft material that covers the floor of a room",
       "translation": "moqueta, alfombra",
-      "example": "Please take your shoes off: we have just cleaned the ___ in the living room.",
+      "example": "Our bedroom has a thick blue ___ from wall to wall, so the floor is never cold.",
       "answer": "carpet"
     },
     {
@@ -160,7 +161,7 @@
       "partOfSpeech": "noun",
       "definition": "a piece of cloth that you pull across a window to cover it",
       "translation": "cortina",
-      "example": "Can you close the ___? The sun is in my eyes.",
+      "example": "Can you close the ___? They are open and the sun is in my eyes.",
       "answer": "curtains"
     },
     {
@@ -187,7 +188,7 @@
       "partOfSpeech": "noun",
       "definition": "the power that makes lights, fridges and computers work",
       "translation": "electricidad, luz",
-      "example": "The ___ bill is very high in winter because we use the heater a lot.",
+      "example": "There was no ___ for two hours, so we used candles.",
       "answer": "electricity"
     },
     {
@@ -201,13 +202,13 @@
       "accepted": ["elevator"]
     },
     {
-      "id": "b1-word-repair-verb",
+      "id": "b1-word-repair-noun",
       "word": "repair",
-      "partOfSpeech": "verb",
-      "definition": "to make something that is broken work again",
-      "translation": "reparar, arreglar",
-      "example": "The landlord sent someone to ___ the washing machine.",
-      "answer": "repair"
+      "partOfSpeech": "noun",
+      "definition": "work that you do to make something that is broken work again",
+      "translation": "reparación, arreglo",
+      "example": "The landlord pays for all ___ to the flat, for example when the washing machine breaks.",
+      "answer": "repairs"
     },
     {
       "id": "b1-word-move-in-phrase",
@@ -215,7 +216,7 @@
       "partOfSpeech": "phrase",
       "definition": "to start living in a new home",
       "translation": "mudarse (a una casa nueva), instalarse",
-      "example": "We got the keys on Friday, and we are going to ___ on Saturday.",
+      "example": "We got the keys on Friday, and we are going to ___ on Saturday with all our boxes.",
       "answer": "move in"
     },
     {
@@ -225,7 +226,8 @@
       "definition": "to put things back in their places so that a room looks nice",
       "translation": "ordenar, recoger",
       "example": "Please ___ your room before your grandparents arrive.",
-      "answer": "tidy up"
+      "answer": "tidy up",
+      "accepted": ["tidy"]
     },
     {
       "id": "b1-word-get-on-with-phrase",
@@ -234,7 +236,8 @@
       "definition": "to have a friendly relationship with someone",
       "translation": "llevarse bien con",
       "example": "I ___ all my neighbours, so we often help each other.",
-      "answer": "get on with"
+      "answer": "get on with",
+      "accepted": ["get along with"]
     }
   ]
 }

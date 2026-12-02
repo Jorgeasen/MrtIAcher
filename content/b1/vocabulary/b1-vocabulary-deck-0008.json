@@ -16,7 +16,8 @@
       "definition": "to ask a restaurant to keep a table for you at a certain time",
       "translation": "reservar mesa",
       "example": "It is a popular restaurant, so we need to ___ for Saturday night.",
-      "answer": "book a table"
+      "answer": "book a table",
+      "accepted": ["reserve a table"]
     },
     {
       "id": "b1-word-eat-out-phrase",
@@ -33,7 +34,7 @@
       "partOfSpeech": "noun",
       "definition": "a small amount of food that you eat at the beginning of a meal",
       "translation": "entrante, primer plato",
-      "example": "For a ___, I will have the soup, and then the fish.",
+      "example": "As a ___, I will have the soup, and then the fish.",
       "answer": "starter"
     },
     {
@@ -50,9 +51,10 @@
       "word": "dessert",
       "partOfSpeech": "noun",
       "definition": "sweet food that you eat at the end of a meal",
-      "translation": "postre",
+      "translation": "postre (≠ desert, desierto)",
       "example": "We had chocolate cake for ___.",
-      "answer": "dessert"
+      "answer": "dessert",
+      "accepted": ["pudding"]
     },
     {
       "id": "b1-word-vegetarian-adj",
@@ -60,7 +62,7 @@
       "partOfSpeech": "adjective",
       "definition": "not eating or containing meat or fish",
       "translation": "vegetariano",
-      "example": "Do you have any ___ dishes? I do not eat meat.",
+      "example": "I am ___, but I eat eggs and cheese.",
       "answer": "vegetarian"
     },
     {
@@ -97,7 +99,7 @@
       "partOfSpeech": "noun",
       "definition": "a meal that you buy from a restaurant and eat at home",
       "translation": "comida para llevar",
-      "example": "We were too tired to cook, so we ordered a ___.",
+      "example": "We were too tired to cook, so we got a Chinese ___.",
       "answer": "takeaway",
       "accepted": ["takeout"]
     },
@@ -115,7 +117,7 @@
       "word": "recipe",
       "partOfSpeech": "noun",
       "definition": "instructions that tell you how to cook something",
-      "translation": "receta",
+      "translation": "receta (de cocina) (≠ prescription, receta médica)",
       "example": "This is my grandmother's ___ for apple pie.",
       "answer": "recipe"
     },
@@ -143,7 +145,7 @@
       "partOfSpeech": "verb",
       "definition": "to make a liquid flow out of a container",
       "translation": "echar, servir (un líquido)",
-      "example": "Can you ___ me a glass of water, please?",
+      "example": "Boil the water, then ___ it slowly over the tea bag.",
       "answer": "pour"
     },
     {
@@ -178,10 +180,11 @@
       "id": "b1-word-spicy-adj",
       "word": "spicy",
       "partOfSpeech": "adjective",
-      "definition": "having a strong, hot taste",
+      "definition": "containing spices, like chilli, that make your mouth feel like it is burning",
       "translation": "picante",
       "example": "This curry is too ___ for me: my mouth is on fire!",
-      "answer": "spicy"
+      "answer": "spicy",
+      "accepted": ["hot"]
     },
     {
       "id": "b1-word-sour-adj",
@@ -233,7 +236,7 @@
       "word": "go off",
       "partOfSpeech": "phrase",
       "definition": "(of food or milk) to become bad, so that you cannot eat or drink it",
-      "translation": "estropearse, ponerse malo",
+      "translation": "estropearse, ponerse malo; (la leche) cortarse",
       "example": "Put the milk in the fridge or it will ___.",
       "answer": "go off"
     }

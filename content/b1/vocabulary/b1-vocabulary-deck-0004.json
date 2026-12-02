@@ -15,16 +15,17 @@
       "definition": "the bags and suitcases that you take on a journey",
       "translation": "equipaje",
       "example": "You can only take one piece of hand ___ on the plane.",
-      "answer": "luggage"
+      "answer": "luggage",
+      "accepted": ["baggage"]
     },
     {
-      "id": "b1-word-passport-noun",
-      "word": "passport",
+      "id": "b1-word-boarding-pass-noun",
+      "word": "boarding pass",
       "partOfSpeech": "noun",
-      "definition": "an official document with your photo that you need to travel to other countries",
-      "translation": "pasaporte",
-      "example": "Do not forget your ___: you need it to fly to Morocco.",
-      "answer": "passport"
+      "definition": "a card or document that you show to get on a plane",
+      "translation": "tarjeta de embarque",
+      "example": "Have your ___ ready at the gate.",
+      "answer": "boarding pass"
     },
     {
       "id": "b1-word-visa-noun",
@@ -51,13 +52,14 @@
       "definition": "an arrangement to keep a room, seat or table for you",
       "translation": "reserva",
       "example": "I have a ___ for a double room for three nights.",
-      "answer": "reservation"
+      "answer": "reservation",
+      "accepted": ["booking"]
     },
     {
       "id": "b1-word-check-in-phrase",
       "word": "check in",
       "partOfSpeech": "phrase",
-      "definition": "to show your ticket at an airport, or give your name at a hotel, when you arrive",
+      "definition": "to show your ticket and leave your bags at an airport, or give your name at a hotel, when you arrive",
       "translation": "facturar, registrarse",
       "example": "You can ___ online the day before your flight.",
       "answer": "check in"
@@ -68,7 +70,7 @@
       "partOfSpeech": "noun",
       "definition": "the act of leaving a place, especially of a plane, train or bus",
       "translation": "salida",
-      "example": "Check the ___ board to see which gate your flight leaves from.",
+      "example": "The ___ time on my ticket is 7:15, so I need to be at the airport by 5:15.",
       "answer": "departure"
     },
     {
@@ -114,8 +116,9 @@
       "partOfSpeech": "phrase",
       "definition": "to start a journey",
       "translation": "salir, ponerse en camino",
-      "example": "We ___ early in the morning to avoid the traffic.",
-      "answer": "set off"
+      "example": "We ___ at six in the morning and arrived in Madrid at lunchtime.",
+      "answer": "set off",
+      "accepted": ["set out"]
     },
     {
       "id": "b1-word-platform-noun",
@@ -139,7 +142,7 @@
       "id": "b1-word-crowded-adj",
       "word": "crowded",
       "partOfSpeech": "adjective",
-      "definition": "full of people",
+      "definition": "with too many people in it, so it is difficult to move",
       "translation": "abarrotado, lleno de gente",
       "example": "The underground is always ___ at eight in the morning.",
       "answer": "crowded"
@@ -160,13 +163,14 @@
       "definition": "a long line of cars that are moving very slowly or not moving at all",
       "translation": "atasco",
       "example": "We were stuck in a ___ for an hour on the motorway.",
-      "answer": "traffic jam"
+      "answer": "traffic jam",
+      "accepted": ["jam"]
     },
     {
       "id": "b1-word-ferry-noun",
       "word": "ferry",
       "partOfSpeech": "noun",
-      "definition": "a boat that carries people and cars across a short stretch of water",
+      "definition": "a large ship that regularly takes people and cars across a short area of sea",
       "translation": "ferri, transbordador",
       "example": "We took the ___ from Algeciras to Tangier.",
       "answer": "ferry"
@@ -221,7 +225,7 @@
       "word": "sightseeing",
       "partOfSpeech": "noun",
       "definition": "visiting the famous or interesting places of a city or area",
-      "translation": "turismo, visitas turísticas",
+      "translation": "hacer turismo, visitas turísticas",
       "example": "We spent the morning ___ and the afternoon at the beach.",
       "answer": "sightseeing"
     },

@@ -21,7 +21,7 @@
       "id": "b1-word-take-up-phrase",
       "word": "take up",
       "partOfSpeech": "phrase",
-      "definition": "to start doing a new hobby or activity",
+      "definition": "to begin a new hobby or sport and continue doing it",
       "translation": "empezar (una afición)",
       "example": "I ___ yoga last year, and now I do it every morning.",
       "answer": "took up"
@@ -40,18 +40,19 @@
       "word": "membership",
       "partOfSpeech": "noun",
       "definition": "the fact of belonging to a club or group, usually after paying money",
-      "translation": "carné o cuota de socio",
+      "translation": "condición de socio; membership fee = cuota de socio",
       "example": "The ___ fee for the sports club is 30 euros a month.",
       "answer": "membership"
     },
     {
-      "id": "b1-word-gym-noun",
-      "word": "gym",
+      "id": "b1-word-coach-noun",
+      "word": "coach",
       "partOfSpeech": "noun",
-      "definition": "a room or building with machines and equipment for doing exercise",
-      "translation": "gimnasio",
-      "example": "I go to the ___ three times a week to lift weights.",
-      "answer": "gym"
+      "definition": "a person who trains a sports team or a player",
+      "translation": "entrenador/a",
+      "example": "Our ___ makes us run for half an hour before every training session.",
+      "answer": "coach",
+      "accepted": ["trainer"]
     },
     {
       "id": "b1-word-work-out-phrase",
@@ -77,7 +78,7 @@
       "partOfSpeech": "adjective",
       "definition": "happening or used outside, not in a building",
       "translation": "al aire libre, exterior",
-      "example": "In summer there is an ___ cinema in the park.",
+      "example": "I prefer ___ sports like cycling and climbing to going to the gym.",
       "answer": "outdoor"
     },
     {
@@ -104,8 +105,9 @@
       "partOfSpeech": "noun",
       "definition": "a competition with many players or teams that play several games",
       "translation": "torneo",
-      "example": "Our school won the basketball ___ last year.",
-      "answer": "tournament"
+      "example": "Two hundred players from twenty countries are taking part in the chess ___ this week.",
+      "answer": "tournament",
+      "accepted": ["championship", "competition"]
     },
     {
       "id": "b1-word-league-noun",
@@ -147,16 +149,17 @@
       "id": "b1-word-supporter-noun",
       "word": "supporter",
       "partOfSpeech": "noun",
-      "definition": "a person who likes a sports team and goes to watch it",
+      "definition": "a person who supports a sports team, follows its results and goes to its matches",
       "translation": "aficionado, hincha",
       "example": "Thousands of ___ travelled to the capital to watch the final.",
-      "answer": "supporters"
+      "answer": "supporters",
+      "accepted": ["fans"]
     },
     {
       "id": "b1-word-enthusiastic-adj",
       "word": "enthusiastic",
       "partOfSpeech": "adjective",
-      "definition": "very interested in something and excited about it",
+      "definition": "showing that you like something very much and really want to do it",
       "translation": "entusiasta, entusiasmado",
       "example": "The children were very ___ about the trip to the zoo.",
       "answer": "enthusiastic"
@@ -166,8 +169,8 @@
       "word": "exhibition",
       "partOfSpeech": "noun",
       "definition": "a show of paintings, photos or other objects that people can go and see",
-      "translation": "exposición",
-      "example": "There is an ___ of old photographs at the museum this month.",
+      "translation": "exposición (≠ exposure)",
+      "example": "The museum has a new ___ of old photographs this month.",
       "answer": "exhibition"
     },
     {
@@ -177,7 +180,8 @@
       "definition": "the money that you pay to go into a place such as a museum, or the right to go in",
       "translation": "entrada",
       "example": "The museum is free on Sundays, but on other days ___ costs 8 euros.",
-      "answer": "admission"
+      "answer": "admission",
+      "accepted": ["entry", "entrance"]
     },
     {
       "id": "b1-word-queue-noun",
@@ -202,7 +206,7 @@
       "word": "audience",
       "partOfSpeech": "noun",
       "definition": "the people who watch or listen to a play, concert, etc.",
-      "translation": "público",
+      "translation": "público (≠ audiencia)",
       "example": "The ___ clapped for five minutes at the end of the concert.",
       "answer": "audience"
     },
@@ -225,13 +229,14 @@
       "answer": "crafts"
     },
     {
-      "id": "b1-word-knit-verb",
-      "word": "knit",
+      "id": "b1-word-practise-verb",
+      "word": "practise",
       "partOfSpeech": "verb",
-      "definition": "to make clothes from wool using two long needles",
-      "translation": "tejer, hacer punto",
-      "example": "My grandmother taught me to ___ a scarf.",
-      "answer": "knit"
+      "definition": "to do something again and again to get better at it",
+      "translation": "practicar",
+      "example": "Her English is getting better because she ___ speaking with her flatmate every evening.",
+      "answer": "practises",
+      "accepted": ["practices"]
     }
   ]
 }

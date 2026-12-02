@@ -13,7 +13,7 @@
       "word": "injury",
       "partOfSpeech": "noun",
       "definition": "damage to the body, for example in an accident",
-      "translation": "lesión, herida",
+      "translation": "lesión (a veces herida)",
       "example": "He cannot play on Sunday because of a knee ___.",
       "answer": "injury"
     },
@@ -21,9 +21,9 @@
       "id": "b1-word-painful-adj",
       "word": "painful",
       "partOfSpeech": "adjective",
-      "definition": "causing pain",
+      "definition": "making you feel that something hurts a lot",
       "translation": "doloroso",
-      "example": "The cut on my hand is still ___, so I cannot hold a pen.",
+      "example": "Breaking your arm is very ___, and it takes weeks to get better.",
       "answer": "painful"
     },
     {
@@ -31,7 +31,7 @@
       "word": "sore",
       "partOfSpeech": "adjective",
       "definition": "painful, often because you are ill or have used a part of your body too much",
-      "translation": "dolorido; (garganta) irritada",
+      "translation": "dolorido; a sore throat = dolor de garganta",
       "example": "I have a ___ throat, so I cannot sing tonight.",
       "answer": "sore"
     },
@@ -41,14 +41,14 @@
       "partOfSpeech": "noun",
       "definition": "the noise you make when air comes out of your throat suddenly, often when you are ill",
       "translation": "tos",
-      "example": "She has had a bad ___ for a week, so she is going to see the doctor.",
+      "example": "She has a dry ___, so she is drinking hot water with honey and lemon.",
       "answer": "cough"
     },
     {
       "id": "b1-word-symptom-noun",
       "word": "symptom",
       "partOfSpeech": "noun",
-      "definition": "a sign that you have an illness, like a high temperature or a headache",
+      "definition": "a change in your body, like a high temperature or a headache, that shows you may be ill",
       "translation": "síntoma",
       "example": "A high temperature is a common ___ of flu.",
       "answer": "symptom"
@@ -87,14 +87,15 @@
       "definition": "to arrange a time to see a doctor, dentist, etc.",
       "translation": "pedir cita",
       "example": "I need to ___ with the dentist because my tooth hurts.",
-      "answer": "make an appointment"
+      "answer": "make an appointment",
+      "accepted": ["book an appointment"]
     },
     {
       "id": "b1-word-prescription-noun",
       "word": "prescription",
       "partOfSpeech": "noun",
       "definition": "a piece of paper from a doctor that says which medicine you need",
-      "translation": "receta (médica)",
+      "translation": "receta (médica) (≠ recipe, receta de cocina)",
       "example": "You cannot buy this medicine without a ___ from your doctor.",
       "answer": "prescription"
     },
@@ -105,7 +106,8 @@
       "definition": "a shop where you can buy medicine",
       "translation": "farmacia",
       "example": "I took the prescription to the ___ and got my medicine.",
-      "answer": "pharmacy"
+      "answer": "pharmacy",
+      "accepted": ["chemist's", "chemist"]
     },
     {
       "id": "b1-word-treatment-noun",
@@ -130,7 +132,7 @@
       "word": "surgery",
       "partOfSpeech": "noun",
       "definition": "medical treatment in which a doctor cuts open the body to repair something inside",
-      "translation": "cirugía, operación",
+      "translation": "cirugía, operación; (BrE) consulta del médico",
       "example": "After the accident, she needed ___ on her leg.",
       "answer": "surgery"
     },
@@ -140,7 +142,7 @@
       "partOfSpeech": "noun",
       "definition": "a vehicle that takes people who are ill or hurt to hospital",
       "translation": "ambulancia",
-      "example": "Call an ___! A man has fallen off his bike and cannot move.",
+      "example": "The ___ arrived ten minutes after we phoned 112.",
       "answer": "ambulance"
     },
     {
@@ -158,8 +160,9 @@
       "partOfSpeech": "phrase",
       "definition": "to get better after an illness or a bad experience",
       "translation": "recuperarse de, superar",
-      "example": "It took me two weeks to ___ the flu.",
-      "answer": "get over"
+      "example": "She has not ___ the end of her relationship with Tom yet.",
+      "answer": "got over",
+      "accepted": ["gotten over"]
     },
     {
       "id": "b1-word-bleed-verb",
@@ -177,13 +180,14 @@
       "definition": "to hurt a part of your body, such as your ankle, by turning it suddenly",
       "translation": "torcerse",
       "example": "I ___ my ankle when I was running down the stairs.",
-      "answer": "twisted"
+      "answer": "twisted",
+      "accepted": ["sprained"]
     },
     {
       "id": "b1-word-muscle-noun",
       "word": "muscle",
       "partOfSpeech": "noun",
-      "definition": "one of the parts inside the body that you use to move",
+      "definition": "one of the soft parts under your skin that get tight to move your body; exercise makes them bigger",
       "translation": "músculo",
       "example": "After the long walk, every ___ in my legs hurt.",
       "answer": "muscle"
@@ -210,7 +214,7 @@
       "id": "b1-word-stress-noun",
       "word": "stress",
       "partOfSpeech": "noun",
-      "definition": "a feeling of worry caused by problems or by too much work",
+      "definition": "the feeling you have when you have too many problems or too much to do and cannot relax",
       "translation": "estrés",
       "example": "Exams cause a lot of ___ for students.",
       "answer": "stress"
@@ -219,10 +223,11 @@
       "id": "b1-word-keep-fit-phrase",
       "word": "keep fit",
       "partOfSpeech": "phrase",
-      "definition": "to stay healthy and strong by doing exercise",
+      "definition": "to do exercise regularly so that your body is strong and healthy",
       "translation": "mantenerse en forma",
       "example": "My grandmother swims every morning to ___.",
-      "answer": "keep fit"
+      "answer": "keep fit",
+      "accepted": ["stay fit"]
     },
     {
       "id": "b1-word-unhealthy-adj",
