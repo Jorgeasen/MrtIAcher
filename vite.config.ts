@@ -8,6 +8,25 @@ const themeColor = '#4f46e5';
 
 export default defineConfig({
   base: '/MrtIAcher/',
+  build: {
+    rolldownOptions: {
+      output: {
+        // Vendor chunks (Rolldown's replacement for `manualChunks`): the single entry chunk was
+        // >500 kB, mostly react-dom, dexie and zod. All of them are still precached for offline use.
+        codeSplitting: {
+          groups: [
+            {
+              name: 'react',
+              test: /node_modules[\\/](\.pnpm[\\/])?(react|react-dom|scheduler|react-router)[@\\/]/,
+            },
+            { name: 'dexie', test: /node_modules[\\/](\.pnpm[\\/])?dexie[@\\/]/ },
+            { name: 'zod', test: /node_modules[\\/](\.pnpm[\\/])?zod[@\\/]/ },
+            { name: 'i18n', test: /node_modules[\\/](\.pnpm[\\/])?(i18next|react-i18next)[@\\/]/ },
+          ],
+        },
+      },
+    },
+  },
   plugins: [
     react(),
     tailwindcss(),

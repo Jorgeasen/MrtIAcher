@@ -87,7 +87,7 @@ export function TaskReview({
       {stimulus?.kind === 'audio' && (
         <>
           <PracticePlayer
-            src={audioUrl(stimulus.audio)}
+            src={audioUrl(stimulus.audio, stimulus.scriptHash)}
             durationSeconds={stimulus.durationSeconds}
             showCounter={false}
           />

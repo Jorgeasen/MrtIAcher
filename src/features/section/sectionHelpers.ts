@@ -102,7 +102,9 @@ export async function unavailableRecordings(tasks: readonly TaskContent[]): Prom
     tasks.map(async (task) => {
       if (task.stimulus?.kind !== 'audio') return null;
       try {
-        return (await fetchAudio(audioUrl(task.stimulus.audio))) ? null : task;
+        return (await fetchAudio(audioUrl(task.stimulus.audio, task.stimulus.scriptHash)))
+          ? null
+          : task;
       } catch {
         return task;
       }

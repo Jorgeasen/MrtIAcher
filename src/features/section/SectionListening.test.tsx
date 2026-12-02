@@ -7,6 +7,7 @@ import { createMemoryRepositories } from '../../data/memory/createMemoryReposito
 import { RepositoryProvider } from '../../data/RepositoryProvider';
 import { fixtureFiles } from '../../test/fixtures/content';
 import { renderApp } from '../../test/renderApp';
+import { sharedAudio } from '../listening/sharedAudio';
 import { ListeningSection } from './ListeningSection';
 import { resolveSectionTasks, type SectionTask } from './sectionHelpers';
 
@@ -61,6 +62,7 @@ beforeEach(() => {
   );
 });
 afterEach(() => {
+  Reflect.deleteProperty(document, 'visibilityState');
   vi.useRealTimers();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
@@ -194,6 +196,10 @@ it('unlocks the shared audio element inside the Resume click when no gesture cam
     </RepositoryProvider>,
   );
   expect(playCalls).toHaveLength(0);
+  expect(
+    screen.getByText('Tap Resume to continue the recording from where the section is now.'),
+  ).toBeInTheDocument();
+  expect(screen.queryByText(/Your phone paused the audio/)).not.toBeInTheDocument();
   await userEvent.click(await screen.findByRole('button', { name: 'Resume' }));
   const firstPlay = log.indexOf('play');
   expect(log.indexOf('unlock-play')).toBeGreaterThanOrEqual(0);
@@ -223,4 +229,120 @@ it('Continue on the resume screen starts the listening without an internal Resum
   await userEvent.click(await screen.findByRole('button', { name: 'Continue' }));
   expect(screen.getByText(/Listening 2 of 2/)).toBeInTheDocument();
   expect(screen.queryByRole('button', { name: 'Resume' })).not.toBeInTheDocument();
+});
+
+function setVisibility(state: DocumentVisibilityState) {
+  Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => state });
+  act(() => {
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+}
+
+function externalPause() {
+  act(() => {
+    sharedAudio().dispatchEvent(new Event('pause'));
+  });
+}
+
+it('resyncs after an external pause when the page becomes visible again', async () => {
+  await startListening();
+  advance(READING + 5);
+  playCalls = [];
+  setVisibility('hidden');
+  externalPause();
+  // 3 s later, without a clock tick, the page comes back
+  vi.setSystemTime(T0 + (READING + 8) * 1000);
+  setVisibility('visible');
+  expect(playCalls).toHaveLength(1);
+  expect(playCalls[0]?.src).toContain('b1-listening-matching-0002.opus');
+  expect(playCalls[0]?.currentTime).toBeCloseTo(8, 0);
+});
+
+it('resyncs after an external pause on the next clock tick', async () => {
+  await startListening();
+  advance(READING + 5);
+  playCalls = [];
+  externalPause();
+  advance(1);
+  expect(playCalls).toHaveLength(1);
+  expect(playCalls[0]?.currentTime).toBeCloseTo(6, 0);
+  advance(1);
+  expect(playCalls).toHaveLength(1);
+});
+
+it('shows Resume when the resync play() is rejected', async () => {
+  await startListening();
+  advance(READING + 5);
+  expect(screen.queryByRole('button', { name: 'Resume' })).not.toBeInTheDocument();
+  vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(() =>
+    Promise.reject(new DOMException('blocked', 'NotAllowedError')),
+  );
+  setVisibility('hidden');
+  externalPause();
+  setVisibility('visible');
+  expect(await screen.findByRole('button', { name: 'Resume' })).toBeInTheDocument();
+});
+
+it('does not show Resume when play() is only interrupted (AbortError)', async () => {
+  await startListening();
+  vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(() =>
+    Promise.reject(new DOMException('interrupted', 'AbortError')),
+  );
+  advance(READING + 5);
+  await act(async () => {
+    await Promise.resolve();
+  });
+  expect(screen.queryByRole('button', { name: 'Resume' })).not.toBeInTheDocument();
+});
+
+it('ignores the pause of leaving a play phase', async () => {
+  await startListening();
+  advance(READING + 5);
+  advance(PLAY); // now in the pause between plays
+  playCalls = [];
+  externalPause();
+  advance(1);
+  setVisibility('visible');
+  expect(playCalls).toHaveLength(0);
+});
+
+it('explains under the Resume button that the phone paused the audio', async () => {
+  await startListening();
+  advance(READING + 5);
+  vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(() =>
+    Promise.reject(new DOMException('blocked', 'NotAllowedError')),
+  );
+  externalPause();
+  advance(1);
+  expect(await screen.findByRole('button', { name: 'Resume' })).toBeInTheDocument();
+  expect(
+    screen.getByText('Tap Resume to continue the recording. Your phone paused the audio.'),
+  ).toBeInTheDocument();
+  expect(screen.queryByText(/from where the section is now/)).not.toBeInTheDocument();
+});
+
+it('ignores the pause of the silent unlock source during a play phase', async () => {
+  await startListening();
+  advance(READING + 5);
+  playCalls = [];
+  const el = sharedAudio();
+  const recording = el.getAttribute('src') ?? '';
+  // The unlock's pause() event arrives asynchronously, while the silent source is still set.
+  el.setAttribute('src', 'data:audio/wav;base64,AAAA');
+  externalPause();
+  el.setAttribute('src', recording);
+  advance(1);
+  expect(playCalls).toHaveLength(0);
+});
+
+it('ignores a stale pause event that arrives after the recording is already playing', async () => {
+  await startListening();
+  advance(READING + 5);
+  playCalls = [];
+  const el = sharedAudio();
+  Object.defineProperty(el, 'paused', { configurable: true, get: () => false });
+  externalPause();
+  Reflect.deleteProperty(el, 'paused');
+  advance(1);
+  expect(playCalls).toHaveLength(0);
 });

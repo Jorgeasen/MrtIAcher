@@ -1,6 +1,10 @@
-/** `audio` es una ruta relativa a la raíz pública (p. ej. `content-audio/b1/<id>.opus`). */
-export function audioUrl(audio: string): string {
-  return `${import.meta.env.BASE_URL}${audio.replace(/^\//, '')}`;
+/**
+ * `audio` es una ruta relativa a la raíz pública (p. ej. `content-audio/b1/<id>.opus`).
+ * `?v=` lleva los 8 primeros caracteres del `scriptHash`: al regenerar una grabación cambia la URL,
+ * así que la caché CacheFirst del service worker (que casa por ruta) no sirve la versión vieja.
+ */
+export function audioUrl(audio: string, scriptHash: string): string {
+  return `${import.meta.env.BASE_URL}${audio.replace(/^\//, '')}?v=${scriptHash.slice(0, 8)}`;
 }
 
 /**

@@ -25,7 +25,40 @@ test('listening practice: free listens show the play counter', async ({ page }) 
   await expect(player.getByText(/Played 0 times/)).toBeVisible();
   await expect(player.getByRole('button', { name: 'Play' })).toBeVisible();
 
-  // Headless Chromium may not play audio: only the controls are asserted, not the sound.
-  await player.getByRole('button', { name: /^(Play|Pause)$/ }).click();
-  await expect(player.getByRole('slider', { name: 'Position' })).toBeVisible();
+  // Headless Chromium may not play audio: assert that the player reacts (Pause button, or the
+  // "could not be played" alert), not the sound itself.
+  await player.getByRole('button', { name: 'Play' }).click();
+  await expect(
+    player.getByRole('button', { name: 'Pause' }).or(player.getByRole('alert')),
+  ).toBeVisible();
+});
+
+test('practice review marks a wrongly answered item as Incorrect', async ({ page }) => {
+  await page.goto('#/reading/practice/b1-reading-multiple-choice-0001');
+  // Item 1's answer is C: choosing A is wrong.
+  await page.getByRole('radiogroup').first().getByRole('radio').first().check();
+  await page.getByRole('button', { name: 'Check answers' }).click();
+
+  const item1 = page
+    .getByRole('listitem')
+    .filter({ hasText: 'Why did the writer decide to try the experiment?' });
+  await expect(item1.getByText('Incorrect', { exact: true })).toBeVisible();
+});
+
+test.describe('360px', () => {
+  test.use({ viewport: { width: 360, height: 740 } });
+
+  for (const path of [
+    '#/reading/practice/b1-reading-gapped-text-0001',
+    '#/reading/practice/b1-reading-multiple-choice-0001',
+    '#/listening/practice/b1-listening-sentence-completion-0001',
+  ]) {
+    test(`${path} has no horizontal scroll`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.getByRole('heading').first()).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Check answers' })).toBeVisible();
+      const width = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(width).toBeLessThanOrEqual(360);
+    });
+  }
 });
