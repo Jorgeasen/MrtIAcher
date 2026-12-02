@@ -1,0 +1,156 @@
+import { render, screen, within } from '@testing-library/react';
+import { expect, it } from 'vitest';
+import type { Attempt } from '../../data/attempts';
+import { createMemoryRepositories } from '../../data/memory/createMemoryRepositories';
+import { estimatedResult } from '../../domain/progress/estimate';
+import { markHistory } from '../../domain/progress/history';
+import { newFsrsState } from '../../domain/vocab/fsrs';
+import type { VocabCard } from '../../domain/vocab/types';
+import { initI18n } from '../../i18n';
+import { deckFixture } from '../../test/fixtures/vocabulary/decks';
+import { vocabularyOf } from '../../test/fixtures/vocabulary/vocabulary';
+import { attempt, CTX, gradedTask, pendingTask } from '../../test/progressFixtures';
+import { renderApp } from '../../test/renderApp';
+import { EstimateCard } from './EstimateCard';
+import type { ProgressView } from './useProgress';
+
+const DAY = 86_400_000;
+
+async function show(attempts: Attempt[], cards: VocabCard[] = []) {
+  const repos = createMemoryRepositories();
+  for (const a of attempts) await repos.attempts.save(a);
+  for (const c of cards) await repos.vocab.saveCard(c);
+  window.location.hash = '#/progress';
+  renderApp({ repos, vocabulary: vocabularyOf(deckFixture()) });
+  return repos;
+}
+
+function card(id: string, wordId: string, state: 0 | 1 | 2 | 3): VocabCard {
+  return {
+    id,
+    wordId,
+    kind: 'recognise',
+    source: 'deck',
+    addedByUser: false,
+    fsrs: { ...newFsrsState(0), state },
+    createdAt: 0,
+    introducedAt: 0,
+  };
+}
+
+function row(name: string) {
+  return screen.getByRole('row', { name: new RegExp(`^${name}`) });
+}
+
+it('empty states with no attempts, vocabulary or mock exams', async () => {
+  await show([]);
+  expect(await screen.findByRole('heading', { level: 1, name: 'Progress' })).toBeInTheDocument();
+  expect(await screen.findByText(/Do a section or a mock exam/)).toBeInTheDocument();
+  expect(screen.getByText('No marks in the last weeks yet.')).toBeInTheDocument();
+  expect(screen.getByText(/No streak yet/)).toBeInTheDocument();
+  expect(screen.getByText('You have not started learning words yet.')).toBeInTheDocument();
+  expect(await screen.findByText('No mock exams yet.')).toBeInTheDocument();
+});
+
+it('shows the estimate, the activity holding back and the distances to 5 and 6.5', async () => {
+  const now = Date.now();
+  await show([
+    attempt({ id: 'r1', activity: 'reading', sectionMark: 8, finishedAt: now }),
+    attempt({ id: 'l1', activity: 'listening', sectionMark: 4.5, finishedAt: now }),
+    attempt({ id: 'w1', activity: 'writing', tasks: [], finishedAt: now }),
+  ]);
+  expect(await screen.findByText("Today you'd be: Fail")).toBeInTheDocument();
+  expect(screen.getByText('Holding you back: Listening')).toBeInTheDocument();
+  const listening = row('Listening');
+  expect(within(listening).getByText('4.5')).toBeInTheDocument();
+  expect(within(listening).getByText('+0.5')).toBeInTheDocument();
+  expect(within(listening).getByText('+2')).toBeInTheDocument();
+  expect(within(row('Reading')).getAllByLabelText('Reached')).toHaveLength(2);
+  expect(within(row('Writing')).getAllByText('Pending')).toHaveLength(3);
+});
+
+it('draws one SVG line per activity with an accessible title, legend and data table', async () => {
+  const now = Date.now();
+  await show([
+    attempt({ id: 'r1', activity: 'reading', sectionMark: 6, finishedAt: now - 3 * DAY }),
+    attempt({ id: 'r2', activity: 'reading', sectionMark: 8, finishedAt: now - DAY }),
+    attempt({ id: 'l1', activity: 'listening', sectionMark: 5, finishedAt: now - 2 * DAY }),
+    attempt({ id: 'l2', activity: 'listening', sectionMark: 7, finishedAt: now }),
+  ]);
+  const chart = await screen.findByRole('img', { name: 'Marks in the last 8 weeks' });
+  expect(chart.tagName.toLowerCase()).toBe('svg');
+  expect(chart.querySelectorAll('[data-activity="reading"] polyline')).toHaveLength(1);
+  expect(chart.querySelectorAll('[data-activity="listening"] polyline')).toHaveLength(1);
+  expect(chart.querySelectorAll('[data-activity="writing"] polyline')).toHaveLength(0);
+  const legend = screen.getByRole('list', { name: 'Legend' });
+  expect(within(legend).getAllByRole('listitem')).toHaveLength(5);
+  const details = screen.getByText('Show the data as a table').closest('details');
+  expect(details).not.toBeNull();
+  const table = within(details as HTMLElement).getByRole('table', { hidden: true });
+  expect(within(table).getAllByRole('row', { hidden: true })).toHaveLength(5); // header + 4 points
+});
+
+it('shows the streak and a 28-day calendar with the practised days', async () => {
+  const now = Date.now();
+  await show([
+    attempt({ id: 'r1', activity: 'reading', sectionMark: 6, finishedAt: now }),
+    attempt({ id: 'r2', activity: 'reading', sectionMark: 6, finishedAt: now - DAY }),
+  ]);
+  expect(await screen.findByText('2 days in a row')).toBeInTheDocument();
+  const calendar = screen.getByRole('list', { name: 'Last 4 weeks' });
+  const items = within(calendar).getAllByRole('listitem');
+  expect(items).toHaveLength(28);
+  const practised = items.filter((i) => /: practised$/.test(i.getAttribute('aria-label') ?? ''));
+  expect(practised).toHaveLength(2);
+});
+
+it('vocabulary: cards for today, learned and learning', async () => {
+  await show(
+    [],
+    [
+      card('c1', 'b1-word-rely-verb', 2),
+      card('c2', 'b1-word-company-noun', 1),
+      card('c3', 'b2-word-other-verb', 2),
+    ],
+  );
+  expect(await screen.findByText('1 word learned')).toBeInTheDocument();
+  expect(screen.getByText('1 word in learning')).toBeInTheDocument();
+  expect(screen.getByText(/cards? for today/)).toBeInTheDocument();
+});
+
+it('shows the estimate in Spanish with decimal comma', async () => {
+  await initI18n('es');
+  await show([
+    attempt({ id: 'r1', activity: 'reading', sectionMark: 7.5, finishedAt: Date.now() }),
+  ]);
+  expect(await screen.findByText('Hoy serías: Pendiente')).toBeInTheDocument();
+  expect(within(row('Lectura')).getByText('7,5')).toBeInTheDocument();
+});
+
+it('flags a section with newer marks pending', () => {
+  const attempts = [
+    attempt({
+      id: 'w1',
+      activity: 'writing',
+      finishedAt: 10,
+      tasks: [gradedTask('w1', 8), gradedTask('w2', 8)],
+    }),
+    attempt({ id: 'w2', activity: 'writing', finishedAt: 20, tasks: [pendingTask('w1')] }),
+  ];
+  const view: Extract<ProgressView, { phase: 'ready' }> = {
+    phase: 'ready',
+    level: 'B1',
+    now: 30,
+    ctx: CTX,
+    attemptCount: 2,
+    estimate: estimatedResult(attempts, 'B1', CTX),
+    history: markHistory(attempts, 'B1', CTX),
+    days: new Set(),
+    streak: 0,
+    vocab: { started: false, dueCount: 0, learned: 0, learning: 0 },
+  };
+  render(<EstimateCard view={view} />);
+  expect(
+    within(row('Writing')).getByText('There is a newer section waiting for its marks'),
+  ).toBeInTheDocument();
+});

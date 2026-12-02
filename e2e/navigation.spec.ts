@@ -11,7 +11,7 @@ test('deep link opens the page', async ({ page }) => {
     'aria-current',
     'page',
   );
-  await expect(page.getByText('Coming soon')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Progress' })).toBeVisible();
   await expect(page.getByRole('heading', { level: 1, name: 'MrtIAcher' })).toBeHidden();
 });
 
@@ -30,6 +30,7 @@ test.describe('no horizontal scroll at 360px', () => {
     '#/vocabulary',
     '#/vocabulary/review',
     '#/mock',
+    '#/progress',
   ]) {
     test(`route ${route}`, async ({ page }) => {
       await page.goto(route);

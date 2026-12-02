@@ -532,5 +532,43 @@
     "baseForm": "Word (base form)",
     "wordRequired": "Write the word.",
     "close": "Close"
+  },
+  "progress": {
+    "estimate": {
+      "title": "Estimated result ({{level}})",
+      "empty": "Do a section or a mock exam to see your estimated result.",
+      "today": "Today you'd be: {{outcome}}",
+      "holdingBack": "Holding you back: {{activity}}",
+      "waitingFor": "Waiting for marks: {{activity}}",
+      "newerPending": "There is a newer section waiting for its marks",
+      "pending": "Pending",
+      "reached": "Reached",
+      "toValue": "To {{value}}"
+    },
+    "chart": {
+      "title": "Marks in the last {{weeks}} weeks",
+      "empty": "No marks in the last weeks yet.",
+      "legend": "Legend",
+      "table": "Show the data as a table",
+      "date": "Date"
+    },
+    "streak": {
+      "title": "Streak",
+      "days_one": "{{count}} day in a row",
+      "days_other": "{{count}} days in a row",
+      "none": "No streak yet. Practise today to start one.",
+      "calendar": "Last 4 weeks",
+      "practised": "practised",
+      "notPractised": "no practice"
+    },
+    "vocab": {
+      "title": "Vocabulary",
+      "empty": "You have not started learning words yet.",
+      "learned_one": "{{count}} word learned",
+      "learned_other": "{{count}} words learned",
+      "learning_one": "{{count}} word in learning",
+      "learning_other": "{{count}} words in learning",
+      "open": "Go to vocabulary"
+    }
   }
 }

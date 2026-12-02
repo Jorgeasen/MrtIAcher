@@ -532,5 +532,43 @@
     "baseForm": "Palabra (forma base)",
     "wordRequired": "Escribe la palabra.",
     "close": "Cerrar"
+  },
+  "progress": {
+    "estimate": {
+      "title": "Resultado estimado ({{level}})",
+      "empty": "Haz una sección o un simulacro para ver tu resultado estimado.",
+      "today": "Hoy serías: {{outcome}}",
+      "holdingBack": "Te frena: {{activity}}",
+      "waitingFor": "Esperando notas: {{activity}}",
+      "newerPending": "Hay una sección más reciente esperando sus notas",
+      "pending": "Pendiente",
+      "reached": "Alcanzado",
+      "toValue": "Hasta {{value}}"
+    },
+    "chart": {
+      "title": "Notas de las últimas {{weeks}} semanas",
+      "empty": "Aún no hay notas en las últimas semanas.",
+      "legend": "Leyenda",
+      "table": "Ver los datos en una tabla",
+      "date": "Fecha"
+    },
+    "streak": {
+      "title": "Racha",
+      "days_one": "{{count}} día seguido",
+      "days_other": "{{count}} días seguidos",
+      "none": "Aún no hay racha. Practica hoy para empezar una.",
+      "calendar": "Últimas 4 semanas",
+      "practised": "con práctica",
+      "notPractised": "sin práctica"
+    },
+    "vocab": {
+      "title": "Vocabulario",
+      "empty": "Todavía no has empezado a aprender palabras.",
+      "learned_one": "{{count}} palabra aprendida",
+      "learned_other": "{{count}} palabras aprendidas",
+      "learning_one": "{{count}} palabra en aprendizaje",
+      "learning_other": "{{count}} palabras en aprendizaje",
+      "open": "Ir a vocabulario"
+    }
   }
 }

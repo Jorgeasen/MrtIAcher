@@ -66,6 +66,9 @@ const VocabularyHome = lazy(() =>
 const ReviewSession = lazy(() =>
   import('../features/vocabulary/ReviewSession').then((m) => ({ default: m.ReviewSession })),
 );
+const ProgressPage = lazy(() =>
+  import('../features/progress/ProgressPage').then((m) => ({ default: m.ProgressPage })),
+);
 const MockHome = lazy(() =>
   import('../features/mock/MockHome').then((m) => ({ default: m.MockHome })),
 );
@@ -96,6 +99,7 @@ const COMING_SOON_ITEMS = NAV_ITEMS.filter(
       '/mediation',
       '/vocabulary',
       '/mock',
+      '/progress',
     ].includes(i.path),
 );
 
@@ -137,6 +141,7 @@ export function App({
                     <Route path="vocabulary" element={<VocabularyHome />} />
                     <Route path="vocabulary/review" element={<ReviewSession />} />
                     <Route path="mock" element={<MockHome />} />
+                    <Route path="progress" element={<ProgressPage />} />
                     <Route path="mock/:mockId" element={<MockStepScreen />} />
                     <Route path="mock/:mockId/step/:index" element={<MockStepPage />} />
                     <Route path=":activity/practice/:taskId" element={<PracticePage />} />
