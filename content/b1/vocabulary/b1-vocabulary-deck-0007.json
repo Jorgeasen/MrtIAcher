@@ -49,7 +49,7 @@
       "word": "coach",
       "partOfSpeech": "noun",
       "definition": "a person who trains a sports team or a player",
-      "translation": "entrenador/a",
+      "translation": "entrenador/a (BrE también: autocar)",
       "example": "Our ___ makes us run for half an hour before every training session.",
       "answer": "coach",
       "accepted": ["trainer"]
@@ -149,7 +149,7 @@
       "id": "b1-word-supporter-noun",
       "word": "supporter",
       "partOfSpeech": "noun",
-      "definition": "a person who supports a sports team, follows its results and goes to its matches",
+      "definition": "a person who likes a sports team very much, follows its results and goes to its matches",
       "translation": "aficionado, hincha",
       "example": "Thousands of ___ travelled to the capital to watch the final.",
       "answer": "supporters",

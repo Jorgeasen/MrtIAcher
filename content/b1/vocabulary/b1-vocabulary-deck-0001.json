@@ -114,7 +114,7 @@
       "id": "b1-word-messy-adj",
       "word": "messy",
       "partOfSpeech": "adjective",
-      "definition": "with a lot of things in the wrong places, or dirty",
+      "definition": "leaving things everywhere, or covering a place with paint, food, etc.",
       "translation": "desordenado",
       "example": "Painting with small children is always ___: there is paint everywhere!",
       "answer": "messy"
@@ -186,10 +186,11 @@
       "id": "b1-word-electricity-noun",
       "word": "electricity",
       "partOfSpeech": "noun",
-      "definition": "the power that makes lights, fridges and computers work",
+      "definition": "the energy that makes lights, fridges and computers work",
       "translation": "electricidad, luz",
       "example": "There was no ___ for two hours, so we used candles.",
-      "answer": "electricity"
+      "answer": "electricity",
+      "accepted": ["power"]
     },
     {
       "id": "b1-word-lift-noun",

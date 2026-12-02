@@ -69,7 +69,8 @@
       "definition": "words or a picture on a web page or in a message that you click on to go to another page",
       "translation": "enlace",
       "example": "Copy the ___ and paste it into the message, so your friends can open the page.",
-      "answer": "link"
+      "answer": "link",
+      "accepted": ["URL"]
     },
     {
       "id": "b1-word-install-verb",
@@ -77,7 +78,7 @@
       "partOfSpeech": "verb",
       "definition": "to put a new program or app on a computer or phone so that you can use it",
       "translation": "instalar",
-      "example": "After you download the program, click on the file to ___ it.",
+      "example": "The technician is coming to ___ the new program on all the office computers.",
       "answer": "install"
     },
     {
@@ -93,7 +94,7 @@
       "id": "b1-word-delete-verb",
       "word": "delete",
       "partOfSpeech": "verb",
-      "definition": "to remove something, such as a message or a file, from a computer or phone",
+      "definition": "to make a message, file or photo disappear from a computer or phone",
       "translation": "borrar, eliminar",
       "example": "Yesterday I ___ all my old photos to make some space on my phone.",
       "answer": "deleted"
@@ -139,9 +140,9 @@
       "id": "b1-word-attachment-noun",
       "word": "attachment",
       "partOfSpeech": "noun",
-      "definition": "a file that you send with an email",
+      "definition": "something, such as a document or a photo, that you send together with an email",
       "translation": "archivo adjunto",
-      "example": "I could not open the ___ that you sent with your email.",
+      "example": "Your email arrived, but there was no ___: did you forget to add the photo?",
       "answer": "attachment"
     },
     {
