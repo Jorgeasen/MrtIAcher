@@ -3,11 +3,10 @@ import { useSettings } from '../../app/settings/SettingsProvider';
 import { useContent } from '../../content/ContentProvider';
 import { getExamSpec } from '../../content/examSpecs';
 import type { TaskContent } from '../../content/taskContent';
-import type { Attempt } from '../../data/attempts';
+import type { Attempt, AttemptActivity } from '../../data/attempts';
 import { requestPersistentStorage } from '../../data/requestPersistentStorage';
 import { useRepositories } from '../../data/RepositoryProvider';
 import { composeSection } from '../../domain/taskSelection';
-import type { ObjectiveActivity } from '../../domain/types';
 import { newSectionAttempt, unavailableRecordings } from './sectionHelpers';
 
 const RECENT_TASKS = 10;
@@ -15,15 +14,18 @@ const RECENT_TASKS = 10;
 export type StartProblem =
   { kind: 'noContent' } | { kind: 'audio'; titles: string[] } | { kind: 'error' };
 
-/** Composes the section, checks the recordings (listening) and creates the attempt. */
-export function useSectionStart(activity: ObjectiveActivity, onStarted: (a: Attempt) => void) {
+/**
+ * Composes the section, checks the recordings (listening) and creates the attempt. `prepare`
+ * adjusts the new attempt before it is saved (writing: the typed/paper choice).
+ */
+export function useSectionStart(activity: AttemptActivity, onStarted: (a: Attempt) => void) {
   const content = useContent();
   const { attempts } = useRepositories();
   const { settings } = useSettings();
   const [starting, setStarting] = useState(false);
   const [problem, setProblem] = useState<StartProblem | undefined>();
 
-  async function start() {
+  async function start(prepare: (attempt: Attempt) => Attempt = (a) => a) {
     if (starting) return;
     setStarting(true);
     setProblem(undefined);
@@ -36,24 +38,27 @@ export function useSectionStart(activity: ObjectiveActivity, onStarted: (a: Atte
         setProblem({ kind: 'noContent' });
         return;
       }
-      const tasks = picked.map((ref) => content.get(ref.id));
-      if (!tasks.every((t): t is TaskContent => t !== undefined)) {
-        setProblem({ kind: 'error' });
-        return;
-      }
-      if (activity === 'listening') {
-        const missing = await unavailableRecordings(tasks);
-        if (missing.length > 0) {
-          setProblem({ kind: 'audio', titles: missing.map((t) => t.title) });
+      const ids = picked.map((ref) => ref.id);
+      if (activity === 'writing') {
+        if (!ids.every((id) => content.getWriting(id) !== undefined)) {
+          setProblem({ kind: 'error' });
           return;
         }
+      } else {
+        const tasks = ids.map((id) => content.get(id));
+        if (!tasks.every((t): t is TaskContent => t !== undefined)) {
+          setProblem({ kind: 'error' });
+          return;
+        }
+        if (activity === 'listening') {
+          const missing = await unavailableRecordings(tasks);
+          if (missing.length > 0) {
+            setProblem({ kind: 'audio', titles: missing.map((t) => t.title) });
+            return;
+          }
+        }
       }
-      const attempt = newSectionAttempt(
-        level,
-        activity,
-        tasks.map((t) => t.id),
-        Date.now(),
-      );
+      const attempt = prepare(newSectionAttempt(level, activity, ids, Date.now()));
       await attempts.save(attempt);
       void requestPersistentStorage();
       onStarted(attempt);

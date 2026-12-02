@@ -9,6 +9,7 @@ import { ActivityHome } from '../features/activity/ActivityHome';
 import { HomePage } from '../features/home/HomePage';
 import { ComingSoon } from '../features/placeholder/ComingSoon';
 import { SettingsPage } from '../features/settings/SettingsPage';
+import { WritingHome } from '../features/writing/WritingHome';
 import { StorageWarning } from '../ui/StorageWarning';
 import { UpdatePrompt } from '../ui/UpdatePrompt';
 import { AppLayout } from './AppLayout';
@@ -25,6 +26,16 @@ const PracticeReviewPage = lazy(() =>
 const SectionPage = lazy(() =>
   import('../features/section/SectionPage').then((m) => ({ default: m.SectionPage })),
 );
+const WritingPracticePage = lazy(() =>
+  import('../features/writing/WritingPracticePage').then((m) => ({
+    default: m.WritingPracticePage,
+  })),
+);
+const WritingSectionPage = lazy(() =>
+  import('../features/writing/WritingSectionPage').then((m) => ({
+    default: m.WritingSectionPage,
+  })),
+);
 const SectionResultsPage = lazy(() =>
   import('../features/section/SectionResults').then((m) => ({ default: m.SectionResultsPage })),
 );
@@ -35,7 +46,7 @@ function RouteFallback() {
 }
 
 const COMING_SOON_ITEMS = NAV_ITEMS.filter(
-  (i) => !['/', '/settings', '/reading', '/listening'].includes(i.path),
+  (i) => !['/', '/settings', '/reading', '/listening', '/writing'].includes(i.path),
 );
 
 export function App({
@@ -61,6 +72,9 @@ export function App({
                   <Route path="settings" element={<SettingsPage />} />
                   <Route path="reading" element={<ActivityHome activity="reading" />} />
                   <Route path="listening" element={<ActivityHome activity="listening" />} />
+                  <Route path="writing" element={<WritingHome />} />
+                  <Route path="writing/practice/:taskId" element={<WritingPracticePage />} />
+                  <Route path="writing/section" element={<WritingSectionPage />} />
                   <Route path=":activity/practice/:taskId" element={<PracticePage />} />
                   <Route
                     path=":activity/practice/:taskId/review/:attemptId"

@@ -40,7 +40,9 @@
     "matching": "Matching",
     "gapped-text": "Gapped text",
     "multiple-choice": "Multiple choice",
-    "sentence-completion": "Sentence completion"
+    "sentence-completion": "Sentence completion",
+    "written-production": "Production",
+    "written-coproduction-mediation": "Coproduction and mediation"
   },
   "activity": {
     "practiseOne": "Practise one task",
@@ -160,5 +162,40 @@
     "phonological-control": "Phonological control",
     "mediation-task": "Mediation: task fulfilment",
     "mediation-strategies": "Mediation strategies"
+  },
+  "writing": {
+    "counter_one": "{{count}} word · target {{min}}–{{max}}",
+    "counter_other": "{{count}} words · target {{min}}–{{max}}",
+    "range": {
+      "below": "Below the minimum",
+      "within": "Within the range",
+      "above": "Above the maximum"
+    },
+    "message": "Message",
+    "messageFrom": "From: {{from}}",
+    "messageSubject": "Subject: {{subject}}",
+    "infographic": "Infographic",
+    "infographicSource": "Source: {{source}}",
+    "answer": "Your answer",
+    "paperNotice": "Write your answer by hand on paper. When you hand it in, the correction package will ask you to attach a photo of it.",
+    "paperTarget": "Target: {{min}}–{{max}} words",
+    "paper": "I'll write on paper",
+    "paperHint": "In a full section this applies to both tasks.",
+    "level": "Level: {{level}}",
+    "timeMyself": "Time myself ({{minutes}} min)",
+    "practiceTimeUp": "Time's up. Keep writing if you need to and hand in when you are ready.",
+    "submit": "Hand in",
+    "confirm": "Hand in now? You will not be able to change your text.",
+    "confirmYes": "Yes, hand in",
+    "confirmNo": "Keep writing",
+    "submitting": "Handing in…",
+    "saveError": "Your text could not be saved on this device. It is still here: keep this page open; it will be saved again with your next change.",
+    "sectionIntro": "{{minutes}} minutes, 2 tasks. The clock keeps running if you close the app. When time is up, what you have written is handed in.",
+    "timeUpHint": "What you have written is handed in as it is.",
+    "recentPending": "pending grading",
+    "recentPoints": "{{points}}/{{max}}",
+    "recentTask": "{{title}} · {{status}}",
+    "recentSection": "Section · {{status}}",
+    "recentMark": "{{mark}} / 10"
   }
 }

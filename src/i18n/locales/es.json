@@ -40,7 +40,9 @@
     "matching": "Emparejar",
     "gapped-text": "Huecos",
     "multiple-choice": "Opción múltiple",
-    "sentence-completion": "Completar frases"
+    "sentence-completion": "Completar frases",
+    "written-production": "Producción",
+    "written-coproduction-mediation": "Coproducción y mediación"
   },
   "activity": {
     "practiseOne": "Practicar una tarea",
@@ -160,5 +162,40 @@
     "phonological-control": "Control fonológico",
     "mediation-task": "Cumplimiento de la tarea (mediación)",
     "mediation-strategies": "Estrategias de mediación"
+  },
+  "writing": {
+    "counter_one": "{{count}} palabra · objetivo {{min}}–{{max}}",
+    "counter_other": "{{count}} palabras · objetivo {{min}}–{{max}}",
+    "range": {
+      "below": "Por debajo del mínimo",
+      "within": "Dentro del intervalo",
+      "above": "Por encima del máximo"
+    },
+    "message": "Mensaje",
+    "messageFrom": "De: {{from}}",
+    "messageSubject": "Asunto: {{subject}}",
+    "infographic": "Infografía",
+    "infographicSource": "Fuente: {{source}}",
+    "answer": "Tu respuesta",
+    "paperNotice": "Escribe tu respuesta a mano en papel. Al entregarla, el paquete de corrección te pedirá que adjuntes una foto.",
+    "paperTarget": "Objetivo: {{min}}–{{max}} palabras",
+    "paper": "Lo escribo a mano",
+    "paperHint": "En la sección completa se aplica a las dos tareas.",
+    "level": "Nivel: {{level}}",
+    "timeMyself": "Cronometrarme ({{minutes}} min)",
+    "practiceTimeUp": "Se acabó el tiempo. Sigue escribiendo si lo necesitas y entrega cuando quieras.",
+    "submit": "Entregar",
+    "confirm": "¿Entregar ahora? No podrás cambiar el texto.",
+    "confirmYes": "Sí, entregar",
+    "confirmNo": "Seguir escribiendo",
+    "submitting": "Entregando…",
+    "saveError": "No se ha podido guardar tu texto en este dispositivo. Sigue aquí: no cierres esta página; se volverá a guardar con tu próximo cambio.",
+    "sectionIntro": "{{minutes}} minutos, 2 tareas. El reloj sigue corriendo si cierras la app. Al acabarse el tiempo se entrega lo que hayas escrito.",
+    "timeUpHint": "Lo que has escrito se entrega tal como está.",
+    "recentPending": "pendiente de corregir",
+    "recentPoints": "{{points}}/{{max}}",
+    "recentTask": "{{title}} · {{status}}",
+    "recentSection": "Sección · {{status}}",
+    "recentMark": "{{mark}} / 10"
   }
 }

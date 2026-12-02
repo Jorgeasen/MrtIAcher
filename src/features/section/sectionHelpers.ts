@@ -3,11 +3,11 @@ import type { TaskSpec } from '../../content/examSpec';
 import { getExamSpec } from '../../content/examSpecs';
 import type { TaskContent } from '../../content/taskContent';
 import { toScorableTask } from '../../content/toScorableTask';
-import type { Attempt } from '../../data/attempts';
+import type { Attempt, AttemptActivity } from '../../data/attempts';
 import { toScaleMark } from '../../domain/scoring';
 import { scoreTask } from '../../domain/taskScoring';
 import { buildTimeline, type GuidedTaskTiming, type Phase } from '../../domain/listeningTimeline';
-import type { Level, ObjectiveActivity } from '../../domain/types';
+import type { Level } from '../../domain/types';
 import { audioUrl, fetchAudio } from '../listening/audioUrl';
 
 export interface SectionTask {
@@ -25,7 +25,7 @@ export function resultsPath(attempt: Pick<Attempt, 'activity' | 'id'>): string {
 
 export function newSectionAttempt(
   level: Level,
-  activity: ObjectiveActivity,
+  activity: AttemptActivity,
   taskIds: readonly string[],
   now: number,
 ): Attempt {
