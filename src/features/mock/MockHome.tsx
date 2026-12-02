@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
-import { DiscardButton } from '../writing/WritingChrome';
+import { AbandonButton } from './AbandonButton';
 import { mockPath } from './mockHelpers';
 import { useOpenMock } from './useMockExam';
 
@@ -54,20 +54,5 @@ export function MockHome() {
         </button>
       )}
     </div>
-  );
-}
-
-/** "Abandon the mock exam", with a confirmation. */
-export function AbandonButton({ onConfirm }: { onConfirm: () => void }) {
-  const { t } = useTranslation();
-  return (
-    <DiscardButton
-      onConfirm={onConfirm}
-      confirmKey="mock.abandonConfirm"
-      yesKey="mock.abandonYes"
-      noKey="mock.abandonNo"
-    >
-      {t('mock.abandon')}
-    </DiscardButton>
   );
 }

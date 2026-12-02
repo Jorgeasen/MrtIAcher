@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useSettings } from '../../app/settings/SettingsProvider';
 import type { Attempt } from '../../data/attempts';
@@ -15,6 +15,7 @@ import {
   mockPath,
   newMockExam,
   startOral,
+  stepState,
   withStepAttempt,
 } from './mockHelpers';
 
@@ -53,6 +54,7 @@ export function useOpenMock() {
   const { settings, loaded } = useSettings();
   const [found, setFound] = useState<OpenMockView>({ phase: 'loading' });
   const [busy, setBusy] = useState(false);
+  const startingRef = useRef(false);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -73,7 +75,8 @@ export function useOpenMock() {
 
   /** Creates a mock exam, unless one is already open (then returns undefined and shows it). */
   async function start(): Promise<MockExam | undefined> {
-    if (busy) return undefined;
+    if (startingRef.current) return undefined;
+    startingRef.current = true;
     setBusy(true);
     setFailed(false);
     try {
@@ -91,6 +94,7 @@ export function useOpenMock() {
       setFailed(true);
       return undefined;
     } finally {
+      startingRef.current = false;
       setBusy(false);
     }
   }
@@ -204,15 +208,25 @@ export function useMockStep(mockId: string | undefined, rawIndex: string | undef
   const navigate = useNavigate();
   const [view, setView] = useState<MockStepView>({ phase: 'loading' });
   const index = Number(rawIndex);
+  // Saves of the mock exam run one after another: the start is recorded before the hand-in reads
+  // the mock, and a repeated hand-in finds the mock already advanced (and changes nothing).
+  const queue = useRef<Promise<unknown>>(Promise.resolve());
 
   useEffect(() => {
     let active = true;
-    (mockId ? repos.mockExams.get(mockId) : Promise.resolve(undefined)).then(
-      (mock) => {
-        if (!active) return;
-        if (mock && Number.isInteger(index) && canOpenStep(mock, index)) {
-          setView({ phase: 'ready', mock, index });
-        } else setView({ phase: 'closed' });
+    async function load(): Promise<MockStepView> {
+      const mock = mockId ? await repos.mockExams.get(mockId) : undefined;
+      if (!mock || !Number.isInteger(index) || !canOpenStep(mock, index)) {
+        return { phase: 'closed' };
+      }
+      // A step whose section was already handed in is not opened again: the mock exam screen
+      // records it and moves on.
+      if (stepState(await currentStepAttempt(repos, mock)) === 'done') return { phase: 'closed' };
+      return { phase: 'ready', mock, index };
+    }
+    load().then(
+      (loaded) => {
+        if (active) setView(loaded);
       },
       (error: unknown) => {
         console.error('Could not load the mock exam', error);
@@ -236,22 +250,27 @@ export function useMockStep(mockId: string | undefined, rawIndex: string | undef
       level: mock.level,
       backPath: mockPath(mock.id),
       onStarted: (attempt) => {
-        void (async () => {
-          const fresh = await repos.mockExams.get(mock.id);
-          if (fresh) await repos.mockExams.save(withStepAttempt(fresh, view.index, attempt.id));
-        })().catch((error: unknown) => {
-          // The mock screen still finds the section through its mockExamId.
-          console.error('Could not record the step in the mock exam', error);
-        });
+        queue.current = queue.current
+          .then(async () => {
+            const fresh = await repos.mockExams.get(mock.id);
+            if (fresh && canOpenStep(fresh, view.index)) {
+              await repos.mockExams.save(withStepAttempt(fresh, view.index, attempt.id));
+            }
+          })
+          .catch((error: unknown) => {
+            // The mock screen still finds the section through its mockExamId.
+            console.error('Could not record the step in the mock exam', error);
+          });
       },
       onFinished: (attempt) => {
-        void (async () => {
-          const fresh = await repos.mockExams.get(mock.id);
-          if (fresh) {
-            const next = completeStep(fresh, attempt, Date.now());
-            if (next !== fresh) await repos.mockExams.save(next);
-          }
-        })()
+        queue.current = queue.current
+          .then(async () => {
+            const fresh = await repos.mockExams.get(mock.id);
+            if (fresh) {
+              const next = completeStep(fresh, attempt, Date.now());
+              if (next !== fresh) await repos.mockExams.save(next);
+            }
+          })
           .catch((error: unknown) => {
             // The mock screen records a handed-in step when it loads.
             console.error('Could not advance the mock exam', error);

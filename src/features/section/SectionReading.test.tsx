@@ -5,6 +5,7 @@ import { createContentCatalog } from '../../content/contentCatalog';
 import { createMemoryRepositories } from '../../data/memory/createMemoryRepositories';
 import { fixtureFiles } from '../../test/fixtures/content';
 import { renderApp } from '../../test/renderApp';
+import { newSectionAttempt } from './sectionHelpers';
 
 const catalog = createContentCatalog(fixtureFiles);
 const T0 = new Date('2026-12-01T10:00:00Z').getTime();
@@ -206,4 +207,21 @@ it('does not repeat tasks across two consecutive sections when alternatives exis
   const second = await runOnce();
   expect(first).toHaveLength(3);
   expect(second.filter((id) => first.includes(id))).toEqual([]);
+});
+
+it('a loose section ignores a mock exam section of the same activity in progress', async () => {
+  const repos = createMemoryRepositories();
+  const mockSection = {
+    ...newSectionAttempt('B1', 'reading', ['b1-reading-matching-0001'], T0 - 60_000),
+    mockExamId: 'm1',
+  };
+  await repos.attempts.save(mockSection);
+  window.location.hash = '#/reading/section';
+  renderApp({ catalog, repos });
+  await userEvent.click(await screen.findByRole('button', { name: 'Start section' }));
+  await screen.findByLabelText('Item 1');
+  expect(screen.queryByText(/section in progress/i)).not.toBeInTheDocument();
+  expect(screen.queryByText(/already have a task in progress/)).not.toBeInTheDocument();
+  expect(await repos.attempts.get(mockSection.id)).toEqual(mockSection);
+  expect((await repos.attempts.getInProgress('reading'))?.id).not.toBe(mockSection.id);
 });

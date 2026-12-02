@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
 import { useSettings } from '../../app/settings/SettingsProvider';
@@ -228,6 +228,10 @@ function SectionRunner({
   const { t } = useTranslation();
   const navigate = useNavigate();
   const reported = useRef(false);
+  const onFinishedRef = useRef(onFinished);
+  useEffect(() => {
+    onFinishedRef.current = onFinished;
+  }, [onFinished]);
   const { recordingSupported } = useSpeech();
   const session = usePracticeSession(attempt, { section: true });
   const [record, setRecord] = useState(false);
@@ -237,21 +241,24 @@ function SectionRunner({
   const { phase, finished, recordingState } = session;
   const keepScreen = recordingState === 'save-failed';
 
-  const leave = (done: Attempt) => {
-    if (!onFinished) {
-      void navigate(speakingAttemptPath(done.id), { replace: true });
-    } else if (!reported.current) {
-      reported.current = true;
-      onFinished(done);
-    }
-  };
+  const leave = useCallback(
+    (done: Attempt) => {
+      const report = onFinishedRef.current;
+      if (!report) {
+        void navigate(speakingAttemptPath(done.id), { replace: true });
+      } else if (!reported.current) {
+        reported.current = true;
+        report(done);
+      }
+    },
+    [navigate],
+  );
 
   // Straight to the marks (or back to the mock exam), unless the recording could not be saved and
   // must be downloaded first.
   useEffect(() => {
     if (finished && !keepScreen) leave(finished);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [finished, keepScreen]);
+  }, [finished, keepScreen, leave]);
 
   function startConversation() {
     setCurrent(0);

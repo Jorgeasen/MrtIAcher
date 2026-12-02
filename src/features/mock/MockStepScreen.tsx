@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router';
 import type { Attempt } from '../../data/attempts';
 import { isOpenMock, type MockExam } from '../../data/mockExams';
-import { AbandonButton } from './MockHome';
+import { AbandonButton } from './AbandonButton';
 import { mockStepPath, stepState } from './mockHelpers';
 import { useMockExam } from './useMockExam';
 

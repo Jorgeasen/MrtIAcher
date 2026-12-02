@@ -8,7 +8,7 @@ import { createMemoryRepositories } from '../../data/memory/createMemoryReposito
 import type { Repositories } from '../../data/repositories';
 import { RepositoryProvider } from '../../data/RepositoryProvider';
 import { newMockExam, withStepAttempt } from './mockHelpers';
-import { useMockExam, useOpenMock } from './useMockExam';
+import { useMockExam, useMockStep, useOpenMock } from './useMockExam';
 
 const T0 = new Date('2026-12-03T10:00:00Z').getTime();
 
@@ -141,4 +141,66 @@ it('completes the mock when speaking is counted as not taken', async () => {
   const done = await repos.mockExams.get('m1');
   expect(done?.status).toBe('completed');
   expect(done?.finishedAt).toBeDefined();
+});
+
+async function stepHook(repos: Repositories, index = '0') {
+  const view = renderHook(() => useMockStep('m1', index), { wrapper: wrapperFor(repos) });
+  await waitFor(() => expect(view.result.current.view.phase).not.toBe('loading'));
+  return view;
+}
+
+it('records a slow start before the hand-in reads the mock, so the hand-in is not undone', async () => {
+  const repos = createMemoryRepositories();
+  await repos.mockExams.save(newMockExam('B1', T0, 'm1'));
+  const { result } = await stepHook(repos);
+  const realSave = repos.mockExams.save.bind(repos.mockExams);
+  let release = () => {};
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let first = true;
+  repos.mockExams.save = async (mock) => {
+    if (first) {
+      first = false;
+      await gate;
+    }
+    return realSave(mock);
+  };
+
+  const done = sectionAttempt({ status: 'completed' });
+  act(() => {
+    result.current.mode?.onStarted(sectionAttempt({}));
+    result.current.mode?.onFinished(done);
+  });
+  release();
+  await waitFor(async () => expect((await repos.mockExams.get('m1'))?.current).toBe(1));
+  await act(() => Promise.resolve());
+  const after = await repos.mockExams.get('m1');
+  expect(after?.current).toBe(1);
+  expect(after?.steps[0]).toEqual({ activity: 'reading', attemptId: 'a1' });
+});
+
+it('advances only once when the hand-in is reported twice', async () => {
+  const repos = createMemoryRepositories();
+  await repos.mockExams.save(newMockExam('B1', T0, 'm1'));
+  const { result } = await stepHook(repos);
+  const done = sectionAttempt({ status: 'completed' });
+  act(() => {
+    result.current.mode?.onFinished(done);
+    result.current.mode?.onFinished(done);
+  });
+  await waitFor(async () => expect((await repos.mockExams.get('m1'))?.current).toBe(1));
+  await act(() => Promise.resolve());
+  const after = await repos.mockExams.get('m1');
+  expect(after?.current).toBe(1);
+  expect(after?.steps[1]).toEqual({ activity: 'listening' });
+});
+
+it('does not open again a step whose section was already handed in', async () => {
+  const repos = createMemoryRepositories();
+  await repos.mockExams.save(withStepAttempt(newMockExam('B1', T0, 'm1'), 0, 'a1'));
+  await repos.attempts.save(sectionAttempt({ status: 'completed' }));
+  const { result } = await stepHook(repos);
+  expect(result.current.view.phase).toBe('closed');
+  expect(result.current.mode).toBeUndefined();
 });
