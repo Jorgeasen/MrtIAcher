@@ -7,6 +7,7 @@ export function createDexieRecordingRepository(db: MrtIAcherDB): RecordingReposi
       db.transaction('rw', db.recordings, async () => {
         await db.recordings.put(rec);
         // Ids ordered by createdAt (ties by id), read from the index so no audio is loaded.
+        // Corrupt rows count toward the limit and are trimmed oldest-first like any row.
         const oldestFirst = await db.recordings.orderBy('createdAt').primaryKeys();
         const ids = idsToTrim(
           oldestFirst.map((id) => ({ id })),

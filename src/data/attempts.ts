@@ -76,13 +76,17 @@ function isBandRecord(value: unknown): boolean {
   return Object.entries(value).every(([id, band]) => isCriterionId(id) && isBand(band));
 }
 
+function isNonNegativeNumber(value: unknown): boolean {
+  return isFiniteNumber(value) && value >= 0;
+}
+
 function isSpeakingMetrics(value: unknown): boolean {
   return (
     isRecord(value) &&
-    isFiniteNumber(value.words) &&
-    isFiniteNumber(value.durationMs) &&
-    isFiniteNumber(value.wordsPerMinute) &&
-    isFiniteNumber(value.longPauses) &&
+    isNonNegativeNumber(value.words) &&
+    isNonNegativeNumber(value.durationMs) &&
+    isNonNegativeNumber(value.wordsPerMinute) &&
+    isNonNegativeNumber(value.longPauses) &&
     isStringArray(value.connectorsUsed) &&
     isStringArray(value.connectorsMissing)
   );

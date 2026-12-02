@@ -143,6 +143,13 @@ describe('sanitizeAttempt', () => {
       sanitizeAttempt(withTask({ metrics: { ...metrics, connectorsUsed: [1] } })),
     ).toBeUndefined();
     expect(sanitizeAttempt(withTask({ metrics: 'fast' }))).toBeUndefined();
+    for (const key of ['words', 'durationMs', 'wordsPerMinute', 'longPauses']) {
+      expect(sanitizeAttempt(withTask({ metrics: { ...metrics, [key]: -1 } }))).toBeUndefined();
+      expect(
+        sanitizeAttempt(withTask({ metrics: { ...metrics, [key]: Number.POSITIVE_INFINITY } })),
+      ).toBeUndefined();
+    }
+    expect(sanitizeAttempt(withTask({ metrics: { ...metrics, words: 0 } }))).toBeDefined();
     expect(sanitizeAttempt(withTask({ metrics }))).toBeDefined();
   });
 

@@ -6,14 +6,20 @@ export const SPEAKING_MARKERS = 2;
 const SPEAKING_PART_MAX = 50;
 const MEDIATION_PART_MAX = 20;
 
-/** Speaking mark: every part /50 × SPEAKING_MARKERS, over 200 for two parts; 'pending' if any is missing. */
+/** Speaking parts: monologue and dialogue. */
+const SPEAKING_PARTS = 2;
+/** Two parts /50, each counted SPEAKING_MARKERS times. */
+export const SPEAKING_SECTION_MAX = SPEAKING_PARTS * SPEAKING_PART_MAX * SPEAKING_MARKERS;
+
+/** Speaking mark over 200: each part /50 × SPEAKING_MARKERS; 'pending' unless both parts are marked. */
 export function speakingSectionMark(
   points: readonly (number | undefined)[],
   rule: PassRule,
 ): number | 'pending' {
+  if (points.length !== SPEAKING_PARTS) return 'pending';
   return sectionMarkFromPoints(
     points.map((p) => (p === undefined ? undefined : p * SPEAKING_MARKERS)),
-    points.length * SPEAKING_PART_MAX * SPEAKING_MARKERS,
+    SPEAKING_SECTION_MAX,
     rule,
   );
 }
