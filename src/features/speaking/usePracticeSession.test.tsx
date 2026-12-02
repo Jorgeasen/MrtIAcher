@@ -8,6 +8,7 @@ import type { Attempt } from '../../data/attempts';
 import { createMemoryRepositories } from '../../data/memory/createMemoryRepositories';
 import type { Repositories } from '../../data/repositories';
 import { RepositoryProvider } from '../../data/RepositoryProvider';
+import { RecorderError } from '../../speech/recorder';
 import { SpeechProvider } from '../../speech/SpeechProvider';
 import { fakeSpeech, type FakeSpeech } from '../../test/fakes/speech';
 import { speakingFixtureFiles } from '../../test/fixtures/speaking';
@@ -211,13 +212,40 @@ describe('usePracticeSession', () => {
   it('says when the browser cannot record and does not try', async () => {
     const speech = fakeSpeech({ recordingSupported: false });
     const { result } = await setup(MEDIATION, { speech });
-    expect(result.current.recordingState).toBe('unsupported');
+    expect(result.current.recordingState).toBe('idle');
     act(() => result.current.skipPrep());
     act(() => result.current.startSpeaking());
     await flush();
     expect(speech.recorders).toHaveLength(0);
     expect(result.current.phase).toBe('speaking');
     expect(result.current.recordingState).toBe('unsupported');
+  });
+
+  it('leaves "stopping" and shows the failure when the recorder cannot stop', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const speech = fakeSpeech();
+    const { result, repos, attempt } = await setup(MONOLOGUE, { speech });
+    act(() => result.current.skipPrep());
+    act(() => result.current.startSpeaking());
+    await flush();
+    const recorder = speech.recorders[0];
+    if (!recorder) throw new Error('no recorder');
+    recorder.stop = () => Promise.reject(new RecorderError('failed'));
+    await act(() => result.current.stopSpeaking());
+    await flush();
+    expect(result.current.stopping).toBe(false);
+    expect(result.current.phase).toBe('done');
+    expect(result.current.recordingState).toBe('failed');
+    expect((await repos.attempts.get(attempt.id))?.status).toBe('completed');
+  });
+
+  it('stays idle on an unsupported browser when recording is not requested', async () => {
+    const speech = fakeSpeech({ recordingSupported: false });
+    const { result } = await setup(DIALOGUE, { speech });
+    act(() => result.current.skipPrep());
+    act(() => result.current.startSpeaking({ record: false }));
+    await flush();
+    expect(result.current.recordingState).toBe('idle');
   });
 
   it('offers a download when the recording cannot be saved', async () => {

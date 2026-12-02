@@ -32,6 +32,7 @@ class StubMediaRecorder {
   static isTypeSupported = (t: string) => t === 'audio/mp4';
   static last: StubMediaRecorder | undefined;
   static failOnStart = false;
+  static neverStops = false;
   state: 'inactive' | 'recording' = 'inactive';
   ondataavailable: ((event: { data: Blob }) => void) | null = null;
   onstop: (() => void) | null = null;
@@ -49,6 +50,7 @@ class StubMediaRecorder {
     this.state = 'recording';
   }
   stop() {
+    if (StubMediaRecorder.neverStops) return;
     this.state = 'inactive';
     this.ondataavailable?.({ data: new Blob([new Uint8Array([1, 2, 3])]) });
     this.onstop?.();
@@ -61,6 +63,7 @@ const amplitude = { value: 0.2 };
 class StubAudioContext {
   static instances: StubAudioContext[] = [];
   closed = false;
+  static failAnalyser = false;
   constructor() {
     StubAudioContext.instances.push(this);
   }
@@ -68,6 +71,7 @@ class StubAudioContext {
     return { connect: () => {}, disconnect: () => {} };
   }
   createAnalyser() {
+    if (StubAudioContext.failAnalyser) throw new Error('no analyser');
     return {
       fftSize: 2048,
       getFloatTimeDomainData: (buffer: Float32Array) => buffer.fill(amplitude.value),
@@ -99,6 +103,8 @@ afterEach(() => {
   vi.useRealTimers();
   amplitude.value = 0.2;
   StubMediaRecorder.failOnStart = false;
+  StubMediaRecorder.neverStops = false;
+  StubAudioContext.failAnalyser = false;
   StubAudioContext.instances = [];
 });
 
@@ -229,6 +235,40 @@ describe('BrowserRecorder', () => {
     await expect(recorder.stop()).rejects.toThrow(/stop failed/);
     expect(track.stop).toHaveBeenCalled();
     expect(StubAudioContext.instances.every((c) => c.closed)).toBe(true);
+  });
+
+  it('closes the audio context when the level meter cannot be set up, and still records', async () => {
+    const track = { stop: vi.fn() };
+    stubBrowser(() => Promise.resolve(stream(track)));
+    StubAudioContext.failAnalyser = true;
+    const recorder = new BrowserRecorder();
+    await recorder.start();
+    expect(StubAudioContext.instances).toHaveLength(1);
+    expect(StubAudioContext.instances.every((c) => c.closed)).toBe(true);
+    const result = await recorder.stop();
+    expect(result.silences).toEqual([]);
+  });
+
+  it('gives up waiting for onstop after 3 s, releasing the microphone and rejecting', async () => {
+    vi.useFakeTimers({
+      toFake: ['setInterval', 'clearInterval', 'setTimeout', 'clearTimeout', 'Date'],
+    });
+    const track = { stop: vi.fn() };
+    stubBrowser(() => Promise.resolve(stream(track)));
+    const recorder = new BrowserRecorder();
+    await recorder.start();
+    StubMediaRecorder.neverStops = true;
+    const stopping = recorder.stop();
+    const outcome = expect(stopping).rejects.toMatchObject({
+      name: 'RecorderError',
+      code: 'failed',
+    });
+    expect(track.stop).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(3000);
+    await outcome;
+    expect(track.stop).toHaveBeenCalled();
+    expect(StubAudioContext.instances.every((c) => c.closed)).toBe(true);
+    expect(vi.getTimerCount()).toBe(0);
   });
 
   it('rejects stop before start', async () => {

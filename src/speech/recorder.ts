@@ -46,6 +46,9 @@ export const SAMPLE_INTERVAL_MS = 100;
 /** RMS por debajo del cual una muestra cuenta como silencio (voz normal: ~0,05–0,3). */
 export const SILENCE_THRESHOLD = 0.01;
 
+/** How long `stop()` waits for the MediaRecorder `onstop` event. */
+export const STOP_TIMEOUT_MS = 3000;
+
 export function isRecordingSupported(): boolean {
   return (
     typeof MediaRecorder !== 'undefined' &&
@@ -73,13 +76,15 @@ interface LevelMeter {
 /** Medidor RMS con un AnalyserNode; `undefined` si el navegador no tiene Web Audio. */
 function createLevelMeter(stream: MediaStream): LevelMeter | undefined {
   if (typeof AudioContext === 'undefined') return undefined;
+  let context: AudioContext | undefined;
   try {
-    const context = new AudioContext();
+    context = new AudioContext();
     void context.resume().catch(() => {});
     const source = context.createMediaStreamSource(stream);
     const analyser = context.createAnalyser();
     analyser.fftSize = 2048;
     source.connect(analyser);
+    const opened = context;
     const buffer = new Float32Array(analyser.fftSize);
     return {
       read() {
@@ -90,10 +95,12 @@ function createLevelMeter(stream: MediaStream): LevelMeter | undefined {
       },
       close() {
         source.disconnect();
-        void context.close().catch(() => {});
+        void opened.close().catch(() => {});
       },
     };
   } catch {
+    // iOS limits the open contexts: do not leak this one.
+    void context?.close().catch(() => {});
     return undefined; // sin medidor se graba igual, sin nivel ni silencios
   }
 }
@@ -197,9 +204,19 @@ export class BrowserRecorder implements Recorder {
     const { mediaRecorder } = session;
     try {
       if (mediaRecorder.state !== 'inactive') {
-        await new Promise<void>((resolve) => {
-          mediaRecorder.onstop = () => resolve();
-          mediaRecorder.stop();
+        await new Promise<void>((resolve, reject) => {
+          // WebKit can fail to fire `onstop`: do not leave the learner on "Stopping…".
+          const timer = setTimeout(() => reject(new RecorderError('failed')), STOP_TIMEOUT_MS);
+          mediaRecorder.onstop = () => {
+            clearTimeout(timer);
+            resolve();
+          };
+          try {
+            mediaRecorder.stop();
+          } catch (error) {
+            clearTimeout(timer);
+            reject(error instanceof Error ? error : new RecorderError('failed'));
+          }
         });
       }
     } finally {

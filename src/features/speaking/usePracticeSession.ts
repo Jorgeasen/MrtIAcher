@@ -96,12 +96,11 @@ export function usePracticeSession(attempt: Attempt, options: PracticeSessionOpt
   const [prepEndsAt, setPrepEndsAt] = useState(() => Date.now() + prepMs);
   const [speakEndsAt, setSpeakEndsAt] = useState<number | undefined>();
   const [notes, setNotesState] = useState(entry?.notes ?? '');
-  const [recordingState, setRecordingState] = useState<RecordingState>(
-    speech.recordingSupported ? 'idle' : 'unsupported',
-  );
+  const [recordingState, setRecordingState] = useState<RecordingState>('idle');
   const [transcriptState, setTranscriptState] = useState<TranscriptState>('off');
   const [stopping, setStopping] = useState(false);
   const [recording, setRecording] = useState<RecordingResult | undefined>();
+  const [recordingId, setRecordingId] = useState<string | undefined>();
   const [downloadUrl, setDownloadUrl] = useState<string | undefined>();
   const [transcript, setTranscript] = useState<string | undefined>();
   const [metrics, setMetrics] = useState<SpeakingMetrics | undefined>();
@@ -203,7 +202,14 @@ export function usePracticeSession(attempt: Attempt, options: PracticeSessionOpt
     transcriberRef.current = undefined;
     // Both at once, so the microphone is released as soon as possible.
     const [result, text] = await Promise.all([
-      recorder?.stop().catch(() => undefined),
+      recorder?.stop().catch((error: unknown) => {
+        // A cancelled start already set its own state; any other failure loses the audio.
+        if (!(error instanceof RecorderError && error.code === 'cancelled')) {
+          console.error('Could not stop the recording', error);
+          setRecordingState('failed');
+        }
+        return undefined;
+      }),
       transcriber?.stop().catch(() => undefined),
     ]);
     const heard = text !== undefined && !transcriptFailed.current && text.trim() !== '';
@@ -221,9 +227,10 @@ export function usePracticeSession(attempt: Attempt, options: PracticeSessionOpt
     if (result) setRecording(result);
     setTranscript(kept);
     setMetrics(measured);
-    const recordingId = result ? await saveRecording(result) : undefined;
+    const savedId = result ? await saveRecording(result) : undefined;
+    setRecordingId(savedId);
     const done = completeSpeaking(attempt, Date.now(), {
-      recordingId,
+      recordingId: savedId,
       transcript: kept,
       metrics: measured,
       notes: notesRef.current,
@@ -385,6 +392,11 @@ export function usePracticeSession(attempt: Attempt, options: PracticeSessionOpt
     transcriptState,
     downloadUrl,
     recording,
+    recordingId,
+    forgetRecording: () => {
+      setRecording(undefined);
+      setRecordingId(undefined);
+    },
     transcript,
     metrics,
     finished,

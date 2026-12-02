@@ -7,6 +7,7 @@ import { useRepositories } from '../../data/RepositoryProvider';
 import { BANDS, isBand, type Band } from '../../domain/grading';
 import type { Level, OralTaskType } from '../../domain/types';
 import { formatMark } from '../../ui/formatMark';
+import { DeleteRecordingButton } from './DeleteRecordingButton';
 import { RecordingPlayer } from './RecordingPlayer';
 import { PHONOLOGICAL_CONTROL } from './speakingHelpers';
 
@@ -91,7 +92,15 @@ export function SelfAssessment({
       </h2>
       <p className="text-sm text-slate-600">{t('speaking.self.intro')}</p>
 
-      {audio.state === 'ready' && <RecordingPlayer recording={audio.recording} />}
+      {audio.state === 'ready' && (
+        <>
+          <RecordingPlayer recording={audio.recording} />
+          <DeleteRecordingButton
+            recordingId={audio.recording.id}
+            onDeleted={() => setAudio({ state: 'missing' })}
+          />
+        </>
+      )}
       {audio.state === 'loading' && <p className="text-sm">{t('practice.loading')}</p>}
       {audio.state === 'none' && (
         <p className="text-sm text-slate-700">{t('speaking.self.noRecording')}</p>

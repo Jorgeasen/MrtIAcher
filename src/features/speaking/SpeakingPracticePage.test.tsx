@@ -1,4 +1,4 @@
-import { act, screen } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { createContentCatalog } from '../../content/contentCatalog';
@@ -221,4 +221,47 @@ it('shows that it is transcribing when the speech goes out but nothing is record
   await userEvent.click(screen.getByRole('button', { name: 'Start speaking' }));
   expect(await screen.findByRole('status', { name: 'Transcribing' })).toBeInTheDocument();
   expect(screen.queryByRole('status', { name: 'Recording' })).toBeNull();
+});
+
+it('dialogue without recording on an unsupported browser shows no alert', async () => {
+  await open(DIALOGUE, { speech: fakeSpeech({ recordingSupported: false }) });
+  await userEvent.click(screen.getByRole('button', { name: 'Skip preparation' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Start speaking' }));
+  expect(await screen.findByText('Not recording')).toBeInTheDocument();
+  expect(screen.queryByRole('alert')).toBeNull();
+});
+
+async function finishMonologue() {
+  const view = await open(MONOLOGUE);
+  await userEvent.click(screen.getByRole('button', { name: 'Skip preparation' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Start speaking' }));
+  await screen.findByRole('status', { name: 'Recording' });
+  await userEvent.click(screen.getByRole('button', { name: "I've finished" }));
+  await screen.findByRole('heading', { name: 'Practice finished' });
+  return view;
+}
+
+it('end screen: one tap does not delete the recording', async () => {
+  const { repos } = await finishMonologue();
+  await userEvent.click(screen.getByRole('button', { name: 'Delete recording' }));
+  expect(screen.getByText("Delete this recording? This can't be undone.")).toBeInTheDocument();
+  expect(screen.getByLabelText('Your recording')).toBeInTheDocument();
+  expect(await repos.recordings.listRecent(5)).toHaveLength(1);
+});
+
+it('end screen: confirming deletes the recording', async () => {
+  const { repos } = await finishMonologue();
+  await userEvent.click(screen.getByRole('button', { name: 'Delete recording' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Yes, delete' }));
+  await waitFor(() => expect(screen.queryByLabelText('Your recording')).toBeNull());
+  expect(screen.queryByRole('button', { name: 'Delete recording' })).toBeNull();
+  expect(await repos.recordings.listRecent(5)).toHaveLength(0);
+});
+
+it('end screen: cancelling keeps the recording', async () => {
+  const { repos } = await finishMonologue();
+  await userEvent.click(screen.getByRole('button', { name: 'Delete recording' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Keep it' }));
+  expect(screen.getByLabelText('Your recording')).toBeInTheDocument();
+  expect(await repos.recordings.listRecent(5)).toHaveLength(1);
 });

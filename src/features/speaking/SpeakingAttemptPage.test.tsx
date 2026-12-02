@@ -230,3 +230,46 @@ it('hides the pass and the band guide while the rubric has no oral descriptors',
   const self = screen.getByRole('region', { name: 'Phonological control: Weekends' });
   expect(within(self).getByText('The band guide is not available yet.')).toBeInTheDocument();
 });
+
+async function openWithRecording() {
+  const repos = createMemoryRepositories();
+  await repos.recordings.save(
+    {
+      id: 'rec-1',
+      attemptId: 'att-1',
+      createdAt: 1,
+      mimeType: 'audio/webm',
+      durationMs: 1000,
+      data: new Uint8Array([1, 2]).buffer,
+    },
+    [],
+  );
+  await open(finished([MONOLOGUE], { recordingId: 'rec-1' }), repos);
+  await userEvent.click(await screen.findByRole('button', { name: 'Delete recording' }));
+  return repos;
+}
+
+it('self-assessment: one tap does not delete the recording', async () => {
+  const repos = await openWithRecording();
+  expect(screen.getByText("Delete this recording? This can't be undone.")).toBeInTheDocument();
+  expect(await repos.recordings.get('rec-1')).toBeDefined();
+});
+
+it('self-assessment: confirming deletes it and falls back to the not-available state', async () => {
+  const repos = await openWithRecording();
+  await userEvent.click(screen.getByRole('button', { name: 'Yes, delete' }));
+  expect(
+    await screen.findByText('The recording is not available on this device.'),
+  ).toBeInTheDocument();
+  expect(screen.queryByLabelText('Your recording')).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Delete recording' })).toBeNull();
+  expect(await repos.recordings.get('rec-1')).toBeUndefined();
+  expect(screen.getByRole('combobox', { name: 'Your band' })).toBeInTheDocument();
+});
+
+it('self-assessment: cancelling keeps the recording', async () => {
+  const repos = await openWithRecording();
+  await userEvent.click(screen.getByRole('button', { name: 'Keep it' }));
+  expect(screen.getByLabelText('Your recording')).toBeInTheDocument();
+  expect(await repos.recordings.get('rec-1')).toBeDefined();
+});

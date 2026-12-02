@@ -15,6 +15,7 @@ import { abandoned, resumePath } from '../practice/attemptHelpers';
 import { formatClock } from '../section/useSectionClock';
 import { DiscardButton } from '../writing/WritingChrome';
 import { MetricsView } from './MetricsView';
+import { DeleteRecordingButton } from './DeleteRecordingButton';
 import { RecordingPlayer } from './RecordingPlayer';
 import { SpeakingCard } from './SpeakingCard';
 import { RecordingIndicator, SpeakingProblems } from './SpeakingStatus';
@@ -360,6 +361,12 @@ function DoneView({
       <h2 className="text-xl font-semibold">{t('speaking.done')}</h2>
 
       {recording && <RecordingPlayer recording={recording} />}
+      {recording && session.recordingId !== undefined && (
+        <DeleteRecordingButton
+          recordingId={session.recordingId}
+          onDeleted={session.forgetRecording}
+        />
+      )}
       {session.recordingState === 'save-failed' && (
         <div role="alert" className="space-y-2 rounded border border-red-300 bg-red-50 p-3">
           <p className="text-sm text-red-800">{t('speaking.saveFailed')}</p>
