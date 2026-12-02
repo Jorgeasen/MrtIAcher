@@ -62,3 +62,28 @@ test.describe('360px', () => {
     });
   }
 });
+
+test.describe('adding words from the review at 360px', () => {
+  test.use({ viewport: { width: 360, height: 740 } });
+
+  test('tap a word of the reading text and save it as an own word', async ({ page }) => {
+    await page.goto('#/reading/practice/b1-reading-multiple-choice-0001');
+    await page.getByRole('radiogroup').first().getByRole('radio').first().check();
+    await page.getByRole('button', { name: 'Check answers' }).click();
+    await expect(page.getByRole('heading', { name: 'Review' })).toBeVisible();
+
+    await page.getByRole('button', { name: 'Add words' }).click();
+    await page.getByRole('button', { name: 'drawer', exact: true }).first().click();
+    const dialog = page.getByRole('dialog', { name: 'drawer' });
+    await expect(dialog).toBeVisible();
+    await expect(
+      dialog.getByText('I put it in a ___ and went back', { exact: false }),
+    ).toBeVisible();
+    await dialog.getByLabel('Spanish translation').fill('cajón');
+    await dialog.getByRole('button', { name: 'Save' }).click();
+    await expect(dialog.getByText('Added to your reviews.')).toBeVisible();
+
+    const width = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(width).toBeLessThanOrEqual(360);
+  });
+});

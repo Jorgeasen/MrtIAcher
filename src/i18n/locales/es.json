@@ -102,7 +102,8 @@
     "transcript": "Transcripción",
     "correct": "Correcta",
     "incorrect": "Incorrecta",
-    "unanswered": "Sin responder"
+    "unanswered": "Sin responder",
+    "text": "Texto"
   },
   "player": {
     "play": "Reproducir",
@@ -452,6 +453,16 @@
     "loadError": "No se ha podido leer tu vocabulario. Recarga la página para intentarlo de nuevo.",
     "settingsError": "No se han podido leer tus ajustes. Recarga la página para intentarlo de nuevo.",
     "doneAnswers_one": "{{count}} respuesta en total.",
-    "doneAnswers_other": "{{count}} respuestas en total."
+    "doneAnswers_other": "{{count}} respuestas en total.",
+    "addWords": "Añadir palabras",
+    "addWordsHint": "Toca una palabra para añadirla a tu vocabulario.",
+    "addToReviews": "Añadir a mis repasos",
+    "added": "Añadida a tus repasos.",
+    "alreadyAdded": "Esta palabra ya está en tus repasos.",
+    "notInDecks": "Esta palabra no está en los mazos. Añádela como palabra propia.",
+    "sentence": "Frase",
+    "baseForm": "Palabra (forma base)",
+    "wordRequired": "Escribe la palabra.",
+    "close": "Cerrar"
   }
 }

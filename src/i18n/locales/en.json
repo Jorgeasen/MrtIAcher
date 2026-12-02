@@ -102,7 +102,8 @@
     "transcript": "Transcript",
     "correct": "Correct",
     "incorrect": "Incorrect",
-    "unanswered": "Unanswered"
+    "unanswered": "Unanswered",
+    "text": "Text"
   },
   "player": {
     "play": "Play",
@@ -452,6 +453,16 @@
     "loadError": "Your vocabulary could not be read. Reload the page to try again.",
     "settingsError": "Your settings could not be read. Reload the page to try again.",
     "doneAnswers_one": "{{count}} answer in all.",
-    "doneAnswers_other": "{{count}} answers in all."
+    "doneAnswers_other": "{{count}} answers in all.",
+    "addWords": "Add words",
+    "addWordsHint": "Tap a word to add it to your vocabulary.",
+    "addToReviews": "Add to my reviews",
+    "added": "Added to your reviews.",
+    "alreadyAdded": "This word is already in your reviews.",
+    "notInDecks": "This word is not in the decks. Add it as your own word.",
+    "sentence": "Sentence",
+    "baseForm": "Word (base form)",
+    "wordRequired": "Write the word.",
+    "close": "Close"
   }
 }
