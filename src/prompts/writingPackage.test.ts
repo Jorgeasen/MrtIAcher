@@ -115,7 +115,8 @@ describe('buildWritingPackage', () => {
   });
 
   it('leaves out the mediation key line when the task has none', () => {
-    const { mediationKey: _omit, ...withoutKey } = coproduction;
+    const withoutKey: WritingCoproductionContent = { ...coproduction };
+    delete withoutKey.mediationKey;
     const text = buildWritingPackage({
       level: 'B1',
       rubric: b1Rubric(),
