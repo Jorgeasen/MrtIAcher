@@ -162,7 +162,7 @@ function rubricSection(rubric: Rubric, criteria: readonly CriterionId[]): string
     `Descriptors are given for the anchor bands ${list(ANCHOR_BANDS)}. When a text falls between two anchors, use the band between them: ${list(
       [between(9, 10, 8), between(7, 8, 6.5), between(5, 6.5, 4), between(2.5, 4, 1)],
     )}.`,
-    'Band 0 is one verdict on the whole text: it is not good enough even for band 1, or it ignores the task. A 0 in one criterion normally means 0 in all of them for that text.',
+    'Band 0 is one verdict on the whole text: it is not good enough even for band 1, or it ignores the task. A 0 in one of the four writing criteria normally means 0 in all four. The two mediation criteria are judged separately: a reply that uses nothing from the source can get 0 in mediation and still be marked normally for writing.',
     'A text clearly outside the word range must be reflected in Task fulfilment, as its descriptors say; for a handwritten text, estimate the word count from the photo.',
   ];
   for (const id of criteria) {

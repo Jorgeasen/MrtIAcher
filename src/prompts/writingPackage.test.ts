@@ -164,7 +164,11 @@ describe('buildWritingPackage', () => {
     expect(text).toMatch(/7 \(between 8 and 6\.5\)/);
     expect(text).toMatch(/5 \(between 6\.5 and 4\)/);
     expect(text).toMatch(/2\.5 \(between 4 and 1\)/);
-    expect(text).toContain('A 0 in one criterion normally means 0 in all of them');
+    expect(text).toContain('A 0 in one of the four writing criteria normally means 0 in all four.');
+    expect(text).toContain(
+      'a reply that uses nothing from the source can get 0 in mediation and still be marked normally for writing',
+    );
+    expect(text).not.toContain('0 in all of them');
   });
 
   it('asks for feedback in English', () => {
