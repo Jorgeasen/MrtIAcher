@@ -18,3 +18,7 @@ export const OBJECTIVE_TASK_TYPES = [
 export type ObjectiveTaskType = (typeof OBJECTIVE_TASK_TYPES)[number];
 
 export type ObjectiveActivity = 'reading' | 'listening';
+
+// Tipos de tarea de writing (corrección externa con rúbrica); mismo `type` que su hueco en exam-specs.
+export const WRITING_TASK_TYPES = ['written-production', 'written-coproduction-mediation'] as const;
+export type WritingTaskType = (typeof WRITING_TASK_TYPES)[number];

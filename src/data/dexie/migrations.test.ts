@@ -1,6 +1,8 @@
 import 'fake-indexeddb/auto';
 import Dexie from 'dexie';
 import { expect, it } from 'vitest';
+import type { Attempt } from '../attempts';
+import { createDexieRepositories } from './createDexieRepositories';
 import { MrtIAcherDB } from './db';
 
 it('upgrades a version(1) database to v2 keeping settings and adding an empty attempts table', async () => {
@@ -21,6 +23,52 @@ it('upgrades a version(1) database to v2 keeping settings and adding an empty at
       targetLevel: 'B2',
     });
     expect(await db.attempts.count()).toBe(0);
+  } finally {
+    db.close();
+    await Dexie.delete(name);
+  }
+});
+
+it('reads a version(2) reading row unchanged next to a writing row', async () => {
+  const name = `mrtiacher-migration-${Math.random().toString(36).slice(2)}`;
+  const v2 = new Dexie(name);
+  v2.version(1).stores({ settings: 'id' });
+  v2.version(2).stores({
+    settings: 'id',
+    attempts: '&id, activity, status, startedAt, [activity+status]',
+  });
+  const reading = {
+    id: 'r1',
+    mode: 'task',
+    level: 'B1',
+    activity: 'reading',
+    status: 'completed',
+    startedAt: 1,
+    finishedAt: 2,
+    tasks: [{ taskId: 'b1-reading-matching-0001', answers: {}, plays: 0 }],
+  };
+  await v2.open();
+  await v2.table('attempts').put(reading);
+  v2.close();
+
+  const db = new MrtIAcherDB(name);
+  try {
+    const repo = createDexieRepositories(db).attempts;
+    const writing: Attempt = {
+      id: 'w1',
+      mode: 'task',
+      level: 'B1',
+      activity: 'writing',
+      status: 'completed',
+      startedAt: 3,
+      finishedAt: 4,
+      tasks: [{ taskId: 'b1-writing-email-0001', answers: {}, plays: 0, text: 'Hi' }],
+    };
+    await repo.save(writing);
+    expect(await repo.get('r1')).toEqual(reading);
+    expect(await repo.get('w1')).toEqual(writing);
+    expect((await repo.listRecent('reading', 10)).map((a) => a.id)).toEqual(['r1']);
+    expect((await repo.listRecent('writing', 10)).map((a) => a.id)).toEqual(['w1']);
   } finally {
     db.close();
     await Dexie.delete(name);

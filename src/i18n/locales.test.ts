@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { NAV_ITEMS } from '../app/routes';
+import { CRITERION_IDS } from '../domain/grading';
 import en from './locales/en.json';
 import es from './locales/es.json';
 
@@ -39,4 +40,13 @@ it('no locale value contains the U+FFFD replacement character', () => {
 
 it('the Spanish update string is spelled correctly', () => {
   expect(es.update.newVersion).toBe('Nueva versión');
+});
+
+it('every criterion id has a name in both locales', () => {
+  for (const id of CRITERION_IDS) {
+    expect(flatten(en)).toContain(`criteria.${id}`);
+    expect(flatten(es)).toContain(`criteria.${id}`);
+  }
+  expect(es.criteria.accuracy).toBe('Corrección');
+  expect(en.criteria.range).toBe('Range and variety');
 });

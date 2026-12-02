@@ -3,28 +3,41 @@ import type { TaskRef } from '../domain/taskSelection';
 import type { Level, ObjectiveActivity } from '../domain/types';
 import { taskContentSchema } from './taskContent';
 import type { TaskContent } from './taskContent';
+import { writingTaskSchema } from './writingContent';
+import type { WritingTaskContent } from './writingContent';
 
 export type { TaskRef };
 
+/** Actividades con contenido en el catálogo: las objetivas y writing (corrección externa). */
+export type ContentActivity = ObjectiveActivity | 'writing';
+
 export interface ContentCatalog {
-  listRefs(level: Level, activity: ObjectiveActivity): TaskRef[];
+  listRefs(level: Level, activity: ContentActivity): TaskRef[];
+  /** Solo tareas objetivas (reading, listening). */
   get(id: string): TaskContent | undefined;
+  getWriting(id: string): WritingTaskContent | undefined;
 }
 
-const PATH = /^\/content\/(b1|b2)\/(reading|listening)\/([^/]+)\.json$/;
+const PATH = /^\/content\/(b1|b2)\/(reading|listening|writing)\/([^/]+)\.json$/;
 
 /** `files`: ruta (`/content/b1/reading/b1-reading-matching-0001.json`) → JSON ya parseado. */
 export function createContentCatalog(files: Record<string, unknown>): ContentCatalog {
-  const byId = new Map<string, TaskContent>();
+  const objective = new Map<string, TaskContent>();
+  const writing = new Map<string, WritingTaskContent>();
   const paths = new Map<string, string>();
 
   for (const path of Object.keys(files).sort()) {
     const match = PATH.exec(path);
     if (!match) {
-      throw new Error(`${path}: path — expected /content/<level>/<reading|listening>/<id>.json`);
+      throw new Error(
+        `${path}: path — expected /content/<level>/<reading|listening|writing>/<id>.json`,
+      );
     }
     const [, levelDir, activity, fileId] = match;
-    const parsed = taskContentSchema.safeParse(files[path]);
+    const parsed =
+      activity === 'writing'
+        ? writingTaskSchema.safeParse(files[path])
+        : taskContentSchema.safeParse(files[path]);
     if (!parsed.success) {
       const details = parsed.error.issues
         .map((i) => `${i.path.join('.') || '(root)'} — ${i.message}`)
@@ -40,23 +53,27 @@ export function createContentCatalog(files: Record<string, unknown>): ContentCat
     if (task.activity !== activity) {
       problems.push(`activity — '${task.activity}' does not match the path`);
     }
-    if (byId.has(task.id)) {
+    if (paths.has(task.id)) {
       problems.push(`id — duplicate id '${task.id}' (also in ${paths.get(task.id)})`);
     }
     if (problems.length > 0) throw new Error(`${path}: ${problems.join('; ')}`);
-    byId.set(task.id, task);
+    if (task.activity === 'writing') writing.set(task.id, task);
+    else objective.set(task.id, task);
     paths.set(task.id, path);
   }
 
   return {
     listRefs(level, activity) {
-      return [...byId.values()]
+      return [...objective.values(), ...writing.values()]
         .filter((t) => t.level === level && t.activity === activity)
         .sort((a, b) => a.id.localeCompare(b.id))
         .map(({ id, slot, type, topic }) => ({ id, slot, type, topic }));
     },
     get(id) {
-      return byId.get(id);
+      return objective.get(id);
+    },
+    getWriting(id) {
+      return writing.get(id);
     },
   };
 }

@@ -1,6 +1,13 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { examSpecSchema } from '../../src/content/examSpec.ts';
+import { examSpecSchema, gradedCriteria } from '../../src/content/examSpec.ts';
+import { rubricSchema } from '../../src/content/rubric.ts';
+import type { Rubric } from '../../src/content/rubric.ts';
+import {
+  checkWritingAgainstExamSpec,
+  writingTaskSchema,
+} from '../../src/content/writingContent.ts';
+import type { WritingTaskContent } from '../../src/content/writingContent.ts';
 import type { ExamSpec } from '../../src/content/examSpec.ts';
 import { checkAgainstExamSpec, taskContentSchema } from '../../src/content/taskContent.ts';
 import type { MatchingContent, TaskContent } from '../../src/content/taskContent.ts';
@@ -20,6 +27,7 @@ export interface ValidateResult {
   errors: string[];
   examSpecs: number;
   taskFiles: number;
+  rubrics: number;
 }
 
 const repoRoot = join(import.meta.dirname, '..', '..');
@@ -57,6 +65,25 @@ export const levelText = (task: TaskContent): string => {
       break;
   }
   return joinTurns(parts);
+};
+/** Everything a candidate reads in a writing task, one sentence per line, for the level check. */
+export const writingLevelText = (task: WritingTaskContent): string => {
+  const parts: string[] = [task.instructions, ...task.points];
+  if (task.type === 'written-coproduction-mediation') {
+    const { input, infographic } = task;
+    parts.push(input.body, infographic.title, infographic.source);
+    for (const section of infographic.sections) parts.push(section.heading, ...section.facts);
+  }
+  return joinTurns(parts);
+};
+const readJson = (path: string): { data: unknown } | { error: string } => {
+  try {
+    return { data: JSON.parse(readFileSync(path, 'utf8')) as unknown };
+  } catch (error) {
+    return {
+      error: `(invalid JSON) — ${error instanceof Error ? error.message : String(error)}`,
+    };
+  }
 };
 /**
  * True when the keys, taken in item order, are in strictly ascending option order (1-A, 2-B, 3-D…):
@@ -222,5 +249,93 @@ export function validateContent(options: ValidateOptions): ValidateResult {
     }
   }
 
-  return { errors, examSpecs: files.length, taskFiles };
+  // ---- Rubrics: content/rubrics/<level>.json ----
+  const rubrics = new Map<Level, Rubric>();
+  const rubricsDir = join(contentDir, 'rubrics');
+  const rubricNames = existsSync(rubricsDir)
+    ? readdirSync(rubricsDir)
+        .filter((name) => name.endsWith('.json'))
+        .sort()
+    : [];
+  for (const name of rubricNames) {
+    const label = `rubrics/${name}`;
+    const json = readJson(join(rubricsDir, name));
+    if ('error' in json) {
+      errors.push(`${label}: ${json.error}`);
+      continue;
+    }
+    const parsed = rubricSchema.safeParse(json.data);
+    if (!parsed.success) {
+      for (const issue of parsed.error.issues) {
+        errors.push(`${label}: ${issue.path.join('.') || '(root)'} — ${issue.message}`);
+      }
+      continue;
+    }
+    const rubric = parsed.data;
+    if (name !== `${rubric.level.toLowerCase()}.json`) {
+      errors.push(
+        `${label}: level — file name must be '${rubric.level.toLowerCase()}.json' for level ${rubric.level}`,
+      );
+      continue;
+    }
+    rubrics.set(rubric.level, rubric);
+    const spec = specs.get(rubric.level);
+    if (!spec) continue;
+    for (const slot of spec.activities.writing.tasks) {
+      const { own, mediation } = gradedCriteria(spec, slot);
+      for (const id of [...own, ...mediation]) {
+        if (!rubric.criteria[id]) {
+          errors.push(`${label}: criteria — missing '${id}', graded in writing slot '${slot.id}'`);
+        }
+      }
+    }
+  }
+
+  // ---- Writing tasks: content/<level>/writing/<id>.json ----
+  for (const level of LEVELS) {
+    const spec = specs.get(level);
+    const writingDir = join(contentDir, level.toLowerCase(), 'writing');
+    if (!existsSync(writingDir)) continue;
+    const names = readdirSync(writingDir)
+      .filter((name) => name.endsWith('.json'))
+      .sort();
+    if (names.length > 0 && !rubrics.has(level)) {
+      errors.push(
+        `${level.toLowerCase()}/writing: rubric — there is writing content for ${level} but no valid content/rubrics/${level.toLowerCase()}.json`,
+      );
+    }
+    for (const name of names) {
+      taskFiles += 1;
+      const label = `${level.toLowerCase()}/writing/${name}`;
+      const fail = (message: string) => errors.push(`${label}: ${message}`);
+      const json = readJson(join(writingDir, name));
+      if ('error' in json) {
+        fail(json.error);
+        continue;
+      }
+      const parsed = writingTaskSchema.safeParse(json.data);
+      if (!parsed.success) {
+        for (const issue of parsed.error.issues) {
+          fail(`${issue.path.join('.') || '(root)'} — ${issue.message}`);
+        }
+        continue;
+      }
+      const task = parsed.data;
+      const firstFile = idFiles.get(task.id);
+      if (firstFile) fail(`id — duplicate id '${task.id}' (also in ${firstFile})`);
+      else idFiles.set(task.id, label);
+      if (name !== `${task.id}.json`) fail(`id — '${task.id}' must match the file name`);
+      if (task.level !== level)
+        fail(`level — '${task.level}' does not match the folder '${level.toLowerCase()}'`);
+      if (!spec) continue;
+      for (const message of checkWritingAgainstExamSpec(task, spec)) fail(message);
+      const levelCheck = checkCefrLevel(writingLevelText(task), level, {
+        properNouns: task.properNouns,
+        allowedWords: task.allowedWords,
+      });
+      if (!levelCheck.ok) fail(`level — text too hard for ${level}: ${levelCheck.details}`);
+    }
+  }
+
+  return { errors, examSpecs: files.length, taskFiles, rubrics: rubrics.size };
 }

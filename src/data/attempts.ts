@@ -1,6 +1,8 @@
 import type { Answers, TaskScore } from '../domain/taskScoring';
+import { FEEDBACK_MAX, isBand, isCriterionId, type ExternalGrading } from '../domain/grading';
 import { isLevel, type Level, type ObjectiveActivity } from '../domain/types';
 
+export type AttemptActivity = ObjectiveActivity | 'writing';
 export type AttemptMode = 'task' | 'section';
 export type AttemptStatus = 'in-progress' | 'completed' | 'abandoned';
 
@@ -9,13 +11,18 @@ export interface TaskAttempt {
   answers: Answers;
   plays: number;
   score?: TaskScore;
+  /** Writing: the learner's answer and how it was produced. */
+  text?: string;
+  medium?: 'typed' | 'paper';
+  /** Writing (and later speaking): correction done outside the app. */
+  grading?: ExternalGrading;
 }
 
 export interface Attempt {
   id: string;
   mode: AttemptMode;
   level: Level;
-  activity: ObjectiveActivity;
+  activity: AttemptActivity;
   status: AttemptStatus;
   startedAt: number;
   deadlineAt?: number;
@@ -29,19 +36,35 @@ export interface AttemptRepository {
   /** Upsert. */
   save(attempt: Attempt): Promise<void>;
   get(id: string): Promise<Attempt | undefined>;
-  getInProgress(activity: ObjectiveActivity): Promise<Attempt | undefined>;
+  getInProgress(activity: AttemptActivity): Promise<Attempt | undefined>;
   /** Completed attempts, newest first (by finishedAt). */
-  listRecent(activity: ObjectiveActivity, limit: number): Promise<Attempt[]>;
+  listRecent(activity: AttemptActivity, limit: number): Promise<Attempt[]>;
   /** Task ids of completed attempts, newest first (index 0 = most recent), without duplicates. */
-  recentTaskIds(activity: ObjectiveActivity, limit: number): Promise<string[]>;
+  recentTaskIds(activity: AttemptActivity, limit: number): Promise<string[]>;
 }
 
 const MODES: readonly string[] = ['task', 'section'];
 const STATUSES: readonly string[] = ['in-progress', 'completed', 'abandoned'];
-const ACTIVITIES: readonly string[] = ['reading', 'listening'];
+const ACTIVITIES: readonly string[] = ['reading', 'listening', 'writing'];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isExternalGrading(value: unknown): boolean {
+  if (!isRecord(value)) return false;
+  if (value.status !== 'pending' && value.status !== 'graded') return false;
+  if (!isRecord(value.marks)) return false;
+  for (const [id, band] of Object.entries(value.marks)) {
+    if (!isCriterionId(id) || !isBand(band)) return false;
+  }
+  if (value.feedback !== undefined) {
+    if (typeof value.feedback !== 'string' || value.feedback.length > FEEDBACK_MAX) return false;
+  }
+  if (value.source !== undefined && value.source !== 'parsed' && value.source !== 'manual') {
+    return false;
+  }
+  return value.gradedAt === undefined || typeof value.gradedAt === 'number';
 }
 
 function isTaskAttempt(value: unknown): boolean {
@@ -49,7 +72,10 @@ function isTaskAttempt(value: unknown): boolean {
     isRecord(value) &&
     typeof value.taskId === 'string' &&
     isRecord(value.answers) &&
-    typeof value.plays === 'number'
+    typeof value.plays === 'number' &&
+    (value.text === undefined || typeof value.text === 'string') &&
+    (value.medium === undefined || value.medium === 'typed' || value.medium === 'paper') &&
+    (value.grading === undefined || isExternalGrading(value.grading))
   );
 }
 

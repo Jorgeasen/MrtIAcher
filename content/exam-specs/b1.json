@@ -126,12 +126,7 @@
           "wordsMax": 150,
           "mode": "individual",
           "rubric": {
-            "criteria": [
-              "Cumplimiento de la tarea",
-              "Organización del texto",
-              "Riqueza y variedad",
-              "Corrección"
-            ],
+            "criteria": ["task-fulfilment", "organisation", "range", "accuracy"],
             "markers": 1
           }
         },
@@ -143,12 +138,7 @@
           "wordsMax": 125,
           "mode": "individual",
           "rubric": {
-            "criteria": [
-              "Cumplimiento de la tarea",
-              "Organización del texto",
-              "Riqueza y variedad",
-              "Corrección"
-            ],
+            "criteria": ["task-fulfilment", "organisation", "range", "accuracy"],
             "markers": 1
           }
         }
@@ -167,11 +157,11 @@
           "mode": "individual",
           "rubric": {
             "criteria": [
-              "Cumplimiento de la tarea",
-              "Organización del texto",
-              "Control fonológico",
-              "Riqueza y variedad",
-              "Corrección"
+              "task-fulfilment",
+              "organisation",
+              "phonological-control",
+              "range",
+              "accuracy"
             ],
             "markers": 2
           },
@@ -186,11 +176,11 @@
           "mode": "pair",
           "rubric": {
             "criteria": [
-              "Cumplimiento de la tarea",
-              "Interacción",
-              "Control fonológico",
-              "Riqueza y variedad",
-              "Corrección"
+              "task-fulfilment",
+              "interaction",
+              "phonological-control",
+              "range",
+              "accuracy"
             ],
             "markers": 2
           },
@@ -209,7 +199,7 @@
           "sharedWith": "writing-2",
           "mode": "individual",
           "rubric": {
-            "criteria": ["Cumplimiento de la tarea", "Estrategias de mediación"],
+            "criteria": ["mediation-task", "mediation-strategies"],
             "markers": 1
           }
         },
@@ -221,7 +211,7 @@
           "speakingMinutesMax": 2.5,
           "mode": "individual",
           "rubric": {
-            "criteria": ["Cumplimiento de la tarea", "Estrategias de mediación"],
+            "criteria": ["mediation-task", "mediation-strategies"],
             "markers": 2
           },
           "assumption": "maxScore 20 es el total de la tarea: cada uno de los 2 examinadores aporta 10 (2 criterios × 10 = 20 por examinador, dividido entre 2)."

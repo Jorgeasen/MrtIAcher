@@ -1,9 +1,9 @@
-import type { ObjectiveTaskType } from './types';
+import type { ObjectiveTaskType, WritingTaskType } from './types';
 
 export interface TaskRef {
   id: string;
   slot: string;
-  type: ObjectiveTaskType;
+  type: ObjectiveTaskType | WritingTaskType;
   topic: string;
 }
 
@@ -25,7 +25,7 @@ function pickOne(
 
 export function selectPracticeTask(
   pool: TaskRef[],
-  filter: { type?: ObjectiveTaskType },
+  filter: { type?: ObjectiveTaskType | WritingTaskType },
   recentIds: readonly string[],
   random: () => number,
 ): TaskRef | null {
