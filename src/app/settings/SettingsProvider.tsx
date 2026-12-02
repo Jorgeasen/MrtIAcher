@@ -1,12 +1,24 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useRepositories } from '../../data/RepositoryProvider';
-import { DEFAULT_SETTINGS, type Settings } from '../../data/settings';
+import {
+  DEFAULT_SETTINGS,
+  mergeSettings,
+  type Settings,
+  type SettingsPatch,
+} from '../../data/settings';
 
 interface SettingsContextValue {
   settings: Settings;
+  /** False until the stored settings have been read (until then `settings` are the defaults). */
+  loaded: boolean;
+  /**
+   * The stored settings could not be read: `settings` are the defaults, not what is stored.
+   * Screens must not offer first-run choices (e.g. the vocabulary topics) that would overwrite them.
+   */
+  error: boolean;
   /** Optimistic: shows the patch, persists, and rolls back (returning false) on failure. */
-  update: (patch: Partial<Settings>) => Promise<boolean>;
+  update: (patch: SettingsPatch) => Promise<boolean>;
 }
 
 const SettingsContext = createContext<SettingsContextValue | null>(null);
@@ -14,6 +26,8 @@ const SettingsContext = createContext<SettingsContextValue | null>(null);
 export function SettingsProvider({ children }: { children: ReactNode }) {
   const { settings: repo } = useRepositories();
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
+  const [loaded, setLoaded] = useState(false);
+  const [error, setError] = useState(false);
   const latest = useRef(settings);
 
   useEffect(() => {
@@ -22,17 +36,27 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
-    void repo.get().then((s) => {
-      if (active) setSettings(s);
-    });
+    repo.get().then(
+      (s) => {
+        if (!active) return;
+        setSettings(s);
+        setLoaded(true);
+      },
+      (error: unknown) => {
+        console.error('Could not read settings', error);
+        if (!active) return;
+        setError(true);
+        setLoaded(true);
+      },
+    );
     return () => {
       active = false;
     };
   }, [repo]);
 
-  async function update(patch: Partial<Settings>): Promise<boolean> {
+  async function update(patch: SettingsPatch): Promise<boolean> {
     const previous = latest.current;
-    setSettings({ ...previous, ...patch });
+    setSettings(mergeSettings(previous, patch));
     try {
       setSettings(await repo.update(patch));
       return true;
@@ -44,7 +68,9 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <SettingsContext.Provider value={{ settings, update }}>{children}</SettingsContext.Provider>
+    <SettingsContext.Provider value={{ settings, loaded, error, update }}>
+      {children}
+    </SettingsContext.Provider>
   );
 }
 

@@ -6,7 +6,7 @@ const root = join(import.meta.dirname, '..');
 const contentDir = resolve(process.argv[2] ?? process.env.CONTENT_DIR ?? join(root, 'content'));
 const publicDir = resolve(process.argv[3] ?? process.env.PUBLIC_DIR ?? join(root, 'public'));
 
-const { errors, examSpecs, taskFiles, rubrics, connectors } = validateContent({
+const { errors, examSpecs, taskFiles, rubrics, connectors, decks } = validateContent({
   contentDir,
   publicDir,
 });
@@ -15,5 +15,5 @@ if (errors.length > 0) {
   process.exit(1);
 }
 console.log(
-  `validate:content OK (${examSpecs} exam specs, ${taskFiles} task files, ${rubrics} rubrics, ${connectors} connector lists)`,
+  `validate:content OK (${examSpecs} exam specs, ${taskFiles} task files, ${rubrics} rubrics, ${connectors} connector lists, ${decks} vocabulary decks)`,
 );

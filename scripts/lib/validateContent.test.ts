@@ -2,6 +2,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { deckFixture, wordAt } from '../../src/test/fixtures/vocabulary/decks.ts';
 import { taskContentSchema } from '../../src/content/taskContent.ts';
 import { levelText, validateContent } from './validateContent.ts';
 
@@ -458,5 +459,79 @@ describe('validateContent (speaking, oral mediation and connectors)', () => {
     mkdirSync(join(contentDir, 'connectors'), { recursive: true });
     writeFileSync(join(contentDir, 'connectors', 'b1.json'), '{ nope');
     expect(errors()).toMatch(/connectors\/b1\.json: \(invalid JSON\)/);
+  });
+});
+
+describe('validateContent (vocabulary decks)', () => {
+  const errors = () => run().errors.join('\n');
+  const DECK = 'b1/vocabulary/b1-vocabulary-deck-0001.json';
+
+  it('accepts a valid deck and counts it', () => {
+    write(DECK, deckFixture());
+    const result = run();
+    expect(result.errors).toEqual([]);
+    expect(result.decks).toBe(1);
+  });
+
+  it('reports schema errors, naming the file', () => {
+    const deck = deckFixture();
+    wordAt(deck, 0).example = 'no gap here';
+    write(DECK, deck);
+    expect(errors()).toMatch(/b1\/vocabulary\/b1-vocabulary-deck-0001\.json: words\.0\.example — /);
+  });
+
+  it('rejects a deck whose file name is not <id>.json', () => {
+    write('b1/vocabulary/work.json', deckFixture());
+    expect(errors()).toMatch(/b1\/vocabulary\/work\.json: id — .*must match the file name/);
+  });
+
+  it('rejects a deck in the folder of another level', () => {
+    write('b1/vocabulary/b2-vocabulary-deck-0001.json', {
+      ...deckFixture({ id: 'b2-vocabulary-deck-0001', level: 'B2' }),
+      words: [{ ...wordAt(deckFixture(), 0), id: 'b2-word-rely-verb' }],
+    });
+    expect(errors()).toMatch(/level — 'B2' does not match the folder 'b1'/);
+  });
+
+  it('rejects a word id used by two decks, naming both files', () => {
+    write(DECK, deckFixture());
+    write(
+      'b1/vocabulary/b1-vocabulary-deck-0002.json',
+      deckFixture({ id: 'b1-vocabulary-deck-0002' }),
+    );
+    expect(errors()).toMatch(
+      /b1-vocabulary-deck-0002\.json: words\.0\.id — duplicate word id 'b1-word-rely-verb' \(also in b1\/vocabulary\/b1-vocabulary-deck-0001\.json\)/,
+    );
+  });
+
+  it('rejects a word above the level of the deck (CEFR-J)', () => {
+    const deck = deckFixture();
+    deck.words[0] = {
+      ...wordAt(deck, 0),
+      id: 'b1-word-ubiquitous-adj',
+      word: 'ubiquitous',
+      answer: 'ubiquitous',
+      example: 'Phones are ___ now.',
+    };
+    write(DECK, deck);
+    expect(errors()).toMatch(/words\.0\.word — 'ubiquitous' is above B1/);
+  });
+
+  it('accepts a word above the level when the deck lists it in allowedWords', () => {
+    const deck = deckFixture({ allowedWords: ['ubiquitous'] });
+    deck.words[0] = {
+      ...wordAt(deck, 0),
+      id: 'b1-word-ubiquitous-adj',
+      word: 'ubiquitous',
+      answer: 'ubiquitous',
+      example: 'Phones are ___ now.',
+    };
+    write(DECK, deck);
+    expect(run().errors).toEqual([]);
+  });
+
+  it('does not read the vocabulary folder as tasks', () => {
+    write(DECK, deckFixture());
+    expect(run().taskFiles).toBe(6);
   });
 });

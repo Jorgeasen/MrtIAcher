@@ -12,6 +12,20 @@ vi.mock('virtual:pwa-register/react', () => ({
   }),
 }));
 
+// jsdom has <dialog> but not its modal API: open/close it by the attribute and fire `close`.
+if (typeof HTMLDialogElement !== 'undefined' && !('showModal' in HTMLDialogElement.prototype)) {
+  Object.assign(HTMLDialogElement.prototype, {
+    showModal(this: HTMLDialogElement) {
+      this.setAttribute('open', '');
+    },
+    close(this: HTMLDialogElement) {
+      if (!this.hasAttribute('open')) return;
+      this.removeAttribute('open');
+      this.dispatchEvent(new Event('close'));
+    },
+  });
+}
+
 beforeEach(async () => {
   await initI18n('en');
 });

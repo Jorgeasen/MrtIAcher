@@ -60,3 +60,38 @@ it('rolls back when persisting fails', async () => {
   expect(screen.getByLabelText('changer-level')).toHaveTextContent('B1');
   error.mockRestore();
 });
+
+function LoadedProbe() {
+  const { loaded } = useSettings();
+  return <output aria-label="loaded">{String(loaded)}</output>;
+}
+
+it('reports when the stored settings have been read', async () => {
+  render(
+    <RepositoryProvider repos={createMemoryRepositories()}>
+      <SettingsProvider>
+        <LoadedProbe />
+      </SettingsProvider>
+    </RepositoryProvider>,
+  );
+  expect(screen.getByLabelText('loaded')).toHaveTextContent('false');
+  expect(await screen.findByText('true')).toBeInTheDocument();
+});
+
+function ErrorProbe() {
+  const { loaded, error } = useSettings();
+  return <output aria-label="state">{`${String(loaded)}/${String(error)}`}</output>;
+}
+
+it('reports a failed read: loaded with the defaults, and error set', async () => {
+  const repos = createMemoryRepositories();
+  repos.settings.get = () => Promise.reject(new Error('blocked'));
+  render(
+    <RepositoryProvider repos={repos}>
+      <SettingsProvider>
+        <ErrorProbe />
+      </SettingsProvider>
+    </RepositoryProvider>,
+  );
+  expect(await screen.findByText('true/true')).toBeInTheDocument();
+});

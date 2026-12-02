@@ -18,7 +18,8 @@ import type { ExamSpec } from '../../src/content/examSpec.ts';
 import { checkAgainstExamSpec, taskContentSchema } from '../../src/content/taskContent.ts';
 import type { MatchingContent, TaskContent } from '../../src/content/taskContent.ts';
 import { audioScriptHash } from './audioPlan.ts';
-import { checkCefrLevel, joinTurns } from './cefrLevel.ts';
+import { checkCefrLevel, joinTurns, LEVEL_RANK, wordRank } from './cefrLevel.ts';
+import { vocabularyDeckSchema } from '../../src/content/vocabularyDeck.ts';
 import { LEVELS } from '../../src/domain/types.ts';
 import type { Level, ObjectiveActivity, OralTaskType } from '../../src/domain/types.ts';
 
@@ -35,6 +36,7 @@ export interface ValidateResult {
   taskFiles: number;
   rubrics: number;
   connectors: number;
+  decks: number;
 }
 
 const repoRoot = join(import.meta.dirname, '..', '..');
@@ -470,5 +472,62 @@ export function validateContent(options: ValidateOptions): ValidateResult {
     connectors += 1;
   }
 
-  return { errors, examSpecs: files.length, taskFiles, rubrics: rubrics.size, connectors };
+  // ---- Vocabulary decks: content/<level>/vocabulary/<id>.json ----
+  // Word ids are unique across all decks of all levels (they are keys in IndexedDB).
+  const wordFiles = new Map<string, string>();
+  let decks = 0;
+  for (const level of LEVELS) {
+    const deckDir = join(contentDir, level.toLowerCase(), 'vocabulary');
+    if (!existsSync(deckDir)) continue;
+    const names = readdirSync(deckDir)
+      .filter((name) => name.endsWith('.json'))
+      .sort();
+    for (const name of names) {
+      decks += 1;
+      const label = `${level.toLowerCase()}/vocabulary/${name}`;
+      const fail = (message: string) => errors.push(`${label}: ${message}`);
+      const json = readJson(join(deckDir, name));
+      if ('error' in json) {
+        fail(json.error);
+        continue;
+      }
+      const parsed = vocabularyDeckSchema.safeParse(json.data);
+      if (!parsed.success) {
+        for (const issue of parsed.error.issues) {
+          fail(`${issue.path.join('.') || '(root)'} — ${issue.message}`);
+        }
+        continue;
+      }
+      const deck = parsed.data;
+      if (name !== `${deck.id}.json`) fail(`id — '${deck.id}' must match the file name`);
+      if (deck.level !== level) {
+        fail(`level — '${deck.level}' does not match the folder '${level.toLowerCase()}'`);
+      }
+      const allowed = new Set((deck.allowedWords ?? []).map((w) => w.toLowerCase()));
+      deck.words.forEach((word, index) => {
+        const first = wordFiles.get(word.id);
+        if (first) {
+          fail(`words.${index}.id — duplicate word id '${word.id}' (also in ${first})`);
+        } else wordFiles.set(word.id, label);
+        const lower = word.word.toLowerCase();
+        if (allowed.has(lower)) return;
+        for (const token of lower.match(/\p{L}+(?:'\p{L}+)*/gu) ?? []) {
+          if (!allowed.has(token) && wordRank(token) > LEVEL_RANK[deck.level]) {
+            fail(
+              `words.${index}.word — '${token}' is above ${deck.level} (CEFR-J); fix the word or add it to the deck's allowedWords`,
+            );
+          }
+        }
+      });
+    }
+  }
+
+  return {
+    errors,
+    examSpecs: files.length,
+    taskFiles,
+    rubrics: rubrics.size,
+    connectors,
+    decks,
+  };
 }

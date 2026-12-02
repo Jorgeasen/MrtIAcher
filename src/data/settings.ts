@@ -1,4 +1,4 @@
-import { isLevel, type Level } from '../domain/types';
+import { isLevel, LEVELS, type Level } from '../domain/types';
 
 export const UI_LANGUAGES = ['en', 'es'] as const;
 export type UiLanguage = (typeof UI_LANGUAGES)[number];
@@ -10,6 +10,18 @@ export type UiLanguage = (typeof UI_LANGUAGES)[number];
 export const SPEAKING_CAPTURES = ['record', 'transcribe', 'both'] as const;
 export type SpeakingCapture = (typeof SPEAKING_CAPTURES)[number];
 
+/** Vocabulary practice: daily limit of new cards and the deck topics in use per level. */
+export interface VocabSettings {
+  /** Integer from VOCAB_NEW_PER_DAY_MIN to VOCAB_NEW_PER_DAY_MAX. */
+  newPerDay: number;
+  /** Deck topic ids per level; a missing level means no topic chosen yet. */
+  activeTopics: Partial<Record<Level, string[]>>;
+}
+
+export const VOCAB_NEW_PER_DAY_MIN = 1;
+export const VOCAB_NEW_PER_DAY_MAX = 50;
+export const DEFAULT_VOCAB_NEW_PER_DAY = 10;
+
 /** `uiLanguage: null` means "follow the browser". */
 export interface Settings {
   uiLanguage: UiLanguage | null;
@@ -18,13 +30,19 @@ export interface Settings {
   transcription: boolean;
   /** Last capture choice on this device; missing means the platform default. */
   speakingCapture?: SpeakingCapture;
+  vocab: VocabSettings;
 }
 
-export const DEFAULT_SETTINGS: Settings = {
+/** Deep-frozen: copy it (sanitizeSettings) before keeping it as mutable state. */
+export const DEFAULT_SETTINGS: Readonly<Settings> = Object.freeze({
   uiLanguage: null,
   targetLevel: 'B1',
   transcription: false,
-};
+  vocab: Object.freeze({
+    newPerDay: DEFAULT_VOCAB_NEW_PER_DAY,
+    activeTopics: Object.freeze({}),
+  }),
+});
 
 function isUiLanguage(value: unknown): value is UiLanguage {
   return UI_LANGUAGES.some((lang) => lang === value);
@@ -32,6 +50,35 @@ function isUiLanguage(value: unknown): value is UiLanguage {
 
 function isSpeakingCapture(value: unknown): value is SpeakingCapture {
   return SPEAKING_CAPTURES.some((choice) => choice === value);
+}
+
+function isNewPerDay(value: unknown): value is number {
+  return (
+    typeof value === 'number' &&
+    Number.isInteger(value) &&
+    value >= VOCAB_NEW_PER_DAY_MIN &&
+    value <= VOCAB_NEW_PER_DAY_MAX
+  );
+}
+
+/** Always returns fresh objects. Unknown levels and non-string topics are dropped. */
+function sanitizeVocabSettings(raw: unknown): VocabSettings {
+  const source: Record<string, unknown> =
+    typeof raw === 'object' && raw !== null ? (raw as Record<string, unknown>) : {};
+  const topics: unknown = source.activeTopics;
+  const activeTopics: Partial<Record<Level, string[]>> = {};
+  if (typeof topics === 'object' && topics !== null && !Array.isArray(topics)) {
+    for (const level of LEVELS) {
+      const list: unknown = (topics as Record<string, unknown>)[level];
+      if (Array.isArray(list)) {
+        activeTopics[level] = list.filter((topic): topic is string => typeof topic === 'string');
+      }
+    }
+  }
+  return {
+    newPerDay: isNewPerDay(source.newPerDay) ? source.newPerDay : DEFAULT_VOCAB_NEW_PER_DAY,
+    activeTopics,
+  };
 }
 
 /** Invalid or missing fields fall back to DEFAULT_SETTINGS. */
@@ -48,11 +95,20 @@ export function sanitizeSettings(raw: unknown): Settings {
     ...(isSpeakingCapture(source.speakingCapture)
       ? { speakingCapture: source.speakingCapture }
       : {}),
+    vocab: sanitizeVocabSettings(source.vocab),
   };
+}
+
+/** `vocab` is merged field by field: patching `newPerDay` keeps `activeTopics`. */
+export type SettingsPatch = Partial<Omit<Settings, 'vocab'>> & { vocab?: Partial<VocabSettings> };
+
+/** Applies a patch to the current settings and sanitizes the result. */
+export function mergeSettings(current: Settings, patch: SettingsPatch): Settings {
+  return sanitizeSettings({ ...current, ...patch, vocab: { ...current.vocab, ...patch.vocab } });
 }
 
 export interface SettingsRepository {
   get(): Promise<Settings>;
   /** Returns the resulting (sanitized) settings. */
-  update(patch: Partial<Settings>): Promise<Settings>;
+  update(patch: SettingsPatch): Promise<Settings>;
 }
