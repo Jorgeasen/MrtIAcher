@@ -6,9 +6,11 @@ const root = join(import.meta.dirname, '..');
 const contentDir = resolve(process.argv[2] ?? process.env.CONTENT_DIR ?? join(root, 'content'));
 const publicDir = resolve(process.argv[3] ?? process.env.PUBLIC_DIR ?? join(root, 'public'));
 
-const { errors, examSpecs, taskFiles } = validateContent({ contentDir, publicDir });
+const { errors, examSpecs, taskFiles, rubrics } = validateContent({ contentDir, publicDir });
 if (errors.length > 0) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
-console.log(`validate:content OK (${examSpecs} exam specs, ${taskFiles} task files)`);
+console.log(
+  `validate:content OK (${examSpecs} exam specs, ${taskFiles} task files, ${rubrics} rubrics)`,
+);

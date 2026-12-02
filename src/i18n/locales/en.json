@@ -150,5 +150,15 @@
       "back": "Back to the activity"
     },
     "submitError": "Your answers could not be handed in"
+  },
+  "criteria": {
+    "task-fulfilment": "Task fulfilment",
+    "organisation": "Organisation",
+    "range": "Range and variety",
+    "accuracy": "Accuracy",
+    "interaction": "Interaction",
+    "phonological-control": "Phonological control",
+    "mediation-task": "Mediation: task fulfilment",
+    "mediation-strategies": "Mediation strategies"
   }
 }

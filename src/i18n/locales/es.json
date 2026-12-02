@@ -150,5 +150,15 @@
       "back": "Volver a la actividad"
     },
     "submitError": "No se han podido entregar tus respuestas"
+  },
+  "criteria": {
+    "task-fulfilment": "Cumplimiento de la tarea",
+    "organisation": "Organización del texto",
+    "range": "Riqueza y variedad",
+    "accuracy": "Corrección",
+    "interaction": "Interacción",
+    "phonological-control": "Control fonológico",
+    "mediation-task": "Cumplimiento de la tarea (mediación)",
+    "mediation-strategies": "Estrategias de mediación"
   }
 }

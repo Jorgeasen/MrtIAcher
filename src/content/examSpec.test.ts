@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { examSpecSchema } from './examSpec';
+import { examSpecSchema, gradedCriteria } from './examSpec';
+import { getExamSpec } from './examSpecs';
 import type { ExamSpec } from './examSpec';
 
 function validSpec(): ExamSpec {
@@ -173,5 +174,41 @@ describe('examSpecSchema (milestone 3 fields)', () => {
     const other = validSpec();
     other.activities.reading.maxWords = -1;
     expect(messages(other).join('\n')).toContain('maxWords');
+  });
+});
+
+describe('rubric criteria ids', () => {
+  it('rejects a display name and accepts a criterion id', () => {
+    const spec = validSpec();
+    const asJson = JSON.parse(JSON.stringify(spec)) as {
+      activities: { writing: { tasks: { rubric: unknown }[] } };
+    };
+    asJson.activities.writing.tasks[0]!.rubric = { criteria: ['Corrección'], markers: 1 };
+    expect(messages(asJson).join(' ')).toContain('activities.writing.tasks.0.rubric.criteria');
+    spec.activities.writing.tasks[0]!.rubric = { criteria: ['accuracy'], markers: 1 };
+    expect(examSpecSchema.safeParse(spec).success).toBe(true);
+  });
+});
+
+describe('gradedCriteria', () => {
+  const b1 = getExamSpec('B1');
+  const slot = (id: string) => b1.activities.writing.tasks.find((t) => t.id === id)!;
+
+  it('adds the written mediation criteria to the task it is shared with', () => {
+    expect(gradedCriteria(b1, slot('writing-2'))).toEqual({
+      own: ['task-fulfilment', 'organisation', 'range', 'accuracy'],
+      mediation: ['mediation-task', 'mediation-strategies'],
+    });
+  });
+
+  it('has no mediation criteria for the production task', () => {
+    expect(gradedCriteria(b1, slot('writing-1'))).toEqual({
+      own: ['task-fulfilment', 'organisation', 'range', 'accuracy'],
+      mediation: [],
+    });
+  });
+
+  it('is empty for a task without rubric', () => {
+    expect(gradedCriteria(b1, b1.activities.reading.tasks[0]!)).toEqual({ own: [], mediation: [] });
   });
 });

@@ -1,0 +1,16 @@
+{
+  "id": "b1-writing-written-production-0001",
+  "level": "B1",
+  "activity": "writing",
+  "type": "written-production",
+  "slot": "writing-1",
+  "topic": "free time",
+  "title": "A new hobby",
+  "instructions": "You have started a new hobby. Write a post for your school blog about it.",
+  "points": [
+    "Say what the hobby is and how you started it.",
+    "Explain what you like about it.",
+    "Give some advice to people who want to try it."
+  ],
+  "source": { "origin": "original", "author": "MrtIAcher test fixture" }
+}

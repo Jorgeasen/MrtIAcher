@@ -115,3 +115,126 @@ it('passes a task allowedWords list to the level check', () => {
   write('b1/reading/b1-reading-multiple-choice-0001.json', task);
   expect(run().errors.join('\n')).not.toMatch(/level — text too hard/);
 });
+
+describe('validateContent (writing and rubrics)', () => {
+  const PRODUCTION = 'b1/writing/b1-writing-written-production-0001.json';
+  const COPRODUCTION = 'b1/writing/b1-writing-written-coproduction-mediation-0001.json';
+  const WRITING_CRITERIA = [
+    'task-fulfilment',
+    'organisation',
+    'range',
+    'accuracy',
+    'mediation-task',
+    'mediation-strategies',
+  ];
+  const HARD = Array(8)
+    .fill(
+      'Epistemological ramifications necessitate reconceptualisation notwithstanding heterogeneity',
+    )
+    .join(' ');
+
+  const rubric = (criteria: string[] = WRITING_CRITERIA) => ({
+    level: 'B1',
+    criteria: Object.fromEntries(
+      criteria.map((id) => [
+        id,
+        {
+          anchors: Object.fromEntries(
+            ['10', '8', '6.5', '5', '2.5', '0'].map((band) => [band, `Band ${band}.`]),
+          ),
+        },
+      ]),
+    ),
+  });
+
+  beforeEach(() => {
+    cpSync(join(repo, 'src', 'test', 'fixtures', 'writing', 'b1'), join(contentDir, 'b1'), {
+      recursive: true,
+    });
+    write('rubrics/b1.json', rubric());
+  });
+
+  const errors = () => run().errors.join('\n');
+
+  it('accepts writing tasks and a complete rubric', () => {
+    const result = run();
+    expect(result.errors).toEqual([]);
+    expect(result.taskFiles).toBe(8);
+    expect(result.rubrics).toBe(1);
+  });
+
+  it('rejects writing content of a level without rubric', () => {
+    rmSync(join(contentDir, 'rubrics'), { recursive: true });
+    expect(errors()).toMatch(/b1\/writing: rubric — .*content\/rubrics\/b1\.json/);
+  });
+
+  it('accepts a level without writing content and without rubric', () => {
+    rmSync(join(contentDir, 'rubrics'), { recursive: true });
+    rmSync(join(contentDir, 'b1', 'writing'), { recursive: true });
+    expect(run().errors).toEqual([]);
+  });
+
+  it('rejects a rubric that lacks a criterion graded in a writing slot', () => {
+    write('rubrics/b1.json', rubric(WRITING_CRITERIA.filter((c) => c !== 'mediation-task')));
+    expect(errors()).toMatch(/rubrics\/b1\.json: criteria — missing 'mediation-task'.*writing-2/);
+  });
+
+  it('rejects an invalid rubric naming the file', () => {
+    const data = rubric();
+    delete data.criteria.accuracy.anchors['6.5'];
+    write('rubrics/b1.json', data);
+    expect(errors()).toMatch(/rubrics\/b1\.json: criteria\.accuracy\.anchors\.6\.5 — /);
+  });
+
+  it('rejects a rubric whose file name does not match its level', () => {
+    write('rubrics/b2.json', rubric());
+    expect(errors()).toMatch(/rubrics\/b2\.json: level — /);
+  });
+
+  it('rejects a writing task that breaks its schema', () => {
+    const task = read(PRODUCTION);
+    task.points = ['One.', 'Two.'];
+    write(PRODUCTION, task);
+    expect(errors()).toMatch(/b1\/writing\/b1-writing-written-production-0001\.json: points/);
+  });
+
+  it('rejects a writing JSON whose activity is not writing', () => {
+    write(PRODUCTION, { ...read(PRODUCTION), activity: 'reading' });
+    expect(errors()).toMatch(/written-production-0001\.json: activity/);
+  });
+
+  it('rejects a writing task whose slot does not match the exam spec', () => {
+    write(PRODUCTION, { ...read(PRODUCTION), slot: 'writing-2' });
+    expect(errors()).toMatch(/written-production-0001\.json: type — slot 'writing-2'/);
+  });
+
+  it('rejects a writing id already used by another file', () => {
+    write('b1/writing/b1-writing-written-production-0002.json', { ...read(PRODUCTION) });
+    expect(errors()).toMatch(/production-0002\.json: id — /);
+  });
+
+  it.each([
+    ['instructions', (t: Record<string, unknown>) => (t.instructions = HARD)],
+    ['points', (t: Record<string, unknown>) => ((t.points as string[])[1] = HARD)],
+    ['input.body', (t: Record<string, unknown>) => ((t.input as { body: string }).body = HARD)],
+    [
+      'infographic title',
+      (t: Record<string, unknown>) => ((t.infographic as { title: string }).title = HARD),
+    ],
+    [
+      'infographic heading',
+      (t: Record<string, unknown>) =>
+        ((t.infographic as { sections: { heading: string }[] }).sections[0].heading = HARD),
+    ],
+    [
+      'infographic fact',
+      (t: Record<string, unknown>) =>
+        ((t.infographic as { sections: { facts: string[] }[] }).sections[1].facts[0] = HARD),
+    ],
+  ])('runs the level check on the %s', (_field, mutate) => {
+    const task = read(COPRODUCTION);
+    mutate(task);
+    write(COPRODUCTION, task);
+    expect(errors()).toMatch(/coproduction-mediation-0001\.json: level — text too hard for B1/);
+  });
+});

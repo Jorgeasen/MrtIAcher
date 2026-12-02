@@ -1,0 +1,37 @@
+{
+  "id": "b1-writing-written-coproduction-mediation-0001",
+  "level": "B1",
+  "activity": "writing",
+  "type": "written-coproduction-mediation",
+  "slot": "writing-2",
+  "topic": "local transport",
+  "title": "Getting to the city centre",
+  "instructions": "Your friend Sam is visiting your town next month. Read the email and the information about local buses. Write a reply to Sam.",
+  "points": [
+    "Thank Sam for the email.",
+    "Tell Sam the best way to get to the city centre.",
+    "Suggest a plan for the first evening."
+  ],
+  "input": {
+    "kind": "email",
+    "from": "Sam",
+    "subject": "My visit",
+    "body": "Hi! I arrive at the train station at six in the evening. How can I get to your flat? Is the bus cheap? See you soon, Sam"
+  },
+  "infographic": {
+    "title": "City buses",
+    "source": "Town Transport Office",
+    "sections": [
+      {
+        "heading": "Prices",
+        "facts": ["One ticket costs 1.50 euros.", "A day ticket costs 4 euros."]
+      },
+      {
+        "heading": "Times",
+        "facts": ["Buses leave every 15 minutes.", "The last bus leaves at midnight."]
+      }
+    ]
+  },
+  "mediationFocus": "Tell Sam the price and times of the buses in simple words, choosing only what Sam needs for the trip.",
+  "source": { "origin": "original", "author": "MrtIAcher test fixture" }
+}

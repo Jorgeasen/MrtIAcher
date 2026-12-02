@@ -2,6 +2,8 @@ import { z } from 'zod';
 import { ACTIVITIES, LEVELS } from '../domain/types';
 import type { Activity, Level } from '../domain/types';
 import type { PassRule } from '../domain/scoring';
+import { CRITERION_IDS } from '../domain/grading';
+import type { CriterionId } from '../domain/grading';
 
 export const TASK_TYPES = [
   'matching', // asignar ítems a opciones (títulos, fragmentos, hablantes) con distractores
@@ -43,7 +45,7 @@ export interface TaskSpec {
   speakingMinutesMax?: number; // orales
   mode?: 'individual' | 'pair';
   sharedWith?: string; // id de la tarea cuyo texto se reutiliza (mediación escrita → writing-2)
-  rubric?: { criteria: string[]; markers: 1 | 2 };
+  rubric?: { criteria: CriterionId[]; markers: 1 | 2 }; // ids estables; nombres visibles en i18n `criteria.<id>`
   assumption?: string; // texto si algún dato de esta tarea es una suposición
 }
 
@@ -88,7 +90,7 @@ export const taskSpecSchema: z.ZodType<TaskSpec> = z.strictObject({
   sharedWith: z.string().min(1).optional(),
   rubric: z
     .strictObject({
-      criteria: z.array(z.string().min(1)).min(1),
+      criteria: z.array(z.enum(CRITERION_IDS)).min(1),
       markers: z.union([z.literal(1), z.literal(2)]),
     })
     .optional(),
@@ -199,3 +201,18 @@ export const examSpecSchema: z.ZodType<ExamSpec> = z
       });
     }
   });
+
+/**
+ * Criterios con los que se califica el texto de una tarea: los de su propia rúbrica (`own`) y, si una
+ * tarea de mediación reutiliza ese texto (`sharedWith === taskSpec.id`), los de esa mediación.
+ */
+export function gradedCriteria(
+  spec: ExamSpec,
+  taskSpec: TaskSpec,
+): { own: CriterionId[]; mediation: CriterionId[] } {
+  const shared = spec.activities.mediation.tasks.find((t) => t.sharedWith === taskSpec.id);
+  return {
+    own: [...(taskSpec.rubric?.criteria ?? [])],
+    mediation: [...(shared?.rubric?.criteria ?? [])],
+  };
+}
