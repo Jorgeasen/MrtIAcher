@@ -1,0 +1,16 @@
+{
+  "id": "b1-speaking-oral-monologue-0001",
+  "level": "B1",
+  "activity": "speaking",
+  "type": "oral-monologue",
+  "slot": "speaking-1",
+  "topic": "friendship",
+  "title": "Good friends",
+  "instructions": "Talk about friendship for about five minutes. Use the three questions below to help you: answer all of them and give reasons and examples.",
+  "questions": [
+    "Tell us about one of your best friends. How and when did you meet, and what is this person like?",
+    "What do you usually do together, and how do you keep in touch when you cannot see each other?",
+    "Some people say it is harder to make new friends as an adult than as a child. Do you agree? Why or why not?"
+  ],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "b1-mediation-oral-mediation-0002",
+  "level": "B1",
+  "activity": "mediation",
+  "type": "oral-mediation",
+  "slot": "mediation-oral",
+  "topic": "summer camps",
+  "title": "A summer camp for Sarah's children",
+  "instructions": "Look at the information about the summer camp. Leave a voice message for Sarah of about two minutes. Start by saying who you are and why you are calling, give her the information she needs and end the message in a suitable way.",
+  "recipient": "Sarah, an English colleague from your office.",
+  "situation": "Sarah has two children, Lucy (8) and Jack (13). She is looking for a summer camp for both of them for the whole of July, because she works from 8:00 am to 3:00 pm. She asked you to find out about the camp near your home, and you have this information.",
+  "infographic": {
+    "title": "Sunny Days Summer Camp 2027",
+    "source": "Oakfield Youth Centre",
+    "sections": [
+      {
+        "heading": "Dates and times",
+        "facts": [
+          "From 1 to 31 July, Monday to Friday.",
+          "Activities from 9:00 am to 2:00 pm.",
+          "Early room: from 7:30 am, 15 euros a week.",
+          "Lunch and quiet time: until 3:30 pm, 4 euros a day."
+        ]
+      },
+      {
+        "heading": "Groups",
+        "facts": [
+          "6 to 9 years old: games, swimming and art.",
+          "10 to 12 years old: team sports and theatre.",
+          "13 to 15 years old: climbing, boat trips on the lake and making short films."
+        ]
+      },
+      {
+        "heading": "Prices",
+        "facts": [
+          "One week: 60 euros. The whole month: 200 euros.",
+          "Brothers and sisters: the second child pays 50 euros less for the whole month.",
+          "Children with a family card from the town pay 10% less."
+        ]
+      },
+      {
+        "heading": "How to join",
+        "facts": [
+          "Book online before 15 June.",
+          "Bring a photo of each child and a copy of their health card on the first day.",
+          "Places are limited: only 20 children in each group."
+        ]
+      }
+    ]
+  },
+  "mediationFocus": "Tell Sarah whether the camp suits her two children and her working hours, and what it will cost her. Choose only the information she needs.",
+  "mediationKey": "Expected selection: the camp runs for the whole of July, Monday to Friday; activities are only from 9 am to 2 pm, which does not cover her working day, so she needs the early room from 7:30 am (15 euros a week) and lunch and quiet time until 3:30 pm (4 euros a day); Lucy (8) goes to the 6 to 9 group (games, swimming, art) and Jack (13) to the 13 to 15 group (climbing, boat trips, short films); the whole month costs 200 euros for the first child and 150 for the second; she must book online before 15 June, places are limited, and bring a photo and a copy of the health card on the first day. A good message gives or estimates the total, or at least makes clear that the early room and lunch are extra (350 euros for both children for the month, plus about 150 euros more for each child for the early room and lunch: about 4 weeks at 15 euros and 22 days at 4 euros). Not needed: the 10 to 12 group, the one-week price (she wants the whole month). Uncertain: the family card discount (she may not have one; mentioning it as a question is good mediation). Also acceptable: suggesting she checks the extras directly with the centre.",
+  "properNouns": ["Sarah", "Lucy", "Jack", "Oakfield", "Sunny Days"],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

@@ -61,5 +61,133 @@
         "0": "No mediation strategies can be observed: nothing from the source is used, or the text is blank or unrelated to the task."
       }
     }
+  },
+  "oral": {
+    "oral-monologue": {
+      "task-fulfilment": {
+        "anchors": {
+          "10": "The talk does everything the card asks. All three questions are answered and each is developed with relevant ideas, details, reasons or examples (for example describing an experience, explaining a preference, giving and supporting an opinion). Nothing important is missing or off the topic, and the candidate speaks for the time the task needs without help from the examiner.",
+          "8": "The talk does most of what the card asks. All three questions are answered and most are developed with relevant ideas or examples, although one may be thinner than the others. The talk lasts about the time the task needs.",
+          "6.5": "The talk does a large part of what the card asks. Every question is at least addressed, but one or two answers are short, general or only partly relevant. The talk is a little short, or the examiner has to prompt the candidate once to go on.",
+          "4": "The talk only partly does what the card asks. A question is left out or barely touched, opinions come with no reasons, or some of the talk is off the topic or sounds learnt by heart. The talk is clearly too short, or the candidate needs several prompts to keep going.",
+          "1": "The talk is far from what the card asks. Most questions are not answered or the answers are not relevant, and there are very few ideas. The candidate says very little even with prompts.",
+          "0": "The talk cannot be given even the lowest band: the candidate says nothing, speaks about something unrelated (for example a text learnt by heart), reads a text aloud, or says too little to judge."
+        }
+      },
+      "organisation": {
+        "anchors": {
+          "10": "Very easy to follow. The talk has a clear beginning, middle and end, the ideas come in a logical order and the candidate moves clearly from one question to the next. Simple linking words (and, but, because, so, then, also, first, for example, in my opinion) connect the ideas very well. The candidate keeps going with ease: pauses to find words or rephrase are short and do not break the flow.",
+          "8": "Easy to follow. The order of ideas works in most of the talk and the move from one question to the next is mostly clear. Simple linking words work well in most places, perhaps with some repetition. There are some pauses to plan or correct, but the candidate keeps going without help.",
+          "6.5": "Easy to follow most of the time, although the order of ideas slips in places or the candidate goes back to a point already made. Simple linkers connect ideas reasonably well, even if a few are used again and again. Pauses to find words are noticeable, especially in longer stretches, but the talk goes on.",
+          "4": "Only partly easy to follow. Large parts are a list of separate ideas, jump from one point to another or repeat themselves. Linking words are often missing or wrong. Long pauses, false starts and unfinished sentences often break the flow.",
+          "1": "Very hard to follow. Ideas have almost no order, there is hardly any linking, and the talk is made of short, isolated phrases with very long pauses.",
+          "0": "The organisation cannot be assessed: the candidate says nothing, says too little, or speaks about something unrelated to the task."
+        }
+      },
+      "phonological-control": {
+        "anchors": {
+          "10": "Clearly intelligible all the time: when you listen to the recording you understand every sentence the first time. Individual sounds are almost always clear, word stress is right in almost all words, and intonation helps the meaning (for example a rise for questions, a fall at the end of statements, stress on the important words). The accent of your first language is noticeable but never makes the listener stop.",
+          "8": "Intelligible throughout: you understand the recording without effort. A few sounds, word stresses or endings (for example -ed, -s) are not quite right, but they almost never cause a misunderstanding. Intonation is mostly natural and helps the meaning.",
+          "6.5": "Intelligible in general: you understand most of the recording the first time, although now and then the listener has to make an effort or guess a word from the context. Mispronounced sounds or wrong stress appear in some words, and intonation is sometimes flat, but the message gets through.",
+          "4": "Only partly intelligible: the listener has to make an effort often, and in several places you have to replay the recording to understand a word or a sentence. Many sounds, word stresses or endings are wrong, and intonation rarely helps the meaning.",
+          "1": "Very hard to understand: the listener has to make a great effort almost all the time, and much of the recording is not clear even after replaying it. Sounds and stress are very often wrong.",
+          "0": "Phonological control cannot be assessed: the candidate says nothing, says too little, or the speech is not understandable at all."
+        }
+      },
+      "range": {
+        "anchors": {
+          "10": "A wide variety of simple structures covers everything the task needs, and more complex ones (for example the present perfect, past continuous, comparisons, conditionals, relative clauses, sentences with because, when or although) are used often. Vocabulary is varied and precise enough to talk about every question, with some fixed expressions, and the candidate rarely has to search for a word.",
+          "8": "A fairly wide variety of simple structures covers the task in general, and some more complex ones are used. Vocabulary is fairly varied and generally fits the topic. When a word is missing, the candidate finds another way to say it.",
+          "6.5": "Enough simple structures to meet the basic needs of the task, with more complex ones only now and then. Vocabulary is sufficient for the topic, even if it is repetitive or general (for example nice, good, a lot of things). The candidate sometimes has to search for words or talk around them.",
+          "4": "A limited variety of simple structures, just enough for the basic needs of the task, and very few attempts at complex ones. Limited vocabulary leaves gaps or vague expressions, and some ideas cannot be expressed.",
+          "1": "A very limited set of simple structures and words, not enough for the basic needs of the task, and no attempt at complex structures. Many ideas cannot be expressed at all.",
+          "0": "There is not enough language to assess range: the candidate says nothing, says too little, or speaks about something unrelated to the task."
+        }
+      },
+      "accuracy": {
+        "anchors": {
+          "10": "Simple structures are almost always correct and more complex ones are mostly correct. Vocabulary is used correctly almost throughout. Errors are few, the candidate often corrects them, and they seldom get in the way of understanding.",
+          "8": "Simple structures are correct in most of the talk and some complex ones are correct. Vocabulary is mostly used correctly. Errors do not often get in the way of understanding.",
+          "6.5": "Most simple structures are largely correct (for example verb tenses, word order, basic questions) and some complex ones are used with partial success. Vocabulary is largely correct. Errors are noticeable and sometimes make the listener stop, but the message gets through.",
+          "4": "Errors are frequent in most structures and in vocabulary (for example tenses mixed up, missing verbs, wrong words), and they often make parts of the talk hard to understand.",
+          "1": "Errors are very frequent in most structures and in vocabulary, and they make much of the talk very hard to understand.",
+          "0": "Accuracy cannot be assessed: the candidate says nothing, says too little, or speaks about something unrelated to the task."
+        }
+      }
+    },
+    "oral-dialogue": {
+      "task-fulfilment": {
+        "anchors": {
+          "10": "The candidate does everything the situation asks. They play their role, give their own ideas and preferences with reasons, ask about and react to the partner's ideas, and help the pair reach every goal on the card (for example a decision or an agreement). Nothing they say is off the topic.",
+          "8": "The candidate does most of what the situation asks. They play their role, give their ideas with reasons in most cases and help the pair reach the goals, although one goal may be dealt with quickly or the agreement is not fully clear.",
+          "6.5": "The candidate does a large part of what the situation asks. They take part in every goal, but some ideas come with no reason, some contributions are short or general, or the pair reaches one goal only partly.",
+          "4": "The candidate only partly does what the situation asks. A goal is left out or the pair reaches no real agreement, the candidate does not really keep to their role, or some of what they say is off the topic or sounds learnt by heart.",
+          "1": "The candidate is far from what the situation asks. They say very little that is relevant to the goals, and the conversation does not move towards any decision.",
+          "0": "The task cannot be given even the lowest band: the candidate says nothing, says something unrelated to the situation (for example a text learnt by heart), or says too little to judge."
+        }
+      },
+      "interaction": {
+        "anchors": {
+          "10": "Takes part actively and naturally all the time. The candidate starts, keeps and ends the conversation easily, takes the turn at the right moment and gives it back, asks for the partner's opinion, agrees and disagrees politely, makes suggestions and checks that both understand what was decided. Answers follow on from what the partner has just said, and pauses do not stop the conversation.",
+          "8": "Takes part actively in most of the conversation. The candidate starts and keeps the conversation going, asks for and reacts to the partner's opinion, and agrees, disagrees and suggests with simple expressions, although they may sometimes miss a chance to react. Pauses to plan are short.",
+          "6.5": "Takes part reasonably well. The candidate answers and reacts to the partner and makes some suggestions, but often waits for the partner to lead, or uses the same few expressions (I agree, I think, OK) again and again. Some pauses or turns that do not connect to what the partner said slow the conversation down.",
+          "4": "Takes part only partly. The candidate mostly answers questions, rarely asks the partner anything or reacts to what they say, and some turns are a short speech that ignores the partner. Long pauses or misunderstandings often stop the conversation, and the partner has to do much of the work.",
+          "1": "Takes part very little. The candidate gives very short answers, hardly reacts to the partner, and the conversation keeps breaking down.",
+          "0": "Interaction cannot be assessed: the candidate does not take part, says too little, or says something unrelated to the situation."
+        }
+      },
+      "phonological-control": {
+        "anchors": {
+          "10": "Clearly intelligible all the time: when you listen to the recording you understand every turn the first time. Individual sounds are almost always clear, word stress is right in almost all words, and intonation helps the meaning (for example a rise for questions, stress on the important words, a polite tone when disagreeing). The accent of your first language is noticeable but never makes the partner stop.",
+          "8": "Intelligible throughout: you understand the recording without effort. A few sounds, word stresses or endings (for example -ed, -s) are not quite right, but they almost never cause a misunderstanding. Intonation is mostly natural, and questions sound like questions.",
+          "6.5": "Intelligible in general: you understand most turns the first time, although now and then the partner has to make an effort, ask you to repeat or guess a word from the context. Mispronounced sounds or wrong stress appear in some words, and intonation is sometimes flat, but the message gets through.",
+          "4": "Only partly intelligible: the partner has to make an effort often or ask you to repeat, and in several places you have to replay the recording to understand a word or a turn. Many sounds, word stresses or endings are wrong, and intonation rarely helps the meaning.",
+          "1": "Very hard to understand: the partner has to make a great effort almost all the time, and much of the recording is not clear even after replaying it. Sounds and stress are very often wrong.",
+          "0": "Phonological control cannot be assessed: the candidate says nothing, says too little, or the speech is not understandable at all."
+        }
+      },
+      "range": {
+        "anchors": {
+          "10": "A wide variety of simple structures covers everything the situation needs, and more complex ones (for example comparisons, conditionals, should and could for suggestions, sentences with because, if or although) are used often. Vocabulary is varied and precise enough for every goal, with useful expressions for suggesting, agreeing and disagreeing, and the candidate rarely has to search for a word.",
+          "8": "A fairly wide variety of simple structures covers the situation in general, and some more complex ones are used. Vocabulary is fairly varied and generally fits the situation, with several different expressions for suggesting and giving opinions. When a word is missing, the candidate finds another way to say it.",
+          "6.5": "Enough simple structures to meet the basic needs of the situation, with more complex ones only now and then. Vocabulary is sufficient for the situation, even if it is repetitive or general, and the same expressions are used for every suggestion or opinion. The candidate sometimes has to search for words or talk around them.",
+          "4": "A limited variety of simple structures, just enough for the basic needs of the situation, and very few attempts at complex ones. Limited vocabulary leaves gaps or vague expressions, and some ideas cannot be expressed.",
+          "1": "A very limited set of simple structures and words, not enough for the basic needs of the situation, and no attempt at complex structures. Many ideas cannot be expressed at all.",
+          "0": "There is not enough language to assess range: the candidate says nothing, says too little, or says something unrelated to the situation."
+        }
+      },
+      "accuracy": {
+        "anchors": {
+          "10": "Simple structures are almost always correct, questions included, and more complex ones are mostly correct. Vocabulary is used correctly almost throughout. Errors are few, the candidate often corrects them, and they seldom get in the way of understanding.",
+          "8": "Simple structures are correct in most of the conversation and some complex ones are correct. Vocabulary is mostly used correctly. Errors do not often get in the way of understanding.",
+          "6.5": "Most simple structures are largely correct (for example verb tenses, word order, questions) and some complex ones are used with partial success. Vocabulary is largely correct. Errors are noticeable and sometimes make the partner stop or ask, but the message gets through.",
+          "4": "Errors are frequent in most structures and in vocabulary (for example wrong question forms, tenses mixed up, wrong words), and they often make turns hard to understand.",
+          "1": "Errors are very frequent in most structures and in vocabulary, and they make much of what the candidate says very hard to understand.",
+          "0": "Accuracy cannot be assessed: the candidate says nothing, says too little, or says something unrelated to the situation."
+        }
+      }
+    },
+    "oral-mediation": {
+      "mediation-task": {
+        "anchors": {
+          "10": "The voice message fits the mediation task almost completely. It starts by saying who is speaking and why, for this listener and this situation, and it closes in a suitable way. Almost all the information the listener needs is picked out of the infographic and passed on correctly, in a coherent order that is very easy to follow.",
+          "8": "The voice message fits the task in most respects. The opening and closing suit the listener and the situation. Most of the information the listener needs is picked out and passed on correctly, and the message is coherent and easy to follow.",
+          "6.5": "The voice message fits the task to a large extent. The opening or the closing is brief or general. A large part of the relevant information is passed on, although a point may be missing or not exact, or mixed with details the listener does not need. The message is easy to follow most of the time.",
+          "4": "The voice message fits the task only partly. The listener or the situation is not made clear, or there is no real opening or closing. Little of the relevant information reaches the listener, or it is wrong or not chosen with this listener's needs in mind. Quite a few parts are hard to follow.",
+          "1": "The voice message is far from the task. Hardly any relevant information is picked out or passed on, there is no sense of who the message is for, and what there is is very hard to follow.",
+          "0": "Nothing from the infographic is passed on, or the candidate says nothing, or what they say does not relate to the infographic or the task."
+        }
+      },
+      "mediation-strategies": {
+        "anchors": {
+          "10": "Uses a very wide range of strategies to select and explain the infographic for this listener, and uses them very effectively: keeping only what matters to them, grouping or combining facts, simplifying numbers or details, and adding a short explanation, comparison or example where it helps (for example working out which option is cheaper or which times suit them). The information is almost always given in the candidate's own words, at a level the listener understands easily the first time.",
+          "8": "Uses a wide range of these strategies, effectively in most places. The information is mostly given in the candidate's own words, and the listener understands it without effort in most of the message.",
+          "6.5": "Uses a generally wide range of these strategies, effective to a large extent. Some phrases are read or repeated straight from the infographic, but the candidate's own language is largely suitable for the listener to understand.",
+          "4": "Uses too few of these strategies, with little effect. The information is mostly read out or listed as it appears on the infographic, with little selection, explanation or adaptation, and the candidate's own language is often not suitable for the listener.",
+          "1": "Uses far too few of these strategies, with very little effect. The infographic is read out almost word for word, or the information comes in a form the listener cannot use, and the candidate's own language is rarely suitable for the listener.",
+          "0": "No mediation strategies can be observed: nothing from the infographic is used, or the candidate says nothing or speaks about something unrelated to the task."
+        }
+      }
+    }
   }
 }

@@ -1,0 +1,55 @@
+{
+  "id": "b1-mediation-oral-mediation-0001",
+  "level": "B1",
+  "activity": "mediation",
+  "type": "oral-mediation",
+  "slot": "mediation-oral",
+  "topic": "transport",
+  "title": "City bikes for a new neighbour",
+  "instructions": "Look at the information about the city bikes. Leave a voice message for Tom of about two minutes. Start by saying who you are and why you are calling, give him the information he needs and end the message in a suitable way.",
+  "recipient": "Tom, your new neighbour from England.",
+  "situation": "Tom has just moved into the flat next to yours, near the bus station. He does not have a car and starts a new job in an office in the city centre on Monday. He works from Monday to Friday, from 8:30 am to 5:30 pm, and he is 34. Yesterday he asked you about the city bikes, and you have found this information.",
+  "infographic": {
+    "title": "CityBike Riverton: your bike in town",
+    "source": "Riverton City Council, Transport Department",
+    "sections": [
+      {
+        "heading": "How it works",
+        "facts": [
+          "Download the CityBike app and register with a bank card.",
+          "Take a bike from any of our 45 stations and leave it at any other station.",
+          "Bikes are available every day from 6:00 am to midnight."
+        ]
+      },
+      {
+        "heading": "Prices",
+        "facts": [
+          "Single trip: 1 euro for the first 30 minutes, then 50 cents for every extra 30 minutes.",
+          "Monthly pass: 12 euros, all the trips you want (up to 45 minutes each).",
+          "Under 25? Your monthly pass is only 8 euros.",
+          "Electric bikes: 50 cents more per trip."
+        ]
+      },
+      {
+        "heading": "New for this year",
+        "facts": [
+          "A new bike lane along River Road goes from the bus station to the city centre in about 15 minutes.",
+          "New users pay half price for their first monthly pass.",
+          "Free guided bike tours of the old town every Sunday at 10:00 am."
+        ]
+      },
+      {
+        "heading": "Rules",
+        "facts": [
+          "You must be 16 or older to use the bikes.",
+          "Always leave the bike at a station: if you leave it in the street, you pay 20 euros.",
+          "Helmets are not required but we recommend them."
+        ]
+      }
+    ]
+  },
+  "mediationFocus": "Tell Tom how the city bikes can help him get to work and which way of paying is best for him. Choose only the information he needs.",
+  "mediationKey": "Expected selection: register with the app and a bank card; the bikes are available every day from 6 am to midnight, so they fit his working hours; the new bike lane along River Road goes from the bus station, near his flat, to the centre in about 15 minutes; the monthly pass is the best way to pay: he makes about 40 trips a month (two a day, five days a week), which would cost about 40 euros with single trips, while the pass costs 12 euros, and only 6 euros the first month because he is a new user; trips of 15 minutes are well inside the 45 minutes of the pass; he must leave the bike at a station or pay 20 euros. Not needed: the under-25 price (he is 34), the minimum age, the Sunday tours (a friendly extra is acceptable if short), the number of stations. Optional: the price of electric bikes and the advice about helmets. A good message works out or compares the cost for him in its own words instead of reading the price list.",
+  "properNouns": ["Tom", "Riverton", "CityBike", "River Road"],
+  "source": { "origin": "original", "author": "Claude Code" }
+}
