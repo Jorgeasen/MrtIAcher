@@ -284,6 +284,14 @@ describe('parseMarksBlocks', () => {
     ]);
   });
 
+  it('closes an open block at a code fence so later prose cannot override marks', () => {
+    const fenced = cleanBlock.replace('\nEND-MARKS', '');
+    const text = `\`\`\`text\n${fenced}\n\`\`\`\n\nTips:\n2) Range: 9`;
+    expect(parseMarksBlocks(text, practice).tasks).toEqual([
+      { taskId: PROD_ID, ok: true, marks: prodMarks },
+    ]);
+  });
+
   it('ignores keys outside any block and blocks without a task line', () => {
     const text = `task: ${PROD_ID}\naccuracy: 2.5\n\nMRTIACHER-MARKS\naccuracy: 1\nEND-MARKS`;
     expect(parseMarksBlocks(text, practice)).toEqual({

@@ -60,17 +60,25 @@ function isMarker(clean: string, marker: string): boolean {
   return clean.replace(/[^\p{L}\p{N}]+$/u, '').toLowerCase() === marker.toLowerCase();
 }
 
+const CODE_FENCE = /^\s*(```|~~~)[\w+-]*\s*$/;
+
 const KEY_VALUE = /^([\p{L}\p{N}-]+)\s*:\s*(.*)$/u;
 
 /**
  * Bloques en orden de aparición. Un bloque empieza en `MRTIACHER-MARKS` y acaba en `END-MARKS`, en el
- * siguiente `MRTIACHER-MARKS`, en una línea `task` con otro id (bloque implícito) o al final del texto.
+ * siguiente `MRTIACHER-MARKS`, en una valla de código, en una línea `task` con otro id (bloque
+ * implícito) o al final del texto.
  * Las líneas fuera de un bloque se ignoran.
  */
 function readBlocks(text: string): RawBlock[] {
   const blocks: RawBlock[] = [];
   let current: RawBlock | undefined;
   for (const line of text.split(/\r\n|\r|\n/)) {
+    // Una valla de código (``` o ~~~, con lenguaje opcional) cierra el bloque abierto.
+    if (CODE_FENCE.test(line)) {
+      current = undefined;
+      continue;
+    }
     const clean = cleanLine(line);
     if (isMarker(clean, MARKS_START)) {
       current = { values: new Map() };
