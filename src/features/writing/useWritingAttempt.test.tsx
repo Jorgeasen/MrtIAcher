@@ -200,3 +200,65 @@ it('keeps the text and stays in progress when the submit fails', async () => {
   await advance(1000);
   expect((await repos.attempts.get('w1'))?.tasks[0]?.text).toBe('Do not lose me.');
 });
+
+it('typing then handing in before the debounce writes one completed save and nothing after', async () => {
+  const { result } = setup();
+  act(() => result.current.setText('p', 'Last words'));
+  await act(async () => {
+    await result.current.submit();
+  });
+  expect(saves).toHaveLength(1);
+  expect(saves[0]?.status).toBe('completed');
+  expect(saves[0]?.tasks[0]?.text).toBe('Last words');
+
+  await advance(5000);
+  await act(async () => {
+    window.dispatchEvent(new Event('pagehide'));
+    await Promise.resolve();
+  });
+  expect(saves).toHaveLength(1);
+  expect((await repos.attempts.get('w1'))?.status).toBe('completed');
+});
+
+it('a save still in flight finishes before the completed save starts', async () => {
+  const counting = repos.attempts.save.bind(repos.attempts);
+  const order: string[] = [];
+  let release: () => void = () => {};
+  let first = true;
+  repos.attempts.save = async (a) => {
+    order.push(`start:${a.status}`);
+    if (first) {
+      first = false;
+      await new Promise<void>((resolve) => {
+        release = resolve;
+      });
+    }
+    await counting(a);
+    order.push(`end:${a.status}`);
+  };
+  const { result } = setup();
+  act(() => result.current.setText('p', 'In flight'));
+  await advance(1000);
+  expect(order).toEqual(['start:in-progress']);
+
+  let submitted: Promise<void> = Promise.resolve();
+  act(() => {
+    submitted = result.current.submit();
+  });
+  await advance(0);
+  expect(order).toEqual(['start:in-progress']);
+
+  await act(async () => {
+    release();
+    await submitted;
+  });
+  expect(order).toEqual([
+    'start:in-progress',
+    'end:in-progress',
+    'start:completed',
+    'end:completed',
+  ]);
+  const stored = await repos.attempts.get('w1');
+  expect(stored?.status).toBe('completed');
+  expect(stored?.tasks[0]?.text).toBe('In flight');
+});

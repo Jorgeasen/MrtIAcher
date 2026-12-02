@@ -8,7 +8,7 @@ export function InfographicCard({
 }) {
   const { t } = useTranslation();
   return (
-    <div className="space-y-3 rounded border border-sky-200 bg-sky-50 p-3">
+    <div className="min-w-0 space-y-3 break-words rounded border border-sky-200 bg-sky-50 p-3">
       <h3 className="text-base font-semibold">{infographic.title}</h3>
       <div className="grid gap-3 sm:grid-cols-2">
         {infographic.sections.map((section) => (

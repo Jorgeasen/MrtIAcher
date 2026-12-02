@@ -64,6 +64,20 @@ it('counts the words against the exam-spec range of the slot', () => {
   expect(screen.getByText('3 words · target 100–125')).toBeInTheDocument();
 });
 
+it('links the counter to the text area and announces only the range state', () => {
+  render(<WritingTaskView {...coproduction} text="one" medium="typed" onChange={() => {}} />);
+  const box = screen.getByRole('textbox', { name: 'Your answer' });
+  const counterId = box.getAttribute('aria-describedby');
+  expect(counterId).toBeTruthy();
+  const counter = document.getElementById(counterId ?? '');
+  expect(counter).toHaveTextContent('1 word · target 100–125');
+  expect(box).toHaveAccessibleDescription(/1 word · target 100–125/);
+  const hint = screen.getByText('Below the minimum');
+  expect(hint).toHaveAttribute('aria-live', 'polite');
+  expect(screen.getByText('1 word · target 100–125')).not.toHaveAttribute('aria-live');
+  expect(screen.getByText('1 word · target 100–125').closest('[aria-live]')).toBeNull();
+});
+
 it('asks for writing on paper and has no text area in paper mode', () => {
   render(<WritingTaskView {...production} text="" medium="paper" onChange={() => {}} />);
   expect(screen.queryByRole('textbox')).not.toBeInTheDocument();

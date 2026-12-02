@@ -24,6 +24,7 @@ export function WritingTaskView({
 }) {
   const { t } = useTranslation();
   const answerId = useId();
+  const counterId = useId();
   const min = spec.wordsMin ?? 0;
   const max = spec.wordsMax ?? 0;
   const block = 'rounded border border-slate-200 bg-white p-3';
@@ -79,6 +80,7 @@ export function WritingTaskView({
             id={answerId}
             value={text}
             onChange={(e) => onChange(e.target.value)}
+            aria-describedby={counterId}
             disabled={disabled}
             spellCheck={false}
             autoCorrect="off"
@@ -87,7 +89,7 @@ export function WritingTaskView({
             rows={12}
             className="block min-h-[50vh] w-full rounded border border-slate-300 p-2 text-base disabled:bg-slate-100"
           />
-          <WordCounter text={text} min={min} max={max} />
+          <WordCounter id={counterId} text={text} min={min} max={max} />
         </div>
       )}
     </div>
