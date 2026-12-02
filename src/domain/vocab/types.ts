@@ -29,6 +29,12 @@ export interface VocabCard {
   wordId: string;
   kind: CardKind;
   source: 'deck' | 'own';
+  /**
+   * True when the user added the word from an exercise (deck or own word): the card enters the
+   * session at once and its introduction does not count against the daily limit of new cards.
+   * False for cards the daily session introduces (deck words, unlocked produce cards).
+   */
+  addedByUser: boolean;
   fsrs: FsrsState;
   createdAt: number;
   /** First time the card was shown in a session. */

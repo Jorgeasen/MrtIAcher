@@ -1,23 +1,27 @@
 import { describe, expect, it } from 'vitest';
+import { startOfLocalDay } from './answer';
 import { newFsrsState } from './fsrs';
 import { buildSession, type SessionInput } from './session';
 import type { CardKind, FsrsState, VocabCard } from './types';
 
 const NOW = Date.UTC(2026, 11, 2, 10, 0, 0);
 const DAY = 24 * 60 * 60 * 1000;
+const TODAY = startOfLocalDay(NOW);
 
-/** A card already introduced and in Review state, due at `due`. */
+/** A card already introduced (long ago) and in Review state, due at `due`. */
 function reviewed(
   wordId: string,
   due: number,
   kind: CardKind = 'recognise',
   fsrs: Partial<FsrsState> = {},
+  overrides: Partial<VocabCard> = {},
 ): VocabCard {
   return {
     id: `${wordId}:${kind}`,
     wordId,
     kind,
     source: 'deck',
+    addedByUser: false,
     fsrs: {
       ...newFsrsState(NOW - 30 * DAY),
       due,
@@ -29,20 +33,42 @@ function reviewed(
     },
     createdAt: NOW - 30 * DAY,
     introducedAt: NOW - 30 * DAY,
+    ...overrides,
   };
 }
 
+/** A card introduced today (rated, due tomorrow); counts against the limit unless user-added. */
+function introducedToday(wordId: string, addedByUser = false): VocabCard {
+  return reviewed(
+    wordId,
+    NOW + DAY,
+    'recognise',
+    {},
+    { addedByUser, createdAt: TODAY, introducedAt: TODAY },
+  );
+}
+
 /** A card created but never shown. */
-function unseen(wordId: string, kind: CardKind = 'recognise', source: 'deck' | 'own' = 'deck') {
-  const card: VocabCard = {
+function unseen(
+  wordId: string,
+  kind: CardKind = 'recognise',
+  overrides: Partial<VocabCard> = {},
+): VocabCard {
+  return {
     id: `${wordId}:${kind}`,
     wordId,
     kind,
-    source,
+    source: 'deck',
+    addedByUser: false,
     fsrs: newFsrsState(NOW - DAY),
     createdAt: NOW - DAY,
+    ...overrides,
   };
-  return card;
+}
+
+/** A card the user added from an exercise and has not seen yet. */
+function userAdded(wordId: string, createdAt = NOW - DAY, source: 'deck' | 'own' = 'deck') {
+  return unseen(wordId, 'recognise', { addedByUser: true, source, createdAt });
 }
 
 function words(prefix: string, n: number): string[] {
@@ -52,14 +78,11 @@ function words(prefix: string, n: number): string[] {
 function input(overrides: Partial<SessionInput>): SessionInput {
   const cards = overrides.cards ?? [];
   const active = overrides.activeDeckWordIds ?? [];
-  const userAdded = overrides.userAddedWordIds ?? new Set<string>();
   return {
     cards,
-    userAddedWordIds: userAdded,
     activeDeckWordIds: active,
-    validWordIds:
-      overrides.validWordIds ?? new Set([...cards.map((c) => c.wordId), ...active, ...userAdded]),
-    introducedToday: 0,
+    validWordIds: overrides.validWordIds ?? new Set([...cards.map((c) => c.wordId), ...active]),
+    noProduceWordIds: new Set<string>(),
     newPerDay: 10,
     now: NOW,
     ...overrides,
@@ -89,9 +112,9 @@ describe('buildSession: due cards', () => {
 
 describe('buildSession: daily limit of new cards', () => {
   it('only lets in the remaining new cards of the day', () => {
-    const active = words('d', 5);
+    const cards = words('t', 8).map((w) => introducedToday(w));
     const { fresh } = buildSession(
-      input({ activeDeckWordIds: active, newPerDay: 10, introducedToday: 8 }),
+      input({ cards, activeDeckWordIds: words('d', 5), newPerDay: 10 }),
     );
     expect(fresh).toEqual([
       { wordId: 'd1', kind: 'recognise', counted: true },
@@ -99,11 +122,45 @@ describe('buildSession: daily limit of new cards', () => {
     ]);
   });
 
-  it('lets in no new deck words when the limit is used up', () => {
+  it('does not count cards introduced before today', () => {
+    const yesterday = words('y', 3).map((w) =>
+      reviewed(w, NOW + DAY, 'recognise', {}, { introducedAt: TODAY - 1 }),
+    );
     const { fresh } = buildSession(
-      input({ activeDeckWordIds: words('d', 3), newPerDay: 10, introducedToday: 12 }),
+      input({ cards: yesterday, activeDeckWordIds: words('d', 5), newPerDay: 3 }),
+    );
+    expect(fresh.map((f) => f.wordId)).toEqual(['d1', 'd2', 'd3']);
+  });
+
+  it('does not let user-added introductions of today reduce the limit', () => {
+    const cards = [
+      introducedToday('u1', true),
+      introducedToday('u2', true),
+      introducedToday('u3', true),
+    ];
+    const { fresh } = buildSession(
+      input({ cards, activeDeckWordIds: words('d', 5), newPerDay: 3 }),
+    );
+    expect(fresh.map((f) => f.wordId)).toEqual(['d1', 'd2', 'd3']);
+  });
+
+  it('lets in no new deck words when the limit is used up', () => {
+    const cards = words('t', 12).map((w) => introducedToday(w));
+    const { fresh } = buildSession(
+      input({ cards, activeDeckWordIds: words('d', 3), newPerDay: 10 }),
     );
     expect(fresh).toEqual([]);
+  });
+
+  it('floors newPerDay and treats invalid values as no new cards', () => {
+    const active = words('d', 5);
+    expect(buildSession(input({ activeDeckWordIds: active, newPerDay: 2.7 })).fresh).toHaveLength(
+      2,
+    );
+    expect(buildSession(input({ activeDeckWordIds: active, newPerDay: Number.NaN })).fresh).toEqual(
+      [],
+    );
+    expect(buildSession(input({ activeDeckWordIds: active, newPerDay: -3 })).fresh).toEqual([]);
   });
 
   it('skips deck words already introduced and reuses unseen existing cards', () => {
@@ -130,6 +187,17 @@ describe('buildSession: daily limit of new cards', () => {
     ]);
   });
 
+  it('orders unlocked produce cards by recognise introduction, then id', () => {
+    const strong = { stability: 8 };
+    const cards = [
+      reviewed('wc', NOW + 9 * DAY, 'recognise', strong, { introducedAt: NOW - 20 * DAY }),
+      reviewed('wb', NOW + 9 * DAY, 'recognise', strong, { introducedAt: NOW - 40 * DAY }),
+      reviewed('wa', NOW + 9 * DAY, 'recognise', strong, { introducedAt: NOW - 20 * DAY }),
+    ];
+    const { fresh } = buildSession(input({ cards }));
+    expect(fresh.map((f) => f.wordId)).toEqual(['wb', 'wa', 'wc']);
+  });
+
   it('does not unlock produce for words that cannot have a produce card', () => {
     const strong = reviewed('own1', NOW + 10 * DAY, 'recognise', { stability: 8 });
     const { fresh } = buildSession(input({ cards: [strong], noProduceWordIds: new Set(['own1']) }));
@@ -145,26 +213,22 @@ describe('buildSession: daily limit of new cards', () => {
 });
 
 describe('buildSession: words added by the user', () => {
-  it('always lets them in first, without counting against the limit', () => {
-    const own = unseen('own1', 'recognise', 'own');
+  it('always lets them in first, oldest first, without counting against the limit', () => {
+    const own = userAdded('own1', NOW - DAY, 'own');
+    const deckWord = userAdded('deckX', NOW - 2 * DAY);
+    const used = words('t', 10).map((w) => introducedToday(w));
     const { fresh } = buildSession(
-      input({
-        cards: [own],
-        userAddedWordIds: new Set(['own1', 'deckX']),
-        activeDeckWordIds: ['d1'],
-        newPerDay: 10,
-        introducedToday: 10,
-      }),
+      input({ cards: [...used, own, deckWord], activeDeckWordIds: ['d1'], newPerDay: 10 }),
     );
     expect(fresh).toEqual([
+      { wordId: 'deckX', kind: 'recognise', counted: false, existing: deckWord },
       { wordId: 'own1', kind: 'recognise', counted: false, existing: own },
-      { wordId: 'deckX', kind: 'recognise', counted: false },
     ]);
   });
 
   it('does not reintroduce a user-added word that was already introduced', () => {
-    const card = reviewed('own1', NOW + DAY);
-    const { fresh } = buildSession(input({ cards: [card], userAddedWordIds: new Set(['own1']) }));
+    const card = reviewed('own1', NOW + DAY, 'recognise', {}, { addedByUser: true });
+    const { fresh } = buildSession(input({ cards: [card] }));
     expect(fresh).toEqual([]);
   });
 });
@@ -180,12 +244,11 @@ describe('buildSession: one kind per word', () => {
     expect(fresh).toEqual([]);
   });
 
-  it('does not list a deck word twice when it is also user-added', () => {
-    const { fresh } = buildSession(
-      input({ userAddedWordIds: new Set(['d1']), activeDeckWordIds: ['d1', 'd2'] }),
-    );
+  it('does not list a deck word twice when the user also added it', () => {
+    const added = userAdded('d1');
+    const { fresh } = buildSession(input({ cards: [added], activeDeckWordIds: ['d1', 'd2'] }));
     expect(fresh).toEqual([
-      { wordId: 'd1', kind: 'recognise', counted: false },
+      { wordId: 'd1', kind: 'recognise', counted: false, existing: added },
       { wordId: 'd2', kind: 'recognise', counted: true },
     ]);
   });
@@ -198,8 +261,7 @@ describe('buildSession: removed words', () => {
     const kept = reviewed('kept', NOW - DAY);
     const { due, fresh } = buildSession(
       input({
-        cards: [gone, goneStrong, kept, unseen('gone3')],
-        userAddedWordIds: new Set(['gone3']),
+        cards: [gone, goneStrong, kept, userAdded('gone3')],
         validWordIds: new Set(['kept']),
       }),
     );

@@ -18,6 +18,7 @@ function card(fsrs: FsrsState, overrides: Partial<VocabCard> = {}): VocabCard {
     wordId: 'b1-word-reliable-adj',
     kind: 'recognise',
     source: 'deck',
+    addedByUser: false,
     fsrs,
     createdAt: NOW,
     ...overrides,

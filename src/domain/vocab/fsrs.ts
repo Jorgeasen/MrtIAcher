@@ -11,6 +11,11 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 /** A produce card unlocks when the recognise card has been stable for a week. */
 export const PRODUCE_UNLOCK_STABILITY_DAYS = 7;
 
+/*
+ * Pinned on purpose: the legacy synchronous `fsrs()` API runs FSRS-6. ts-fsrs 6's new
+ * `DefaultScheduler` is async and defaults to FSRS-7, whose memory state is not compatible:
+ * migrating to FSRS-7 requires replaying the full ReviewLog history to rebuild every card.
+ */
 const scheduler = fsrs();
 
 export function toLibCard(state: FsrsState): Card {
