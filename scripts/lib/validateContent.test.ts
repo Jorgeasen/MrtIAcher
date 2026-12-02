@@ -227,6 +227,10 @@ describe('validateContent (writing and rubrics)', () => {
         ((t.infographic as { sections: { heading: string }[] }).sections[0].heading = HARD),
     ],
     [
+      'infographic source',
+      (t: Record<string, unknown>) => ((t.infographic as { source: string }).source = HARD),
+    ],
+    [
       'infographic fact',
       (t: Record<string, unknown>) =>
         ((t.infographic as { sections: { facts: string[] }[] }).sections[1].facts[0] = HARD),

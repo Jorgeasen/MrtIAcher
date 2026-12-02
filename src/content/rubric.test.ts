@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ANCHOR_BANDS } from '../domain/grading';
-import { rubricSchema } from './rubric';
+import { ANCHOR_KEYS, rubricSchema } from './rubric';
 import { createRubrics, getRubric } from './rubrics';
 
 function anchors(): Record<string, string> {
@@ -17,6 +17,10 @@ function messages(input: unknown): string[] {
 }
 
 describe('rubricSchema', () => {
+  it('uses the anchor bands as anchor keys', () => {
+    expect([...ANCHOR_KEYS]).toEqual(ANCHOR_BANDS.map(String));
+  });
+
   it('accepts a rubric with the six anchors', () => {
     expect(messages(validRubric())).toEqual([]);
   });

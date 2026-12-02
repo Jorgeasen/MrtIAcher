@@ -4,7 +4,7 @@ import type { CriterionId } from '../domain/grading';
 import { LEVELS } from '../domain/types';
 import type { Level } from '../domain/types';
 
-/** Claves de las bandas ancla (`ANCHOR_BANDS`) tal como van en el JSON. */
+/** Claves de las bandas ancla (`ANCHOR_BANDS`) tal como van en el JSON; un test fija que coinciden. */
 export const ANCHOR_KEYS = ['10', '8', '6.5', '5', '2.5', '0'] as const;
 export type AnchorKey = (typeof ANCHOR_KEYS)[number];
 

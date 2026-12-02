@@ -76,7 +76,7 @@ Jorge eligió **C**. También eligió: escribir en la app por defecto con modo p
 
 Carpeta `content/<level>/writing/`. Dos tipos de tarea, con el mismo `type` que su hueco en `exam-specs`:
 
-- **`written-production`** (writing-1): `title`, `instructions` (consigna en estilo oficial), `points` (las tres pautas), `wordsMin`/`wordsMax` heredados del hueco (el validador comprueba que coinciden), `topic`, `source`.
+- **`written-production`** (writing-1): `title`, `instructions` (consigna en estilo oficial), `points` (las tres pautas), `topic`, `source`. Los límites de palabras salen del hueco de `exam-specs` (`wordsMin`/`wordsMax`); no se repiten en el contenido.
 - **`written-coproduction-mediation`** (writing-2): lo anterior más
   - `input`: el mensaje al que se responde (`kind: 'email' | 'chat'`, remitente, asunto opcional, cuerpo);
   - `infographic`: tarjeta de datos estructurados (título, fuente ficticia, secciones con cifras y frases cortas) que se pinta como componente, no como imagen;

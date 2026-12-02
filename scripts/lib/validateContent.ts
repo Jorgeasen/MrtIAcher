@@ -71,7 +71,7 @@ export const writingLevelText = (task: WritingTaskContent): string => {
   const parts: string[] = [task.instructions, ...task.points];
   if (task.type === 'written-coproduction-mediation') {
     const { input, infographic } = task;
-    parts.push(input.body, infographic.title);
+    parts.push(input.body, infographic.title, infographic.source);
     for (const section of infographic.sections) parts.push(section.heading, ...section.facts);
   }
   return joinTurns(parts);
