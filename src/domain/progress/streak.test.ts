@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { practiceDays, streak } from './streak';
-import { attempt } from './testHelpers';
+import { attempt } from '../../test/progressFixtures';
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -23,8 +23,9 @@ describe('practiceDays', () => {
 
   it('uses the local day, not UTC', () => {
     vi.stubEnv('TZ', 'Pacific/Auckland');
-    // 23:00 local on 1 Dec is still 30 Nov in UTC
-    const days = practiceDays([], [{ reviewedAt: at(2026, 11, 1, 23) }]);
+    // 08:00 local (UTC+13) on 1 Dec is 19:00 on 30 Nov in UTC
+    const days = practiceDays([], [{ reviewedAt: at(2026, 11, 1, 8) }]);
+    expect(new Date(at(2026, 11, 1, 8)).getUTCDate()).toBe(30);
     expect([...days]).toEqual([at(2026, 11, 1, 0)]);
   });
 });
@@ -52,5 +53,12 @@ describe('streak', () => {
     // DST ended on 25 Oct 2026 (a 25-hour day)
     const days = new Set([at(2026, 9, 24, 0), at(2026, 9, 25, 0), at(2026, 9, 26, 0)]);
     expect(streak(days, at(2026, 9, 26, 15))).toBe(3);
+  });
+
+  it('works across the spring DST change (a 23-hour day)', () => {
+    vi.stubEnv('TZ', 'Europe/Madrid');
+    // DST started on 29 Mar 2026
+    const days = new Set([at(2026, 2, 28, 0), at(2026, 2, 29, 0), at(2026, 2, 30, 0)]);
+    expect(streak(days, at(2026, 2, 30, 15))).toBe(3);
   });
 });

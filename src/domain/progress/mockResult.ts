@@ -16,6 +16,8 @@ export function mockResult(
   const attemptOf = (s: MockStep | undefined) =>
     s?.attemptId !== undefined ? byId.get(s.attemptId) : undefined;
 
+  const completed = (a: Attempt | undefined) => (a?.status === 'completed' ? a : undefined);
+
   const mark = (activity: MockStep['activity']): ActivityMark => {
     const s = step(activity);
     if (s?.absent) return 'absent';
@@ -29,8 +31,8 @@ export function mockResult(
   if (writing?.absent || speaking?.absent) {
     mediation = 'absent';
   } else {
-    const written = attemptOf(writing);
-    const oral = attemptOf(speaking);
+    const written = completed(attemptOf(writing));
+    const oral = completed(attemptOf(speaking));
     mediation = mediationActivityMark(
       oral ? mediationPoints(oral, ctx, 'oral-mediation') : undefined,
       written ? mediationPoints(written, ctx, 'coproduction') : undefined,

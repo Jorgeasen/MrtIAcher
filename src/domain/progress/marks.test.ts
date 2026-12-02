@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { latestMediation, sectionMark } from './marks';
-import { attempt, CTX, gradedTask, pendingTask } from './testHelpers';
+import { attempt, CTX, gradedTask, pendingTask } from '../../test/progressFixtures';
 
 describe('sectionMark', () => {
   it('reading and listening use the stored section mark', () => {

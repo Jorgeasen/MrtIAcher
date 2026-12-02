@@ -1,6 +1,6 @@
-import type { Attempt, TaskAttempt } from '../../data/attempts';
-import type { Band, CriterionId } from '../grading';
-import type { MarkContext, TaskMarking } from './marks';
+import type { Attempt, TaskAttempt } from '../data/attempts';
+import type { Band, CriterionId } from '../domain/grading';
+import type { MarkContext, TaskMarking } from '../domain/progress/marks';
 
 const FOUR: CriterionId[] = ['task-fulfilment', 'organisation', 'range', 'accuracy'];
 const FIVE: CriterionId[] = [...FOUR, 'phonological-control'];

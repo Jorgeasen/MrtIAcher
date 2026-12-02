@@ -20,16 +20,19 @@ export function estimatedResult(
   const newerPending: Partial<Record<Activity, boolean>> = {};
   for (const activity of SECTION_ACTIVITIES) {
     marks[activity] = 'pending';
-    // Walking newest to oldest: a pending attempt seen before the first marked one is newer than it.
+    // Walking newest to oldest: a pending attempt seen before the first marked one is newer than
+    // it. With no marked section at all the activity is just pending, with no "newer" warning.
+    let sawPending = false;
     for (const attempt of newestFirst) {
       if (attempt.activity !== activity) continue;
       const mark = sectionMark(attempt, ctx);
       if (mark === undefined) continue;
       if (mark === 'pending') {
-        newerPending[activity] = true;
+        sawPending = true;
         continue;
       }
       marks[activity] = mark;
+      if (sawPending) newerPending[activity] = true;
       break;
     }
   }

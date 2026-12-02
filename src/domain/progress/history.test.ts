@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { markHistory } from './history';
-import { attempt, CTX, gradedTask, pendingTask } from './testHelpers';
+import { attempt, CTX, gradedTask, pendingTask } from '../../test/progressFixtures';
 
 describe('markHistory', () => {
   it('orders each series by date and skips unmarked, practice and other-level attempts', () => {

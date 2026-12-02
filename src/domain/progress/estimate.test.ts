@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { estimatedResult } from './estimate';
 import { latestMediation } from './marks';
-import { attempt, CTX, gradedTask, pendingTask } from './testHelpers';
+import { attempt, CTX, gradedTask, pendingTask } from '../../test/progressFixtures';
 
 describe('estimatedResult', () => {
   it('uses the newest fully marked section even if a newer one is pending', () => {
@@ -60,5 +60,14 @@ describe('estimatedResult', () => {
     expect(result.activities.mediation.mark).toBe(latestMediation(attempts, CTX).mark);
     expect(result.activities.mediation.mark).toBe(7.5);
     expect(result.outcome).toBe('pending');
+  });
+
+  it('with no marked section the activity is just pending, without a newer warning', () => {
+    const attempts = [
+      attempt({ id: 'w1', activity: 'writing', finishedAt: 10, tasks: [pendingTask('w1')] }),
+    ];
+    const { result, newerPending } = estimatedResult(attempts, 'B1', CTX);
+    expect(result.activities.writing.mark).toBe('pending');
+    expect(newerPending).toEqual({});
   });
 });

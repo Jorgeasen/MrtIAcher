@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { MockExam } from '../../data/mockExams';
 import { mockResult } from './mockResult';
-import { attempt, CTX, gradedTask, pendingTask } from './testHelpers';
+import { attempt, CTX, gradedTask, pendingTask } from '../../test/progressFixtures';
 
 function mock(steps: MockExam['steps']): MockExam {
   return { id: 'm', level: 'B1', startedAt: 1, status: 'completed', steps, current: 3 };
@@ -69,5 +69,18 @@ describe('mockResult', () => {
     const steps = [{ activity: 'reading' as const }, ...STEPS.slice(1)];
     const result = mockResult(mock(steps), [listening, writing, speaking], CTX);
     expect(result.activities.reading.mark).toBe('pending');
+  });
+
+  it('is no-apto when a section mark is below 5, with nobody absent', () => {
+    const weak = { ...listening, sectionMark: 4.9 };
+    const result = mockResult(mock(STEPS), [reading, weak, writing, speaking], CTX);
+    expect(result.activities.listening.outcome).toBe('failed');
+    expect(result.outcome).toBe('no-apto');
+  });
+
+  it('ignores the mediation of an attempt that is not completed', () => {
+    const abandoned = { ...speaking, status: 'abandoned' as const };
+    const result = mockResult(mock(STEPS), [reading, listening, writing, abandoned], CTX);
+    expect(result.activities.mediation.mark).toBe('pending');
   });
 });
