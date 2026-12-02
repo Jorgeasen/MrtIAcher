@@ -1,7 +1,14 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 
 const PRODUCTION_ID = 'b1-writing-written-production-0001';
 const COPRODUCTION_ID = 'b1-writing-written-coproduction-mediation-0001';
+
+const coproductionKey = (
+  JSON.parse(
+    readFileSync(new URL(`../content/b1/writing/${COPRODUCTION_ID}.json`, import.meta.url), 'utf8'),
+  ) as { mediationKey: string }
+).mediationKey;
 
 const SAMPLE =
   'My grandmother Rosa is the most important person in my family. She is kind, patient and very funny.';
@@ -14,6 +21,32 @@ async function handIn(page: Page) {
   await page.getByRole('button', { name: 'Hand in' }).click();
   await page.getByRole('button', { name: 'Yes, hand in' }).click();
   await expect(page).toHaveURL(/#\/writing\/attempt\//);
+}
+
+/** Text of the writing attempt in progress as stored in IndexedDB (undefined until saved). */
+function storedText(page: Page): Promise<string | undefined> {
+  return page.evaluate(
+    () =>
+      new Promise<string | undefined>((resolve, reject) => {
+        const open = indexedDB.open('mrtiacher');
+        open.onerror = () => reject(new Error('could not open the database'));
+        open.onsuccess = () => {
+          const db = open.result;
+          const all = db.transaction('attempts').objectStore('attempts').getAll();
+          all.onerror = () => reject(new Error('could not read the attempts'));
+          all.onsuccess = () => {
+            db.close();
+            const rows = all.result as {
+              activity: string;
+              status: string;
+              tasks: { text?: string }[];
+            }[];
+            const row = rows.find((r) => r.activity === 'writing' && r.status === 'in-progress');
+            resolve(row?.tasks[0]?.text);
+          };
+        };
+      }),
+  );
 }
 
 /** Copies the correction package and returns what reached the clipboard. */
@@ -104,10 +137,12 @@ test('paper mode: no answer box, and the package asks for the photo', async ({ p
 });
 
 test('reloading in the middle of a practice keeps the text', async ({ page }) => {
+  await page.clock.install();
   await page.goto(`#/writing/practice/${COPRODUCTION_ID}`);
   await answerBox(page).fill(SAMPLE);
-  // Autosave runs 1 s after the last keystroke.
-  await page.waitForTimeout(1_500);
+  // Autosave runs 1000 ms after the last keystroke: move the clock past it and wait for the row.
+  await page.clock.fastForward(1_100);
+  await expect.poll(() => storedText(page)).toBe(SAMPLE);
   await page.reload();
   await expect(answerBox(page)).toHaveValue(SAMPLE);
   await expect(page.getByText(/^18 words · target 100–125$/)).toBeVisible();
@@ -123,6 +158,9 @@ test.describe('360px', () => {
     ).toBeVisible();
     await expect(page.getByText('Source: Parkside Town Council, Sports Office')).toBeVisible();
     await expect(answerBox(page)).toBeVisible();
+    // The mediation key is for the marker only.
+    await expect(page.locator('body')).not.toContainText(coproductionKey);
+    await expect(page.locator('body')).not.toContainText('Expected selection');
     const width = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(width).toBeLessThanOrEqual(360);
   });
