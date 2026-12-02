@@ -196,6 +196,94 @@ describe('parseMarksBlocks', () => {
     expect(result.tasks.map((t) => t.ok)).toEqual([true, true]);
   });
 
+  it('never mixes marks from a different task line inside an open block', () => {
+    const coprod = formatMarksBlock(COPROD_ID, {
+      'task-fulfilment': 8,
+      organisation: 7,
+      range: 6.5,
+      accuracy: 5,
+      'mediation-task': 10,
+      'mediation-strategies': 4,
+    }).replace('\nEND-MARKS', '');
+    // Production lines without their MRTIACHER-MARKS line: range is missing.
+    const prodLines = [
+      `task: ${PROD_ID}`,
+      'task-fulfilment: 2.5',
+      'organisation: 1',
+      'accuracy: 0',
+    ];
+    const result = parseMarksBlocks([coprod, ...prodLines, 'END-MARKS'].join('\n'), section);
+    expect(result.tasks).toEqual([
+      {
+        taskId: PROD_ID,
+        ok: false,
+        partial: { 'task-fulfilment': 2.5, organisation: 1, accuracy: 0 },
+        errors: [{ code: 'missing-criterion', criterion: 'range' }],
+      },
+      {
+        taskId: COPROD_ID,
+        ok: true,
+        marks: {
+          'task-fulfilment': 8,
+          organisation: 7,
+          range: 6.5,
+          accuracy: 5,
+          'mediation-task': 10,
+          'mediation-strategies': 4,
+        },
+      },
+    ]);
+  });
+
+  it('keeps the block when the same task line is repeated', () => {
+    const text = cleanBlock.replace('range: 5', `range: 5\nTask: ${PROD_ID}`);
+    expect(parseMarksBlocks(text, practice).tasks).toEqual([
+      { taskId: PROD_ID, ok: true, marks: prodMarks },
+    ]);
+  });
+
+  it('reads the fenced format the package asks for', () => {
+    const coprod = formatMarksBlock(COPROD_ID, {
+      'task-fulfilment': 8,
+      organisation: 7,
+      range: 6.5,
+      accuracy: 5,
+      'mediation-task': 10,
+      'mediation-strategies': 4,
+    });
+    const answer = [
+      '## Task 1',
+      'Strengths: clear paragraphs.',
+      '',
+      '## Task 2',
+      'Errors: "costs" not "cost".',
+      '',
+      '```',
+      cleanBlock,
+      '```',
+      '',
+      '```',
+      coprod,
+      '```',
+    ].join('\n');
+    expect(parseMarksBlocks(answer, section).tasks.map((t) => t.ok)).toEqual([true, true]);
+  });
+
+  it('accepts numbered list items and table pipes at the line edges', () => {
+    const text = [
+      'MRTIACHER-MARKS',
+      `| task: ${PROD_ID} |`,
+      '1. task-fulfilment: 7',
+      '2) organisation: 6.5',
+      '| range: 5 |',
+      '4. accuracy: 8',
+      'END-MARKS',
+    ].join('\n');
+    expect(parseMarksBlocks(text, practice).tasks).toEqual([
+      { taskId: PROD_ID, ok: true, marks: prodMarks },
+    ]);
+  });
+
   it('ignores keys outside any block and blocks without a task line', () => {
     const text = `task: ${PROD_ID}\naccuracy: 2.5\n\nMRTIACHER-MARKS\naccuracy: 1\nEND-MARKS`;
     expect(parseMarksBlocks(text, practice)).toEqual({

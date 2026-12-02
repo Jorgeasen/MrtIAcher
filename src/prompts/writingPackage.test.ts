@@ -185,6 +185,42 @@ describe('buildWritingPackage', () => {
     expect(text).not.toContain('counted by the app');
   });
 
+  it('names the photo of each paper task', () => {
+    const text = buildWritingPackage({
+      level: 'B1',
+      rubric: b1Rubric(),
+      tasks: [packageTask(production, 'paper'), packageTask(coproduction, 'paper')],
+    });
+    expect(text).toContain(
+      `The candidate's handwritten text for Task 1 (${production.id}) is in the attached photo labelled 'Task 1'.`,
+    );
+    expect(text).toContain(
+      `The candidate's handwritten text for Task 2 (${coproduction.id}) is in the attached photo labelled 'Task 2'.`,
+    );
+  });
+
+  it('says that a text clearly outside the word range lowers Task fulfilment', () => {
+    expect(sectionPackage()).toContain(
+      'A text clearly outside the word range must be reflected in Task fulfilment, as its descriptors say; for a handwritten text, estimate the word count from the photo.',
+    );
+  });
+
+  it('asks for each marks block inside a code block', () => {
+    const text = sectionPackage();
+    expect(text).toContain('inside its own ``` code block');
+    expect(text).toContain('except the closing ```');
+    expect(text).toContain(
+      '```\n' +
+        formatMarksBlock(production.id, {
+          'task-fulfilment': '<band>',
+          organisation: '<band>',
+          range: '<band>',
+          accuracy: '<band>',
+        }) +
+        '\n```',
+    );
+  });
+
   it('treats a missing typed text as an empty text of 0 words', () => {
     const text = buildWritingPackage({
       level: 'B1',

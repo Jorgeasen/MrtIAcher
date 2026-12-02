@@ -43,11 +43,16 @@ interface RawBlock {
   values: Map<string, string>; // clave en minúsculas → valor tal cual (recortado)
 }
 
-/** Quita el adorno markdown de una línea: énfasis, código en línea y viñetas, citas o títulos al inicio. */
+/**
+ * Quita el adorno markdown de una línea: énfasis y código en línea; viñetas, números de lista, citas,
+ * títulos y `|` al inicio; `|` al final.
+ */
 function cleanLine(line: string): string {
   return line
     .replace(/[*_`]/g, '')
     .replace(/^[^\p{L}\p{N}]+/u, '')
+    .replace(/^\d+[.)]\s+/, '')
+    .replace(/\s*\|\s*$/, '')
     .trimEnd();
 }
 
@@ -59,7 +64,8 @@ const KEY_VALUE = /^([\p{L}\p{N}-]+)\s*:\s*(.*)$/u;
 
 /**
  * Bloques en orden de aparición. Un bloque empieza en `MRTIACHER-MARKS` y acaba en `END-MARKS`, en el
- * siguiente `MRTIACHER-MARKS` o al final del texto. Las líneas fuera de un bloque se ignoran.
+ * siguiente `MRTIACHER-MARKS`, en una línea `task` con otro id (bloque implícito) o al final del texto.
+ * Las líneas fuera de un bloque se ignoran.
  */
 function readBlocks(text: string): RawBlock[] {
   const blocks: RawBlock[] = [];
@@ -81,8 +87,15 @@ function readBlocks(text: string): RawBlock[] {
     const [, rawKey = '', rawValue = ''] = match;
     const key = rawKey.toLowerCase();
     const value = rawValue.trim();
-    if (key === 'task') current.taskId = value;
-    else current.values.set(key, value);
+    if (key === 'task') {
+      // Otro `task` dentro de un bloque abierto (sin END-MARKS ni nuevo marcador): empieza un bloque
+      // implícito para no mezclar las notas de dos tareas.
+      if (current.taskId !== undefined && current.taskId.toLowerCase() !== value.toLowerCase()) {
+        current = { values: new Map() };
+        blocks.push(current);
+      }
+      current.taskId = value;
+    } else current.values.set(key, value);
   }
   return blocks;
 }

@@ -84,10 +84,11 @@ function infographic(
   return lines;
 }
 
-function candidateText(task: PackageTask): string[] {
+function candidateText(task: PackageTask, index: number): string[] {
   if (task.medium === 'paper') {
+    const label = `Task ${index + 1}`;
     return [
-      "The candidate's handwritten text is in the attached photo. Count its words yourself and check them against the word range.",
+      `The candidate's handwritten text for ${label} (${task.content.id}) is in the attached photo labelled '${label}'. Estimate its word count and check it against the word range.`,
     ];
   }
   const text = task.text ?? '';
@@ -116,7 +117,7 @@ function taskSection(task: PackageTask, index: number, total: number): string {
     lines.push('', ...inputMessage(content), '', ...infographic(content), '');
     lines.push(`Mediation focus: ${content.mediationFocus}`);
   }
-  lines.push('', ...candidateText(task), '');
+  lines.push('', ...candidateText(task, index), '');
   lines.push(
     `Criteria for this task: ${taskCriteria(task)
       .map((id) => `${CRITERION_NAMES[id]} (${id})`)
@@ -139,6 +140,7 @@ function rubricSection(rubric: Rubric, criteria: readonly CriterionId[]): string
     `Descriptors are given for the anchor bands ${list(ANCHOR_BANDS)}. When a text falls between two anchors, use the band between them: ${list(
       [between(9, 10, 8), between(7, 8, 6.5), between(4, 5, 2.5), between(1, 2.5, 0)],
     )}.`,
+    'A text clearly outside the word range must be reflected in Task fulfilment, as its descriptors say; for a handwritten text, estimate the word count from the photo.',
   ];
   for (const id of criteria) {
     const criterion = rubric.criteria[id];
@@ -151,17 +153,20 @@ function rubricSection(rubric: Rubric, criteria: readonly CriterionId[]): string
 }
 
 function returnSection(tasks: readonly PackageTask[]): string {
-  const blocks = tasks.map((task) =>
-    formatMarksBlock(
-      task.content.id,
-      Object.fromEntries(taskCriteria(task).map((id) => [id, BAND_PLACEHOLDER])),
-    ),
+  const blocks = tasks.map(
+    (task) =>
+      '```\n' +
+      formatMarksBlock(
+        task.content.id,
+        Object.fromEntries(taskCriteria(task).map((id) => [id, BAND_PLACEHOLDER])),
+      ) +
+      '\n```',
   );
   const perTask = tasks.length === 1 ? 'the task' : 'each task';
   return [
     'WHAT TO RETURN',
     `Write your feedback in English. For ${perTask}: the strengths of the text, the main errors each with its correction, and what the candidate should do to reach a higher band in each criterion.`,
-    `Then, at the very end of your answer, write one marks block for ${perTask}, exactly in this format: plain text, one key per line, the task id as given, each criterion id followed by one band from the scale (replace ${BAND_PLACEHOLDER}), and nothing after the last END-MARKS.`,
+    `Then, at the very end of your answer, write one marks block for ${perTask}, exactly in this format, each block inside its own \`\`\` code block so that its line breaks survive copying: one key per line, the task id as given, each criterion id followed by one band from the scale (replace ${BAND_PLACEHOLDER}), and nothing after the last END-MARKS except the closing \`\`\`.`,
     '',
     blocks.join('\n\n'),
   ].join('\n');
