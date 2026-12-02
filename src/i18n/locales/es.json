@@ -34,7 +34,10 @@
     "creditsPiper": "Piper",
     "creditsVctk": "VCTK",
     "creditsLibritts": "LibriTTS-R",
-    "creditsCefrj": "CEFR-J"
+    "creditsCefrj": "CEFR-J",
+    "transcription": "Transcribir mi práctica oral",
+    "transcriptionNotice": "Desactivado por defecto. Si lo activas, lo que dices al practicar se envía a los servidores de Google o de Apple para transcribirlo (con el reconocimiento de voz del navegador). Necesita conexión a internet y no funciona en todos los navegadores (no en Firefox; limitado en Safari en iOS).",
+    "transcriptionUnsupported": "Este navegador no puede transcribir la voz: tu práctica se graba sin transcripción."
   },
   "taskType": {
     "matching": "Emparejar",
@@ -42,7 +45,10 @@
     "multiple-choice": "Opción múltiple",
     "sentence-completion": "Completar frases",
     "written-production": "Producción",
-    "written-coproduction-mediation": "Coproducción y mediación"
+    "written-coproduction-mediation": "Coproducción y mediación",
+    "oral-monologue": "Monólogo",
+    "oral-dialogue": "Diálogo",
+    "oral-mediation": "Mediación oral"
   },
   "activity": {
     "practiseOne": "Practicar una tarea",
@@ -244,6 +250,65 @@
       "failed": "Por debajo de {{min}}",
       "feedback": "Comentario de Claude",
       "back": "Volver a Writing"
+    }
+  },
+  "speaking": {
+    "level": "Nivel: {{level}}",
+    "recordingUnsupported": "Este navegador no puede grabar audio. Puedes practicar igualmente, pero sin una grabación para escucharte.",
+    "fullSection": "Sección completa (3 tareas, {{minutes}} min de preparación)",
+    "recentPending": "pendiente de corrección",
+    "recentPoints": "{{points}}/{{max}}",
+    "recentTask": "{{title}} · {{status}}",
+    "recentSection": "Sección completa · {{status}}",
+    "recentMarked": "corregida",
+    "card": {
+      "questions": "Preguntas",
+      "situation": "Situación",
+      "yourRole": "Tu papel",
+      "goals": "Tenéis que acordar",
+      "recipient": "Tu mensaje de voz es para",
+      "focus": "Qué hacer"
+    },
+    "prepTime": "Preparación: {{time}}",
+    "skipPrep": "Saltar la preparación",
+    "prepOver": "Se acabó el tiempo de preparación.",
+    "notes": "Tus notas",
+    "notesHint": "En el examen puedes mirar tus notas, pero no leerlas en voz alta.",
+    "start": "Empezar a hablar",
+    "startHint": "El micrófono solo se abre cuando pulsas «Empezar a hablar».",
+    "finish": "He terminado",
+    "stopping": "Guardando…",
+    "recording": "Grabando",
+    "notRecording": "Sin grabar",
+    "denied": "Se denegó el acceso al micrófono. Sigue hablando: esta práctica no se graba.",
+    "recordFailed": "No se pudo abrir el micrófono. Sigue hablando: esta práctica no se graba.",
+    "transcriptionOn": "La transcripción está activada: lo que dices se envía al servicio de voz de Google o de Apple. Puedes desactivarla en Ajustes.",
+    "transcriptUnavailable": "La transcripción no está disponible esta vez. La grabación continúa.",
+    "dialogueIntro": "Haz esta conversación en claude.ai en modo voz: copia el pase de examinador, pégalo en un chat nuevo y cambia a voz. Claude hace de tu compañero. Pon en marcha el reloj aquí cuando empecéis a hablar.",
+    "record": "Grabar mientras hablo",
+    "recordWarning": "Si hablas con claude.ai en este mismo dispositivo, grabar aquí puede quitarle el micrófono a claude.ai. Usa otro dispositivo para claude.ai o deja esto desactivado.",
+    "copyPass": "Copiar pase de examinador (voz)",
+    "passLabel": "Pase de examinador",
+    "passHint": "Para practicar en voz en claude.ai: pega el pase en un chat nuevo, cambia al modo voz y haz la tarea con Claude como examinador.",
+    "packageHint": "Para que corrijan esta práctica por su transcripción: pega el paquete en un chat nuevo de claude.ai.",
+    "rubricMissing": "La rúbrica oral de {{level}} aún no está disponible, así que no se puede preparar el pase de examinador.",
+    "done": "Práctica terminada",
+    "yourRecording": "Tu grabación",
+    "saveFailed": "No se pudo guardar tu grabación en este dispositivo. Descárgala ahora para no perderla.",
+    "download": "Descargar la grabación",
+    "transcript": "Transcripción",
+    "transcriptNote": "Transcripción automática: puede tener errores de reconocimiento.",
+    "attemptSaveError": "No se pudo guardar esta práctica. Inténtalo de nuevo.",
+    "retry": "Reintentar",
+    "toMarks": "Ir a la corrección",
+    "metrics": {
+      "title": "Métricas",
+      "words": "Palabras: {{count}}",
+      "wordsPerMinute": "Palabras por minuto: {{count}}",
+      "longPauses": "Pausas largas (3 s o más): {{count}}",
+      "connectorsUsed": "Conectores usados: {{list}}",
+      "connectorsMissing": "Conectores que podrías probar: {{list}}",
+      "none": "ninguno"
     }
   }
 }

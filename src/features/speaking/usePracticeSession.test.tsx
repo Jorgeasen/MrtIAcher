@@ -1,0 +1,369 @@
+import { act, renderHook } from '@testing-library/react';
+import type { ReactNode } from 'react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { SettingsProvider } from '../../app/settings/SettingsProvider';
+import { ContentProvider } from '../../content/ContentProvider';
+import { createContentCatalog } from '../../content/contentCatalog';
+import type { Attempt } from '../../data/attempts';
+import { createMemoryRepositories } from '../../data/memory/createMemoryRepositories';
+import type { Repositories } from '../../data/repositories';
+import { RepositoryProvider } from '../../data/RepositoryProvider';
+import { SpeechProvider } from '../../speech/SpeechProvider';
+import { fakeSpeech, type FakeSpeech } from '../../test/fakes/speech';
+import { speakingFixtureFiles } from '../../test/fixtures/speaking';
+import { newSpeakingTaskAttempt } from './speakingHelpers';
+import { usePracticeSession } from './usePracticeSession';
+
+const catalog = createContentCatalog(speakingFixtureFiles);
+const MONOLOGUE = 'b1-speaking-oral-monologue-0001';
+const DIALOGUE = 'b1-speaking-oral-dialogue-0001';
+const MEDIATION = 'b1-mediation-oral-mediation-0001';
+const T0 = new Date('2026-12-02T10:00:00Z').getTime();
+const MIN = 60_000;
+
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval'] });
+  vi.setSystemTime(T0);
+});
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
+async function flush() {
+  await act(async () => {
+    for (let i = 0; i < 10; i += 1) await Promise.resolve();
+  });
+}
+
+function advance(ms: number) {
+  act(() => {
+    vi.advanceTimersByTime(ms);
+  });
+}
+
+async function setup(
+  taskId: string,
+  {
+    speech = fakeSpeech(),
+    repos = createMemoryRepositories(),
+    transcription = false,
+  }: { speech?: FakeSpeech; repos?: Repositories; transcription?: boolean } = {},
+) {
+  if (transcription) await repos.settings.update({ transcription: true });
+  const task = catalog.getSpeaking(taskId);
+  if (!task) throw new Error(taskId);
+  const attempt = newSpeakingTaskAttempt(task, T0);
+  await repos.attempts.save(attempt);
+  const wrapper = ({ children }: { children: ReactNode }) => (
+    <RepositoryProvider repos={repos}>
+      <ContentProvider catalog={catalog}>
+        <SettingsProvider>
+          <SpeechProvider services={speech}>{children}</SpeechProvider>
+        </SettingsProvider>
+      </ContentProvider>
+    </RepositoryProvider>
+  );
+  const hook = renderHook(() => usePracticeSession(attempt), { wrapper });
+  await flush(); // settings loaded
+  return { ...hook, repos, speech, attempt };
+}
+
+function pendingAttempt(taskId: string, recordingId: string, phonological?: 8): Attempt {
+  return {
+    id: crypto.randomUUID(),
+    mode: 'task',
+    level: 'B1',
+    activity: 'speaking',
+    status: 'completed',
+    startedAt: T0 - 10 * MIN,
+    finishedAt: T0 - 5 * MIN,
+    tasks: [
+      {
+        taskId,
+        answers: {},
+        plays: 0,
+        recordingId,
+        grading: {
+          status: phonological ? 'graded' : 'pending',
+          marks: phonological ? { 'phonological-control': phonological } : {},
+        },
+      },
+    ],
+  };
+}
+
+describe('usePracticeSession', () => {
+  it('prepares for prepMinutes and skipping ends the preparation', async () => {
+    const { result, speech } = await setup(MONOLOGUE);
+    expect(result.current.phase).toBe('prep');
+    expect(result.current.prepRemainingMs).toBe(8 * MIN);
+    expect(result.current.speakRemainingMs).toBe(5.5 * MIN);
+    advance(MIN);
+    expect(result.current.prepRemainingMs).toBe(7 * MIN);
+    act(() => result.current.skipPrep());
+    expect(result.current.prepRemainingMs).toBe(0);
+    expect(result.current.phase).toBe('prep');
+    expect(speech.recorders).toHaveLength(0);
+  });
+
+  it('uses the mediation times', async () => {
+    const { result } = await setup(MEDIATION);
+    expect(result.current.prepRemainingMs).toBe(5 * MIN);
+    expect(result.current.speakRemainingMs).toBe(2.5 * MIN);
+  });
+
+  it('opens the recorder only on startSpeaking and stops by itself when the time is up', async () => {
+    const repos = createMemoryRepositories();
+    await repos.attempts.save(pendingAttempt(MONOLOGUE, 'old-pending'));
+    await repos.attempts.save(pendingAttempt(DIALOGUE, 'old-assessed', 8));
+    const save = vi.spyOn(repos.recordings, 'save');
+    const { result, speech, attempt } = await setup(MONOLOGUE, { repos });
+    advance(8 * MIN);
+    expect(result.current.prepRemainingMs).toBe(0);
+    expect(speech.recorders).toHaveLength(0);
+
+    act(() => result.current.setNotes('beach, family'));
+    act(() => result.current.startSpeaking());
+    expect(speech.recorders).toHaveLength(1);
+    expect(speech.recorders[0]?.started).toBe(true);
+    await flush();
+    expect(result.current.phase).toBe('speaking');
+    expect(result.current.recordingState).toBe('recording');
+    expect(result.current.transcriptState).toBe('off');
+    expect(speech.transcribers).toHaveLength(0);
+    advance(5 * MIN);
+    expect(result.current.speakRemainingMs).toBe(0.5 * MIN);
+
+    advance(0.5 * MIN + 1000);
+    await flush();
+    expect(speech.recorders[0]?.stopped).toBe(true);
+    expect(result.current.phase).toBe('done');
+    expect(result.current.recordingState).toBe('saved');
+
+    expect(save).toHaveBeenCalledTimes(1);
+    const [rec, protectedIds] = save.mock.calls[0] ?? [];
+    expect(protectedIds).toEqual(['old-pending']);
+    expect(rec).toMatchObject({ attemptId: attempt.id, durationMs: 60_000 });
+
+    const stored = await repos.attempts.get(attempt.id);
+    expect(stored?.status).toBe('completed');
+    expect(stored?.tasks[0]).toMatchObject({
+      recordingId: rec?.id,
+      notes: 'beach, family',
+      grading: { status: 'pending', marks: {} },
+      metrics: { words: 0, durationMs: 60_000, longPauses: 0 },
+    });
+    expect(stored?.tasks[0]?.transcript).toBeUndefined();
+    expect(result.current.finished?.id).toBe(attempt.id);
+    expect(await repos.recordings.get(rec?.id ?? '')).toBeDefined();
+  });
+
+  it('stops on request and keeps the transcript and its metrics', async () => {
+    const speech = fakeSpeech({
+      transcriber: { transcript: 'I go to the beach, however I also like the mountains.' },
+    });
+    const { result, repos, attempt } = await setup(MONOLOGUE, { speech, transcription: true });
+    act(() => result.current.skipPrep());
+    act(() => result.current.startSpeaking());
+    await flush();
+    expect(result.current.transcriptState).toBe('on');
+    expect(speech.transcribers[0]?.started).toBe(true);
+    await act(() => result.current.stopSpeaking());
+    await flush();
+    expect(speech.transcribers[0]?.stopped).toBe(true);
+    expect(result.current.phase).toBe('done');
+    const stored = await repos.attempts.get(attempt.id);
+    expect(stored?.tasks[0]?.transcript).toBe(
+      'I go to the beach, however I also like the mountains.',
+    );
+    expect(stored?.tasks[0]?.metrics?.words).toBe(11);
+    expect(stored?.tasks[0]?.metrics?.connectorsUsed).toContain('however');
+    expect(result.current.transcript).toBe(stored?.tasks[0]?.transcript);
+  });
+
+  it('goes on without a recording when the microphone is denied', async () => {
+    const speech = fakeSpeech({ recorder: { denyPermission: true } });
+    const repos = createMemoryRepositories();
+    const save = vi.spyOn(repos.recordings, 'save');
+    const { result, attempt } = await setup(MONOLOGUE, { speech, repos, transcription: true });
+    act(() => result.current.skipPrep());
+    act(() => result.current.startSpeaking());
+    await flush();
+    expect(result.current.recordingState).toBe('denied');
+    expect(result.current.transcriptState).toBe('unavailable');
+    expect(result.current.phase).toBe('speaking');
+    advance(MIN);
+    expect(result.current.speakRemainingMs).toBe(4.5 * MIN);
+    await act(() => result.current.stopSpeaking());
+    await flush();
+    expect(result.current.phase).toBe('done');
+    expect(result.current.recordingState).toBe('denied');
+    expect(save).not.toHaveBeenCalled();
+    const stored = await repos.attempts.get(attempt.id);
+    expect(stored?.status).toBe('completed');
+    expect(stored?.tasks[0]?.recordingId).toBeUndefined();
+  });
+
+  it('says when the browser cannot record and does not try', async () => {
+    const speech = fakeSpeech({ recordingSupported: false });
+    const { result } = await setup(MEDIATION, { speech });
+    expect(result.current.recordingState).toBe('unsupported');
+    act(() => result.current.skipPrep());
+    act(() => result.current.startSpeaking());
+    await flush();
+    expect(speech.recorders).toHaveLength(0);
+    expect(result.current.phase).toBe('speaking');
+    expect(result.current.recordingState).toBe('unsupported');
+  });
+
+  it('offers a download when the recording cannot be saved', async () => {
+    const createObjectURL = vi.fn(() => 'blob:recording');
+    const revokeObjectURL = vi.fn();
+    vi.stubGlobal('URL', Object.assign(URL, { createObjectURL, revokeObjectURL }));
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const repos = createMemoryRepositories();
+    vi.spyOn(repos.recordings, 'save').mockRejectedValue(new Error('QuotaExceededError'));
+    const { result, attempt, unmount } = await setup(MONOLOGUE, { repos });
+    act(() => result.current.skipPrep());
+    act(() => result.current.startSpeaking());
+    await flush();
+    await act(() => result.current.stopSpeaking());
+    await flush();
+    expect(result.current.recordingState).toBe('save-failed');
+    expect(result.current.downloadUrl).toBe('blob:recording');
+    expect(result.current.recording?.mimeType).toBe('audio/webm;codecs=opus');
+    const stored = await repos.attempts.get(attempt.id);
+    expect(stored?.status).toBe('completed');
+    expect(stored?.tasks[0]?.recordingId).toBeUndefined();
+    unmount();
+    expect(revokeObjectURL).toHaveBeenCalledWith('blob:recording');
+  });
+
+  it('marks the transcript unavailable on a recognition error and keeps recording', async () => {
+    const speech = fakeSpeech({ transcriber: { errorCode: 'audio-capture', transcript: 'lost' } });
+    const { result, repos, attempt } = await setup(MONOLOGUE, { speech, transcription: true });
+    act(() => result.current.skipPrep());
+    act(() => result.current.startSpeaking());
+    await flush();
+    expect(result.current.transcriptState).toBe('unavailable');
+    expect(result.current.recordingState).toBe('recording');
+    await act(() => result.current.stopSpeaking());
+    await flush();
+    expect(result.current.recordingState).toBe('saved');
+    const stored = await repos.attempts.get(attempt.id);
+    expect(stored?.tasks[0]?.transcript).toBeUndefined();
+    expect(stored?.tasks[0]?.recordingId).toBeDefined();
+  });
+
+  it('marks the transcript unavailable when recognition fails later on', async () => {
+    const speech = fakeSpeech({ transcriber: { transcript: 'half' } });
+    const { result } = await setup(MEDIATION, { speech, transcription: true });
+    act(() => result.current.skipPrep());
+    act(() => result.current.startSpeaking());
+    await flush();
+    act(() => speech.transcribers[0]?.fail('restart-loop'));
+    expect(result.current.transcriptState).toBe('unavailable');
+    expect(result.current.recordingState).toBe('recording');
+  });
+
+  it('saves the recording and releases the microphone when the screen closes mid-recording', async () => {
+    const speech = fakeSpeech({ transcriber: { transcript: 'hello there' } });
+    const { result, repos, attempt, unmount } = await setup(MONOLOGUE, {
+      speech,
+      transcription: true,
+    });
+    act(() => result.current.skipPrep());
+    act(() => result.current.startSpeaking());
+    await flush();
+    unmount();
+    await flush();
+    expect(speech.recorders[0]?.stopped).toBe(true);
+    expect(speech.transcribers[0]?.stopped).toBe(true);
+    const stored = await repos.attempts.get(attempt.id);
+    expect(stored?.status).toBe('completed');
+    const id = stored?.tasks[0]?.recordingId;
+    expect(id).toBeDefined();
+    expect(await repos.recordings.get(id ?? '')).toBeDefined();
+  });
+
+  it('asks before the tab is closed while recording', async () => {
+    const { result } = await setup(MONOLOGUE);
+    const leave = () => {
+      const event = new Event('beforeunload', { cancelable: true });
+      window.dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+    expect(leave()).toBe(false);
+    act(() => result.current.skipPrep());
+    act(() => result.current.startSpeaking());
+    await flush();
+    expect(leave()).toBe(true);
+    await act(() => result.current.stopSpeaking());
+    await flush();
+    expect(leave()).toBe(false);
+  });
+
+  it('keeps the notes written during the preparation when the screen closes', async () => {
+    const { result, repos, attempt, unmount } = await setup(MONOLOGUE);
+    act(() => result.current.setNotes('ideas'));
+    unmount();
+    await flush();
+    const stored = await repos.attempts.get(attempt.id);
+    expect(stored?.status).toBe('in-progress');
+    expect(stored?.tasks[0]?.notes).toBe('ideas');
+  });
+
+  it('dialogue: records only when asked and never transcribes', async () => {
+    const { result, speech, repos, attempt } = await setup(DIALOGUE, { transcription: true });
+    expect(result.current.prepRemainingMs).toBe(7 * MIN);
+    act(() => result.current.skipPrep());
+    act(() => result.current.startSpeaking({ record: false }));
+    await flush();
+    expect(speech.recorders).toHaveLength(0);
+    expect(speech.transcribers).toHaveLength(0);
+    expect(result.current.recordingState).toBe('idle');
+    expect(result.current.transcriptState).toBe('off');
+    await act(() => result.current.stopSpeaking());
+    await flush();
+    const stored = await repos.attempts.get(attempt.id);
+    expect(stored?.status).toBe('completed');
+    expect(stored?.tasks[0]?.metrics).toBeUndefined();
+  });
+
+  it('dialogue: records while the learner talks to claude.ai when asked', async () => {
+    const { result, speech, repos, attempt } = await setup(DIALOGUE);
+    act(() => result.current.skipPrep());
+    act(() => result.current.startSpeaking({ record: true }));
+    await flush();
+    expect(result.current.recordingState).toBe('recording');
+    await act(() => result.current.stopSpeaking());
+    await flush();
+    expect(speech.recorders[0]?.stopped).toBe(true);
+    const stored = await repos.attempts.get(attempt.id);
+    expect(stored?.tasks[0]?.recordingId).toBeDefined();
+  });
+
+  it('lets the attempt be saved again when completing it fails', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const repos = createMemoryRepositories();
+    const { result, attempt } = await setup(MONOLOGUE, { repos });
+    const original = repos.attempts.save.bind(repos.attempts);
+    const save = vi.spyOn(repos.attempts, 'save').mockRejectedValueOnce(new Error('disk'));
+    act(() => result.current.skipPrep());
+    act(() => result.current.startSpeaking());
+    await flush();
+    await act(() => result.current.stopSpeaking());
+    await flush();
+    expect(result.current.phase).toBe('done');
+    expect(result.current.saveFailed).toBe(true);
+    expect(result.current.finished).toBeUndefined();
+    save.mockImplementation(original);
+    act(() => result.current.retrySave());
+    await flush();
+    expect(result.current.saveFailed).toBe(false);
+    expect(result.current.finished?.id).toBe(attempt.id);
+    expect((await repos.attempts.get(attempt.id))?.status).toBe('completed');
+  });
+});

@@ -9,6 +9,7 @@ import { ActivityHome } from '../features/activity/ActivityHome';
 import { HomePage } from '../features/home/HomePage';
 import { ComingSoon } from '../features/placeholder/ComingSoon';
 import { SettingsPage } from '../features/settings/SettingsPage';
+import { SpeakingHome } from '../features/speaking/SpeakingHome';
 import { WritingHome } from '../features/writing/WritingHome';
 import { StorageWarning } from '../ui/StorageWarning';
 import { UpdatePrompt } from '../ui/UpdatePrompt';
@@ -41,6 +42,11 @@ const WritingAttemptPage = lazy(() =>
     default: m.WritingAttemptPage,
   })),
 );
+const SpeakingPracticePage = lazy(() =>
+  import('../features/speaking/SpeakingPracticePage').then((m) => ({
+    default: m.SpeakingPracticePage,
+  })),
+);
 const SectionResultsPage = lazy(() =>
   import('../features/section/SectionResults').then((m) => ({ default: m.SectionResultsPage })),
 );
@@ -51,7 +57,7 @@ function RouteFallback() {
 }
 
 const COMING_SOON_ITEMS = NAV_ITEMS.filter(
-  (i) => !['/', '/settings', '/reading', '/listening', '/writing'].includes(i.path),
+  (i) => !['/', '/settings', '/reading', '/listening', '/writing', '/speaking'].includes(i.path),
 );
 
 export function App({
@@ -81,6 +87,8 @@ export function App({
                   <Route path="writing/practice/:taskId" element={<WritingPracticePage />} />
                   <Route path="writing/section" element={<WritingSectionPage />} />
                   <Route path="writing/attempt/:attemptId" element={<WritingAttemptPage />} />
+                  <Route path="speaking" element={<SpeakingHome />} />
+                  <Route path="speaking/practice/:taskId" element={<SpeakingPracticePage />} />
                   <Route path=":activity/practice/:taskId" element={<PracticePage />} />
                   <Route
                     path=":activity/practice/:taskId/review/:attemptId"

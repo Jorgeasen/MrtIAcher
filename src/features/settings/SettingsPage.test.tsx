@@ -97,3 +97,24 @@ it('rolls back the select and keeps the UI language when the write fails', async
   expect(screen.getByRole('heading', { level: 1, name: 'Settings' })).toBeInTheDocument();
   error.mockRestore();
 });
+
+it('offers transcription off by default, with its notice, and persists it', async () => {
+  const user = userEvent.setup();
+  const repos = setup();
+  const box = screen.getByRole('checkbox', { name: 'Transcribe my speaking practice' });
+  expect(box).not.toBeChecked();
+  expect(screen.getByText(/sent to Google's or Apple's servers/)).toBeInTheDocument();
+  await user.click(box);
+  expect(box).toBeChecked();
+  expect((await repos.settings.get()).transcription).toBe(true);
+});
+
+it('shows the transcription setting in Spanish', async () => {
+  const user = userEvent.setup();
+  setup();
+  await user.selectOptions(screen.getByLabelText('Language'), 'Español');
+  expect(
+    await screen.findByRole('checkbox', { name: 'Transcribir mi práctica oral' }),
+  ).not.toBeChecked();
+  expect(screen.getByText(/servidores de Google o de Apple/)).toBeInTheDocument();
+});

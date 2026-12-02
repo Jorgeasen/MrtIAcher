@@ -18,7 +18,7 @@ test('deep link opens the page', async ({ page }) => {
 test.describe('no horizontal scroll at 360px', () => {
   test.use({ viewport: { width: 360, height: 740 } });
 
-  for (const route of ['./', '#/settings', '#/reading', '#/listening', '#/writing']) {
+  for (const route of ['./', '#/settings', '#/reading', '#/listening', '#/writing', '#/speaking']) {
     test(`route ${route}`, async ({ page }) => {
       await page.goto(route);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

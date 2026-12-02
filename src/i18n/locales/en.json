@@ -34,7 +34,10 @@
     "creditsPiper": "Piper",
     "creditsVctk": "VCTK",
     "creditsLibritts": "LibriTTS-R",
-    "creditsCefrj": "CEFR-J"
+    "creditsCefrj": "CEFR-J",
+    "transcription": "Transcribe my speaking practice",
+    "transcriptionNotice": "Off by default. When it is on, what you say while practising is sent to Google's or Apple's servers to be transcribed (by your browser's speech recognition). It needs an internet connection and does not work in every browser (not in Firefox; limited in Safari on iOS).",
+    "transcriptionUnsupported": "This browser cannot transcribe speech: your practice is recorded without a transcript."
   },
   "taskType": {
     "matching": "Matching",
@@ -42,7 +45,10 @@
     "multiple-choice": "Multiple choice",
     "sentence-completion": "Sentence completion",
     "written-production": "Production",
-    "written-coproduction-mediation": "Coproduction and mediation"
+    "written-coproduction-mediation": "Coproduction and mediation",
+    "oral-monologue": "Monologue",
+    "oral-dialogue": "Dialogue",
+    "oral-mediation": "Oral mediation"
   },
   "activity": {
     "practiseOne": "Practise one task",
@@ -244,6 +250,65 @@
       "failed": "Below {{min}}",
       "feedback": "Claude's feedback",
       "back": "Back to Writing"
+    }
+  },
+  "speaking": {
+    "level": "Level: {{level}}",
+    "recordingUnsupported": "This browser cannot record audio. You can still practise, but without a recording to listen to.",
+    "fullSection": "Full section (3 tasks, {{minutes}} min preparation)",
+    "recentPending": "pending grading",
+    "recentPoints": "{{points}}/{{max}}",
+    "recentTask": "{{title}} · {{status}}",
+    "recentSection": "Full section · {{status}}",
+    "recentMarked": "marked",
+    "card": {
+      "questions": "Questions",
+      "situation": "Situation",
+      "yourRole": "Your role",
+      "goals": "You must agree on",
+      "recipient": "Your voice message is for",
+      "focus": "What to do"
+    },
+    "prepTime": "Preparation: {{time}}",
+    "skipPrep": "Skip preparation",
+    "prepOver": "Preparation time is over.",
+    "notes": "Your notes",
+    "notesHint": "In the exam you can look at your notes, but you must not read them out.",
+    "start": "Start speaking",
+    "startHint": "Your microphone opens only when you tap “Start speaking”.",
+    "finish": "I've finished",
+    "stopping": "Saving…",
+    "recording": "Recording",
+    "notRecording": "Not recording",
+    "denied": "Microphone access was denied. Carry on speaking: this practice is not recorded.",
+    "recordFailed": "The microphone could not be opened. Carry on speaking: this practice is not recorded.",
+    "transcriptionOn": "Transcription is on: what you say is sent to Google's or Apple's speech service. You can turn it off in Settings.",
+    "transcriptUnavailable": "Transcription is not available this time. The recording goes on.",
+    "dialogueIntro": "Have this conversation in claude.ai voice mode: copy the examiner pass, paste it into a new chat and switch to voice. Claude plays your partner. Start the timer here when you start talking.",
+    "record": "Record while I talk",
+    "recordWarning": "If you talk to claude.ai on this same device, recording here can take the microphone from claude.ai. Use another device for claude.ai, or leave this off.",
+    "copyPass": "Copy examiner pass (voice)",
+    "passLabel": "Examiner pass",
+    "passHint": "For a voice practice in claude.ai: paste the pass into a new chat, switch to voice mode and do the task with Claude as the examiner.",
+    "packageHint": "To have this practice marked from its transcript: paste the package into a new chat in claude.ai.",
+    "rubricMissing": "The {{level}} speaking rubric is not available yet, so the examiner pass cannot be built.",
+    "done": "Practice finished",
+    "yourRecording": "Your recording",
+    "saveFailed": "Your recording could not be saved on this device. Download it now so you do not lose it.",
+    "download": "Download the recording",
+    "transcript": "Transcript",
+    "transcriptNote": "Automatic transcription: it may contain recognition errors.",
+    "attemptSaveError": "This practice could not be saved. Try again.",
+    "retry": "Try again",
+    "toMarks": "Go to marks",
+    "metrics": {
+      "title": "Metrics",
+      "words": "Words: {{count}}",
+      "wordsPerMinute": "Words per minute: {{count}}",
+      "longPauses": "Long pauses (3 s or more): {{count}}",
+      "connectorsUsed": "Connectors used: {{list}}",
+      "connectorsMissing": "Connectors you could try: {{list}}",
+      "none": "none"
     }
   }
 }

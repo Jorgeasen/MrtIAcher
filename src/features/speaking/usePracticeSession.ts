@@ -1,0 +1,324 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useSettings } from '../../app/settings/SettingsProvider';
+import { getConnectors } from '../../content/connectors';
+import { useContent } from '../../content/ContentProvider';
+import type { Attempt } from '../../data/attempts';
+import { useRepositories } from '../../data/RepositoryProvider';
+import { computeSpeakingMetrics, type SpeakingMetrics } from '../../domain/speakingMetrics';
+import { RecorderError, type Recorder, type RecordingResult } from '../../speech/recorder';
+import { useSpeech } from '../../speech/SpeechProvider';
+import type { Transcriber } from '../../speech/transcriber';
+import { completeSpeaking, protectedRecordingIds, speakingTaskSpec } from './speakingHelpers';
+
+export type PracticePhase = 'prep' | 'speaking' | 'done';
+/** `failed`: the microphone opened with an error other than a denial (no device, recorder error). */
+export type RecordingState =
+  'idle' | 'recording' | 'saved' | 'unsupported' | 'denied' | 'failed' | 'save-failed';
+export type TranscriptState = 'off' | 'on' | 'unavailable';
+
+const MINUTE_MS = 60_000;
+const TICK_MS = 1000;
+/** Completed attempts read to find the recordings that must not be trimmed. */
+const PROTECTED_LOOKBACK = 500;
+
+function startErrorState(error: unknown): RecordingState {
+  if (!(error instanceof RecorderError)) return 'failed';
+  if (error.code === 'not-allowed') return 'denied';
+  if (error.code === 'not-supported') return 'unsupported';
+  if (error.code === 'cancelled') return 'idle';
+  return 'failed';
+}
+
+function objectUrl(result: RecordingResult): string | undefined {
+  if (typeof URL.createObjectURL !== 'function') return undefined;
+  return URL.createObjectURL(new Blob([result.data], { type: result.mimeType }));
+}
+
+/**
+ * One solo speaking practice: preparation clock with notes, then a speaking countdown that records
+ * the learner (and transcribes, when the setting is on). The microphone opens only in
+ * `startSpeaking`, which must be called from the tap on "Start speaking". The speaking time ends
+ * by itself at `speakingMinutesMax`. Stopping saves the recording (or offers a download when it
+ * cannot be saved) and completes the attempt with pending grading. If the screen closes while
+ * speaking, the microphone is released and what was recorded is still saved.
+ */
+export function usePracticeSession(attempt: Attempt) {
+  const content = useContent();
+  const { attempts, recordings } = useRepositories();
+  const { settings } = useSettings();
+  const speech = useSpeech();
+
+  const entry = attempt.tasks[0];
+  const task = entry ? content.getSpeaking(entry.taskId) : undefined;
+  const spec = task ? speakingTaskSpec(attempt.level, task) : undefined;
+  const prepMs = (spec?.prepMinutes ?? 0) * MINUTE_MS;
+  const speakMs = (spec?.speakingMinutesMax ?? 0) * MINUTE_MS;
+  const isDialogue = task?.type === 'oral-dialogue';
+
+  const [phase, setPhase] = useState<PracticePhase>('prep');
+  const [now, setNow] = useState(() => Date.now());
+  const [prepEndsAt, setPrepEndsAt] = useState(() => Date.now() + prepMs);
+  const [speakEndsAt, setSpeakEndsAt] = useState<number | undefined>();
+  const [notes, setNotesState] = useState(entry?.notes ?? '');
+  const [recordingState, setRecordingState] = useState<RecordingState>(
+    speech.recordingSupported ? 'idle' : 'unsupported',
+  );
+  const [transcriptState, setTranscriptState] = useState<TranscriptState>('off');
+  const [stopping, setStopping] = useState(false);
+  const [recording, setRecording] = useState<RecordingResult | undefined>();
+  const [downloadUrl, setDownloadUrl] = useState<string | undefined>();
+  const [transcript, setTranscript] = useState<string | undefined>();
+  const [metrics, setMetrics] = useState<SpeakingMetrics | undefined>();
+  const [finished, setFinished] = useState<Attempt | undefined>();
+  const [saveFailed, setSaveFailed] = useState(false);
+
+  const phaseRef = useRef<PracticePhase>('prep');
+  const stoppingRef = useRef(false);
+  const speakStartedAt = useRef(0);
+  const speakEndsAtRef = useRef<number | undefined>(undefined);
+  const recorderRef = useRef<Recorder | undefined>(undefined);
+  const transcriberRef = useRef<Transcriber | undefined>(undefined);
+  const transcriptFailed = useRef(false);
+  const notesRef = useRef(entry?.notes ?? '');
+  const notesDirty = useRef(false);
+  const pendingDone = useRef<Attempt | undefined>(undefined);
+  const downloadRef = useRef<string | undefined>(undefined);
+
+  const saveDone = useCallback(
+    async (done: Attempt) => {
+      try {
+        await attempts.save(done);
+        pendingDone.current = undefined;
+        setSaveFailed(false);
+        setFinished(done);
+      } catch (error) {
+        console.error('Could not save the speaking attempt', error);
+        pendingDone.current = done;
+        setSaveFailed(true);
+      }
+    },
+    [attempts],
+  );
+
+  const saveRecording = useCallback(
+    async (result: RecordingResult): Promise<string | undefined> => {
+      const id = crypto.randomUUID();
+      try {
+        const recent = await attempts.listRecent('speaking', PROTECTED_LOOKBACK);
+        await recordings.save(
+          {
+            id,
+            attemptId: attempt.id,
+            createdAt: Date.now(),
+            mimeType: result.mimeType,
+            durationMs: result.durationMs,
+            data: result.data,
+          },
+          protectedRecordingIds(recent, content),
+        );
+        setRecordingState('saved');
+        return id;
+      } catch (error) {
+        console.error('Could not save the recording', error);
+        const url = objectUrl(result);
+        downloadRef.current = url;
+        setDownloadUrl(url);
+        setRecordingState('save-failed');
+        return undefined;
+      }
+    },
+    [attempts, recordings, attempt.id, content],
+  );
+
+  const stopSpeaking = useCallback(async (): Promise<void> => {
+    if (phaseRef.current !== 'speaking' || stoppingRef.current) return;
+    stoppingRef.current = true;
+    setStopping(true);
+    const endedAt = Date.now();
+    const recorder = recorderRef.current;
+    const transcriber = transcriberRef.current;
+    recorderRef.current = undefined;
+    transcriberRef.current = undefined;
+    // Both at once, so the microphone is released as soon as possible.
+    const [result, text] = await Promise.all([
+      recorder?.stop().catch(() => undefined),
+      transcriber?.stop().catch(() => undefined),
+    ]);
+    const heard = text !== undefined && !transcriptFailed.current && text.trim() !== '';
+    const kept = heard ? text : undefined;
+    const durationMs = result?.durationMs ?? Math.max(0, endedAt - speakStartedAt.current);
+    const measured =
+      !isDialogue && (result !== undefined || kept !== undefined)
+        ? computeSpeakingMetrics({
+            transcript: kept,
+            durationMs,
+            silences: result?.silences ?? [],
+            connectors: getConnectors(attempt.level),
+          })
+        : undefined;
+    if (result) setRecording(result);
+    setTranscript(kept);
+    setMetrics(measured);
+    const recordingId = result ? await saveRecording(result) : undefined;
+    const done = completeSpeaking(attempt, Date.now(), {
+      recordingId,
+      transcript: kept,
+      metrics: measured,
+      notes: notesRef.current,
+    });
+    notesDirty.current = false;
+    await saveDone(done);
+    phaseRef.current = 'done';
+    setPhase('done');
+    setStopping(false);
+  }, [attempt, isDialogue, saveDone, saveRecording]);
+
+  const stopRef = useRef(stopSpeaking);
+  useEffect(() => {
+    stopRef.current = stopSpeaking;
+  }, [stopSpeaking]);
+
+  // Clock: one tick per second until the practice is over; the speaking time ends by itself.
+  useEffect(() => {
+    if (phase === 'done') return;
+    const id = setInterval(() => {
+      const current = Date.now();
+      setNow(current);
+      const endsAt = speakEndsAtRef.current;
+      if (phaseRef.current === 'speaking' && endsAt !== undefined && current >= endsAt) {
+        void stopRef.current();
+      }
+    }, TICK_MS);
+    return () => clearInterval(id);
+  }, [phase]);
+
+  // Closing or reloading the tab mid-recording would lose the audio: the browser asks first.
+  const unsaved = (phase === 'speaking' && recordingState === 'recording') || stopping;
+  useEffect(() => {
+    if (!unsaved) return;
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [unsaved]);
+
+  // Closing the screen: release the microphone and keep what was recorded, or keep the notes.
+  useEffect(() => {
+    return () => {
+      if (phaseRef.current === 'speaking') {
+        void stopRef.current();
+      } else if (phaseRef.current === 'prep' && notesDirty.current) {
+        notesDirty.current = false;
+        const current = attempt.tasks.map((t, i) =>
+          i === 0 ? { ...t, notes: notesRef.current } : t,
+        );
+        void attempts.save({ ...attempt, tasks: current }).catch((error: unknown) => {
+          console.error('Could not save the notes', error);
+        });
+      }
+      if (downloadRef.current) URL.revokeObjectURL(downloadRef.current);
+    };
+    // Runs once on unmount; the refs hold the latest values.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function setNotes(text: string) {
+    notesRef.current = text;
+    notesDirty.current = true;
+    setNotesState(text);
+  }
+
+  function skipPrep() {
+    if (phaseRef.current !== 'prep') return;
+    const current = Date.now();
+    setPrepEndsAt(current);
+    setNow(current);
+  }
+
+  /** Call it from the tap on "Start speaking": the microphone opens here and only here. */
+  function startSpeaking(options: { record?: boolean } = {}) {
+    if (phaseRef.current !== 'prep') return;
+    const record = options.record ?? true;
+    phaseRef.current = 'speaking';
+    const startedAt = Date.now();
+    speakStartedAt.current = startedAt;
+    speakEndsAtRef.current = startedAt + speakMs;
+    setPhase('speaking');
+    setNow(startedAt);
+    setPrepEndsAt((ends) => Math.min(ends, startedAt));
+    setSpeakEndsAt(startedAt + speakMs);
+
+    let opened: Promise<RecordingState>;
+    if (!record) {
+      opened = Promise.resolve('idle');
+    } else if (!speech.recordingSupported) {
+      setRecordingState('unsupported');
+      opened = Promise.resolve('unsupported');
+    } else {
+      const recorder = speech.createRecorder();
+      recorderRef.current = recorder;
+      opened = recorder.start().then(
+        () => {
+          if (!stoppingRef.current) setRecordingState('recording');
+          return 'recording' as const;
+        },
+        (error: unknown) => {
+          if (recorderRef.current === recorder) recorderRef.current = undefined;
+          const state = startErrorState(error);
+          if (state !== 'idle') console.error('Could not start recording', error);
+          setRecordingState(state);
+          return state;
+        },
+      );
+    }
+
+    // Transcription (audio leaves the device) only when the setting is on; never for the dialogue,
+    // whose transcript would hold one side of the conversation. The recorder gets the microphone
+    // first: if they clash, the recording wins and the transcript is marked unavailable.
+    if (!settings.transcription || isDialogue) return;
+    if (!speech.transcriptionSupported) {
+      setTranscriptState('unavailable');
+      return;
+    }
+    setTranscriptState('on');
+    void opened.then((state) => {
+      if (stoppingRef.current || phaseRef.current !== 'speaking') return;
+      if (state === 'denied' || state === 'failed') {
+        setTranscriptState('unavailable');
+        return;
+      }
+      const transcriber = speech.createTranscriber();
+      transcriberRef.current = transcriber;
+      void transcriber.start(() => {
+        transcriptFailed.current = true;
+        setTranscriptState('unavailable');
+      });
+    });
+  }
+
+  function retrySave() {
+    const done = pendingDone.current;
+    if (done) void saveDone(done);
+  }
+
+  return {
+    phase,
+    prepRemainingMs: Math.max(0, prepEndsAt - now),
+    speakRemainingMs:
+      phase === 'prep' ? speakMs : phase === 'done' ? 0 : Math.max(0, (speakEndsAt ?? now) - now),
+    notes,
+    setNotes,
+    startSpeaking,
+    stopSpeaking,
+    skipPrep,
+    stopping,
+    recordingState,
+    transcriptState,
+    downloadUrl,
+    recording,
+    transcript,
+    metrics,
+    finished,
+    saveFailed,
+    retrySave,
+  };
+}

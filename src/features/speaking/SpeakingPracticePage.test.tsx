@@ -1,0 +1,216 @@
+import { act, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { createContentCatalog } from '../../content/contentCatalog';
+import type { Rubric } from '../../content/rubric';
+import { createMemoryRepositories } from '../../data/memory/createMemoryRepositories';
+import type { Repositories } from '../../data/repositories';
+import { SpeechProvider } from '../../speech/SpeechProvider';
+import { fakeSpeech, type FakeSpeech } from '../../test/fakes/speech';
+import { speakingFixtureFiles } from '../../test/fixtures/speaking';
+import { oralRubricFixture } from '../../test/fixtures/speaking/rubric';
+import { renderRoute } from '../../test/renderRoute';
+import { SpeakingPracticePage } from './SpeakingPracticePage';
+
+const rubric = vi.hoisted(() => ({ current: undefined as Rubric | undefined }));
+vi.mock('../../content/rubrics', () => ({ getRubric: () => rubric.current }));
+
+const catalog = createContentCatalog(speakingFixtureFiles);
+const MONOLOGUE = 'b1-speaking-oral-monologue-0001';
+const DIALOGUE = 'b1-speaking-oral-dialogue-0001';
+const MEDIATION = 'b1-mediation-oral-mediation-0001';
+const T0 = new Date('2026-12-02T10:00:00Z').getTime();
+const MIN = 60_000;
+
+beforeEach(() => {
+  rubric.current = oralRubricFixture;
+  vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval'] });
+  vi.setSystemTime(T0);
+});
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+});
+
+function advance(ms: number) {
+  act(() => {
+    vi.advanceTimersByTime(ms);
+  });
+}
+
+async function open(
+  id: string,
+  {
+    repos = createMemoryRepositories(),
+    speech = fakeSpeech(),
+    transcription = false,
+  }: { repos?: Repositories; speech?: FakeSpeech; transcription?: boolean } = {},
+) {
+  if (transcription) await repos.settings.update({ transcription: true });
+  const view = renderRoute({
+    path: `/speaking/practice/${id}`,
+    routes: {
+      '/speaking/practice/:taskId': (
+        <SpeechProvider services={speech}>
+          <SpeakingPracticePage />
+        </SpeechProvider>
+      ),
+    },
+    catalog,
+    repos,
+  });
+  await screen.findByRole('heading', { level: 1 });
+  return { ...view, speech };
+}
+
+it('says when the task does not exist', async () => {
+  renderRoute({
+    path: '/speaking/practice/nope',
+    routes: { '/speaking/practice/:taskId': <SpeakingPracticePage /> },
+    catalog,
+  });
+  expect(await screen.findByText('This task was not found')).toBeInTheDocument();
+});
+
+it('monologue: card, preparation, notes while speaking, recording and the end screen', async () => {
+  const { repos, speech } = await open(MONOLOGUE);
+  expect(screen.getByRole('heading', { level: 1, name: 'Weekends' })).toBeInTheDocument();
+  expect(screen.getByText('Who do you spend your free time with?')).toBeInTheDocument();
+  expect(screen.getByRole('timer')).toHaveTextContent('Preparation: 8:00');
+  expect(screen.queryByRole('button', { name: 'Start speaking' })).not.toBeInTheDocument();
+  advance(MIN);
+  expect(screen.getByRole('timer')).toHaveTextContent('Preparation: 7:00');
+  await userEvent.type(screen.getByRole('textbox', { name: 'Your notes' }), 'beach');
+  await userEvent.click(screen.getByRole('button', { name: 'Skip preparation' }));
+  expect(screen.getByText('Preparation time is over.')).toBeInTheDocument();
+  expect(speech.recorders).toHaveLength(0);
+
+  await userEvent.click(screen.getByRole('button', { name: 'Start speaking' }));
+  expect(speech.recorders[0]?.started).toBe(true);
+  expect(await screen.findByRole('status', { name: 'Recording' })).toBeInTheDocument();
+  expect(screen.getByRole('timer')).toHaveTextContent('Time left: 5:30');
+  expect(screen.getByRole('textbox', { name: 'Your notes' })).toHaveValue('beach');
+  expect(screen.queryByRole('button', { name: 'Copy examiner pass (voice)' })).toBeNull();
+
+  await userEvent.click(screen.getByRole('button', { name: "I've finished" }));
+  expect(await screen.findByRole('heading', { name: 'Practice finished' })).toBeInTheDocument();
+  expect(speech.recorders[0]?.stopped).toBe(true);
+  expect(screen.getByLabelText('Your recording').tagName).toBe('AUDIO');
+  expect(screen.queryByRole('heading', { name: 'Transcript' })).toBeNull();
+  expect(screen.getByRole('button', { name: 'Copy examiner pass (voice)' })).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Copy package' })).toBeNull();
+
+  await userEvent.click(await screen.findByRole('button', { name: 'Go to marks' }));
+  const [finished] = await repos.attempts.listRecent('speaking', 1);
+  expect(finished?.tasks[0]?.grading).toEqual({ status: 'pending', marks: {} });
+  expect(finished?.tasks[0]?.notes).toBe('beach');
+  expect(await screen.findByTestId('location')).toHaveTextContent(
+    `/speaking/attempt/${finished?.id}`,
+  );
+});
+
+it('monologue with transcription: notice, transcript, metrics and the transcript package', async () => {
+  const speech = fakeSpeech({
+    transcriber: { transcript: 'I usually go to the beach because I love the sea.' },
+  });
+  await open(MONOLOGUE, { speech, transcription: true });
+  expect(await screen.findByText(/Transcription is on/)).toBeInTheDocument();
+  await userEvent.click(screen.getByRole('button', { name: 'Skip preparation' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Start speaking' }));
+  await screen.findByRole('status', { name: 'Recording' });
+  await userEvent.click(screen.getByRole('button', { name: "I've finished" }));
+  expect(await screen.findByRole('heading', { name: 'Transcript' })).toBeInTheDocument();
+  expect(screen.getByText('I usually go to the beach because I love the sea.')).toBeInTheDocument();
+  expect(screen.getByText('Words per minute: 11')).toBeInTheDocument();
+  expect(screen.getByText(/Connectors used: .*because/)).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Copy package' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Copy examiner pass (voice)' })).toBeInTheDocument();
+});
+
+it('mediation: infographic card without the key, its own times and it stops by itself', async () => {
+  const { speech } = await open(MEDIATION);
+  expect(screen.getByText('Town Swimming Pool')).toBeInTheDocument();
+  expect(screen.getByText(/Your friend Alex, who wants to learn to swim\./)).toBeInTheDocument();
+  expect(screen.getByText(/useful for a beginner/)).toBeInTheDocument();
+  expect(screen.queryByText(/Not needed: weekend times/)).toBeNull();
+  expect(screen.getByRole('timer')).toHaveTextContent('Preparation: 5:00');
+  advance(5 * MIN);
+  expect(await screen.findByText('Preparation time is over.')).toBeInTheDocument();
+  await userEvent.click(screen.getByRole('button', { name: 'Start speaking' }));
+  await screen.findByRole('status', { name: 'Recording' });
+  expect(screen.getByRole('timer')).toHaveTextContent('Time left: 2:30');
+  advance(2.5 * MIN + 1000);
+  expect(await screen.findByRole('heading', { name: 'Practice finished' })).toBeInTheDocument();
+  expect(speech.recorders[0]?.stopped).toBe(true);
+});
+
+it('dialogue: card with my role only, the voice pass and optional recording', async () => {
+  const { speech, repos } = await open(DIALOGUE, { transcription: true });
+  expect(screen.getByText(/A good friend from your English class/)).toBeInTheDocument();
+  expect(screen.getByText(/have the party at your house/)).toBeInTheDocument();
+  expect(screen.getByText('Decide what food to bring.')).toBeInTheDocument();
+  expect(screen.queryByText(/Prefers a picnic/)).toBeNull();
+  expect(screen.getByRole('timer')).toHaveTextContent('Preparation: 7:00');
+  expect(screen.getByRole('button', { name: 'Copy examiner pass (voice)' })).toBeInTheDocument();
+  expect(screen.queryByText(/Transcription is on/)).toBeNull();
+  const record = screen.getByRole('checkbox', { name: 'Record while I talk' });
+  expect(record).not.toBeChecked();
+  expect(screen.getByText(/can take the microphone from claude\.ai/)).toBeInTheDocument();
+
+  await userEvent.click(screen.getByRole('button', { name: 'Skip preparation' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Start speaking' }));
+  expect(speech.recorders).toHaveLength(0);
+  expect(screen.getByText('Not recording')).toBeInTheDocument();
+  await userEvent.click(screen.getByRole('button', { name: "I've finished" }));
+  expect(await screen.findByRole('heading', { name: 'Practice finished' })).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Copy package' })).toBeNull();
+  expect(screen.getByRole('button', { name: 'Copy examiner pass (voice)' })).toBeInTheDocument();
+  await screen.findByRole('button', { name: 'Go to marks' });
+  expect((await repos.attempts.listRecent('speaking', 1))[0]?.status).toBe('completed');
+});
+
+it('dialogue: records when asked', async () => {
+  const { speech } = await open(DIALOGUE);
+  await userEvent.click(screen.getByRole('checkbox', { name: 'Record while I talk' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Skip preparation' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Start speaking' }));
+  expect(speech.recorders[0]?.started).toBe(true);
+  expect(await screen.findByRole('status', { name: 'Recording' })).toBeInTheDocument();
+});
+
+it('says when the microphone is denied and goes on without recording', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {});
+  await open(MONOLOGUE, { speech: fakeSpeech({ recorder: { denyPermission: true } }) });
+  await userEvent.click(screen.getByRole('button', { name: 'Skip preparation' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Start speaking' }));
+  expect(await screen.findByText(/Microphone access was denied/)).toBeInTheDocument();
+  expect(screen.getByRole('timer')).toHaveTextContent('Time left: 5:30');
+  await userEvent.click(screen.getByRole('button', { name: "I've finished" }));
+  expect(await screen.findByRole('heading', { name: 'Practice finished' })).toBeInTheDocument();
+  expect(screen.queryByLabelText('Your recording')).toBeNull();
+});
+
+it('offers a download when the recording cannot be saved', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {});
+  const createObjectURL = vi.fn(() => 'blob:recording');
+  Object.assign(URL, { createObjectURL, revokeObjectURL: vi.fn() });
+  const repos = createMemoryRepositories();
+  vi.spyOn(repos.recordings, 'save').mockRejectedValue(new Error('quota'));
+  await open(MONOLOGUE, { repos });
+  await userEvent.click(screen.getByRole('button', { name: 'Skip preparation' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Start speaking' }));
+  await screen.findByRole('status', { name: 'Recording' });
+  await userEvent.click(screen.getByRole('button', { name: "I've finished" }));
+  expect(await screen.findByText(/could not be saved on this device/)).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Download the recording' })).toHaveAttribute(
+    'href',
+    'blob:recording',
+  );
+});
+
+it('hides the copy buttons when the oral rubric is not available yet', async () => {
+  rubric.current = { level: 'B1', written: {} };
+  await open(DIALOGUE);
+  expect(screen.getByText(/speaking rubric is not available yet/)).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Copy examiner pass (voice)' })).toBeNull();
+});
