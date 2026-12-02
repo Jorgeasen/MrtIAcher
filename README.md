@@ -5,7 +5,7 @@
 
 PWA para practicar los exámenes de inglés B1 y B2 de la EOI de Andalucía: reading, listening, writing, mediación, speaking y vocabulario, con simulacros y seguimiento del progreso.
 
-> **Estado: en construcción.** Hito 1 (base del proyecto), hito 2 (formato de examen: documentación, esquema de contenido y puntuación) y hito 3 (práctica y secciones completas de reading y listening, con el primer lote B1: 6 tareas de reading y 6 de listening) completados; el resto de módulos viene después.
+> **Estado: en construcción.** Hito 1 (base del proyecto), hito 2 (formato de examen: documentación, esquema de contenido y puntuación), hito 3 (práctica y secciones completas de reading y listening, con el primer lote B1: 6 tareas de reading y 6 de listening) y hito 4 (writing con mediación escrita: práctica por tarea, sección completa con reloj, modo papel y corrección externa pegando la respuesta de Claude, con el primer lote B1: 2 tareas de producción y 2 de coproducción con mediación) completados; el resto de módulos viene después.
 
 ## Demo
 
@@ -29,7 +29,7 @@ Requiere Node 24 o superior y pnpm.
 pnpm install
 pnpm dev        # servidor de desarrollo
 pnpm test      # tests unitarios
-pnpm validate:content   # valida content/exam-specs/*.json
+pnpm validate:content   # valida content/ (exam-specs, rúbricas y tareas)
 pnpm exec playwright install chromium   # solo la primera vez
 pnpm e2e       # tests extremo a extremo
 pnpm build     # compilación de producción
