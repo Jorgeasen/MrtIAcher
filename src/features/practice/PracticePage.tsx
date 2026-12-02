@@ -220,7 +220,7 @@ function PracticeBody({
       <p>{task.instructions}</p>
       {stimulus?.kind === 'audio' && (
         <PracticePlayer
-          src={audioUrl(stimulus.audio)}
+          src={audioUrl(stimulus.audio, stimulus.scriptHash)}
           durationSeconds={stimulus.durationSeconds}
           examPlays={taskSpec.playCount}
           plays={current?.plays ?? 0}

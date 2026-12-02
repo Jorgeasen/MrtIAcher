@@ -11,7 +11,7 @@ import { useSectionAttempt } from './useSectionAttempt';
 import { formatClock, useSectionClock } from './useSectionClock';
 
 function recordingOf({ task }: SectionTask): string {
-  return task.stimulus?.kind === 'audio' ? audioUrl(task.stimulus.audio) : '';
+  return task.stimulus?.kind === 'audio' ? audioUrl(task.stimulus.audio, task.stimulus.scriptHash) : '';
 }
 
 /**

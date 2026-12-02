@@ -5,7 +5,7 @@ import { unavailableRecordings } from './sectionHelpers';
 const task = (id: string): TaskContent =>
   ({
     id,
-    stimulus: { kind: 'audio', audio: `content-audio/b1/${id}.opus` },
+    stimulus: { kind: 'audio', audio: `content-audio/b1/${id}.opus`, scriptHash: 'f'.repeat(64) },
   }) as unknown as TaskContent;
 
 afterEach(() => vi.unstubAllGlobals());
@@ -16,7 +16,7 @@ it('checks recordings with a plain GET (no HEAD, no Range) so the service worker
   expect(await unavailableRecordings([task('a')])).toEqual([]);
   expect(fetchMock).toHaveBeenCalledTimes(1);
   const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit | undefined];
-  expect(url).toContain('content-audio/b1/a.opus');
+  expect(url).toContain('content-audio/b1/a.opus?v=ffffffff');
   expect(init?.method ?? 'GET').toBe('GET');
   expect(new Headers(init?.headers).has('Range')).toBe(false);
 });
