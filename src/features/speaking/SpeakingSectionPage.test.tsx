@@ -1,4 +1,4 @@
-import { act, screen } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { createContentCatalog } from '../../content/contentCatalog';
@@ -62,6 +62,9 @@ async function open({
 async function startSection() {
   await userEvent.click(await screen.findByRole('button', { name: 'Start section' }));
   await screen.findByRole('heading', { name: /Task 1: Weekends/ });
+  // The section clock is a fake setInterval started from an effect that can run after the cards
+  // are on screen: wait for it, or a first `advance` would move time with no tick.
+  await waitFor(() => expect(vi.getTimerCount()).toBeGreaterThan(0));
 }
 
 it('prepares the three cards together, then guides the conversation task by task', async () => {

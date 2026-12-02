@@ -38,6 +38,16 @@ function advance(ms: number) {
   });
 }
 
+/**
+ * Like `advance`, but yields to the event loop after every tick inside `act`, so the async work a
+ * tick starts (the automatic stop: recorder, saves, end screen) has finished when it returns.
+ */
+async function advanceAndSettle(ms: number) {
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(ms);
+  });
+}
+
 async function open(
   id: string,
   {
@@ -60,6 +70,9 @@ async function open(
     repos,
   });
   await screen.findByRole('heading', { level: 1 });
+  // The practice clock is a fake setInterval started from an effect, which can run after the
+  // heading is on screen: wait for it, or a first `advance` would move time with no tick.
+  await waitFor(() => expect(vi.getTimerCount()).toBeGreaterThan(0));
   return { ...view, speech };
 }
 
@@ -139,9 +152,10 @@ it('mediation: infographic card without the key, its own times and it stops by i
   await userEvent.click(screen.getByRole('button', { name: 'Start speaking' }));
   await screen.findByRole('status', { name: 'Recording' });
   expect(screen.getByRole('timer')).toHaveTextContent('Time left: 2:30');
-  advance(2.5 * MIN + 1000);
-  expect(await screen.findByRole('heading', { name: 'Practice finished' })).toBeInTheDocument();
+  // The speaking time ends by itself: one tick past 2:30 stops and saves the practice.
+  await advanceAndSettle(2.5 * MIN + 1000);
   expect(speech.recorders[0]?.stopped).toBe(true);
+  expect(screen.getByRole('heading', { name: 'Practice finished' })).toBeInTheDocument();
 });
 
 it('dialogue: card with my role only, the voice pass and optional recording', async () => {
