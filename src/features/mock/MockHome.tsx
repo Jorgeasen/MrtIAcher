@@ -54,7 +54,7 @@ export function MockHome() {
           {busy ? t('mock.starting') : t('mock.start')}
         </button>
       )}
-      <MockList />
+      <MockList key={open?.id ?? 'none'} />
     </div>
   );
 }

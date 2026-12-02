@@ -1,4 +1,5 @@
 import { screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { expect, it } from 'vitest';
 import { createContentCatalog } from '../../content/contentCatalog';
 import { createMemoryRepositories } from '../../data/memory/createMemoryRepositories';
@@ -48,4 +49,20 @@ it('says so when there are no mock exams', async () => {
   window.location.hash = '#/mock';
   renderApp({ catalog });
   expect(await screen.findByText('No mock exams yet.')).toBeInTheDocument();
+});
+
+it('refreshes the list on the mock exam home after abandoning the open mock exam', async () => {
+  const repos = createMemoryRepositories();
+  await repos.mockExams.save(newMockExam('B1', Date.UTC(2026, 10, 25, 12), 'open'));
+  window.location.hash = '#/mock';
+  renderApp({ catalog, repos });
+  const list = await screen.findByRole('list', { name: 'Recent mock exams' });
+  expect(within(list).getByRole('listitem')).toHaveTextContent('Written part');
+
+  await userEvent.click(screen.getByRole('button', { name: 'Abandon the mock exam' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Yes, abandon' }));
+
+  const row = await screen.findByText('Abandoned');
+  expect(row.closest('li')).toHaveTextContent('Abandoned');
+  expect(screen.queryByText('Written part', { selector: 'li span' })).not.toBeInTheDocument();
 });
