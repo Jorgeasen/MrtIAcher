@@ -1,7 +1,9 @@
 import Dexie, { type EntityTable } from 'dexie';
 import type { Attempt } from '../attempts';
+import type { ReviewLog, VocabCard } from '../../domain/vocab/types';
 import type { Recording } from '../recordings';
 import type { Settings } from '../settings';
+import type { OwnWord } from '../vocab';
 
 export const SETTINGS_ID = 'singleton';
 
@@ -11,6 +13,9 @@ export class MrtIAcherDB extends Dexie {
   settings!: EntityTable<SettingsRow, 'id'>;
   attempts!: EntityTable<Attempt, 'id'>;
   recordings!: EntityTable<Recording, 'id'>;
+  vocabCards!: EntityTable<VocabCard, 'id'>;
+  ownWords!: EntityTable<OwnWord, 'id'>;
+  reviewLogs!: EntityTable<ReviewLog, 'id'>;
 
   constructor(name = 'mrtiacher') {
     super(name);
@@ -25,6 +30,16 @@ export class MrtIAcherDB extends Dexie {
       settings: 'id',
       attempts: '&id, activity, status, startedAt, [activity+status]',
       recordings: '&id, attemptId, createdAt',
+    });
+    // v4 only adds the vocabulary tables (FSRS cards, own words, review logs); no data migration.
+    // Settings rows without `vocab` get its defaults from sanitizeSettings on read.
+    this.version(4).stores({
+      settings: 'id',
+      attempts: '&id, activity, status, startedAt, [activity+status]',
+      recordings: '&id, attemptId, createdAt',
+      vocabCards: '&id, wordId, fsrs.due',
+      ownWords: '&id',
+      reviewLogs: '&id, cardId, wordId, reviewedAt',
     });
   }
 }

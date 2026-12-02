@@ -1,19 +1,20 @@
 import { newestCompleted, taskIdsNewestFirst, type Attempt } from '../attempts';
 import type { Repositories } from '../repositories';
 import { createMemoryRecordingRepository } from './recordingRepository';
-import { DEFAULT_SETTINGS, sanitizeSettings, type Settings } from '../settings';
+import { sanitizeSettings, type Settings } from '../settings';
+import { createMemoryVocabRepository } from './vocabRepository';
 
 export function createMemoryRepositories(): Repositories {
-  let current: Settings = { ...DEFAULT_SETTINGS };
+  let current: Settings = sanitizeSettings(undefined);
   const attempts = new Map<string, Attempt>();
   const ofActivity = (activity: string) =>
     [...attempts.values()].filter((a) => a.activity === activity);
   return {
     settings: {
-      get: () => Promise.resolve({ ...current }),
+      get: () => Promise.resolve(structuredClone(current)),
       update: (patch) => {
         current = sanitizeSettings({ ...current, ...patch });
-        return Promise.resolve({ ...current });
+        return Promise.resolve(structuredClone(current));
       },
     },
     attempts: {
@@ -40,5 +41,6 @@ export function createMemoryRepositories(): Repositories {
         ),
     },
     recordings: createMemoryRecordingRepository(),
+    vocab: createMemoryVocabRepository(),
   };
 }

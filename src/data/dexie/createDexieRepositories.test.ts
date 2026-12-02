@@ -6,6 +6,14 @@ import { makeRecording, runRecordingRepositoryContract } from '../recordingRepos
 import type { Recording } from '../recordings';
 import { DEFAULT_SETTINGS } from '../settings';
 import { runSettingsRepositoryContract } from '../settingsRepository.contract';
+import type { ReviewLog, VocabCard } from '../../domain/vocab/types';
+import type { OwnWord } from '../vocab';
+import {
+  makeCard,
+  makeLog,
+  makeOwnWord,
+  runVocabRepositoryContract,
+} from '../vocabRepository.contract';
 import { createDexieRepositories } from './createDexieRepositories';
 import { MrtIAcherDB, type SettingsRow } from './db';
 
@@ -43,7 +51,31 @@ runRecordingRepositoryContract('dexie', () =>
   Promise.resolve(createDexieRepositories(openDb(uniqueName())).recordings),
 );
 
+runVocabRepositoryContract('dexie', () =>
+  Promise.resolve(createDexieRepositories(openDb(uniqueName())).vocab),
+);
+
 describe('Dexie specifics', () => {
+  it('ignores corrupt vocabulary rows written directly to the tables', async () => {
+    const db = openDb(uniqueName());
+    const repo = createDexieRepositories(db).vocab;
+    const card = makeCard({ id: 'good', introducedAt: 10 });
+    const log = makeLog({ id: 'good-log', cardId: 'good' });
+    const word = makeOwnWord({ id: 'good-word' });
+    await repo.review(card, log);
+    await repo.saveOwnWord(word);
+    await db.vocabCards.put({
+      ...makeCard({ id: 'bad', introducedAt: 20 }),
+      fsrs: { due: 'soon' },
+    } as unknown as VocabCard);
+    await db.reviewLogs.put({ ...makeLog({ id: 'bad-log' }), rating: 9 } as unknown as ReviewLog);
+    await db.ownWords.put({ id: 'bad-word', word: 'x' } as unknown as OwnWord);
+    expect(await repo.listCards()).toEqual([card]);
+    expect(await repo.countIntroducedSince(0)).toBe(1);
+    expect(await repo.listLogs()).toEqual([log]);
+    expect(await repo.listOwnWords()).toEqual([word]);
+  });
+
   it('ignores corrupt attempt rows written directly to the table', async () => {
     const db = openDb(uniqueName());
     const repo = createDexieRepositories(db).attempts;

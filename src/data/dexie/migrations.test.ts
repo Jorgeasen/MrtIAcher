@@ -16,7 +16,7 @@ it('upgrades a version(1) database to the latest keeping settings and adding emp
   const db = new MrtIAcherDB(name);
   try {
     await db.open();
-    expect(db.verno).toBe(3);
+    expect(db.verno).toBe(4);
     expect(await db.settings.get('singleton')).toEqual({
       id: 'singleton',
       uiLanguage: 'es',
@@ -24,6 +24,7 @@ it('upgrades a version(1) database to the latest keeping settings and adding emp
     });
     expect(await db.attempts.count()).toBe(0);
     expect(await db.recordings.count()).toBe(0);
+    expect(await db.vocabCards.count()).toBe(0);
   } finally {
     db.close();
     await Dexie.delete(name);
@@ -76,7 +77,7 @@ it('reads a version(2) reading row unchanged next to a writing row', async () =>
   }
 });
 
-it('opens a version(2) database with attempts and settings in v3 with everything unchanged', async () => {
+it('opens a version(2) database with attempts and settings in the latest with everything unchanged', async () => {
   const name = `mrtiacher-migration-${Math.random().toString(36).slice(2)}`;
   const v2 = new Dexie(name);
   v2.version(1).stores({ settings: 'id' });
@@ -112,7 +113,7 @@ it('opens a version(2) database with attempts and settings in v3 with everything
   const db = new MrtIAcherDB(name);
   try {
     await db.open();
-    expect(db.verno).toBe(3);
+    expect(db.verno).toBe(4);
     expect(await db.settings.get('singleton')).toEqual(settings);
     expect(await db.attempts.toArray()).toEqual([writing]);
     expect(await db.recordings.count()).toBe(0);
@@ -122,7 +123,79 @@ it('opens a version(2) database with attempts and settings in v3 with everything
       uiLanguage: 'es',
       targetLevel: 'B2',
       transcription: false,
+      vocab: { newPerDay: 10, activeTopics: {} },
     });
+  } finally {
+    db.close();
+    await Dexie.delete(name);
+  }
+});
+
+it('opens a version(3) database in v4 keeping attempts, settings and recordings', async () => {
+  const name = `mrtiacher-migration-${Math.random().toString(36).slice(2)}`;
+  const v3 = new Dexie(name);
+  v3.version(1).stores({ settings: 'id' });
+  v3.version(2).stores({
+    settings: 'id',
+    attempts: '&id, activity, status, startedAt, [activity+status]',
+  });
+  v3.version(3).stores({
+    settings: 'id',
+    attempts: '&id, activity, status, startedAt, [activity+status]',
+    recordings: '&id, attemptId, createdAt',
+  });
+  const settings = {
+    id: 'singleton',
+    uiLanguage: 'es',
+    targetLevel: 'B2',
+    transcription: true,
+    speakingCapture: 'both',
+  };
+  const attempt = {
+    id: 's1',
+    mode: 'task',
+    level: 'B2',
+    activity: 'speaking',
+    status: 'completed',
+    startedAt: 1,
+    finishedAt: 2,
+    tasks: [{ taskId: 'b2-speaking-monologue-0001', answers: {}, plays: 0 }],
+  };
+  const recording = {
+    id: 'rec1',
+    attemptId: 's1',
+    createdAt: 3,
+    mimeType: 'audio/webm',
+    durationMs: 1500,
+    data: new Uint8Array([9, 8, 7]).buffer,
+  };
+  await v3.open();
+  await v3.table('settings').put(settings);
+  await v3.table('attempts').put(attempt);
+  await v3.table('recordings').put(recording);
+  v3.close();
+
+  const db = new MrtIAcherDB(name);
+  try {
+    await db.open();
+    expect(db.verno).toBe(4);
+    expect(await db.settings.get('singleton')).toEqual(settings);
+    expect(await db.attempts.toArray()).toEqual([attempt]);
+    const stored = await db.recordings.get('rec1');
+    expect({ ...stored, data: undefined }).toEqual({ ...recording, data: undefined });
+    expect([...new Uint8Array(stored!.data)]).toEqual([9, 8, 7]);
+    expect(await db.vocabCards.count()).toBe(0);
+    expect(await db.ownWords.count()).toBe(0);
+    expect(await db.reviewLogs.count()).toBe(0);
+    const repos = createDexieRepositories(db);
+    expect(await repos.settings.get()).toEqual({
+      uiLanguage: 'es',
+      targetLevel: 'B2',
+      transcription: true,
+      speakingCapture: 'both',
+      vocab: { newPerDay: 10, activeTopics: {} },
+    });
+    expect(await repos.vocab.listCards()).toEqual([]);
   } finally {
     db.close();
     await Dexie.delete(name);
