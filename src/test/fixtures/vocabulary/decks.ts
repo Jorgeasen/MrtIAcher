@@ -39,3 +39,23 @@ export function wordAt(deck: VocabularyDeck, index: number): DeckWord {
   if (!word) throw new Error(`no word at ${index}`);
   return word;
 }
+
+/** A second B1 deck with another topic and other word ids. */
+export function travelDeckFixture(): VocabularyDeck {
+  return deckFixture({
+    id: 'b1-vocabulary-deck-0002',
+    topic: 'travel',
+    title: 'Travel and holidays',
+    words: [
+      {
+        id: 'b1-word-luggage-noun',
+        word: 'luggage',
+        partOfSpeech: 'noun',
+        definition: 'the bags you take on a journey',
+        translation: 'equipaje',
+        example: 'Our ___ was lost at the airport.',
+        answer: 'luggage',
+      },
+    ],
+  });
+}

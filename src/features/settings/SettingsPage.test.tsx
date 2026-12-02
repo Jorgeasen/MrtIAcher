@@ -118,3 +118,12 @@ it('shows the transcription setting in Spanish', async () => {
   ).not.toBeChecked();
   expect(screen.getByText(/servidores de Google o de Apple/)).toBeInTheDocument();
 });
+
+it('persists the number of new words per day', async () => {
+  const user = userEvent.setup();
+  const repos = setup();
+  const select = screen.getByLabelText('New words per day');
+  expect(select).toHaveValue('10');
+  await user.selectOptions(select, '20');
+  expect((await repos.settings.get()).vocab.newPerDay).toBe(20);
+});

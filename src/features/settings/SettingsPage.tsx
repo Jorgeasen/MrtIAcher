@@ -1,12 +1,22 @@
 import { useTranslation } from 'react-i18next';
 import { useSettings } from '../../app/settings/SettingsProvider';
-import { UI_LANGUAGES, type UiLanguage } from '../../data/settings';
+import {
+  UI_LANGUAGES,
+  VOCAB_NEW_PER_DAY_MAX,
+  VOCAB_NEW_PER_DAY_MIN,
+  type UiLanguage,
+} from '../../data/settings';
 import { LEVELS } from '../../domain/types';
 import { initI18n } from '../../i18n';
 import { resolveInitialLanguage } from '../../i18n/resolveInitialLanguage';
 import { useSpeech } from '../../speech/SpeechProvider';
 
 const AUTO = 'auto';
+
+const NEW_PER_DAY_OPTIONS = Array.from(
+  { length: VOCAB_NEW_PER_DAY_MAX - VOCAB_NEW_PER_DAY_MIN + 1 },
+  (_, i) => VOCAB_NEW_PER_DAY_MIN + i,
+);
 
 const CREDIT_LINKS = [
   { key: 'settings.creditsPiper', href: 'https://github.com/rhasspy/piper' },
@@ -74,6 +84,27 @@ export function SettingsPage() {
             </option>
           ))}
         </select>
+      </div>
+      <div className="flex flex-col gap-1">
+        <label htmlFor="new-per-day" className="text-sm font-medium">
+          {t('settings.newPerDay')}
+        </label>
+        <select
+          id="new-per-day"
+          aria-describedby="new-per-day-hint"
+          className="rounded border border-slate-300 bg-white px-2 py-2"
+          value={settings.vocab.newPerDay}
+          onChange={(e) => void persist({ vocab: { newPerDay: Number(e.target.value) } })}
+        >
+          {NEW_PER_DAY_OPTIONS.map((n) => (
+            <option key={n} value={n}>
+              {n}
+            </option>
+          ))}
+        </select>
+        <p id="new-per-day-hint" className="text-sm text-slate-600">
+          {t('settings.newPerDayHint')}
+        </p>
       </div>
       <div className="space-y-1">
         <label className="flex items-center gap-2 font-medium">

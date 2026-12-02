@@ -1,0 +1,99 @@
+import { useId, useState, type FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
+import { checkTypedAnswer } from '../../domain/vocab/answer';
+import type { Rating } from '../../domain/vocab/types';
+import { RatingButtons } from './RatingButtons';
+import { fillGap, type VocabWord } from './vocabData';
+
+const RIGHT: readonly Rating[] = [3, 4];
+const WRONG: readonly Rating[] = [1, 2];
+/** Nothing typed: there is no typo to forgive. */
+const AGAIN_ONLY: readonly Rating[] = [1];
+
+/**
+ * English definition (or the Spanish translation when an own word has none) and the gapped
+ * sentence; the learner types the word. Right → Good or Easy. Wrong → the right answer, then
+ * Again, or "It was a typo" (Hard), so a typo never counts as forgetting the word.
+ */
+export function ProduceCard({
+  word,
+  disabled,
+  onRate,
+}: {
+  word: VocabWord;
+  disabled: boolean;
+  onRate: (rating: Rating) => void;
+}) {
+  const { t } = useTranslation();
+  const inputId = useId();
+  const [typed, setTyped] = useState('');
+  const [result, setResult] = useState<'right' | 'wrong' | undefined>();
+  const answer = word.answers[0] ?? word.word;
+  const hint = word.definition ?? word.translation;
+
+  function check(event: FormEvent) {
+    event.preventDefault();
+    if (result) return;
+    setResult(checkTypedAnswer(typed, word.answers) ? 'right' : 'wrong');
+  }
+
+  return (
+    <div className="space-y-4">
+      <div className="space-y-2">
+        <p className="font-medium break-words" lang={word.definition ? 'en' : 'es'}>
+          {hint}
+        </p>
+        <p className="break-words">{word.example}</p>
+      </div>
+      <form className="space-y-2" onSubmit={check}>
+        <label htmlFor={inputId} className="block text-sm font-medium">
+          {t('vocabulary.typeWord')}
+        </label>
+        <div className="flex gap-2">
+          <input
+            id={inputId}
+            type="text"
+            value={typed}
+            readOnly={result !== undefined}
+            onChange={(e) => setTyped(e.target.value)}
+            autoComplete="off"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            lang="en"
+            className="min-w-0 flex-1 rounded border border-slate-300 px-2 py-2"
+          />
+          {result === undefined && (
+            <button type="submit" className="rounded bg-indigo-600 px-4 py-2 text-white">
+              {t('vocabulary.check')}
+            </button>
+          )}
+        </div>
+      </form>
+      {result !== undefined && (
+        <div className="space-y-3">
+          <div
+            className={`space-y-1 rounded border p-3 ${
+              result === 'right' ? 'border-emerald-300 bg-emerald-50' : 'border-red-300 bg-red-50'
+            }`}
+          >
+            <p className="font-medium">
+              {result === 'right' ? t('vocabulary.correct') : t('vocabulary.wrong', { answer })}
+            </p>
+            {word.example && <p className="break-words">{fillGap(word.example, answer)}</p>}
+          </div>
+          {result === 'right' ? (
+            <RatingButtons ratings={RIGHT} disabled={disabled} onRate={onRate} />
+          ) : (
+            <RatingButtons
+              ratings={typed.trim() === '' ? AGAIN_ONLY : WRONG}
+              disabled={disabled}
+              onRate={onRate}
+              labels={{ 2: 'vocabulary.typo' }}
+            />
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

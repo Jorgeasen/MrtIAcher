@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { HashRouter, Navigate, Route, Routes } from 'react-router';
 import { ContentProvider } from '../content/ContentProvider';
 import { defaultCatalog, type ContentCatalog } from '../content/contentCatalog';
+import { defaultVocabulary, type Vocabulary } from '../content/vocabulary';
+import { VocabularyProvider } from '../content/VocabularyProvider';
 import type { Repositories } from '../data/repositories';
 import { RepositoryProvider } from '../data/RepositoryProvider';
 import { ActivityHome } from '../features/activity/ActivityHome';
@@ -58,6 +60,12 @@ const SpeakingAttemptPage = lazy(() =>
     default: m.SpeakingAttemptPage,
   })),
 );
+const VocabularyHome = lazy(() =>
+  import('../features/vocabulary/VocabularyHome').then((m) => ({ default: m.VocabularyHome })),
+);
+const ReviewSession = lazy(() =>
+  import('../features/vocabulary/ReviewSession').then((m) => ({ default: m.ReviewSession })),
+);
 const SectionResultsPage = lazy(() =>
   import('../features/section/SectionResults').then((m) => ({ default: m.SectionResultsPage })),
 );
@@ -69,62 +77,75 @@ function RouteFallback() {
 
 const COMING_SOON_ITEMS = NAV_ITEMS.filter(
   (i) =>
-    !['/', '/settings', '/reading', '/listening', '/writing', '/speaking', '/mediation'].includes(
-      i.path,
-    ),
+    ![
+      '/',
+      '/settings',
+      '/reading',
+      '/listening',
+      '/writing',
+      '/speaking',
+      '/mediation',
+      '/vocabulary',
+    ].includes(i.path),
 );
 
 export function App({
   repos,
   persistent,
   catalog = defaultCatalog,
+  vocabulary = defaultVocabulary,
 }: {
   repos: Repositories;
   persistent: boolean;
   catalog?: ContentCatalog;
+  vocabulary?: Vocabulary;
 }) {
   return (
     <RepositoryProvider repos={repos}>
       <ContentProvider catalog={catalog}>
-        <SettingsProvider>
-          <HashRouter>
-            <UpdatePrompt />
-            {!persistent && <StorageWarning />}
-            <Suspense fallback={<RouteFallback />}>
-              <Routes>
-                <Route element={<AppLayout />}>
-                  <Route index element={<HomePage />} />
-                  <Route path="settings" element={<SettingsPage />} />
-                  <Route path="reading" element={<ActivityHome activity="reading" />} />
-                  <Route path="listening" element={<ActivityHome activity="listening" />} />
-                  <Route path="writing" element={<WritingHome />} />
-                  <Route path="writing/practice/:taskId" element={<WritingPracticePage />} />
-                  <Route path="writing/section" element={<WritingSectionPage />} />
-                  <Route path="writing/attempt/:attemptId" element={<WritingAttemptPage />} />
-                  <Route path="speaking" element={<SpeakingHome />} />
-                  <Route path="speaking/practice/:taskId" element={<SpeakingPracticePage />} />
-                  <Route path="speaking/section" element={<SpeakingSectionPage />} />
-                  <Route path="speaking/attempt/:attemptId" element={<SpeakingAttemptPage />} />
-                  <Route path="mediation" element={<MediationHub />} />
-                  <Route path=":activity/practice/:taskId" element={<PracticePage />} />
-                  <Route
-                    path=":activity/practice/:taskId/review/:attemptId"
-                    element={<PracticeReviewPage />}
-                  />
-                  <Route path=":activity/section" element={<SectionPage />} />
-                  <Route
-                    path=":activity/section/results/:attemptId"
-                    element={<SectionResultsPage />}
-                  />
-                  {COMING_SOON_ITEMS.map((item) => (
-                    <Route key={item.path} path={item.path.slice(1)} element={<ComingSoon />} />
-                  ))}
-                  <Route path="*" element={<Navigate to="/" replace />} />
-                </Route>
-              </Routes>
-            </Suspense>
-          </HashRouter>
-        </SettingsProvider>
+        <VocabularyProvider vocabulary={vocabulary}>
+          <SettingsProvider>
+            <HashRouter>
+              <UpdatePrompt />
+              {!persistent && <StorageWarning />}
+              <Suspense fallback={<RouteFallback />}>
+                <Routes>
+                  <Route element={<AppLayout />}>
+                    <Route index element={<HomePage />} />
+                    <Route path="settings" element={<SettingsPage />} />
+                    <Route path="reading" element={<ActivityHome activity="reading" />} />
+                    <Route path="listening" element={<ActivityHome activity="listening" />} />
+                    <Route path="writing" element={<WritingHome />} />
+                    <Route path="writing/practice/:taskId" element={<WritingPracticePage />} />
+                    <Route path="writing/section" element={<WritingSectionPage />} />
+                    <Route path="writing/attempt/:attemptId" element={<WritingAttemptPage />} />
+                    <Route path="speaking" element={<SpeakingHome />} />
+                    <Route path="speaking/practice/:taskId" element={<SpeakingPracticePage />} />
+                    <Route path="speaking/section" element={<SpeakingSectionPage />} />
+                    <Route path="speaking/attempt/:attemptId" element={<SpeakingAttemptPage />} />
+                    <Route path="mediation" element={<MediationHub />} />
+                    <Route path="vocabulary" element={<VocabularyHome />} />
+                    <Route path="vocabulary/review" element={<ReviewSession />} />
+                    <Route path=":activity/practice/:taskId" element={<PracticePage />} />
+                    <Route
+                      path=":activity/practice/:taskId/review/:attemptId"
+                      element={<PracticeReviewPage />}
+                    />
+                    <Route path=":activity/section" element={<SectionPage />} />
+                    <Route
+                      path=":activity/section/results/:attemptId"
+                      element={<SectionResultsPage />}
+                    />
+                    {COMING_SOON_ITEMS.map((item) => (
+                      <Route key={item.path} path={item.path.slice(1)} element={<ComingSoon />} />
+                    ))}
+                    <Route path="*" element={<Navigate to="/" replace />} />
+                  </Route>
+                </Routes>
+              </Suspense>
+            </HashRouter>
+          </SettingsProvider>
+        </VocabularyProvider>
       </ContentProvider>
     </RepositoryProvider>
   );

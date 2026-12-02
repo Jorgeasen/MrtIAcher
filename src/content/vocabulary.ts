@@ -68,10 +68,10 @@ export function createVocabulary(files: Record<string, unknown>): Vocabulary {
   return { getDecks, findDeckWord };
 }
 
-const vocabulary = createVocabulary(
+export const defaultVocabulary: Vocabulary = createVocabulary(
   import.meta.glob('/content/*/vocabulary/*.json', { eager: true, import: 'default' }),
 );
 
-export const getDecks = (level: Level): VocabularyDeck[] => vocabulary.getDecks(level);
+export const getDecks = (level: Level): VocabularyDeck[] => defaultVocabulary.getDecks(level);
 export const findDeckWord = (level: Level, surface: string): DeckWord | undefined =>
-  vocabulary.findDeckWord(level, surface);
+  defaultVocabulary.findDeckWord(level, surface);
