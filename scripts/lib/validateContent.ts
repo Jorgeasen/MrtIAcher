@@ -18,7 +18,7 @@ import type { ExamSpec } from '../../src/content/examSpec.ts';
 import { checkAgainstExamSpec, taskContentSchema } from '../../src/content/taskContent.ts';
 import type { MatchingContent, TaskContent } from '../../src/content/taskContent.ts';
 import { audioScriptHash } from './audioPlan.ts';
-import { checkCefrLevel, joinTurns, wordRank } from './cefrLevel.ts';
+import { checkCefrLevel, joinTurns, LEVEL_RANK, wordRank } from './cefrLevel.ts';
 import { vocabularyDeckSchema } from '../../src/content/vocabularyDeck.ts';
 import { LEVELS } from '../../src/domain/types.ts';
 import type { Level, ObjectiveActivity, OralTaskType } from '../../src/domain/types.ts';
@@ -475,7 +475,6 @@ export function validateContent(options: ValidateOptions): ValidateResult {
   // ---- Vocabulary decks: content/<level>/vocabulary/<id>.json ----
   // Word ids are unique across all decks of all levels (they are keys in IndexedDB).
   const wordFiles = new Map<string, string>();
-  const LEVEL_RANK: Record<Level, number> = { B1: 2, B2: 3 };
   let decks = 0;
   for (const level of LEVELS) {
     const deckDir = join(contentDir, level.toLowerCase(), 'vocabulary');

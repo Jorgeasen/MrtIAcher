@@ -9,7 +9,12 @@ const PATH = /^\/content\/(b1|b2)\/vocabulary\/([^/]+)\.json$/;
 
 export interface Vocabulary {
   getDecks: (level: Level) => VocabularyDeck[];
-  /** Palabra del mazo a la que corresponde una forma tocada en un ejercicio ("relied" → `rely`). */
+  /**
+   * Palabra del mazo a la que corresponde una forma tocada en un ejercicio ("relied" → `rely`):
+   * primero por `word` (forma exacta o lema) y después por `answer`/`accepted` (exactos, sin
+   * distinguir mayúsculas). Las frases flexionadas de varias palabras ("looking forward to") no
+   * se reconocen: solo se compara una palabra suelta.
+   */
   findDeckWord: (level: Level, surface: string) => DeckWord | undefined;
 }
 
@@ -49,13 +54,15 @@ export function createVocabulary(files: Record<string, unknown>): Vocabulary {
 
   const findDeckWord = (level: Level, surface: string): DeckWord | undefined => {
     const words = getDecks(level).flatMap((d) => d.words);
-    const candidates = lemmaCandidates(surface.trim().toLowerCase());
+    const form = surface.trim().toLowerCase();
     // Candidates come most specific first (the surface form itself, then base forms).
-    for (const candidate of candidates) {
+    for (const candidate of lemmaCandidates(form)) {
       const found = words.find((w) => w.word.toLowerCase() === candidate);
       if (found) return found;
     }
-    return undefined;
+    return words.find((w) =>
+      [w.answer, ...(w.accepted ?? [])].some((variant) => variant.toLowerCase() === form),
+    );
   };
 
   return { getDecks, findDeckWord };

@@ -34,19 +34,22 @@ export interface CheckOptions {
   allowedWords?: readonly string[];
 }
 
-/** `tokenize` from the domain, with the CEFR-J list deciding which capitalised words are names. */
 // Re-exported: callers keep importing the text helpers from here.
 export { joinTurns, lemmaCandidates };
 
+/** `tokenize` from the domain, with the CEFR-J list deciding which capitalised words are names. */
 export const tokenize = (text: string, options: CheckOptions = {}): Tokens =>
   baseTokenize(text, {
     properNouns: options.properNouns,
     isKnown: (w) => wordRank(w) !== Infinity,
   });
 
+/** Highest word rank (0=A1 ... 3=B2) allowed at each level. */
+export const LEVEL_RANK: Record<Level, number> = { B1: 2, B2: 3 };
+
 const LIMITS: Record<Level, { maxAboveRatio: number; maxAvgSentence: number; rank: number }> = {
-  B1: { maxAboveRatio: 0.08, maxAvgSentence: 22, rank: 2 },
-  B2: { maxAboveRatio: 0.08, maxAvgSentence: 28, rank: 3 },
+  B1: { maxAboveRatio: 0.08, maxAvgSentence: 22, rank: LEVEL_RANK.B1 },
+  B2: { maxAboveRatio: 0.08, maxAvgSentence: 28, rank: LEVEL_RANK.B2 },
 };
 
 export function wordRank(word: string): number {
