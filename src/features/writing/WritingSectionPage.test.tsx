@@ -164,6 +164,11 @@ it('offers to continue or discard a practice task in progress', async () => {
   open(repos);
   expect(await screen.findByText(/already have a task in progress/)).toBeInTheDocument();
   await userEvent.click(screen.getByRole('button', { name: 'Discard and start new' }));
+  expect((await repos.attempts.get('p1'))?.status).toBe('in-progress');
+  await userEvent.click(screen.getByRole('button', { name: 'Keep writing' }));
+  expect((await repos.attempts.get('p1'))?.status).toBe('in-progress');
+  await userEvent.click(screen.getByRole('button', { name: 'Discard and start new' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Yes, discard' }));
   expect(await screen.findByRole('button', { name: 'Start section' })).toBeInTheDocument();
   expect((await repos.attempts.get('p1'))?.status).toBe('abandoned');
 });

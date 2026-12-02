@@ -72,6 +72,20 @@ mediation-task: 5
 mediation-strategies: 4
 END-MARKS`;
 
+it('reminds the learner to attach the photo only when a task is on paper', async () => {
+  const hint = /Attach a photo of your handwritten text/;
+  const typed = await open(handedIn());
+  expect(await screen.findByRole('button', { name: 'Copy package' })).toBeInTheDocument();
+  expect(screen.queryByText(hint)).not.toBeInTheDocument();
+  typed.unmount();
+  const paper = handedIn();
+  await open({
+    ...paper,
+    tasks: paper.tasks.map((t, i) => (i === 0 ? { ...t, medium: 'paper' as const } : t)),
+  });
+  expect(await screen.findByText(hint)).toHaveTextContent('attach Task 1 first, then Task 2');
+});
+
 it('says when the attempt does not exist', async () => {
   await open(undefined);
   expect(await screen.findByText('This attempt was not found.')).toBeInTheDocument();

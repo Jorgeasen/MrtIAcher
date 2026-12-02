@@ -192,10 +192,21 @@ describe('buildWritingPackage', () => {
       tasks: [packageTask(production, 'paper'), packageTask(coproduction, 'paper')],
     });
     expect(text).toContain(
-      `The candidate's handwritten text for Task 1 (${production.id}) is in the attached photo labelled 'Task 1'.`,
+      `The candidate's handwritten text for Task 1 (${production.id}) is in the 1st attached photo (Task 1).`,
     );
     expect(text).toContain(
-      `The candidate's handwritten text for Task 2 (${coproduction.id}) is in the attached photo labelled 'Task 2'.`,
+      `The candidate's handwritten text for Task 2 (${coproduction.id}) is in the 2nd attached photo (Task 2).`,
+    );
+  });
+
+  it('calls the only photo of a single paper task "the attached photo"', () => {
+    const text = buildWritingPackage({
+      level: 'B1',
+      rubric: b1Rubric(),
+      tasks: [packageTask(production, 'paper')],
+    });
+    expect(text).toContain(
+      `The candidate's handwritten text for Task 1 (${production.id}) is in the attached photo. Estimate`,
     );
   });
 

@@ -84,11 +84,25 @@ function infographic(
   return lines;
 }
 
-function candidateText(task: PackageTask, index: number): string[] {
+const ORDINALS = ['1st', '2nd', '3rd'];
+
+/** Position of a paper task among the paper tasks: its photo is the Nth one attached. */
+interface PhotoSlot {
+  position: number;
+  total: number;
+}
+
+function photoName({ position, total }: PhotoSlot): string {
+  if (total === 1) return 'the attached photo';
+  return `the ${ORDINALS[position] ?? `${position + 1}th`} attached photo`;
+}
+
+function candidateText(task: PackageTask, index: number, photo: PhotoSlot): string[] {
   if (task.medium === 'paper') {
     const label = `Task ${index + 1}`;
+    const where = photo.total === 1 ? photoName(photo) : `${photoName(photo)} (${label})`;
     return [
-      `The candidate's handwritten text for ${label} (${task.content.id}) is in the attached photo labelled '${label}'. Estimate its word count and check it against the word range.`,
+      `The candidate's handwritten text for ${label} (${task.content.id}) is in ${where}. Estimate its word count and check it against the word range.`,
     ];
   }
   const text = task.text ?? '';
@@ -100,7 +114,12 @@ function candidateText(task: PackageTask, index: number): string[] {
   ];
 }
 
-function taskSection(task: PackageTask, index: number, total: number): string {
+function taskSection(task: PackageTask, index: number, tasks: readonly PackageTask[]): string {
+  const total = tasks.length;
+  const photo = {
+    position: tasks.slice(0, index).filter((t) => t.medium === 'paper').length,
+    total: tasks.filter((t) => t.medium === 'paper').length,
+  };
   const { content, taskSpec } = task;
   const lines = [
     `=== TASK ${index + 1} of ${total}: ${content.id} ===`,
@@ -117,7 +136,7 @@ function taskSection(task: PackageTask, index: number, total: number): string {
     lines.push('', ...inputMessage(content), '', ...infographic(content), '');
     lines.push(`Mediation focus: ${content.mediationFocus}`);
   }
-  lines.push('', ...candidateText(task, index), '');
+  lines.push('', ...candidateText(task, index, photo), '');
   lines.push(
     `Criteria for this task: ${taskCriteria(task)
       .map((id) => `${CRITERION_NAMES[id]} (${id})`)
@@ -184,7 +203,7 @@ export function buildWritingPackage(input: {
   return (
     [
       roleSection(level, tasks.length),
-      ...tasks.map((task, i) => taskSection(task, i, tasks.length)),
+      ...tasks.map((task, i) => taskSection(task, i, tasks)),
       rubricSection(rubric, criteria),
       returnSection(tasks),
     ].join('\n\n') + '\n'

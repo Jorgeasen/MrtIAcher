@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 /** Failed autosave: the text is still in memory and is saved again with the next change. */
@@ -9,6 +9,58 @@ export function TextSaveWarning({ visible }: { visible: boolean }) {
     <p role="alert" className="text-sm text-red-700">
       {t('writing.saveError')}
     </p>
+  );
+}
+
+/** A destructive "discard" action that needs a second tap; `children` is the first-tap label. */
+export function DiscardButton({
+  onConfirm,
+  className,
+  children,
+}: {
+  onConfirm: () => void;
+  className?: string;
+  children: ReactNode;
+}) {
+  const { t } = useTranslation();
+  const [confirming, setConfirming] = useState(false);
+
+  if (!confirming) {
+    return (
+      <button
+        type="button"
+        className={
+          className ?? 'rounded border border-red-300 bg-white px-3 py-2 text-sm text-red-800'
+        }
+        onClick={() => setConfirming(true)}
+      >
+        {children}
+      </button>
+    );
+  }
+  return (
+    <div role="group" className="space-y-2 rounded border border-red-300 bg-red-50 p-3">
+      <p>{t('writing.discardConfirm')}</p>
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          className="rounded bg-red-700 px-3 py-2 text-sm text-white"
+          onClick={() => {
+            setConfirming(false);
+            onConfirm();
+          }}
+        >
+          {t('writing.discardYes')}
+        </button>
+        <button
+          type="button"
+          className="rounded border border-slate-300 bg-white px-3 py-2 text-sm"
+          onClick={() => setConfirming(false)}
+        >
+          {t('writing.discardNo')}
+        </button>
+      </div>
+    </div>
   );
 }
 

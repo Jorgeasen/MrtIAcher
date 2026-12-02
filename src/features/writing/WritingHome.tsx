@@ -11,6 +11,7 @@ import { composeSection, selectPracticeTask } from '../../domain/taskSelection';
 import { WRITING_TASK_TYPES, type WritingTaskType } from '../../domain/types';
 import { formatMark } from '../../ui/formatMark';
 import { abandoned, resumePath } from '../practice/attemptHelpers';
+import { DiscardButton } from './WritingChrome';
 import {
   mediumQuery,
   writingAttemptPath,
@@ -134,9 +135,7 @@ export function WritingHome() {
             <Link to={resumePath(inProgress)} className={button}>
               {t('activity.continue')}
             </Link>
-            <button type="button" className={button} onClick={() => void discard()}>
-              {t('activity.discard')}
-            </button>
+            <DiscardButton onConfirm={() => void discard()}>{t('activity.discard')}</DiscardButton>
           </div>
           {discardFailed && (
             <p role="alert" className="text-sm text-red-700">

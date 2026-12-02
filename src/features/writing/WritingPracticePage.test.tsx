@@ -118,6 +118,26 @@ it('offers to continue or discard another task in progress', async () => {
   expect(await screen.findByText(/already have a task in progress/)).toBeInTheDocument();
 });
 
+it('asks before discarding the task in progress to start another', async () => {
+  const repos = createMemoryRepositories();
+  open(PRODUCTION, repos);
+  await userEvent.type(await screen.findByRole('textbox', { name: 'Your answer' }), 'Words');
+  act(() => {
+    window.dispatchEvent(new Event('pagehide'));
+  });
+  const current = await repos.attempts.getInProgress('writing');
+  open(COPRODUCTION, repos);
+  await userEvent.click(await screen.findByRole('button', { name: 'Discard and start new' }));
+  expect((await repos.attempts.get(current?.id ?? ''))?.status).toBe('in-progress');
+  await userEvent.click(screen.getByRole('button', { name: 'Keep writing' }));
+  expect((await repos.attempts.get(current?.id ?? ''))?.status).toBe('in-progress');
+  await userEvent.click(screen.getByRole('button', { name: 'Discard and start new' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Yes, discard' }));
+  await vi.waitFor(async () =>
+    expect((await repos.attempts.get(current?.id ?? ''))?.status).toBe('abandoned'),
+  );
+});
+
 it('says when the task does not exist', async () => {
   open('b1-writing-written-production-9999');
   expect(await screen.findByText('This task was not found')).toBeInTheDocument();

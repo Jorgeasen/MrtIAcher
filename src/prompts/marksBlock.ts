@@ -74,12 +74,13 @@ function readBlocks(text: string): RawBlock[] {
   const blocks: RawBlock[] = [];
   let current: RawBlock | undefined;
   for (const line of text.split(/\r\n|\r|\n/)) {
+    const clean = cleanLine(line);
+    // Una valla y el marcador de inicio en la misma línea (```MRTIACHER-MARKS) abren el bloque.
     // Una valla de código (``` o ~~~, con lenguaje opcional) cierra el bloque abierto.
-    if (CODE_FENCE.test(line)) {
+    if (!isMarker(clean, MARKS_START) && !isMarker(clean, MARKS_END) && CODE_FENCE.test(line)) {
       current = undefined;
       continue;
     }
-    const clean = cleanLine(line);
     if (isMarker(clean, MARKS_START)) {
       current = { values: new Map() };
       blocks.push(current);

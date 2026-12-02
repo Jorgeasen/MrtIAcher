@@ -166,6 +166,9 @@ function AttemptGrading({ initial }: { initial: Attempt }) {
         <h1 className="text-2xl font-bold">{t('nav.writing')}</h1>
         <p className="text-sm text-slate-600">{t('writing.grading.intro')}</p>
       </div>
+      {attempt.tasks.some((entry) => entry.medium === 'paper') && (
+        <p className="text-sm text-slate-600">{t('writing.grading.paperPhotoHint')}</p>
+      )}
       <PackageButton attempt={attempt} resolved={resolved} />
       <PasteMarks
         tasks={tasks.map((task) => ({

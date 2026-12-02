@@ -292,6 +292,14 @@ describe('parseMarksBlocks', () => {
     ]);
   });
 
+  it('starts a block at a line with the fence and the start marker together', () => {
+    const body = cleanBlock.replace('MRTIACHER-MARKS\n', '');
+    const text = `\`\`\`MRTIACHER-MARKS\n${body}\n\`\`\``;
+    expect(parseMarksBlocks(text, practice).tasks).toEqual([
+      { taskId: PROD_ID, ok: true, marks: prodMarks },
+    ]);
+  });
+
   it('ignores keys outside any block and blocks without a task line', () => {
     const text = `task: ${PROD_ID}\naccuracy: 2.5\n\nMRTIACHER-MARKS\naccuracy: 1\nEND-MARKS`;
     expect(parseMarksBlocks(text, practice)).toEqual({

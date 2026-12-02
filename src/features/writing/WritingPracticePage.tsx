@@ -12,7 +12,7 @@ import { abandoned, resumePath } from '../practice/attemptHelpers';
 import { ClockBadge, SubmitProblem } from '../section/SectionChrome';
 import { useSectionClock } from '../section/useSectionClock';
 import { useWritingAttempt } from './useWritingAttempt';
-import { HandInButton, TextSaveWarning } from './WritingChrome';
+import { DiscardButton, HandInButton, TextSaveWarning } from './WritingChrome';
 import {
   newWritingTaskAttempt,
   writingAttemptPath,
@@ -123,13 +123,9 @@ function PracticeRunner({
           >
             {t('practice.continueCurrent')}
           </Link>
-          <button
-            type="button"
-            className="rounded bg-indigo-600 px-3 py-2 text-sm text-white"
-            onClick={() => void discardAndStart(existing)}
-          >
+          <DiscardButton onConfirm={() => void discardAndStart(existing)}>
             {t('practice.discardAndStart')}
-          </button>
+          </DiscardButton>
         </div>
       </div>
     );

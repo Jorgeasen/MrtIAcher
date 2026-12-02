@@ -58,6 +58,8 @@ export function CopyPackage({ text }: { text: string }) {
             onClick={() => {
               box.current?.focus();
               box.current?.select();
+              // iOS Safari ignores select() on a textarea; the explicit range works there.
+              box.current?.setSelectionRange(0, text.length);
             }}
           >
             {t('writing.grading.selectAll')}

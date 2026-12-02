@@ -122,6 +122,13 @@ it('lets the learner continue or discard an attempt in progress', async () => {
     `#/writing/practice/${PRODUCTION}`,
   );
   await userEvent.click(screen.getByRole('button', { name: 'Discard' }));
+  expect((await repos.attempts.get('p1'))?.status).toBe('in-progress');
+  expect(screen.getByText("Discard your text? This can't be undone.")).toBeInTheDocument();
+  await userEvent.click(screen.getByRole('button', { name: 'Keep writing' }));
+  expect((await repos.attempts.get('p1'))?.status).toBe('in-progress');
+  expect(screen.getByRole('link', { name: 'Continue' })).toBeInTheDocument();
+  await userEvent.click(screen.getByRole('button', { name: 'Discard' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Yes, discard' }));
   expect(screen.queryByRole('link', { name: 'Continue' })).not.toBeInTheDocument();
   expect((await repos.attempts.get('p1'))?.status).toBe('abandoned');
 });

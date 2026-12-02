@@ -11,7 +11,7 @@ import { ClockBadge, SubmitProblem } from '../section/SectionChrome';
 import { useSectionClock } from '../section/useSectionClock';
 import { useSectionStart } from '../section/useSectionStart';
 import { useWritingAttempt } from './useWritingAttempt';
-import { HandInButton, TextSaveWarning } from './WritingChrome';
+import { DiscardButton, HandInButton, TextSaveWarning } from './WritingChrome';
 import {
   resolveWritingTasks,
   withMedium,
@@ -104,9 +104,9 @@ export function WritingSectionPage() {
             <Link to={resumePath(view.existing)} className={button}>
               {t('practice.continueCurrent')}
             </Link>
-            <button type="button" className={primary} onClick={() => void discard(view.existing)}>
+            <DiscardButton onConfirm={() => void discard(view.existing)}>
               {t('practice.discardAndStart')}
-            </button>
+            </DiscardButton>
           </div>
         </div>
       );
@@ -125,9 +125,9 @@ export function WritingSectionPage() {
                 {t('section.continue')}
               </button>
             )}
-            <button type="button" className={button} onClick={() => void discard(view.existing)}>
+            <DiscardButton onConfirm={() => void discard(view.existing)}>
               {t('section.discard')}
-            </button>
+            </DiscardButton>
           </div>
         </div>
       );

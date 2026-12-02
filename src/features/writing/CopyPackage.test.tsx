@@ -41,6 +41,16 @@ it('shows the package to select by hand when the clipboard refuses', async () =>
   expect(box.selectionEnd).toBe(PACKAGE.length);
 });
 
+it('also sets the selection range so iOS selects the text', async () => {
+  const user = userEvent.setup();
+  setClipboard(undefined);
+  const spy = vi.spyOn(HTMLTextAreaElement.prototype, 'setSelectionRange');
+  render(<CopyPackage text={PACKAGE} />);
+  await user.click(screen.getByRole('button', { name: 'Copy package' }));
+  await user.click(await screen.findByRole('button', { name: 'Select all' }));
+  expect(spy).toHaveBeenCalledWith(0, PACKAGE.length);
+});
+
 it('shows the package to select by hand when there is no clipboard', async () => {
   const user = userEvent.setup();
   setClipboard(undefined);
