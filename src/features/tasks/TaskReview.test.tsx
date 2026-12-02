@@ -312,3 +312,46 @@ it('switches to the deck word when the confirmed base form is in a deck', async 
     expect.objectContaining({ wordId: 'b1-word-rely-verb', source: 'deck', addedByUser: true }),
   ]);
 });
+
+it('never offers the add button while checking a deck word reached from the own-word form', async () => {
+  const repos = createMemoryRepositories();
+  await repos.vocab.saveCard({
+    id: 'c1',
+    wordId: 'b1-word-rely-verb',
+    kind: 'recognise',
+    source: 'deck',
+    addedByUser: false,
+    fsrs: newFsrsState(1),
+    createdAt: 1,
+  });
+  const realListCards = repos.vocab.listCards.bind(repos.vocab);
+  let release: (() => void) | undefined;
+  let hold = false;
+  vi.spyOn(repos.vocab, 'listCards').mockImplementation(async () => {
+    // Reads while opening the dialog are immediate; the re-check after switching is held.
+    if (hold) await new Promise<void>((resolve) => (release = resolve));
+    return realListCards();
+  });
+  show(fixture('b1-listening-sentence-completion-0001'), repos);
+  const user = await turnOnAddWords();
+  await user.click(screen.getByRole('button', { name: 'packed' }));
+
+  const dialog = await screen.findByRole('dialog', { name: 'packed' });
+  const word = await within(dialog).findByLabelText('Word (base form)');
+  await user.clear(word);
+  await user.type(word, 'Rely');
+  await user.type(within(dialog).getByLabelText('Spanish translation'), 'confiar');
+  hold = true;
+  await user.click(within(dialog).getByRole('button', { name: 'Save' }));
+
+  await within(dialog).findByText('to depend on someone or something');
+  expect(within(dialog).queryByRole('button', { name: 'Add to my reviews' })).toBeNull();
+  await waitFor(() => expect(release).toBeDefined());
+  hold = false;
+  release?.();
+  expect(
+    await within(dialog).findByText('This word is already in your reviews.'),
+  ).toBeInTheDocument();
+  expect(within(dialog).queryByRole('button', { name: 'Add to my reviews' })).toBeNull();
+  expect(await repos.vocab.listCards()).toHaveLength(1);
+});

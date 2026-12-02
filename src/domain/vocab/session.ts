@@ -1,5 +1,5 @@
 import { startOfLocalDay } from './answer';
-import { shouldUnlockProduce } from './fsrs';
+import { shouldUnlockProduce } from './unlock';
 import type { CardKind, VocabCard } from './types';
 
 export interface SessionInput {

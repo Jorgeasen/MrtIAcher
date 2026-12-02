@@ -3,7 +3,8 @@ import { useSettings } from '../../app/settings/SettingsProvider';
 import { useVocabulary } from '../../content/VocabularyProvider';
 import { useRepositories } from '../../data/RepositoryProvider';
 import { isOwnWordId } from '../../data/vocab';
-import { newFsrsState, reviewCard, shouldUnlockProduce } from '../../domain/vocab/fsrs';
+import { newFsrsState, reviewCard } from '../../domain/vocab/fsrs';
+import { shouldUnlockProduce } from '../../domain/vocab/unlock';
 import { buildSession } from '../../domain/vocab/session';
 import type { Rating, VocabCard } from '../../domain/vocab/types';
 import { ownWordsOf, sessionInputFor, wordIndex, type VocabWord } from './vocabData';
@@ -36,10 +37,6 @@ export interface VocabSession {
 }
 
 /**
- * Today's review session. It is built once, when the settings and the stored cards are read.
- * New cards are created on the fly: they are stored (introduced) with their first rating.
- */
-/**
  * Extra showings of one card in a session while FSRS keeps it in Learning or Relearning (due in
  * minutes). After that it waits for the next session, so a hard word cannot loop forever.
  */
@@ -50,6 +47,10 @@ function isLearning(card: VocabCard): boolean {
   return card.fsrs.state === 1 || card.fsrs.state === 3;
 }
 
+/**
+ * Today's review session. It is built once, when the settings and the stored cards are read.
+ * New cards are created on the fly: they are stored (introduced) with their first rating.
+ */
 export function useVocabSession({ now = Date.now }: { now?: () => number } = {}): VocabSession {
   const { vocab } = useRepositories();
   const { settings, loaded } = useSettings();

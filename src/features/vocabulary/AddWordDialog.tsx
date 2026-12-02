@@ -71,6 +71,7 @@ export function AddWordDialog({
   const [status, setStatus] = useState<Status>('loading');
   const [ownWords, setOwnWords] = useState<OwnWord[]>([]);
   const [saving, setSaving] = useState(false);
+  const inFlight = useRef(false);
   const [problem, setProblem] = useState<Problem | undefined>();
   const [word, setWord] = useState(surface);
   const [translation, setTranslation] = useState('');
@@ -113,7 +114,8 @@ export function AddWordDialog({
   }, [loaded, vocab, level, deckWordId, surface]);
 
   async function addDeckWord() {
-    if (!deckWord || saving) return;
+    if (!deckWord || saving || inFlight.current) return;
+    inFlight.current = true;
     setSaving(true);
     try {
       await vocab.saveCard(recogniseCard(deckWord.id, 'deck', Date.now()));
@@ -123,13 +125,14 @@ export function AddWordDialog({
       console.error('Could not add the word', error);
       setProblem('save');
     } finally {
+      inFlight.current = false;
       setSaving(false);
     }
   }
 
   async function saveOwnWord(event: FormEvent) {
     event.preventDefault();
-    if (saving) return;
+    if (saving || inFlight.current) return;
     const cleanWord = word.trim();
     const cleanTranslation = translation.trim();
     const cleanDefinition = definition.trim();
@@ -141,6 +144,8 @@ export function AddWordDialog({
     if (deckMatch) {
       // The base form is a deck word: offer it (or say it is already in the reviews) instead.
       setProblem(undefined);
+      // Until the effect has checked this word's cards, the add button must not be offered.
+      setStatus('loading');
       setConfirmedDeckWord(deckMatch);
       return;
     }
@@ -161,6 +166,7 @@ export function AddWordDialog({
       createdFrom: { activity: task.activity, taskId: task.id },
       createdAt: now,
     };
+    inFlight.current = true;
     setSaving(true);
     try {
       await vocab.saveOwnWord(own);
@@ -176,6 +182,7 @@ export function AddWordDialog({
       console.error('Could not save the word', error);
       setProblem('save');
     } finally {
+      inFlight.current = false;
       setSaving(false);
     }
   }

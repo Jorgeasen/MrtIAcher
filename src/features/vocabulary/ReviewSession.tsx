@@ -78,9 +78,21 @@ export function ReviewSession() {
           <span>{t('vocabulary.progress', { n: index + 1, total: items.length })}</span>
         </p>
         {current.card.kind === 'recognise' ? (
-          <RecogniseCard key={key} word={current.word} disabled={saving} onRate={onRate} />
+          <RecogniseCard
+            key={key}
+            word={current.word}
+            disabled={saving}
+            focusHeading={index > 0}
+            onRate={onRate}
+          />
         ) : (
-          <ProduceCard key={key} word={current.word} disabled={saving} onRate={onRate} />
+          <ProduceCard
+            key={key}
+            word={current.word}
+            disabled={saving}
+            focusHeading={index > 0}
+            onRate={onRate}
+          />
         )}
         {saveError && (
           <p role="alert" className="text-sm text-red-700">

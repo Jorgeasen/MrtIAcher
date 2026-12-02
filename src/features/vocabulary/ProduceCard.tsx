@@ -1,4 +1,4 @@
-import { useId, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { checkTypedAnswer } from '../../domain/vocab/answer';
 import type { Rating } from '../../domain/vocab/types';
@@ -18,18 +18,31 @@ const AGAIN_ONLY: readonly Rating[] = [1];
 export function ProduceCard({
   word,
   disabled,
+  focusHeading = false,
   onRate,
 }: {
   word: VocabWord;
   disabled: boolean;
+  /** Focus the heading on mount: set for every card after the first. */
+  focusHeading?: boolean;
   onRate: (rating: Rating) => void;
 }) {
   const { t } = useTranslation();
   const inputId = useId();
   const [typed, setTyped] = useState('');
   const [result, setResult] = useState<'right' | 'wrong' | undefined>();
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
   const answer = word.answers[0] ?? word.word;
   const hint = word.definition ?? word.translation;
+
+  useEffect(() => {
+    if (focusHeading) headingRef.current?.focus();
+  }, [focusHeading]);
+
+  useEffect(() => {
+    if (result !== undefined) resultRef.current?.focus();
+  }, [result]);
 
   function check(event: FormEvent) {
     event.preventDefault();
@@ -40,9 +53,14 @@ export function ProduceCard({
   return (
     <div className="space-y-4">
       <div className="space-y-2">
-        <p className="font-medium break-words" lang={word.definition ? 'en' : 'es'}>
+        <h2
+          ref={headingRef}
+          tabIndex={-1}
+          className="font-medium break-words"
+          lang={word.definition ? 'en' : 'es'}
+        >
           {hint}
-        </p>
+        </h2>
         <p className="break-words">{word.example}</p>
       </div>
       <form className="space-y-2" onSubmit={check}>
@@ -73,6 +91,10 @@ export function ProduceCard({
       {result !== undefined && (
         <div className="space-y-3">
           <div
+            ref={resultRef}
+            tabIndex={-1}
+            role="status"
+            aria-live="polite"
             className={`space-y-1 rounded border p-3 ${
               result === 'right' ? 'border-emerald-300 bg-emerald-50' : 'border-red-300 bg-red-50'
             }`}

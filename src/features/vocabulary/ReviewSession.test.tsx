@@ -208,3 +208,39 @@ it('says when the vocabulary cannot be read', async () => {
   );
   expect(screen.queryByText('Nothing to review today.')).not.toBeInTheDocument();
 });
+
+it('moves focus to the meaning after "Show meaning" and to the next card after a rating', async () => {
+  const user = userEvent.setup();
+  await setup();
+  expect(await screen.findByRole('heading', { level: 2, name: 'rely' })).not.toHaveFocus();
+  await user.click(screen.getByRole('button', { name: 'Show meaning' }));
+  expect(screen.getByText('confiar, depender').closest('[tabindex="-1"]')).toHaveFocus();
+  await user.click(screen.getByRole('button', { name: 'Good' }));
+  expect(await screen.findByRole('heading', { level: 2, name: 'company' })).toHaveFocus();
+});
+
+it('produce: announces the result politely, moves focus to it, and focuses the next card', async () => {
+  const user = userEvent.setup();
+  await setup(['work'], async (r) => {
+    await r.vocab.saveCard(dueCard('b1-word-rely-verb', 'produce'));
+  });
+  await user.type(await screen.findByLabelText('Type the missing word'), 'relay');
+  await user.click(screen.getByRole('button', { name: 'Check' }));
+  const result = screen.getByRole('status');
+  expect(result).toHaveTextContent('Not quite. The answer is: rely');
+  expect(result).toHaveAttribute('aria-live', 'polite');
+  expect(result).toHaveFocus();
+  await user.click(screen.getByRole('button', { name: 'Again' }));
+  expect(await screen.findByRole('heading', { level: 2, name: 'company' })).toHaveFocus();
+});
+
+it('produce: a right answer is announced too', async () => {
+  const user = userEvent.setup();
+  await setup(['work'], async (r) => {
+    await r.vocab.saveCard(dueCard('b1-word-rely-verb', 'produce'));
+  });
+  await user.type(await screen.findByLabelText('Type the missing word'), 'rely');
+  await user.click(screen.getByRole('button', { name: 'Check' }));
+  expect(screen.getByRole('status')).toHaveTextContent('Correct!');
+  expect(screen.getByRole('status')).toHaveFocus();
+});
