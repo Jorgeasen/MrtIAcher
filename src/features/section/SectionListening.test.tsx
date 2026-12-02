@@ -7,6 +7,7 @@ import { createMemoryRepositories } from '../../data/memory/createMemoryReposito
 import { RepositoryProvider } from '../../data/RepositoryProvider';
 import { fixtureFiles } from '../../test/fixtures/content';
 import { renderApp } from '../../test/renderApp';
+import { sharedAudio } from '../listening/sharedAudio';
 import { ListeningSection } from './ListeningSection';
 import { resolveSectionTasks, type SectionTask } from './sectionHelpers';
 
@@ -61,6 +62,7 @@ beforeEach(() => {
   );
 });
 afterEach(() => {
+  Reflect.deleteProperty(document, 'visibilityState');
   vi.useRealTimers();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
@@ -223,4 +225,79 @@ it('Continue on the resume screen starts the listening without an internal Resum
   await userEvent.click(await screen.findByRole('button', { name: 'Continue' }));
   expect(screen.getByText(/Listening 2 of 2/)).toBeInTheDocument();
   expect(screen.queryByRole('button', { name: 'Resume' })).not.toBeInTheDocument();
+});
+
+function setVisibility(state: DocumentVisibilityState) {
+  Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => state });
+  act(() => {
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+}
+
+function externalPause() {
+  act(() => {
+    sharedAudio().dispatchEvent(new Event('pause'));
+  });
+}
+
+it('resyncs after an external pause when the page becomes visible again', async () => {
+  await startListening();
+  advance(READING + 5);
+  playCalls = [];
+  setVisibility('hidden');
+  externalPause();
+  // 3 s later, without a clock tick, the page comes back
+  vi.setSystemTime(T0 + (READING + 8) * 1000);
+  setVisibility('visible');
+  expect(playCalls).toHaveLength(1);
+  expect(playCalls[0]?.src).toContain('b1-listening-matching-0002.opus');
+  expect(playCalls[0]?.currentTime).toBeCloseTo(8, 0);
+});
+
+it('resyncs after an external pause on the next clock tick', async () => {
+  await startListening();
+  advance(READING + 5);
+  playCalls = [];
+  externalPause();
+  advance(1);
+  expect(playCalls).toHaveLength(1);
+  expect(playCalls[0]?.currentTime).toBeCloseTo(6, 0);
+  advance(1);
+  expect(playCalls).toHaveLength(1);
+});
+
+it('shows Resume when the resync play() is rejected', async () => {
+  await startListening();
+  advance(READING + 5);
+  expect(screen.queryByRole('button', { name: 'Resume' })).not.toBeInTheDocument();
+  vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(() =>
+    Promise.reject(new DOMException('blocked', 'NotAllowedError')),
+  );
+  setVisibility('hidden');
+  externalPause();
+  setVisibility('visible');
+  expect(await screen.findByRole('button', { name: 'Resume' })).toBeInTheDocument();
+});
+
+it('does not show Resume when play() is only interrupted (AbortError)', async () => {
+  await startListening();
+  vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(() =>
+    Promise.reject(new DOMException('interrupted', 'AbortError')),
+  );
+  advance(READING + 5);
+  await act(async () => {
+    await Promise.resolve();
+  });
+  expect(screen.queryByRole('button', { name: 'Resume' })).not.toBeInTheDocument();
+});
+
+it('ignores the pause of leaving a play phase', async () => {
+  await startListening();
+  advance(READING + 5);
+  advance(PLAY); // now in the pause between plays
+  playCalls = [];
+  externalPause();
+  advance(1);
+  setVisibility('visible');
+  expect(playCalls).toHaveLength(0);
 });

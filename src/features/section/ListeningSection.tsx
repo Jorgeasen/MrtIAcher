@@ -11,7 +11,9 @@ import { useSectionAttempt } from './useSectionAttempt';
 import { formatClock, useSectionClock } from './useSectionClock';
 
 function recordingOf({ task }: SectionTask): string {
-  return task.stimulus?.kind === 'audio' ? audioUrl(task.stimulus.audio, task.stimulus.scriptHash) : '';
+  return task.stimulus?.kind === 'audio'
+    ? audioUrl(task.stimulus.audio, task.stimulus.scriptHash)
+    : '';
 }
 
 /**
@@ -59,12 +61,25 @@ export function ListeningSection({
   const src = tasks[taskIndex] ? recordingOf(tasks[taskIndex]) : '';
   const active = unlocked && !submitting && !finished;
 
-  function playFromOffset() {
+  const activeRef = useRef(active);
+  const playKeyRef = useRef(playKey);
+  useEffect(() => {
+    activeRef.current = active;
+    playKeyRef.current = playKey;
+  });
+  // Set when the element pauses on its own (call, notification, iOS) during a play phase.
+  const externallyPaused = useRef(false);
+
+  function playFromOffset(offset = offsetRef.current) {
+    externallyPaused.current = false;
     const el = sharedAudio();
-    el.currentTime = offsetRef.current;
+    el.currentTime = offset;
     Promise.resolve(el.play()).then(
       () => setBlocked(false),
-      () => setBlocked(true),
+      (error: unknown) => {
+        // AbortError: a pause() or a new source interrupted this play(); not a blocked playback.
+        if (!(error instanceof DOMException && error.name === 'AbortError')) setBlocked(true);
+      },
     );
   }
 
@@ -89,6 +104,39 @@ export function ListeningSection({
     else sharedAudio().pause();
     // The offset is read from a ref: only entering or leaving a play phase moves the audio.
   }, [active, playKey]);
+
+  useEffect(() => {
+    const el = sharedAudio();
+    const onPause = () => {
+      // Our own pause() runs when leaving a play phase: by then the refs no longer say "play".
+      if (activeRef.current && playKeyRef.current !== null && !el.ended) {
+        externallyPaused.current = true;
+      }
+    };
+    const onVisibility = () => {
+      if (document.visibilityState !== 'visible' || !externallyPaused.current) return;
+      if (!activeRef.current || playKeyRef.current === null) return;
+      // Where the clock is now (no tick may have happened while the page was hidden).
+      const now = phaseAt(timeline, (Date.now() - attempt.startedAt) / 1000);
+      if ('done' in now || now.phase.kind !== 'play') return;
+      if (`${now.phase.taskIndex}:${now.phase.playNumber}` !== playKeyRef.current) return;
+      playFromOffset(now.offsetSeconds);
+    };
+    el.addEventListener('pause', onPause);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      el.removeEventListener('pause', onPause);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, [timeline, attempt.startedAt]);
+
+  // Next clock tick after an external pause: put the audio back where the clock is.
+  useEffect(() => {
+    if (!externallyPaused.current || !active || playKey === null) return;
+    if (document.visibilityState === 'hidden') return;
+    playFromOffset();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [clock.elapsedMs]);
 
   useEffect(() => {
     if (finished && !autoSubmitted.current) {
@@ -136,7 +184,7 @@ export function ListeningSection({
           </div>
         )}
         {unlocked && blocked && playKey !== null && (
-          <button type="button" className={button} onClick={playFromOffset}>
+          <button type="button" className={button} onClick={() => playFromOffset()}>
             {t('section.resume')}
           </button>
         )}
