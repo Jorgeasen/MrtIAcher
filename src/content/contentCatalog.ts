@@ -94,5 +94,9 @@ export function createContentCatalog(files: Record<string, unknown>): ContentCat
 }
 
 export const defaultCatalog: ContentCatalog = createContentCatalog(
-  import.meta.glob('/content/*/*/*.json', { eager: true, import: 'default' }),
+  // Vocabulary decks (`content/<level>/vocabulary/`) are not tasks: `vocabulary.ts` loads them.
+  import.meta.glob(['/content/*/*/*.json', '!/content/*/vocabulary/*.json'], {
+    eager: true,
+    import: 'default',
+  }),
 );
