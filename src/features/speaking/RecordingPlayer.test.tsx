@@ -61,6 +61,25 @@ it('also handles a NaN duration and finishes on timeupdate', () => {
   expect(play).not.toHaveBeenCalled();
 });
 
+it('gives up after a while and goes back to the start when no duration ever arrives', () => {
+  vi.useFakeTimers();
+  try {
+    const { audio, play } = player();
+    const media = mockMedia(audio, Infinity);
+    audio.dispatchEvent(new Event('loadedmetadata'));
+    expect(media.writes).toEqual([1e101]);
+    vi.advanceTimersByTime(2000);
+    expect(media.writes).toEqual([1e101, 0]);
+    // No longer fixing: a later event does not move the position again.
+    media.duration = 5;
+    audio.dispatchEvent(new Event('durationchange'));
+    expect(media.writes).toEqual([1e101, 0]);
+    expect(play).not.toHaveBeenCalled();
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
 it('leaves a recording with a known duration alone', () => {
   const { audio } = player();
   const media = mockMedia(audio, 42);

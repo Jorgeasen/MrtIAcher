@@ -8,7 +8,8 @@ export interface SpeakingMetrics {
   words: number;
   durationMs: number;
   wordsPerMinute: number;
-  longPauses: number;
+  /** Missing when there was no recording to measure the pauses in. */
+  longPauses?: number;
   /** Lower case, without duplicates, in the order of the task's connector list. */
   connectorsUsed: string[];
   connectorsMissing: string[];
@@ -29,13 +30,14 @@ function usesConnector(transcript: string, connector: string): boolean {
 export function computeSpeakingMetrics(input: {
   transcript?: string;
   durationMs: number;
-  silences: readonly Silence[];
+  /** The recording's silences; without a recording, long pauses are not measured. */
+  silences?: readonly Silence[];
   connectors: readonly string[];
 }): SpeakingMetrics {
   const transcript = input.transcript ?? '';
   const words = countWords(transcript);
   const wordsPerMinute = input.durationMs > 0 ? Math.round((words * 60_000) / input.durationMs) : 0;
-  const longPauses = input.silences.filter((s) => s.endMs - s.startMs >= LONG_PAUSE_MS).length;
+  const longPauses = input.silences?.filter((s) => s.endMs - s.startMs >= LONG_PAUSE_MS).length;
   const connectors = [...new Set(input.connectors.map((c) => c.trim().toLowerCase()))].filter(
     Boolean,
   );
@@ -45,7 +47,7 @@ export function computeSpeakingMetrics(input: {
     words,
     durationMs: input.durationMs,
     wordsPerMinute,
-    longPauses,
+    ...(longPauses === undefined ? {} : { longPauses }),
     connectorsUsed,
     connectorsMissing,
   };

@@ -323,7 +323,12 @@ function CaptureChoice({
       <p id="speaking-capture" className="font-medium">
         {t('speaking.capture.legend')}
       </p>
-      <div role="radiogroup" aria-labelledby="speaking-capture" className="space-y-1">
+      <div
+        role="radiogroup"
+        aria-labelledby="speaking-capture"
+        aria-describedby="speaking-capture-hint"
+        className="space-y-1"
+      >
         {SPEAKING_CAPTURES.map((choice) => (
           <label key={choice} className="flex items-center gap-2">
             <input
@@ -338,7 +343,9 @@ function CaptureChoice({
           </label>
         ))}
       </div>
-      <p className="text-sm text-slate-600">{t('speaking.capture.hint')}</p>
+      <p id="speaking-capture-hint" className="text-sm text-slate-600">
+        {t('speaking.capture.hint')}
+      </p>
     </div>
   );
 }

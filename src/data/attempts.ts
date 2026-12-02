@@ -86,7 +86,7 @@ function isSpeakingMetrics(value: unknown): boolean {
     isNonNegativeNumber(value.words) &&
     isNonNegativeNumber(value.durationMs) &&
     isNonNegativeNumber(value.wordsPerMinute) &&
-    isNonNegativeNumber(value.longPauses) &&
+    isOptional(value.longPauses, isNonNegativeNumber) &&
     isStringArray(value.connectorsUsed) &&
     isStringArray(value.connectorsMissing)
   );

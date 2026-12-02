@@ -236,7 +236,8 @@ export function usePracticeSession(attempt: Attempt, options: PracticeSessionOpt
         ? computeSpeakingMetrics({
             transcript: kept,
             durationMs,
-            silences: result?.silences ?? [],
+            // No recording, no silences: long pauses are left out rather than counted as zero.
+            silences: result?.silences,
             connectors: getConnectors(attempt.level),
           })
         : undefined;
@@ -384,6 +385,8 @@ export function usePracticeSession(attempt: Attempt, options: PracticeSessionOpt
       const transcriber = speech.createTranscriber();
       transcriberRef.current = transcriber;
       void transcriber.start((code) => {
+        // An error fired while (or after) stopping is the browser closing the recognition.
+        if (stoppingRef.current || phaseRef.current !== 'speaking') return;
         transcriptFailed.current = true;
         setTranscriptState('unavailable');
         setTranscriptProblem(state === 'recording' && !NOT_A_CLASH.has(code) ? 'clash' : 'failed');

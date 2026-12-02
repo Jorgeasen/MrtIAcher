@@ -53,6 +53,16 @@ describe('computeSpeakingMetrics', () => {
     });
   });
 
+  it('leaves long pauses out when there is no recording to measure them', () => {
+    const metrics = computeSpeakingMetrics({
+      transcript: 'hello there',
+      durationMs: 60_000,
+      connectors: [],
+    });
+    expect(metrics).not.toHaveProperty('longPauses');
+    expect(metrics.words).toBe(2);
+  });
+
   it('has zero words per minute for a zero duration', () => {
     expect(
       computeSpeakingMetrics({ transcript: 'hello', durationMs: 0, silences: [], connectors: [] })

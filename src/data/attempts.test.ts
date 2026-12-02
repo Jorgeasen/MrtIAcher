@@ -151,6 +151,10 @@ describe('sanitizeAttempt', () => {
     }
     expect(sanitizeAttempt(withTask({ metrics: { ...metrics, words: 0 } }))).toBeDefined();
     expect(sanitizeAttempt(withTask({ metrics }))).toBeDefined();
+    // Without a recording the long pauses are not measured.
+    expect(
+      sanitizeAttempt(withTask({ metrics: { ...metrics, longPauses: undefined } })),
+    ).toBeDefined();
   });
 
   it('rejects non-finite numbers in attempts and tasks', () => {

@@ -326,6 +326,7 @@ describe('usePracticeSession', () => {
     );
     expect(stored?.tasks[0]?.metrics?.words).toBe(11);
     expect(stored?.tasks[0]?.metrics?.wordsPerMinute).toBe(11);
+    expect(stored?.tasks[0]?.metrics).not.toHaveProperty('longPauses');
     expect(result.current.metrics?.connectorsUsed).toContain('however');
   });
 
@@ -344,6 +345,20 @@ describe('usePracticeSession', () => {
     const stored = await repos.attempts.get(attempt.id);
     expect(stored?.tasks[0]?.recordingId).toBeDefined();
     expect(stored?.tasks[0]?.transcript).toBeUndefined();
+  });
+
+  it('ignores a recognition error that arrives after the practice was stopped', async () => {
+    const speech = fakeSpeech({ transcriber: { transcript: 'I like the sea.' } });
+    const { result } = await setup(MONOLOGUE, { speech, transcription: true });
+    act(() => result.current.skipPrep());
+    act(() => result.current.startSpeaking());
+    await flush();
+    await act(() => result.current.stopSpeaking());
+    await flush();
+    act(() => speech.transcribers[0]?.fail('aborted'));
+    expect(result.current.transcriptProblem).toBeUndefined();
+    expect(result.current.transcriptState).toBe('on');
+    expect(result.current.transcript).toBe('I like the sea.');
   });
 
   it('calls a transcription that fails while recording a clash with the recorder', async () => {

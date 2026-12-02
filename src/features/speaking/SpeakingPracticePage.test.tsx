@@ -291,7 +291,9 @@ async function startWith(choice?: string) {
 it('capture choice: shown with transcription on, "Both" by default outside Android, with the hint', async () => {
   await open(MONOLOGUE, { transcription: true });
   const group = await screen.findByRole('radiogroup', { name: CAPTURE });
-  expect(group).toBeInTheDocument();
+  expect(group).toHaveAccessibleDescription(
+    "On some phones (for example Android) the microphone can't record and transcribe at the same time.",
+  );
   expect(screen.getByRole('radio', { name: 'Record me' })).not.toBeChecked();
   expect(screen.getByRole('radio', { name: 'Transcribe me' })).not.toBeChecked();
   expect(screen.getByRole('radio', { name: 'Both (if this browser allows it)' })).toBeChecked();
