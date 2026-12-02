@@ -279,6 +279,7 @@
     "finish": "I've finished",
     "stopping": "Saving…",
     "recording": "Recording",
+    "transcribing": "Transcribing",
     "notRecording": "Not recording",
     "denied": "Microphone access was denied. Carry on speaking: this practice is not recorded.",
     "recordFailed": "The microphone could not be opened. Carry on speaking: this practice is not recorded.",

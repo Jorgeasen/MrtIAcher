@@ -8,7 +8,12 @@ import { computeSpeakingMetrics, type SpeakingMetrics } from '../../domain/speak
 import { RecorderError, type Recorder, type RecordingResult } from '../../speech/recorder';
 import { useSpeech } from '../../speech/SpeechProvider';
 import type { Transcriber } from '../../speech/transcriber';
-import { completeSpeaking, protectedRecordingIds, speakingTaskSpec } from './speakingHelpers';
+import {
+  completeSpeaking,
+  protectedRecordingIds,
+  recordingFileName,
+  speakingTaskSpec,
+} from './speakingHelpers';
 
 export type PracticePhase = 'prep' | 'speaking' | 'done';
 /** `failed`: the microphone opened with an error other than a denial (no device, recorder error). */
@@ -27,6 +32,23 @@ function startErrorState(error: unknown): RecordingState {
   if (error.code === 'not-supported') return 'unsupported';
   if (error.code === 'cancelled') return 'idle';
   return 'failed';
+}
+
+/** Time before the URL of an automatic download is revoked (the browser must start it first). */
+const DOWNLOAD_REVOKE_MS = 10_000;
+
+/** Starts a download of the recording right away (no screen is left to offer a link). */
+function downloadNow(result: RecordingResult, fileName: string) {
+  const url = objectUrl(result);
+  if (!url) return;
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = fileName;
+  link.style.display = 'none';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), DOWNLOAD_REVOKE_MS);
 }
 
 function objectUrl(result: RecordingResult): string | undefined {
@@ -83,6 +105,7 @@ export function usePracticeSession(attempt: Attempt) {
   const notesDirty = useRef(false);
   const pendingDone = useRef<Attempt | undefined>(undefined);
   const downloadRef = useRef<string | undefined>(undefined);
+  const mounted = useRef(true);
 
   const saveDone = useCallback(
     async (done: Attempt) => {
@@ -100,11 +123,29 @@ export function usePracticeSession(attempt: Attempt) {
     [attempts],
   );
 
+  /**
+   * Links the recording to the attempt first (so a saved recording is never left unlinked and its
+   * id is protected from the trim), then saves it. On failure the audio is offered for download;
+   * if the screen has already closed, the download starts at once.
+   */
   const saveRecording = useCallback(
     async (result: RecordingResult): Promise<string | undefined> => {
       const id = crypto.randomUUID();
       try {
-        const recent = await attempts.listRecent('speaking', PROTECTED_LOOKBACK);
+        const linked: Attempt = {
+          ...attempt,
+          tasks: attempt.tasks.map((t, i) =>
+            i === 0 ? { ...t, recordingId: id, notes: notesRef.current } : t,
+          ),
+        };
+        await attempts.save(linked).catch((error: unknown) => {
+          // Not fatal: the recording is still saved and the completed attempt links it.
+          console.error('Could not link the recording to the attempt', error);
+        });
+        const [recent, current] = await Promise.all([
+          attempts.listRecent('speaking', PROTECTED_LOOKBACK),
+          attempts.getInProgress('speaking'),
+        ]);
         await recordings.save(
           {
             id,
@@ -114,12 +155,17 @@ export function usePracticeSession(attempt: Attempt) {
             durationMs: result.durationMs,
             data: result.data,
           },
-          protectedRecordingIds(recent, content),
+          protectedRecordingIds(current ? [...recent, current] : recent, content),
         );
         setRecordingState('saved');
         return id;
       } catch (error) {
         console.error('Could not save the recording', error);
+        const fileName = entry ? recordingFileName(entry.taskId, result.mimeType) : 'recording';
+        if (!mounted.current) {
+          downloadNow(result, fileName);
+          return undefined;
+        }
         const url = objectUrl(result);
         downloadRef.current = url;
         setDownloadUrl(url);
@@ -127,7 +173,7 @@ export function usePracticeSession(attempt: Attempt) {
         return undefined;
       }
     },
-    [attempts, recordings, attempt.id, content],
+    [attempts, recordings, attempt, content, entry],
   );
 
   const stopSpeaking = useCallback(async (): Promise<void> => {
@@ -203,7 +249,9 @@ export function usePracticeSession(attempt: Attempt) {
 
   // Closing the screen: release the microphone and keep what was recorded, or keep the notes.
   useEffect(() => {
+    mounted.current = true; // StrictMode runs this effect twice
     return () => {
+      mounted.current = false;
       if (phaseRef.current === 'speaking') {
         void stopRef.current();
       } else if (phaseRef.current === 'prep' && notesDirty.current) {

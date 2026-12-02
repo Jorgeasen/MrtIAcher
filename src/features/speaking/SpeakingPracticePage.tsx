@@ -19,6 +19,7 @@ import { RecordingPlayer } from './RecordingPlayer';
 import { SpeakingCard } from './SpeakingCard';
 import {
   newSpeakingTaskAttempt,
+  recordingFileName,
   speakingAttemptPath,
   speakingPassText,
   speakingTaskSpec,
@@ -256,7 +257,10 @@ function PracticeBody({
             <p role="timer" className="text-lg font-semibold tabular-nums">
               {t('section.timeLeft', { time: formatClock(session.speakRemainingMs) })}
             </p>
-            <RecordingIndicator state={session.recordingState} />
+            <RecordingIndicator
+              state={session.recordingState}
+              transcribing={session.transcriptState === 'on'}
+            />
           </div>
           <SpeakingProblems
             recordingState={session.recordingState}
@@ -287,7 +291,7 @@ function PracticeBody({
   );
 }
 
-function RecordingIndicator({ state }: { state: string }) {
+function RecordingIndicator({ state, transcribing }: { state: string; transcribing: boolean }) {
   const { t } = useTranslation();
   if (state === 'recording') {
     return (
@@ -301,6 +305,22 @@ function RecordingIndicator({ state }: { state: string }) {
           className="inline-block h-3 w-3 animate-pulse rounded-full bg-red-600"
         />
         {t('speaking.recording')}
+      </p>
+    );
+  }
+  if (transcribing) {
+    // Not recording, but the speech still leaves the device for the transcription service.
+    return (
+      <p
+        role="status"
+        aria-label={t('speaking.transcribing')}
+        className="flex items-center gap-2 font-medium text-amber-800"
+      >
+        <span
+          aria-hidden="true"
+          className="inline-block h-3 w-3 animate-pulse rounded-full bg-amber-600"
+        />
+        {t('speaking.transcribing')}
       </p>
     );
   }
@@ -404,7 +424,7 @@ function DoneView({
           {session.downloadUrl && (
             <a
               href={session.downloadUrl}
-              download={`${task.id}-recording`}
+              download={recordingFileName(task.id, recording?.mimeType ?? '')}
               className="inline-block text-indigo-700 underline"
             >
               {t('speaking.download')}

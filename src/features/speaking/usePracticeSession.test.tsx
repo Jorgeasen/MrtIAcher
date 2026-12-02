@@ -144,7 +144,9 @@ describe('usePracticeSession', () => {
 
     expect(save).toHaveBeenCalledTimes(1);
     const [rec, protectedIds] = save.mock.calls[0] ?? [];
-    expect(protectedIds).toEqual(['old-pending']);
+    // The current attempt is linked to its recording before the recording is saved, so it counts.
+    expect(protectedIds).toEqual(expect.arrayContaining(['old-pending', rec?.id]));
+    expect(protectedIds).not.toContain('old-assessed');
     expect(rec).toMatchObject({ attemptId: attempt.id, durationMs: 60_000 });
 
     const stored = await repos.attempts.get(attempt.id);
@@ -288,6 +290,55 @@ describe('usePracticeSession', () => {
     expect(await repos.recordings.get(id ?? '')).toBeDefined();
   });
 
+  it('downloads the recording at once when the screen closed and it cannot be saved', async () => {
+    vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval', 'setTimeout'] });
+    const createObjectURL = vi.fn(() => 'blob:lost');
+    const revokeObjectURL = vi.fn();
+    vi.stubGlobal('URL', Object.assign(URL, { createObjectURL, revokeObjectURL }));
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const clicked: HTMLAnchorElement[] = [];
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+      this: HTMLAnchorElement,
+    ) {
+      clicked.push(this);
+    });
+    const repos = createMemoryRepositories();
+    vi.spyOn(repos.recordings, 'save').mockRejectedValue(new Error('QuotaExceededError'));
+    const { result, unmount } = await setup(MONOLOGUE, { repos });
+    act(() => result.current.skipPrep());
+    act(() => result.current.startSpeaking());
+    await flush();
+    unmount();
+    await flush();
+    expect(clicked).toHaveLength(1);
+    expect(clicked[0]?.href).toBe('blob:lost');
+    expect(clicked[0]?.download).toBe(`${MONOLOGUE}-recording.webm`);
+    act(() => {
+      vi.advanceTimersByTime(60_000);
+    });
+    expect(revokeObjectURL).toHaveBeenCalledWith('blob:lost');
+  });
+
+  it('links the recording to the attempt even when completing the attempt fails', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const repos = createMemoryRepositories();
+    const { result, attempt } = await setup(MONOLOGUE, { repos });
+    const original = repos.attempts.save.bind(repos.attempts);
+    vi.spyOn(repos.attempts, 'save').mockImplementation((a) =>
+      a.status === 'completed' ? Promise.reject(new Error('disk')) : original(a),
+    );
+    act(() => result.current.skipPrep());
+    act(() => result.current.startSpeaking());
+    await flush();
+    await act(() => result.current.stopSpeaking());
+    await flush();
+    const stored = await repos.attempts.get(attempt.id);
+    expect(stored?.status).toBe('in-progress');
+    const id = stored?.tasks[0]?.recordingId;
+    expect(id).toBeDefined();
+    expect(await repos.recordings.get(id ?? '')).toBeDefined();
+  });
+
   it('asks before the tab is closed while recording', async () => {
     const { result } = await setup(MONOLOGUE);
     const leave = () => {
@@ -350,7 +401,10 @@ describe('usePracticeSession', () => {
     const repos = createMemoryRepositories();
     const { result, attempt } = await setup(MONOLOGUE, { repos });
     const original = repos.attempts.save.bind(repos.attempts);
-    const save = vi.spyOn(repos.attempts, 'save').mockRejectedValueOnce(new Error('disk'));
+    let failCompletion = true;
+    vi.spyOn(repos.attempts, 'save').mockImplementation((a) =>
+      a.status === 'completed' && failCompletion ? Promise.reject(new Error('disk')) : original(a),
+    );
     act(() => result.current.skipPrep());
     act(() => result.current.startSpeaking());
     await flush();
@@ -359,7 +413,7 @@ describe('usePracticeSession', () => {
     expect(result.current.phase).toBe('done');
     expect(result.current.saveFailed).toBe(true);
     expect(result.current.finished).toBeUndefined();
-    save.mockImplementation(original);
+    failCompletion = false;
     act(() => result.current.retrySave());
     await flush();
     expect(result.current.saveFailed).toBe(false);

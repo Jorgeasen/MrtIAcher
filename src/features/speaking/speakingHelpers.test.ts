@@ -6,6 +6,7 @@ import { oralRubricFixture } from '../../test/fixtures/speaking/rubric';
 import {
   completeSpeaking,
   newSpeakingTaskAttempt,
+  recordingFileName,
   protectedRecordingIds,
   speakingAttemptPath,
   speakingPassText,
@@ -39,6 +40,13 @@ function attempt(entries: Attempt['tasks']): Attempt {
 describe('speakingHelpers', () => {
   it('points to the attempt screen', () => {
     expect(speakingAttemptPath('abc')).toBe('/speaking/attempt/abc');
+  });
+
+  it('names the downloaded recording with an extension from its type', () => {
+    expect(recordingFileName('t1', 'audio/webm;codecs=opus')).toBe('t1-recording.webm');
+    expect(recordingFileName('t1', 'audio/mp4')).toBe('t1-recording.mp4');
+    expect(recordingFileName('t1', 'audio/ogg;codecs=opus')).toBe('t1-recording.ogg');
+    expect(recordingFileName('t1', '')).toBe('t1-recording.webm');
   });
 
   it('finds the slot of every oral task type', () => {

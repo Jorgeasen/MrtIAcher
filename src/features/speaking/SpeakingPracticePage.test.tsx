@@ -202,10 +202,9 @@ it('offers a download when the recording cannot be saved', async () => {
   await screen.findByRole('status', { name: 'Recording' });
   await userEvent.click(screen.getByRole('button', { name: "I've finished" }));
   expect(await screen.findByText(/could not be saved on this device/)).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'Download the recording' })).toHaveAttribute(
-    'href',
-    'blob:recording',
-  );
+  const link = screen.getByRole('link', { name: 'Download the recording' });
+  expect(link).toHaveAttribute('href', 'blob:recording');
+  expect(link).toHaveAttribute('download', `${MONOLOGUE}-recording.webm`);
 });
 
 it('hides the copy buttons when the oral rubric is not available yet', async () => {
@@ -213,4 +212,13 @@ it('hides the copy buttons when the oral rubric is not available yet', async () 
   await open(DIALOGUE);
   expect(screen.getByText(/speaking rubric is not available yet/)).toBeInTheDocument();
   expect(screen.queryByRole('button', { name: 'Copy examiner pass (voice)' })).toBeNull();
+});
+
+it('shows that it is transcribing when the speech goes out but nothing is recorded', async () => {
+  const speech = fakeSpeech({ recordingSupported: false, transcriber: { transcript: 'hi' } });
+  await open(MONOLOGUE, { speech, transcription: true });
+  await userEvent.click(screen.getByRole('button', { name: 'Skip preparation' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Start speaking' }));
+  expect(await screen.findByRole('status', { name: 'Transcribing' })).toBeInTheDocument();
+  expect(screen.queryByRole('status', { name: 'Recording' })).toBeNull();
 });

@@ -279,6 +279,7 @@
     "finish": "He terminado",
     "stopping": "Guardando…",
     "recording": "Grabando",
+    "transcribing": "Transcribiendo",
     "notRecording": "Sin grabar",
     "denied": "Se denegó el acceso al micrófono. Sigue hablando: esta práctica no se graba.",
     "recordFailed": "No se pudo abrir el micrófono. Sigue hablando: esta práctica no se graba.",

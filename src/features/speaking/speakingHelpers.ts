@@ -19,6 +19,13 @@ export function speakingPracticePath(taskId: string): string {
   return `/speaking/practice/${taskId}`;
 }
 
+/** File name for a downloaded recording, with an extension from its MIME type (webm by default). */
+export function recordingFileName(taskId: string, mimeType: string): string {
+  const type = mimeType.toLowerCase();
+  const extension = type.includes('mp4') ? 'mp4' : type.includes('ogg') ? 'ogg' : 'webm';
+  return `${taskId}-recording.${extension}`;
+}
+
 /** The exam-spec slot of an oral task (speaking-1, speaking-2 or mediation-oral). */
 export function speakingTaskSpec(level: Level, task: SpeakingTaskContent): TaskSpec | undefined {
   return getExamSpec(level).activities[task.activity].tasks.find((s) => s.id === task.slot);
