@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
 import { AbandonButton } from './AbandonButton';
 import { mockPath } from './mockHelpers';
+import { MockList } from './MockList';
 import { useOpenMock } from './useMockExam';
 
 const primary = 'rounded bg-indigo-600 px-4 py-2 text-white disabled:opacity-60';
@@ -53,6 +54,7 @@ export function MockHome() {
           {busy ? t('mock.starting') : t('mock.start')}
         </button>
       )}
+      <MockList />
     </div>
   );
 }

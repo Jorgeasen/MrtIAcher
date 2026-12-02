@@ -51,7 +51,37 @@
     "abandoned": "This mock exam was abandoned.",
     "backToMock": "Back to the mock exam",
     "stepBanner": "Mock exam · activity {{n}} of {{total}}",
-    "toHome": "Mock exams"
+    "toHome": "Mock exams",
+    "listTitle": "Recent mock exams",
+    "listEmpty": "No mock exams yet.",
+    "listStatus": {
+      "written": "Written part",
+      "oral-pending": "Oral part pending",
+      "oral": "Oral part",
+      "completed": "Finished",
+      "abandoned": "Abandoned"
+    },
+    "result": {
+      "title": "Result",
+      "activity": "Activity",
+      "mark": "Mark",
+      "passMark": "Reached the pass mark",
+      "absent": "Not taken",
+      "pending": "Pending",
+      "grade": "Register marks",
+      "mean": "Mean",
+      "outcome": {
+        "apto": "Pass",
+        "no-apto": "Fail",
+        "pending": "Pending"
+      },
+      "activityOutcome": {
+        "passed": "Passed",
+        "failed": "Failed",
+        "absent": "Not taken",
+        "pending": "Pending"
+      }
+    }
   },
   "storage": {
     "warning": "Your browser is not saving data on this device. Your progress will be lost when you close the app."

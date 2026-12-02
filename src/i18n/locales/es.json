@@ -51,7 +51,37 @@
     "abandoned": "Este simulacro se abandonó.",
     "backToMock": "Volver al simulacro",
     "stepBanner": "Simulacro · actividad {{n}} de {{total}}",
-    "toHome": "Simulacros"
+    "toHome": "Simulacros",
+    "listTitle": "Simulacros recientes",
+    "listEmpty": "Todavía no hay simulacros.",
+    "listStatus": {
+      "written": "Parte escrita",
+      "oral-pending": "Parte oral pendiente",
+      "oral": "Parte oral",
+      "completed": "Terminado",
+      "abandoned": "Abandonado"
+    },
+    "result": {
+      "title": "Resultado",
+      "activity": "Actividad",
+      "mark": "Nota",
+      "passMark": "Alcanza el mínimo",
+      "absent": "No presentada",
+      "pending": "Pendiente",
+      "grade": "Registrar notas",
+      "mean": "Media",
+      "outcome": {
+        "apto": "Apto",
+        "no-apto": "No apto",
+        "pending": "Pendiente"
+      },
+      "activityOutcome": {
+        "passed": "Superada",
+        "failed": "No superada",
+        "absent": "No presentada",
+        "pending": "Pendiente"
+      }
+    }
   },
   "storage": {
     "warning": "Tu navegador no está guardando datos en este dispositivo. Perderás tu progreso al cerrar la aplicación."

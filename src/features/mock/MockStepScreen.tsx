@@ -4,6 +4,7 @@ import type { Attempt } from '../../data/attempts';
 import { isOpenMock, type MockExam } from '../../data/mockExams';
 import { AbandonButton } from './AbandonButton';
 import { mockStepPath, stepState } from './mockHelpers';
+import { MockResult } from './MockResult';
 import { useMockExam } from './useMockExam';
 
 const primary = 'inline-block rounded bg-indigo-600 px-4 py-2 text-white disabled:opacity-60';
@@ -125,6 +126,9 @@ export function MockStepScreen() {
       )}
 
       {mock.status === 'completed' && <p>{t('mock.completed')}</p>}
+      {(mock.status === 'completed' || mock.status === 'oral-pending') && (
+        <MockResult mock={mock} />
+      )}
       {mock.status === 'abandoned' && <p>{t('mock.abandoned')}</p>}
 
       {isOpenMock(mock) ? (
