@@ -188,4 +188,21 @@ describe('BrowserTranscriber', () => {
     expect(await stopping).toBe('done');
     expect(recognition.starts).toBe(1);
   });
+
+  it('does not report the error the browser fires while it is being stopped', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    vi.stubGlobal('SpeechRecognition', StubRecognition);
+    const onError = vi.fn();
+    const transcriber = new BrowserTranscriber();
+    await transcriber.start(onError);
+    const recognition = latest();
+    recognition.hangOnStop = true;
+    recognition.emit([{ isFinal: true, transcript: 'kept' }], 0);
+    const stopping = transcriber.stop();
+    recognition.onerror?.({ error: 'aborted' });
+    await vi.advanceTimersByTimeAsync(2000);
+    recognition.onerror?.({ error: 'aborted' });
+    expect(await stopping).toBe('kept');
+    expect(onError).not.toHaveBeenCalled();
+  });
 });

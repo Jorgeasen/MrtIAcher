@@ -56,7 +56,14 @@ export function SpeakingProblems({
   if (recordingState === 'denied') messages.push(t('speaking.denied'));
   if (recordingState === 'failed') messages.push(t('speaking.recordFailed'));
   if (recordingState === 'unsupported') messages.push(t('speaking.recordingUnsupported'));
-  if (transcriptState === 'unavailable') messages.push(t('speaking.transcriptUnavailable'));
+  if (transcriptState === 'unavailable') {
+    // "The recording goes on" only holds while something is being recorded.
+    messages.push(
+      recordingState === 'recording'
+        ? t('speaking.transcriptUnavailable')
+        : t('speaking.transcriptFailed'),
+    );
+  }
   if (messages.length === 0) return null;
   return (
     <div role="alert" className="space-y-1 text-sm text-amber-800">
@@ -64,5 +71,16 @@ export function SpeakingProblems({
         <p key={m}>{m}</p>
       ))}
     </div>
+  );
+}
+
+/** End screen: why the transcription the learner asked for is missing. */
+export function TranscriptionNotice({ problem }: { problem: 'clash' | 'failed' | undefined }) {
+  const { t } = useTranslation();
+  if (problem === undefined) return null;
+  return (
+    <p role="alert" className="text-sm text-amber-800">
+      {problem === 'clash' ? t('speaking.transcriptClash') : t('speaking.transcriptFailed')}
+    </p>
   );
 }

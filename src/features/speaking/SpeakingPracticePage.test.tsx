@@ -1,4 +1,4 @@
-import { act, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { createContentCatalog } from '../../content/contentCatalog';
@@ -278,4 +278,115 @@ it('end screen: cancelling keeps the recording', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Keep it' }));
   expect(screen.getByLabelText('Your recording')).toBeInTheDocument();
   expect(await repos.recordings.listRecent(5)).toHaveLength(1);
+});
+
+const CAPTURE = 'How to use the microphone';
+
+async function startWith(choice?: string) {
+  if (choice) await userEvent.click(screen.getByRole('radio', { name: choice }));
+  await userEvent.click(screen.getByRole('button', { name: 'Skip preparation' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Start speaking' }));
+}
+
+it('capture choice: shown with transcription on, "Both" by default outside Android, with the hint', async () => {
+  await open(MONOLOGUE, { transcription: true });
+  const group = await screen.findByRole('radiogroup', { name: CAPTURE });
+  expect(group).toHaveAccessibleDescription(
+    "On some phones (for example Android) the microphone can't record and transcribe at the same time.",
+  );
+  expect(screen.getByRole('radio', { name: 'Record me' })).not.toBeChecked();
+  expect(screen.getByRole('radio', { name: 'Transcribe me' })).not.toBeChecked();
+  expect(screen.getByRole('radio', { name: 'Both (if this browser allows it)' })).toBeChecked();
+  expect(
+    screen.getByText(
+      "On some phones (for example Android) the microphone can't record and transcribe at the same time.",
+    ),
+  ).toBeInTheDocument();
+});
+
+it('capture choice: "Record me" by default on Android', async () => {
+  vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(
+    'Mozilla/5.0 (Linux; Android 14; Pixel 8) Chrome/131.0 Mobile Safari/537.36',
+  );
+  await open(MEDIATION, { transcription: true });
+  expect(await screen.findByRole('radio', { name: 'Record me' })).toBeChecked();
+  expect(screen.queryByText(/Transcription is on/)).toBeNull();
+});
+
+it('capture choice: not shown with transcription off, unsupported, or in the dialogue', async () => {
+  await open(MONOLOGUE);
+  expect(screen.queryByRole('radiogroup', { name: CAPTURE })).toBeNull();
+  cleanup();
+  await open(MONOLOGUE, {
+    transcription: true,
+    speech: fakeSpeech({ transcriptionSupported: false }),
+  });
+  expect(screen.queryByRole('radiogroup', { name: CAPTURE })).toBeNull();
+  cleanup();
+  await open(DIALOGUE, { transcription: true });
+  expect(screen.queryByRole('radiogroup', { name: CAPTURE })).toBeNull();
+});
+
+it('capture choice: "Transcribe me" never opens the recorder and keeps transcript and metrics', async () => {
+  const speech = fakeSpeech({
+    transcriber: { transcript: 'I usually go to the beach because I love the sea.' },
+  });
+  const { repos } = await open(MONOLOGUE, { speech, transcription: true });
+  await screen.findByRole('radiogroup', { name: CAPTURE });
+  await startWith('Transcribe me');
+  expect(await screen.findByRole('status', { name: 'Transcribing' })).toBeInTheDocument();
+  expect(speech.recorders).toHaveLength(0);
+  expect(speech.transcribers[0]?.started).toBe(true);
+  await userEvent.click(screen.getByRole('button', { name: "I've finished" }));
+  expect(await screen.findByRole('heading', { name: 'Transcript' })).toBeInTheDocument();
+  expect(screen.getByText(/^Words per minute:/)).toBeInTheDocument();
+  expect(screen.queryByText(/Long pauses/)).toBeNull();
+  expect(screen.queryByLabelText('Your recording')).toBeNull();
+  expect(screen.getByRole('button', { name: 'Copy package' })).toBeInTheDocument();
+  expect((await repos.settings.get()).speakingCapture).toBe('transcribe');
+});
+
+it('capture choice: "Record me" never starts the transcription and is remembered', async () => {
+  const speech = fakeSpeech({ transcriber: { transcript: 'secret' } });
+  const { repos } = await open(MONOLOGUE, { speech, transcription: true });
+  await screen.findByRole('radiogroup', { name: CAPTURE });
+  await startWith('Record me');
+  expect(await screen.findByRole('status', { name: 'Recording' })).toBeInTheDocument();
+  expect(speech.transcribers).toHaveLength(0);
+  await userEvent.click(screen.getByRole('button', { name: "I've finished" }));
+  await screen.findByRole('heading', { name: 'Practice finished' });
+  expect(screen.queryByRole('heading', { name: 'Transcript' })).toBeNull();
+  expect(await repos.settings.get()).toMatchObject({ speakingCapture: 'record' });
+});
+
+it('capture choice: the last choice on this device is selected next time', async () => {
+  const repos = createMemoryRepositories();
+  await repos.settings.update({ speakingCapture: 'transcribe' });
+  await open(MONOLOGUE, { repos, transcription: true });
+  expect(await screen.findByRole('radio', { name: 'Transcribe me' })).toBeChecked();
+});
+
+it('end screen: says the transcription clashed with the recording', async () => {
+  const speech = fakeSpeech({ transcriber: { errorCode: 'audio-capture' } });
+  await open(MONOLOGUE, { speech, transcription: true });
+  await startWith();
+  await screen.findByRole('status', { name: 'Recording' });
+  await userEvent.click(screen.getByRole('button', { name: "I've finished" }));
+  await screen.findByRole('heading', { name: 'Practice finished' });
+  expect(
+    screen.getByText(
+      "The transcription isn't available on this device while recording. Next time, choose «Transcribe me».",
+    ),
+  ).toBeInTheDocument();
+});
+
+it('end screen: says the transcription failed for other reasons', async () => {
+  const speech = fakeSpeech({ transcriber: { errorCode: 'network' } });
+  await open(MONOLOGUE, { speech, transcription: true });
+  await startWith('Transcribe me');
+  expect(await screen.findByText('The transcription failed this time.')).toBeInTheDocument();
+  await userEvent.click(screen.getByRole('button', { name: "I've finished" }));
+  await screen.findByRole('heading', { name: 'Practice finished' });
+  expect(screen.getByText('The transcription failed this time.')).toBeInTheDocument();
+  expect(screen.queryByText(/while recording/)).toBeNull();
 });

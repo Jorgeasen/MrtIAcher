@@ -298,6 +298,106 @@ describe('usePracticeSession', () => {
     expect(result.current.recordingState).toBe('recording');
   });
 
+  it('transcribe only: never opens the recorder and still keeps the transcript and metrics', async () => {
+    const speech = fakeSpeech({
+      transcriber: { transcript: 'I go to the beach, however I also like the mountains.' },
+    });
+    const repos = createMemoryRepositories();
+    const save = vi.spyOn(repos.recordings, 'save');
+    const { result, attempt } = await setup(MONOLOGUE, { speech, repos, transcription: true });
+    act(() => result.current.skipPrep());
+    act(() => result.current.startSpeaking({ record: false }));
+    await flush();
+    expect(speech.recorders).toHaveLength(0);
+    expect(speech.transcribers[0]?.started).toBe(true);
+    expect(result.current.recordingState).toBe('idle');
+    expect(result.current.transcriptState).toBe('on');
+    advance(MIN);
+    await act(() => result.current.stopSpeaking());
+    await flush();
+    expect(save).not.toHaveBeenCalled();
+    expect(result.current.recording).toBeUndefined();
+    expect(result.current.transcriptProblem).toBeUndefined();
+    const stored = await repos.attempts.get(attempt.id);
+    expect(stored?.status).toBe('completed');
+    expect(stored?.tasks[0]?.recordingId).toBeUndefined();
+    expect(stored?.tasks[0]?.transcript).toBe(
+      'I go to the beach, however I also like the mountains.',
+    );
+    expect(stored?.tasks[0]?.metrics?.words).toBe(11);
+    expect(stored?.tasks[0]?.metrics?.wordsPerMinute).toBe(11);
+    expect(stored?.tasks[0]?.metrics).not.toHaveProperty('longPauses');
+    expect(result.current.metrics?.connectorsUsed).toContain('however');
+  });
+
+  it('record only: never starts the transcription even with the setting on', async () => {
+    const speech = fakeSpeech({ transcriber: { transcript: 'secret' } });
+    const { result, repos, attempt } = await setup(MONOLOGUE, { speech, transcription: true });
+    act(() => result.current.skipPrep());
+    act(() => result.current.startSpeaking({ transcribe: false }));
+    await flush();
+    expect(speech.recorders[0]?.started).toBe(true);
+    expect(speech.transcribers).toHaveLength(0);
+    expect(result.current.transcriptState).toBe('off');
+    await act(() => result.current.stopSpeaking());
+    await flush();
+    expect(result.current.transcriptProblem).toBeUndefined();
+    const stored = await repos.attempts.get(attempt.id);
+    expect(stored?.tasks[0]?.recordingId).toBeDefined();
+    expect(stored?.tasks[0]?.transcript).toBeUndefined();
+  });
+
+  it('ignores a recognition error that arrives after the practice was stopped', async () => {
+    const speech = fakeSpeech({ transcriber: { transcript: 'I like the sea.' } });
+    const { result } = await setup(MONOLOGUE, { speech, transcription: true });
+    act(() => result.current.skipPrep());
+    act(() => result.current.startSpeaking());
+    await flush();
+    await act(() => result.current.stopSpeaking());
+    await flush();
+    act(() => speech.transcribers[0]?.fail('aborted'));
+    expect(result.current.transcriptProblem).toBeUndefined();
+    expect(result.current.transcriptState).toBe('on');
+    expect(result.current.transcript).toBe('I like the sea.');
+  });
+
+  it('calls a transcription that fails while recording a clash with the recorder', async () => {
+    const speech = fakeSpeech({ transcriber: { errorCode: 'audio-capture' } });
+    const { result } = await setup(MONOLOGUE, { speech, transcription: true });
+    act(() => result.current.skipPrep());
+    act(() => result.current.startSpeaking());
+    await flush();
+    expect(result.current.transcriptProblem).toBe('clash');
+  });
+
+  it('calls a network error, or a failure with nothing recording, a plain failure', async () => {
+    const network = fakeSpeech({ transcriber: { errorCode: 'network' } });
+    const first = await setup(MONOLOGUE, { speech: network, transcription: true });
+    act(() => first.result.current.skipPrep());
+    act(() => first.result.current.startSpeaking());
+    await flush();
+    expect(first.result.current.transcriptProblem).toBe('failed');
+    first.unmount();
+
+    const alone = fakeSpeech({ transcriber: { errorCode: 'audio-capture' } });
+    const second = await setup(MONOLOGUE, { speech: alone, transcription: true });
+    act(() => second.result.current.skipPrep());
+    act(() => second.result.current.startSpeaking({ record: false }));
+    await flush();
+    expect(second.result.current.transcriptState).toBe('unavailable');
+    expect(second.result.current.transcriptProblem).toBe('failed');
+  });
+
+  it('calls an unsupported transcription a plain failure', async () => {
+    const speech = fakeSpeech({ transcriptionSupported: false });
+    const { result } = await setup(MONOLOGUE, { speech, transcription: true });
+    act(() => result.current.skipPrep());
+    act(() => result.current.startSpeaking());
+    await flush();
+    expect(result.current.transcriptState).toBe('unavailable');
+    expect(result.current.transcriptProblem).toBe('failed');
+  });
+
   it('saves the recording and releases the microphone when the screen closes mid-recording', async () => {
     const speech = fakeSpeech({ transcriber: { transcript: 'hello there' } });
     const { result, repos, attempt, unmount } = await setup(MONOLOGUE, {

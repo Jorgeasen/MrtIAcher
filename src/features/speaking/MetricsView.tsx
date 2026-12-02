@@ -30,7 +30,9 @@ export function MetricsView({
             <li>{t('speaking.metrics.wordsPerMinute', { count: metrics.wordsPerMinute })}</li>
           </>
         )}
-        {recorded && <li>{t('speaking.metrics.longPauses', { count: metrics.longPauses })}</li>}
+        {recorded && metrics.longPauses !== undefined && (
+          <li>{t('speaking.metrics.longPauses', { count: metrics.longPauses })}</li>
+        )}
         {transcribed && (
           <>
             <li>{t('speaking.metrics.connectorsUsed', { list: list(metrics.connectorsUsed) })}</li>

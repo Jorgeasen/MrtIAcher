@@ -222,6 +222,20 @@ test.describe('360px', () => {
     await noHorizontalScroll(page);
   });
 
+  test('with transcription on, the capture choice is offered and fits', async ({ page }) => {
+    await page.goto('#/settings');
+    await page.getByRole('checkbox', { name: 'Transcribe my speaking practice' }).check();
+    await page.goto(`#/speaking/practice/${MONOLOGUE_ID}`);
+    const choice = page.getByRole('radiogroup', { name: 'How to use the microphone' });
+    await expect(choice).toBeVisible();
+    await expect(
+      choice.getByRole('radio', { name: 'Both (if this browser allows it)' }),
+    ).toBeChecked();
+    await choice.getByRole('radio', { name: 'Record me' }).check();
+    await expect(page.getByText(/Transcription is on/)).toBeHidden();
+    await noHorizontalScroll(page);
+  });
+
   test('self-assessment of a dialogue without a recording has no horizontal scroll', async ({
     page,
   }) => {

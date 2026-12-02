@@ -88,7 +88,8 @@ export class BrowserTranscriber implements Transcriber {
       }
     };
     recognition.onerror = (event) => {
-      if (NON_FATAL_ERRORS.has(event.error)) return;
+      // Stopping (or aborting after the timeout) can make the browser fire 'aborted': not a failure.
+      if (this.stopping || NON_FATAL_ERRORS.has(event.error)) return;
       this.failed = true;
       onError(event.error);
     };
