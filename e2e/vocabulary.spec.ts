@@ -39,7 +39,7 @@ test.describe('vocabulary at 360px', () => {
     for (let n = 1; n <= 10; n += 1) {
       await expect(page.getByText(`${n} / 10`)).toBeVisible();
       await page.getByRole('button', { name: 'Show meaning' }).click();
-      if (n === 1) await expect(page.getByText('casero, arrendador')).toBeVisible();
+      if (n === 1) await expect(page.getByText('casero/a, arrendador/a')).toBeVisible();
       await page.getByRole('button', { name: 'Easy' }).click();
     }
     await expect(page.getByRole('heading', { name: 'Session complete' })).toBeVisible();
@@ -50,7 +50,9 @@ test.describe('vocabulary at 360px', () => {
     await expect(page.getByText('0 cards for today')).toBeVisible();
     await expect(page.getByText('10/25 learned')).toBeVisible();
 
-    // A week later the recognise cards are not due yet (8 days), and their produce cards are new.
+    // +7 days is deliberately before the recognise due date (+8 days after Easy): a word never
+    // gets both kinds of card in one session, so at +8 the recognise cards would be due and no
+    // produce card would appear. At +7 only the (already unlocked) produce cards are due.
     await page.clock.fastForward(7 * DAY_MS);
     await page.reload();
     await expect(page.getByText('10 cards for today')).toBeVisible();
