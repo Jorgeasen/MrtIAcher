@@ -344,7 +344,7 @@
     },
     "self": {
       "title": "Phonological control: {{title}}",
-      "intro": "Claude cannot hear your pronunciation. Listen to your recording, read the guide and choose your band.",
+      "intro": "Claude cannot hear your pronunciation. Listen to your recording as if you were a stranger who has not seen the card (or play 30 seconds to someone and ask what you said), read the guide and choose your band.",
       "noRecording": "There is no recording of this task: assess yourself from memory, or accept Claude's estimate.",
       "missing": "The recording is not available on this device.",
       "loadError": "The recording could not be loaded.",

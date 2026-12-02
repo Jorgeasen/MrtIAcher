@@ -1,0 +1,21 @@
+{
+  "id": "b1-speaking-oral-dialogue-0002",
+  "level": "B1",
+  "activity": "speaking",
+  "type": "oral-dialogue",
+  "slot": "speaking-2",
+  "topic": "gifts",
+  "title": "A present for our teacher",
+  "instructions": "Talk with your partner about a present for your teacher. Give your ideas, listen to your partner's ideas and try to reach an agreement on every point below.",
+  "situation": "Your English teacher, Helen, is leaving the school at the end of the course to live in another country. Everyone in the class has given some money, and there are 120 euros for a present. The two of you have to choose it and plan how to give it to her.",
+  "roles": {
+    "candidateA": "You think the best present is an experience, for example a dinner for two at a good restaurant or tickets for a show, because she will remember it and she does not have to carry it to her new country. You would like to give it to her by surprise at the end of the last class.",
+    "candidateB": "Prefers something she can keep: a photo book of the class with a message from every student, because it is personal and lasts for ever, and it costs only about 40 euros, so there is money left for flowers on the last day. Thinks a restaurant voucher is not a good idea because she is moving very soon and may not have time to use it. Accepts an experience only if it is something she can do before she leaves: for example a class dinner with her on the last day, where each student pays for their own meal and the 120 euros pays for Helen's dinner and the photo book; the class still writes her messages."
+  },
+  "goals": ["Choose the present.", "Decide when and how to give it to Helen."],
+  "properNouns": ["Helen"],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}
