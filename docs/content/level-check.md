@@ -17,7 +17,7 @@ Los mensajes de error indican el porcentaje y ejemplos de palabras, por ejemplo 
 
 ## Mazos de vocabulario
 
-`pnpm validate:content` también comprueba que cada palabra de un mazo (`content/<level>/vocabulary/<id>.json`) esté en el nivel del mazo o por debajo según CEFR-J; las excepciones justificadas van en `allowedWords` del mazo. Los ids de palabra siguen la convención permanente `<level>-word-<palabra>-<categoría>` (p. ej. `b1-word-reliable-adj`, `b1-word-get-on-with-phrase`): son claves en IndexedDB, así que una vez publicados no se renombran nunca, y un segundo sentido de la misma palabra recibe el sufijo `-2` (p. ej. `b1-word-bill-noun-2`) en lugar de cambiar el id existente.
+`pnpm validate:content` también comprueba el nivel de cada palabra de los mazos de vocabulario; la regla y la convención de ids están en [vocabulary.md](vocabulary.md).
 
 ## Fuente de la lista y licencia
 

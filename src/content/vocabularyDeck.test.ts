@@ -26,14 +26,28 @@ describe('vocabularyDeckSchema', () => {
     expect(messages(deck)).toContain('words.0.example must contain exactly one');
   });
 
-  it.each(['reliable-adj', 'b1-word-Reliable-adj', 'b1-word-reliable', 'b2-word-reliable-adj'])(
-    'rejects the word id %s',
+  it.each(['b1-word-bill-noun-2', 'b1-word-get-on-with-phrase-2', 'b1-word-bill-noun-12'])(
+    'accepts the word id %s (numeric suffix for a second sense)',
     (id) => {
       const deck = deckFixture();
       wordAt(deck, 0).id = id;
-      expect(messages(deck)).toContain('words.0.id');
+      expect(messages(deck)).toBe('');
     },
   );
+
+  it.each([
+    'reliable-adj',
+    'b1-word-Reliable-adj',
+    'b1-word-reliable',
+    'b2-word-reliable-adj',
+    'b1-word-bill-2',
+    'b1-word-bill-noun-',
+    'b1-word-bill-noun-2a',
+  ])('rejects the word id %s', (id) => {
+    const deck = deckFixture();
+    wordAt(deck, 0).id = id;
+    expect(messages(deck)).toContain('words.0.id');
+  });
 
   it('rejects an empty answer', () => {
     const deck = deckFixture();
