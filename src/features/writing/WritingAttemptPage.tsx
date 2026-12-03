@@ -282,5 +282,5 @@ function PackageButton({
       };
     }),
   });
-  return <CopyPackage text={text} />;
+  return <CopyPackage text={text} variant="secondary" />;
 }
