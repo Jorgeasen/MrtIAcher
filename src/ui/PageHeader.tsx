@@ -7,7 +7,7 @@ import { Chip } from './Chip';
 import { IconSettings } from './icons';
 import { skillTheme } from './skills';
 
-type HeaderSkill = Activity | 'vocabulary' | 'mock';
+export type HeaderSkill = Activity | 'vocabulary' | 'mock';
 
 interface PageHeaderProps {
   /** hero: cobalt with the azulejo (Home and Practice only); compact: white, every other screen. */

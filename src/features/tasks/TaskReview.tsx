@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { TaskContent } from '../../content/taskContent';
 import type { Attempt } from '../../data/attempts';
 import type { TaskScore } from '../../domain/taskScoring';
+import { Card } from '../../ui/Card';
 import { audioUrl } from '../listening/audioUrl';
 import { PracticePlayer } from '../listening/PracticePlayer';
 import { AddWordDialog } from '../vocabulary/AddWordDialog';
@@ -64,6 +65,13 @@ function rows(task: TaskContent): ReviewRow[] {
   }
 }
 
+// The status is also written out in the row: the coloured left edge is never the only signal.
+const STATUS_EDGE = {
+  correct: 'border-l-success',
+  incorrect: 'border-l-danger',
+  unanswered: 'border-l-danger',
+} as const;
+
 export function TaskReview({
   task,
   score,
@@ -91,15 +99,15 @@ export function TaskReview({
 
   return (
     <div className="space-y-4">
-      <section className="space-y-1 rounded border border-slate-200 bg-white p-3">
-        <p className="text-lg font-semibold">
+      <Card as="section" elevated className="space-y-1">
+        <p className="text-xl font-extrabold">
           {t('review.summary', { correct: score.correct, max: score.maxPoints })}
         </p>
         <p className="text-sm">{t('review.extra', { n: score.extraAnswers })}</p>
         <p className="text-sm">
           {t('review.points', { points: score.points, max: score.maxPoints })}
         </p>
-      </section>
+      </Card>
 
       {canPick && (
         <AddWordsToggle
@@ -112,11 +120,13 @@ export function TaskReview({
       )}
 
       {text && (
-        <section
+        <Card
+          as="section"
+          elevated
           aria-labelledby={`${task.id}-text`}
-          className="min-w-0 space-y-3 rounded border border-slate-200 bg-white p-3"
+          className="min-w-0 space-y-3 leading-relaxed"
         >
-          <h2 id={`${task.id}-text`} className="font-semibold">
+          <h2 id={`${task.id}-text`} className="text-lg font-extrabold">
             {text.title ?? t('review.text')}
           </h2>
           {text.paragraphs.map((segments, i) => (
@@ -124,7 +134,7 @@ export function TaskReview({
               <PickableText segments={segments} active={addWords} onPick={setPicked} />
             </p>
           ))}
-        </section>
+        </Card>
       )}
 
       {stimulus?.kind === 'audio' && (
@@ -134,8 +144,8 @@ export function TaskReview({
             durationSeconds={stimulus.durationSeconds}
             showCounter={false}
           />
-          <section className="space-y-1 rounded border border-slate-200 bg-white p-3">
-            <h2 className="text-sm font-semibold">{t('review.transcript')}</h2>
+          <Card as="section" className="space-y-1.5">
+            <h2 className="text-sm font-extrabold">{t('review.transcript')}</h2>
             {stimulus.script.map((turn, i) => (
               <p key={i} className="text-sm break-words">
                 <span className="font-semibold">{turn.speaker}:</span>{' '}
@@ -146,7 +156,7 @@ export function TaskReview({
                 />
               </p>
             ))}
-          </section>
+          </Card>
         </>
       )}
 
@@ -156,12 +166,13 @@ export function TaskReview({
           const status = result?.status ?? 'unanswered';
           const given = answers[row.id]?.trim();
           return (
-            <li
+            <Card
+              as="li"
               key={row.id}
               data-status={status}
-              className="space-y-1 rounded border border-slate-200 bg-white p-3 break-words"
+              className={`space-y-1 border-l-4 break-words ${STATUS_EDGE[status]}`}
             >
-              <p className="font-medium">
+              <p className="font-semibold">
                 {t('task.item', { id: row.id })}
                 {row.prompt &&
                   (pickablePrompts ? (
@@ -177,7 +188,7 @@ export function TaskReview({
                     `. ${row.prompt}`
                   ))}{' '}
                 <span
-                  className={`text-sm ${status === 'correct' ? 'text-green-700' : 'text-red-700'}`}
+                  className={`text-sm font-extrabold ${status === 'correct' ? 'text-success' : 'text-danger'}`}
                 >
                   {t(`review.${status}`)}
                 </span>
@@ -188,8 +199,8 @@ export function TaskReview({
                 })}
               </p>
               <p className="text-sm">{t('review.correctAnswer', { answer: row.correct })}</p>
-              <p className="text-sm text-slate-600">{row.explanation}</p>
-            </li>
+              <p className="text-sm text-ink/75">{row.explanation}</p>
+            </Card>
           );
         })}
       </ol>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useSettings } from '../../app/settings/SettingsProvider';
@@ -7,7 +7,10 @@ import { useTaskContent } from '../../content/useTaskContent';
 import type { Attempt } from '../../data/attempts';
 import { useRepositories } from '../../data/RepositoryProvider';
 import type { Level, ObjectiveActivity } from '../../domain/types';
+import { Button } from '../../ui/Button';
+import { buttonClass } from '../../ui/buttonClass';
 import { LoadError } from '../../ui/LoadError';
+import { PageHeader, type HeaderSkill } from '../../ui/PageHeader';
 import { unlockAudio } from '../listening/sharedAudio';
 import { abandoned, resumePath } from '../practice/attemptHelpers';
 import { ListeningSection } from './ListeningSection';
@@ -24,16 +27,36 @@ type View =
   | { phase: 'resume'; existing: Attempt }
   | { phase: 'run'; attempt: Attempt; audioUnlocked: boolean };
 
+const LINK = 'font-semibold text-cobalt underline underline-offset-2';
+
 function Message({ text, backPath }: { text: string; backPath?: string }) {
   const { t } = useTranslation();
   return (
     <div className="space-y-3">
       <p>{text}</p>
       {backPath && (
-        <Link to={backPath} className="text-indigo-700 underline">
+        <Link to={backPath} className={LINK}>
           {t('practice.back')}
         </Link>
       )}
+    </div>
+  );
+}
+
+/** The section's header (skill name, strip) over every screen but a running reading section. */
+function Frame({
+  title,
+  skill,
+  children,
+}: {
+  title: string;
+  skill?: HeaderSkill;
+  children: ReactNode;
+}) {
+  return (
+    <div>
+      <PageHeader variant="compact" title={title} {...(skill ? { skill } : {})} />
+      <div className="space-y-4">{children}</div>
     </div>
   );
 }
@@ -50,7 +73,11 @@ export function SectionPage({
   const params = useParams();
   const activity = given ?? params.activity;
   if (activity !== 'reading' && activity !== 'listening') {
-    return <Message text={t('activity.notFound')} />;
+    return (
+      <Frame title={t('nav.practice')}>
+        <Message text={t('activity.notFound')} />
+      </Frame>
+    );
   }
   return <SectionFlow key={activity} activity={activity} mock={mock} />;
 }
@@ -107,103 +134,119 @@ function SectionFlow({ activity, mock }: { activity: ObjectiveActivity; mock?: M
     }
   }
 
-  const button = 'rounded border border-slate-300 bg-white px-3 py-2 text-sm';
-  const primary = 'rounded bg-indigo-600 px-3 py-2 text-sm text-white disabled:opacity-60';
+  // A section of a mock exam takes the mock's cobalt strip.
+  const skill: HeaderSkill = mock ? 'mock' : activity;
+  const finished = (done: Attempt) =>
+    mock ? mock.onFinished(done) : void navigate(resultsPath(done), { replace: true });
 
-  // Running needs the tasks; resuming shows the problem but keeps "Discard" (see below).
-  if (view.phase === 'run' && loaded.status === 'loading') return <p>{t('common.loading')}</p>;
-  if (view.phase === 'run' && loaded.status === 'error') {
-    return <LoadError onRetry={loaded.retry} />;
-  }
-
-  switch (view.phase) {
-    case 'loading':
-      return <p>{t('practice.loading')}</p>;
-    case 'error':
-      return <Message text={t('practice.loadError')} backPath={backPath} />;
-    case 'conflict':
+  // A running reading section has its own header: the title of the task on screen.
+  if (view.phase === 'run' && loaded.status === 'ready' && view.attempt.activity === 'reading') {
+    const tasks = resolveSectionTasks(view.attempt, loaded.tasks);
+    if (tasks) {
       return (
-        <div className="space-y-3">
-          <p>{t('practice.conflict')}</p>
-          <div className="flex flex-wrap gap-2">
-            <Link to={resumePath(view.existing)} className={button}>
-              {t('practice.continueCurrent')}
-            </Link>
-            <button type="button" className={primary} onClick={() => void discard(view.existing)}>
-              {t('practice.discardAndStart')}
-            </button>
-          </div>
-        </div>
-      );
-    case 'resume': {
-      const playable =
-        loaded.status === 'ready' && resolveSectionTasks(view.existing, loaded.tasks) !== null;
-      return (
-        <div className="space-y-3">
-          {loaded.status === 'error' ? (
-            <LoadError onRetry={loaded.retry} />
-          ) : loaded.status === 'loading' ? (
-            <p>{t('common.loading')}</p>
-          ) : (
-            <p>{t(playable ? 'section.inProgress' : 'section.unavailableTasks')}</p>
-          )}
-          <div className="flex flex-wrap gap-2">
-            {playable && (
-              <button
-                type="button"
-                className={primary}
-                onClick={() => {
-                  const listening = view.existing.activity === 'listening';
-                  if (listening) unlockAudio();
-                  setView({ phase: 'run', attempt: view.existing, audioUnlocked: listening });
-                }}
-              >
-                {t('section.continue')}
-              </button>
-            )}
-            <button type="button" className={button} onClick={() => void discard(view.existing)}>
-              {t('section.discard')}
-            </button>
-          </div>
-        </div>
-      );
-    }
-    case 'run': {
-      const tasks = resolveSectionTasks(view.attempt, loaded.tasks);
-      if (!tasks) return <Message text={t('section.unavailableTasks')} backPath={backPath} />;
-      const finished = (done: Attempt) =>
-        mock ? mock.onFinished(done) : void navigate(resultsPath(done), { replace: true });
-      return view.attempt.activity === 'listening' ? (
-        <ListeningSection
-          key={view.attempt.id}
-          initial={view.attempt}
-          tasks={tasks}
-          audioUnlocked={view.audioUnlocked}
-          onFinished={finished}
-        />
-      ) : (
         <ReadingSection
           key={view.attempt.id}
           initial={view.attempt}
           tasks={tasks}
+          skill={skill}
           onFinished={finished}
         />
       );
     }
-    case 'idle':
-      return (
-        <IdleScreen
-          activity={activity}
-          level={mock?.level}
-          onStart={() => {
-            if (activity === 'listening') unlockAudio();
-            void start((attempt) => forMock(attempt, mock));
-          }}
-          starting={starting}
-          problem={problem}
-        />
-      );
   }
+
+  const body = ((): ReactNode => {
+    // Running needs the tasks; resuming shows the problem but keeps "Discard" (see below).
+    if (view.phase === 'run' && loaded.status === 'loading') return <p>{t('common.loading')}</p>;
+    if (view.phase === 'run' && loaded.status === 'error') {
+      return <LoadError onRetry={loaded.retry} />;
+    }
+
+    switch (view.phase) {
+      case 'loading':
+        return <p>{t('practice.loading')}</p>;
+      case 'error':
+        return <Message text={t('practice.loadError')} backPath={backPath} />;
+      case 'conflict':
+        return (
+          <>
+            <p>{t('practice.conflict')}</p>
+            <div className="flex flex-wrap gap-2">
+              <Link to={resumePath(view.existing)} className={buttonClass('secondary')}>
+                {t('practice.continueCurrent')}
+              </Link>
+              <Button onClick={() => void discard(view.existing)}>
+                {t('practice.discardAndStart')}
+              </Button>
+            </div>
+          </>
+        );
+      case 'resume': {
+        const playable =
+          loaded.status === 'ready' && resolveSectionTasks(view.existing, loaded.tasks) !== null;
+        return (
+          <>
+            {loaded.status === 'error' ? (
+              <LoadError onRetry={loaded.retry} />
+            ) : loaded.status === 'loading' ? (
+              <p>{t('common.loading')}</p>
+            ) : (
+              <p>{t(playable ? 'section.inProgress' : 'section.unavailableTasks')}</p>
+            )}
+            <div className="flex flex-wrap gap-2">
+              {playable && (
+                <Button
+                  onClick={() => {
+                    const listening = view.existing.activity === 'listening';
+                    if (listening) unlockAudio();
+                    setView({ phase: 'run', attempt: view.existing, audioUnlocked: listening });
+                  }}
+                >
+                  {t('section.continue')}
+                </Button>
+              )}
+              <Button variant="secondary" onClick={() => void discard(view.existing)}>
+                {t('section.discard')}
+              </Button>
+            </div>
+          </>
+        );
+      }
+      case 'run': {
+        // Reading with its tasks returned above: here only listening, or tasks that are gone.
+        const tasks = resolveSectionTasks(view.attempt, loaded.tasks);
+        if (!tasks) return <Message text={t('section.unavailableTasks')} backPath={backPath} />;
+        return (
+          <ListeningSection
+            key={view.attempt.id}
+            initial={view.attempt}
+            tasks={tasks}
+            audioUnlocked={view.audioUnlocked}
+            onFinished={finished}
+          />
+        );
+      }
+      case 'idle':
+        return (
+          <IdleScreen
+            activity={activity}
+            level={mock?.level}
+            onStart={() => {
+              if (activity === 'listening') unlockAudio();
+              void start((attempt) => forMock(attempt, mock));
+            }}
+            starting={starting}
+            problem={problem}
+          />
+        );
+    }
+  })();
+
+  return (
+    <Frame title={t(`nav.${activity}`)} skill={skill}>
+      {body}
+    </Frame>
+  );
 }
 
 function IdleScreen({
@@ -224,26 +267,20 @@ function IdleScreen({
   const minutes =
     getExamSpec(level ?? settings.targetLevel).activities[activity].durationMinutes ?? 0;
   return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-bold">{t(`nav.${activity}`)}</h1>
+    <>
       <p>{t('section.intro', { minutes })}</p>
       {activity === 'listening' && <p>{t('section.introListening')}</p>}
       {problem && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm font-semibold text-danger">
           {problem.kind === 'noContent' && t('section.noContent')}
           {problem.kind === 'audio' &&
             t('section.audioMissing', { titles: problem.titles.join(', ') })}
           {problem.kind === 'error' && t('section.startError')}
         </p>
       )}
-      <button
-        type="button"
-        disabled={starting}
-        onClick={onStart}
-        className="rounded bg-indigo-600 px-4 py-2 text-white disabled:opacity-60"
-      >
+      <Button disabled={starting} onClick={onStart} className="w-full sm:w-auto">
         {starting ? t('section.starting') : t('section.start')}
-      </button>
-    </div>
+      </Button>
+    </>
   );
 }

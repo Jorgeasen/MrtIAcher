@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router';
 import type { TaskSpec } from '../../content/examSpec';
@@ -11,9 +11,13 @@ import { requestPersistentStorage } from '../../data/requestPersistentStorage';
 import { useRepositories } from '../../data/RepositoryProvider';
 import { scoreTask } from '../../domain/taskScoring';
 import type { ObjectiveActivity } from '../../domain/types';
+import { Button } from '../../ui/Button';
+import { buttonClass } from '../../ui/buttonClass';
 import { LoadError } from '../../ui/LoadError';
+import { PageHeader } from '../../ui/PageHeader';
 import { audioUrl } from '../listening/audioUrl';
 import { PracticePlayer } from '../listening/PracticePlayer';
+import { taskChips, taskCrumb } from '../tasks/taskHeader';
 import { TaskReview } from '../tasks/TaskReview';
 import { TaskView } from '../tasks/TaskView';
 import { abandoned, newTaskAttempt, resumePath, reviewPath } from './attemptHelpers';
@@ -26,34 +30,62 @@ function findTaskSpec(task: TaskContent): TaskSpec | undefined {
   return getExamSpec(task.level).activities[task.activity].tasks.find((s) => s.id === task.slot);
 }
 
-function Message({ text, activity }: { text: string; activity?: string }) {
+const LINK = 'font-semibold text-cobalt underline underline-offset-2';
+
+/** A screen without a task to show (loading, conflict, not found): the skill's header. */
+function Frame({ activity, children }: { activity?: ObjectiveActivity; children: ReactNode }) {
   const { t } = useTranslation();
   return (
-    <div className="space-y-3">
+    <div>
+      <PageHeader
+        variant="compact"
+        title={t(activity ? `nav.${activity}` : 'nav.practice')}
+        {...(activity ? { skill: activity } : {})}
+      />
+      <div className="space-y-3">{children}</div>
+    </div>
+  );
+}
+
+function Message({ text, activity }: { text: string; activity?: ObjectiveActivity }) {
+  const { t } = useTranslation();
+  return (
+    <Frame {...(activity ? { activity } : {})}>
       <p>{text}</p>
       {activity && (
-        <Link to={`/${activity}`} className="text-indigo-700 underline">
+        <Link to={`/${activity}`} className={LINK}>
           {t('practice.back')}
         </Link>
       )}
-    </div>
+    </Frame>
   );
+}
+
+function known(activity: string | undefined): { activity?: ObjectiveActivity } {
+  return isObjectiveActivity(activity) ? { activity } : {};
 }
 
 export function PracticePage() {
   const { t } = useTranslation();
   const { activity, taskId } = useParams();
   const loaded = useTaskContent(taskId ? [taskId] : []);
-  if (loaded.status === 'loading') return <p>{t('common.loading')}</p>;
-  if (loaded.status === 'error') return <LoadError onRetry={loaded.retry} />;
+  if (loaded.status === 'loading') {
+    return (
+      <Frame {...known(activity)}>
+        <p>{t('common.loading')}</p>
+      </Frame>
+    );
+  }
+  if (loaded.status === 'error') {
+    return (
+      <Frame {...known(activity)}>
+        <LoadError onRetry={loaded.retry} />
+      </Frame>
+    );
+  }
   const task = taskId ? loaded.tasks.get(taskId) : undefined;
   if (!isObjectiveActivity(activity) || !task || task.activity !== activity) {
-    return (
-      <Message
-        text={t('practice.notFound')}
-        activity={isObjectiveActivity(activity) ? activity : undefined}
-      />
-    );
+    return <Message text={t('practice.notFound')} {...known(activity)} />;
   }
   const taskSpec = findTaskSpec(task);
   if (!taskSpec) return <Message text={t('practice.notFound')} activity={activity} />;
@@ -116,30 +148,29 @@ function PracticeRunner({ task, taskSpec }: { task: TaskContent; taskSpec: TaskS
     }
   }
 
-  if (!start) return <p>{t('practice.loading')}</p>;
+  if (!start) {
+    return (
+      <Frame activity={task.activity}>
+        <p>{t('practice.loading')}</p>
+      </Frame>
+    );
+  }
   if (start.phase === 'error')
     return <Message text={t('practice.loadError')} activity={task.activity} />;
   if (start.phase === 'conflict') {
     const { existing } = start;
     return (
-      <div className="space-y-3">
+      <Frame activity={task.activity}>
         <p>{t('practice.conflict')}</p>
         <div className="flex flex-wrap gap-2">
-          <Link
-            to={resumePath(existing)}
-            className="rounded border border-slate-300 bg-white px-3 py-2 text-sm"
-          >
+          <Link to={resumePath(existing)} className={buttonClass('secondary')}>
             {t('practice.continueCurrent')}
           </Link>
-          <button
-            type="button"
-            className="rounded bg-indigo-600 px-3 py-2 text-sm text-white"
-            onClick={() => void discardAndStart(existing)}
-          >
+          <Button onClick={() => void discardAndStart(existing)}>
             {t('practice.discardAndStart')}
-          </button>
+          </Button>
         </div>
-      </div>
+      </Frame>
     );
   }
   return (
@@ -218,38 +249,41 @@ function PracticeBody({
 
   const stimulus = task.stimulus;
   return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-bold">{task.title}</h1>
-      <p>{task.instructions}</p>
-      {stimulus?.kind === 'audio' && (
-        <PracticePlayer
-          src={audioUrl(stimulus.audio, stimulus.scriptHash)}
-          durationSeconds={stimulus.durationSeconds}
-          examPlays={taskSpec.playCount}
-          plays={current?.plays ?? 0}
-          onPlaysChange={(plays) => void persist(patchTask({ plays }))}
-        />
-      )}
-      <TaskView
-        task={task}
-        taskSpec={taskSpec}
-        answers={answers}
-        onChange={change}
-        disabled={checking}
+    <div>
+      <PageHeader
+        variant="compact"
+        skill={task.activity}
+        crumb={taskCrumb(task, t)}
+        title={task.title}
+        chips={taskChips(task, t)}
       />
-      {saveFailed && (
-        <p role="alert" className="text-sm text-red-700">
-          {t('practice.saveError')}
-        </p>
-      )}
-      <button
-        type="button"
-        disabled={checking}
-        onClick={() => void check()}
-        className="rounded bg-indigo-600 px-4 py-2 text-white disabled:opacity-60"
-      >
-        {t('practice.checkAnswers')}
-      </button>
+      <div className="space-y-4">
+        <p>{task.instructions}</p>
+        {stimulus?.kind === 'audio' && (
+          <PracticePlayer
+            src={audioUrl(stimulus.audio, stimulus.scriptHash)}
+            durationSeconds={stimulus.durationSeconds}
+            examPlays={taskSpec.playCount}
+            plays={current?.plays ?? 0}
+            onPlaysChange={(plays) => void persist(patchTask({ plays }))}
+          />
+        )}
+        <TaskView
+          task={task}
+          taskSpec={taskSpec}
+          answers={answers}
+          onChange={change}
+          disabled={checking}
+        />
+        {saveFailed && (
+          <p role="alert" className="text-sm font-semibold text-danger">
+            {t('practice.saveError')}
+          </p>
+        )}
+        <Button disabled={checking} onClick={() => void check()} className="w-full sm:w-auto">
+          {t('practice.checkAnswers')}
+        </Button>
+      </div>
     </div>
   );
 }
@@ -277,38 +311,41 @@ export function PracticeReviewPage() {
     };
   }, [attempts, attemptId]);
 
-  if (attempt === undefined || loaded.status === 'loading') return <p>{t('practice.loading')}</p>;
-  if (loaded.status === 'error') return <LoadError onRetry={loaded.retry} />;
-  const task = taskId ? loaded.tasks.get(taskId) : undefined;
-  if (attempt === 'error') {
+  if (attempt === undefined || loaded.status === 'loading') {
     return (
-      <Message
-        text={t('practice.loadError')}
-        activity={isObjectiveActivity(activity) ? activity : undefined}
-      />
+      <Frame {...known(activity)}>
+        <p>{t('practice.loading')}</p>
+      </Frame>
     );
   }
+  if (loaded.status === 'error') {
+    return (
+      <Frame {...known(activity)}>
+        <LoadError onRetry={loaded.retry} />
+      </Frame>
+    );
+  }
+  const task = taskId ? loaded.tasks.get(taskId) : undefined;
+  if (attempt === 'error') return <Message text={t('practice.loadError')} {...known(activity)} />;
   const score = attempt?.tasks.find((a) => a.taskId === taskId)?.score;
   if (!attempt || !task || !score || !isObjectiveActivity(activity)) {
-    return (
-      <Message
-        text={t('practice.notFound')}
-        activity={isObjectiveActivity(activity) ? activity : undefined}
-      />
-    );
+    return <Message text={t('practice.notFound')} {...known(activity)} />;
   }
   return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-bold">
-        {t('practice.reviewTitle')}: {task.title}
-      </h1>
-      <TaskReview task={task} score={score} attempt={attempt} />
-      <Link
-        to={`/${activity}`}
-        className="inline-block rounded border border-slate-300 bg-white px-3 py-2 text-sm"
-      >
-        {t('practice.another')}
-      </Link>
+    <div>
+      <PageHeader
+        variant="compact"
+        skill={activity}
+        crumb={taskCrumb(task, t)}
+        title={`${t('practice.reviewTitle')}: ${task.title}`}
+        chips={taskChips(task, t)}
+      />
+      <div className="space-y-4">
+        <TaskReview task={task} score={score} attempt={attempt} />
+        <Link to={`/${activity}`} className={buttonClass('secondary')}>
+          {t('practice.another')}
+        </Link>
+      </div>
     </div>
   );
 }

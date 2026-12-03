@@ -1,16 +1,40 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 import { getExamSpec } from '../../content/examSpecs';
 import { useTaskContent } from '../../content/useTaskContent';
 import type { Attempt } from '../../data/attempts';
 import { useRepositories } from '../../data/RepositoryProvider';
+import { buttonClass } from '../../ui/buttonClass';
+import { Card } from '../../ui/Card';
 import { formatMark } from '../../ui/formatMark';
 import { LoadError } from '../../ui/LoadError';
+import { MarkBar } from '../../ui/MarkBar';
+import { PageHeader } from '../../ui/PageHeader';
 import { TaskReview } from '../tasks/TaskReview';
 
 function isObjective(value: string | undefined): value is 'reading' | 'listening' {
   return value === 'reading' || value === 'listening';
+}
+
+function Frame({
+  activity,
+  children,
+}: {
+  activity: 'reading' | 'listening' | undefined;
+  children: ReactNode;
+}) {
+  const { t } = useTranslation();
+  return (
+    <div>
+      <PageHeader
+        variant="compact"
+        title={t('section.results.title')}
+        {...(activity ? { skill: activity, crumb: t(`nav.${activity}`) } : {})}
+      />
+      <div className="space-y-4">{children}</div>
+    </div>
+  );
 }
 
 export function SectionResultsPage() {
@@ -40,19 +64,32 @@ export function SectionResultsPage() {
   );
 
   const back = isObjective(activity) ? (
-    <Link to={`/${activity}`} className="inline-block text-indigo-700 underline">
+    <Link to={`/${activity}`} className={buttonClass('secondary')}>
       {t('section.results.back')}
     </Link>
   ) : null;
 
-  if (attempt === undefined || loaded.status === 'loading') return <p>{t('practice.loading')}</p>;
-  if (loaded.status === 'error') return <LoadError onRetry={loaded.retry} />;
+  const skill = isObjective(activity) ? activity : undefined;
+  if (attempt === undefined || loaded.status === 'loading') {
+    return (
+      <Frame activity={skill}>
+        <p>{t('practice.loading')}</p>
+      </Frame>
+    );
+  }
+  if (loaded.status === 'error') {
+    return (
+      <Frame activity={skill}>
+        <LoadError onRetry={loaded.retry} />
+      </Frame>
+    );
+  }
   if (attempt === 'error' || attempt === null || attempt.mode !== 'section') {
     return (
-      <div className="space-y-3">
+      <Frame activity={skill}>
         <p>{t(attempt === 'error' ? 'practice.loadError' : 'practice.notFound')}</p>
-        {back}
-      </div>
+        <div>{back}</div>
+      </Frame>
     );
   }
 
@@ -66,37 +103,37 @@ export function SectionResultsPage() {
   const passed = (attempt.sectionMark ?? 0) >= minimum;
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-bold">{t('section.results.title')}</h1>
+    <Frame activity={skill}>
       {attempt.timedOut && (
-        <div role="status" className="rounded border border-amber-300 bg-amber-50 p-3">
+        <div role="status" className="rounded-xl border border-warning/30 bg-warning-soft p-4">
           <p className="font-semibold">{t('section.timeUp')}</p>
           <p className="text-sm">{t('section.timeUpHint')}</p>
         </div>
       )}
-      <section className="space-y-1">
-        <p className="text-4xl font-bold">{t('section.results.total', { points, max })}</p>
+      <Card as="section" elevated className="space-y-2">
+        <p className="font-serif text-4xl">{t('section.results.total', { points, max })}</p>
         <p>{t('section.results.breakdown', { correct, penalty })}</p>
         <p>
           {t('section.results.mark', { mark: formatMark(i18n.language, attempt.sectionMark ?? 0) })}
         </p>
-        <p className={passed ? 'font-semibold text-green-700' : 'font-semibold text-red-700'}>
+        <MarkBar mark={attempt.sectionMark ?? 0} min={minimum} />
+        <p className={`font-extrabold ${passed ? 'text-success' : 'text-danger'}`}>
           {t(passed ? 'section.results.passed' : 'section.results.failed', { min: minimum })}
         </p>
-      </section>
+      </Card>
       {attempt.tasks.map((entry, i) => {
         const task = loaded.tasks.get(entry.taskId);
         if (!task || !entry.score) return null;
         return (
-          <section key={entry.taskId} className="space-y-3">
-            <h2 className="text-lg font-semibold">
+          <section key={entry.taskId} className="space-y-3 pt-2">
+            <h2 className="text-lg leading-snug font-extrabold">
               {t('section.taskOf', { n: i + 1, total: attempt.tasks.length })}: {task.title}
             </h2>
             <TaskReview task={task} score={entry.score} attempt={attempt} />
           </section>
         );
       })}
-      {back}
-    </div>
+      <div>{back}</div>
+    </Frame>
   );
 }

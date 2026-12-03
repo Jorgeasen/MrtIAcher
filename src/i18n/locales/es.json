@@ -213,7 +213,10 @@
     "options": "Opciones",
     "candidates": "Frases",
     "overused_one": "La opción {{option}} se usa más de una vez — en el examen esto cuesta {{count}} punto",
-    "overused_other": "La opción {{option}} se usa más de una vez — en el examen esto cuesta {{count}} puntos"
+    "overused_other": "La opción {{option}} se usa más de una vez — en el examen esto cuesta {{count}} puntos",
+    "crumb": "{{activity}} · Parte {{n}}",
+    "questions_one": "{{count}} pregunta",
+    "questions_other": "{{count}} preguntas"
   },
   "review": {
     "summary": "{{correct}} de {{max}} correctas",
@@ -283,7 +286,8 @@
       "failed": "Por debajo de {{min}}",
       "back": "Volver a la actividad"
     },
-    "submitError": "No se han podido entregar tus respuestas"
+    "submitError": "No se han podido entregar tus respuestas",
+    "crumb": "{{activity}} · Tarea {{n}} de {{total}}"
   },
   "criteria": {
     "task-fulfilment": "Cumplimiento de la tarea",

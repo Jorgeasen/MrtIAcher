@@ -2,8 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Attempt } from '../../data/attempts';
 import { phaseAt, type Phase } from '../../domain/listeningTimeline';
+import { Button } from '../../ui/Button';
+import { Chip } from '../../ui/Chip';
 import { audioUrl } from '../listening/audioUrl';
 import { hasUnlockSource, sharedAudio, unlockAudio } from '../listening/sharedAudio';
+import { taskChips } from '../tasks/taskHeader';
 import { TaskView } from '../tasks/TaskView';
 import { AnswerSaveWarning, ClockBadge, SubmitProblem } from './SectionChrome';
 import { guidedTimeline, type SectionTask } from './sectionHelpers';
@@ -150,15 +153,15 @@ export function ListeningSection({
   }, [finished]);
 
   const started = tasks.slice(0, taskIndex + 1);
-  const button = 'rounded bg-indigo-600 px-3 py-2 text-sm text-white';
 
   return (
     <div className="space-y-4">
-      <div className="sticky top-[env(safe-area-inset-top)] space-y-2 border-b border-slate-200 bg-white py-2">
+      {/* Stays on screen while the tasks scroll; below the status bar (safe-area inset). */}
+      <div className="sticky top-[env(safe-area-inset-top)] z-10 space-y-2 rounded-xl border border-line bg-surface px-3 py-2 shadow-card">
         <ClockBadge clock={clock} />
         {phase && (
           <p className="flex flex-wrap items-baseline gap-2">
-            <span className="font-medium">
+            <span className="font-semibold">
               {phase.kind === 'play'
                 ? t('section.phase.play', {
                     n: phase.playNumber,
@@ -166,45 +169,53 @@ export function ListeningSection({
                   })
                 : t(`section.phase.${phase.kind}`)}
             </span>
-            <span className="text-lg tabular-nums">
+            <span className="text-lg font-extrabold tabular-nums">
               {formatClock((phase.endsAt - clock.elapsedMs / 1000) * 1000)}
             </span>
           </p>
         )}
         {!unlocked && (
           <div className="space-y-1">
-            <button
-              type="button"
-              className={button}
+            <Button
+              size="sm"
               onClick={() => {
                 unlockAudio();
                 setUnlocked(true);
               }}
             >
               {t('section.resume')}
-            </button>
+            </Button>
             <p className="text-sm">{t('section.resumeHintReopened')}</p>
           </div>
         )}
         {unlocked && blocked && playKey !== null && (
           <div className="space-y-1">
-            <button type="button" className={button} onClick={() => playFromOffset()}>
+            <Button size="sm" onClick={() => playFromOffset()}>
               {t('section.resume')}
-            </button>
+            </Button>
             <p className="text-sm">{t('section.resumeHint')}</p>
           </div>
         )}
         {audioFailed && (
-          <p role="alert" className="text-sm text-red-700">
+          <p role="alert" className="text-sm font-semibold text-danger">
             {t('section.audioError')}
           </p>
         )}
       </div>
       {started.map(({ task, spec }, i) => (
         <section key={task.id} className="space-y-3">
-          <h2 className="text-lg font-semibold">
-            {t('section.taskOf', { n: i + 1, total: tasks.length })}: {task.title}
-          </h2>
+          <div className="space-y-1.5">
+            <h2 className="text-lg leading-snug font-extrabold">
+              {t('section.taskOf', { n: i + 1, total: tasks.length })}: {task.title}
+            </h2>
+            <ul className="flex flex-wrap gap-1.5">
+              {taskChips(task, t).map((chip, j) => (
+                <li key={`${j}:${chip}`}>
+                  <Chip>{chip}</Chip>
+                </li>
+              ))}
+            </ul>
+          </div>
           <p>{task.instructions}</p>
           <TaskView
             task={task}

@@ -12,11 +12,16 @@ import {
   type ObjectiveActivity,
   type ObjectiveTaskType,
 } from '../../domain/types';
+import { Button } from '../../ui/Button';
+import { buttonClass } from '../../ui/buttonClass';
+import { Card } from '../../ui/Card';
 import { formatMark } from '../../ui/formatMark';
+import { PageHeader } from '../../ui/PageHeader';
 import { resultsPath } from '../section/sectionHelpers';
 import { abandoned, resumePath, reviewPath } from '../practice/attemptHelpers';
 
 const RECENT_RESULTS = 5;
+const LINK = 'font-semibold text-cobalt underline underline-offset-2';
 
 export function ActivityHome({ activity }: { activity: ObjectiveActivity }) {
   const { t, i18n } = useTranslation();
@@ -75,120 +80,119 @@ export function ActivityHome({ activity }: { activity: ObjectiveActivity }) {
     }
   }
 
-  const button = 'rounded border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-100';
-
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-bold">{t(`nav.${activity}`)}</h1>
-
-      {inProgress && (
-        <section
-          aria-label={t('activity.inProgress')}
-          className="space-y-2 rounded border border-amber-300 bg-amber-50 p-3"
-        >
-          <p className="font-medium">{t('activity.inProgress')}</p>
-          <div className="flex flex-wrap gap-2">
-            <Link to={resumePath(inProgress)} className={button}>
-              {t('activity.continue')}
-            </Link>
-            <button type="button" className={button} onClick={() => void discard()}>
-              {t('activity.discard')}
-            </button>
-          </div>
-          {discardFailed && (
-            <p role="alert" className="text-sm text-red-700">
-              {t('activity.discardError')}
-            </p>
-          )}
-        </section>
-      )}
-
-      {refs.length === 0 ? (
-        <p>{t('activity.noContent', { level })}</p>
-      ) : (
-        <>
-          <section className="space-y-2">
-            <h2 className="text-lg font-semibold">{t('activity.practiseOne')}</h2>
+    <div>
+      <PageHeader variant="compact" title={t(`nav.${activity}`)} />
+      <div className="space-y-4">
+        {inProgress && (
+          <section
+            aria-label={t('activity.inProgress')}
+            className="space-y-3 rounded-xl border border-warning/30 bg-warning-soft p-4"
+          >
+            <p className="font-semibold">{t('activity.inProgress')}</p>
             <div className="flex flex-wrap gap-2">
-              {types.map((type) => (
-                <button key={type} type="button" className={button} onClick={() => start(type)}>
-                  {t(`taskType.${type}`)}
-                </button>
-              ))}
-              <button type="button" className={button} onClick={() => start()}>
-                {t('activity.surprise')}
-              </button>
-            </div>
-          </section>
-
-          <section className="space-y-2">
-            {sectionPossible ? (
-              <Link to={`/${activity}/section`} className={`${button} inline-block`}>
-                {t('activity.fullSection', { minutes: spec.durationMinutes })}
+              <Link to={resumePath(inProgress)} className={buttonClass('primary', 'sm')}>
+                {t('activity.continue')}
               </Link>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  disabled
-                  aria-describedby="section-reason"
-                  className={`${button} cursor-not-allowed opacity-60`}
-                >
-                  {t('activity.fullSection', { minutes: spec.durationMinutes })}
-                </button>
-                <p id="section-reason" className="text-sm text-slate-600">
-                  {t('activity.fullSectionBlocked', { slots: missingSlots.join(', ') })}
-                </p>
-              </>
+              <Button variant="secondary" size="sm" onClick={() => void discard()}>
+                {t('activity.discard')}
+              </Button>
+            </div>
+            {discardFailed && (
+              <p role="alert" className="text-sm font-semibold text-danger">
+                {t('activity.discardError')}
+              </p>
             )}
           </section>
-        </>
-      )}
+        )}
 
-      <section className="space-y-2">
-        <h2 className="text-lg font-semibold">{t('activity.recent')}</h2>
-        {recent.length === 0 ? (
-          <p className="text-sm text-slate-600">{t('activity.noRecent')}</p>
+        {refs.length === 0 ? (
+          <Card>
+            <p>{t('activity.noContent', { level })}</p>
+          </Card>
         ) : (
-          <ul className="space-y-1 text-sm">
-            {recent.map((a) => {
-              const first = a.tasks[0];
-              const date = new Date(a.finishedAt ?? a.startedAt).toLocaleDateString(i18n.language);
-              if (a.mode === 'task' && first) {
-                const title = content.findRef(first.taskId)?.title ?? first.taskId;
-                const label = first.score
-                  ? t('activity.recentTask', {
-                      title,
-                      correct: first.score.correct,
-                      max: first.score.maxPoints,
-                    })
-                  : title;
-                return (
-                  <li key={a.id}>
-                    <Link to={reviewPath(a)} className="text-indigo-700 underline">
+          <>
+            <Card as="section" className="space-y-3">
+              <h2 className="text-lg font-extrabold">{t('activity.practiseOne')}</h2>
+              <div className="flex flex-wrap gap-2">
+                {types.map((type) => (
+                  <Button key={type} variant="secondary" size="sm" onClick={() => start(type)}>
+                    {t(`taskType.${type}`)}
+                  </Button>
+                ))}
+                <Button variant="secondary" size="sm" onClick={() => start()}>
+                  {t('activity.surprise')}
+                </Button>
+              </div>
+            </Card>
+
+            <Card as="section" className="space-y-2">
+              {sectionPossible ? (
+                <Link to={`/${activity}/section`} className={buttonClass('primary')}>
+                  {t('activity.fullSection', { minutes: spec.durationMinutes })}
+                </Link>
+              ) : (
+                <>
+                  <Button disabled aria-describedby="section-reason">
+                    {t('activity.fullSection', { minutes: spec.durationMinutes })}
+                  </Button>
+                  <p id="section-reason" className="text-sm text-ink/75">
+                    {t('activity.fullSectionBlocked', { slots: missingSlots.join(', ') })}
+                  </p>
+                </>
+              )}
+            </Card>
+          </>
+        )}
+
+        <Card as="section" className="space-y-2">
+          <h2 className="text-lg font-extrabold">{t('activity.recent')}</h2>
+          {recent.length === 0 ? (
+            <p className="text-sm text-ink/75">{t('activity.noRecent')}</p>
+          ) : (
+            <ul className="text-sm">
+              {recent.map((a) => {
+                const first = a.tasks[0];
+                const date = new Date(a.finishedAt ?? a.startedAt).toLocaleDateString(
+                  i18n.language,
+                );
+                let link;
+                if (a.mode === 'task' && first) {
+                  const title = content.findRef(first.taskId)?.title ?? first.taskId;
+                  const label = first.score
+                    ? t('activity.recentTask', {
+                        title,
+                        correct: first.score.correct,
+                        max: first.score.maxPoints,
+                      })
+                    : title;
+                  link = (
+                    <Link to={reviewPath(a)} className={LINK}>
                       {label}
-                    </Link>{' '}
-                    · {date}
+                    </Link>
+                  );
+                } else {
+                  link = (
+                    <Link to={resultsPath(a)} className={LINK}>
+                      {t('activity.recentSection', {
+                        mark:
+                          a.sectionMark === undefined
+                            ? '-'
+                            : formatMark(i18n.language, a.sectionMark),
+                      })}
+                    </Link>
+                  );
+                }
+                return (
+                  <li key={a.id} className="border-t border-line py-2 first:border-t-0">
+                    {link} <span className="text-ink/75">· {date}</span>
                   </li>
                 );
-              }
-              return (
-                <li key={a.id}>
-                  <Link to={resultsPath(a)} className="text-indigo-700 underline">
-                    {t('activity.recentSection', {
-                      mark:
-                        a.sectionMark === undefined
-                          ? '-'
-                          : formatMark(i18n.language, a.sectionMark),
-                    })}
-                  </Link>{' '}
-                  · {date}
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </section>
+              })}
+            </ul>
+          )}
+        </Card>
+      </div>
     </div>
   );
 }

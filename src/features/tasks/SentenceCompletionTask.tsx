@@ -1,6 +1,8 @@
 import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BLANK, type SentenceCompletionContent } from '../../content/taskContent';
+import { Card } from '../../ui/Card';
+import { FIELD_CLASS } from '../../ui/fieldClass';
 import type { TaskComponentProps } from './taskProps';
 
 export function SentenceCompletionTask({
@@ -15,7 +17,7 @@ export function SentenceCompletionTask({
       {task.items.map((item) => {
         const [before = '', ...rest] = item.prompt.split(BLANK);
         return (
-          <li key={item.id} className="rounded border border-slate-200 bg-white p-3 break-words">
+          <Card as="li" key={item.id} className="leading-9 break-words">
             {before}
             <input
               type="text"
@@ -26,12 +28,12 @@ export function SentenceCompletionTask({
               autoCapitalize="off"
               autoComplete="off"
               spellCheck={false}
-              className="mx-1 w-32 max-w-full rounded border border-slate-300 px-2 py-1"
+              className={`${FIELD_CLASS} mx-1 w-32 max-w-full`}
             />
             {rest.map((part, i) => (
               <Fragment key={i}>{part}</Fragment>
             ))}
-          </li>
+          </Card>
         );
       })}
     </ol>

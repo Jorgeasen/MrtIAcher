@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import type { MatchingContent } from '../../content/taskContent';
+import { Card } from '../../ui/Card';
 import { OptionList } from './OptionList';
 import { OptionSelect } from './OptionSelect';
 import { overuseWarnings } from './overuse';
@@ -20,8 +21,8 @@ export function MatchingTask({
       <OptionList title={t('task.options')} options={task.options} />
       <ol className="min-w-0 space-y-3">
         {task.items.map((item) => (
-          <li key={item.id} className="space-y-1 rounded border border-slate-200 bg-white p-3">
-            <p className="text-sm break-words">{item.prompt}</p>
+          <Card as="li" key={item.id} className="space-y-2">
+            <p className="break-words">{item.prompt}</p>
             <OptionSelect
               label={t('task.item', { id: item.id })}
               value={answers[item.id]}
@@ -30,7 +31,7 @@ export function MatchingTask({
               disabled={disabled}
             />
             <OveruseNotice warning={warnings.get(item.id)} />
-          </li>
+          </Card>
         ))}
       </ol>
     </div>

@@ -40,6 +40,17 @@ async function answerMatching() {
   }
 }
 
+it('has one h1, the title of the task on screen, under a crumb with its number', async () => {
+  await startReading();
+  expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+  const first = screen.getByRole('heading', { level: 1 }).textContent;
+  expect(screen.getByText('Reading · Task 1 of 3')).toBeInTheDocument();
+  await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+  expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+  expect(screen.getByText('Reading · Task 2 of 3')).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 1 }).textContent).not.toBe(first);
+});
+
 it('answers, submits with confirmation and shows N/26, the penalties and the mark', async () => {
   const { repos } = await startReading();
   expect(screen.getByText('Time left: 60:00')).toBeInTheDocument();

@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { GappedTextContent } from '../../content/taskContent';
+import { Card } from '../../ui/Card';
 import { OptionList } from './OptionList';
 import { OptionSelect } from './OptionSelect';
 import { overuseWarnings } from './overuse';
@@ -26,13 +27,13 @@ export function GappedTextTask({
         <OptionList title={t('task.candidates')} options={task.candidates} />
         {[...warnings].map(([itemId, warning]) => (
           <div key={itemId} className="space-y-0.5">
-            <p className="text-xs text-slate-600">{t('task.gap', { id: itemId })}</p>
+            <p className="text-xs text-ink/75">{t('task.gap', { id: itemId })}</p>
             <OveruseNotice warning={warning} />
           </div>
         ))}
       </div>
-      <div className="min-w-0 space-y-3 leading-8">
-        {title && <h2 className="font-semibold">{title}</h2>}
+      <Card as="article" elevated className="min-w-0 space-y-3 leading-8">
+        {title && <h2 className="text-lg leading-snug font-extrabold">{title}</h2>}
         {paragraphs.map((p, i) => (
           <p key={p.id ?? i} className="break-words">
             {p.text
@@ -55,7 +56,7 @@ export function GappedTextTask({
               )}
           </p>
         ))}
-      </div>
+      </Card>
     </div>
   );
 }
