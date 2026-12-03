@@ -56,7 +56,7 @@
     },
     {
       "id": "8",
-      "prompt": "His first bike was stolen outside the ___.",
+      "prompt": "Someone took his first bike from outside the ___.",
       "answers": ["station"],
       "explanation": "\"My first bike was stolen outside the station, even though it was locked.\""
     },

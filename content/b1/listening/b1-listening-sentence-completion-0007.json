@@ -50,7 +50,7 @@
     },
     {
       "id": "7",
-      "prompt": "Nobody was hurt in the fire because it happened on a ___.",
+      "prompt": "Nobody was hurt in the fire because the mill was closed that day; it was a ___.",
       "answers": ["Sunday"],
       "explanation": "\"Luckily, it happened on a Sunday, when the mill was empty, so nobody was hurt.\""
     },

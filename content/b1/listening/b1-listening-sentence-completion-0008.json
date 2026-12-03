@@ -26,7 +26,7 @@
     },
     {
       "id": "3",
-      "prompt": "Firefighters are often called to car ___.",
+      "prompt": "Firefighters often help people get out of cars after ___.",
       "answers": ["accidents"],
       "explanation": "\"We go to a lot of car accidents, where we help to get people out\"."
     },
@@ -62,13 +62,13 @@
     },
     {
       "id": "9",
-      "prompt": "If there is a fire, do not go back inside to get your ___.",
+      "prompt": "Gary says firefighters will rescue your ___, so you should not go back in for it.",
       "answers": ["pet"],
-      "explanation": "\"Never go back in for your pet. Leave that to us.\" Things is wrong: Gary says \"don't stop to collect your things\", which is before leaving, not going back in."
+      "explanation": "\"Never go back in for your pet. Leave that to us.\" Things is wrong: Gary tells people not to stop for their things, but he does not say firefighters will rescue them."
     },
     {
       "id": "10",
-      "prompt": "Keep your ___ near the door so you can get out quickly.",
+      "prompt": "To open the door quickly, it helps if your ___ are close to it.",
       "answers": ["keys"],
       "explanation": "\"Keep your keys near the door, so you can open it quickly.\""
     }

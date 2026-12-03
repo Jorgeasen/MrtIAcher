@@ -26,8 +26,8 @@
     },
     {
       "id": "3",
-      "prompt": "In towns, it is difficult to see most stars because of the ___.",
-      "answers": ["light", "lights"],
+      "prompt": "In towns, it is difficult to see most stars because there is too much ___.",
+      "answers": ["light"],
       "explanation": "\"The biggest problem for anyone who lives in a town is the light.\""
     },
     {
@@ -44,7 +44,7 @@
     },
     {
       "id": "6",
-      "prompt": "To read a map at night, cover your torch with red ___.",
+      "prompt": "To read a map at night, put some red ___ over your torch.",
       "answers": ["paper"],
       "explanation": "\"If you need light to read a map, cover your torch with red paper.\""
     },
@@ -62,7 +62,7 @@
     },
     {
       "id": "9",
-      "prompt": "In August, the best way to watch the shooting stars is lying on a ___.",
+      "prompt": "The best way to watch the shooting stars in August is to lie on a ___ on the ground.",
       "answers": ["blanket"],
       "explanation": "\"Just lie on a blanket, look up and count.\""
     },
