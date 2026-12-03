@@ -89,6 +89,7 @@ it('monologue: card, preparation, notes while speaking, recording and the end sc
   const { repos, speech } = await open(MONOLOGUE);
   expect(screen.getByRole('heading', { level: 1, name: 'Weekends' })).toBeInTheDocument();
   expect(screen.getByText('Who do you spend your free time with?')).toBeInTheDocument();
+  expect(screen.getByText('Speaking time: 5–5.5 minutes')).toBeInTheDocument();
   expect(screen.getByRole('timer')).toHaveTextContent('Preparation: 8:00');
   expect(screen.queryByRole('button', { name: 'Start speaking' })).not.toBeInTheDocument();
   advance(MIN);

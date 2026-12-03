@@ -27,6 +27,19 @@ export function recordingFileName(taskId: string, mimeType: string): string {
   return `${taskId}-recording.${extension}`;
 }
 
+/**
+ * How long the candidate should speak in a slot, in minutes, for the UI language: "5–5.5" (en),
+ * "5–5,5" (es), or "5" when the minimum and the maximum are the same. Null without a speaking time.
+ */
+export function speakingMinutesRange(spec: TaskSpec, locale: string): string | null {
+  const { speakingMinutesMin: min, speakingMinutesMax: max } = spec;
+  if (min === undefined && max === undefined) return null;
+  const format = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
+  const low = min ?? max ?? 0;
+  const high = max ?? low;
+  return low === high ? format.format(low) : `${format.format(low)}–${format.format(high)}`;
+}
+
 /** The exam-spec slot of an oral task (speaking-1, speaking-2 or mediation-oral). */
 export function speakingTaskSpec(
   level: Level,

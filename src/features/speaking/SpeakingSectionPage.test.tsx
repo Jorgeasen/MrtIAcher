@@ -83,6 +83,9 @@ it('prepares the three cards together, then guides the conversation task by task
     screen.getByRole('heading', { name: 'Task 3: The new swimming pool' }),
   ).toBeInTheDocument();
   expect(screen.getByRole('timer')).toHaveTextContent('Preparation: 20:00');
+  expect(screen.getByText('Speaking time: 5–5.5 minutes')).toBeInTheDocument();
+  expect(screen.getByText('Speaking time: 5 minutes')).toBeInTheDocument();
+  expect(screen.getByText('Speaking time: 2–2.5 minutes')).toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'Copy examiner pass (voice)' })).toBeInTheDocument();
   expect(screen.getByText(/can take the microphone from claude.ai/)).toBeInTheDocument();
   await userEvent.type(screen.getByRole('textbox', { name: 'Your notes' }), 'party ideas');
