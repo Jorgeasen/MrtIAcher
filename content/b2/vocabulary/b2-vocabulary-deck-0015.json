@@ -41,7 +41,7 @@
       "partOfSpeech": "noun",
       "definition": "a system of voting, usually in secret, or the paper you vote on",
       "translation": "votación, papeleta",
-      "example": "The union held a secret ___ on whether to go on strike.",
+      "example": "Voters fold their ___ papers and put them in the box.",
       "answer": "ballot"
     },
     {
@@ -159,7 +159,8 @@
       "definition": "a man who gives the official view of a group or organisation to the public",
       "translation": "portavoz",
       "example": "A government ___ said that the minister was ill and would not attend.",
-      "answer": "spokesman"
+      "answer": "spokesman",
+      "accepted": ["spokesperson"]
     },
     {
       "id": "b2-word-treaty-noun",

@@ -68,8 +68,8 @@
       "partOfSpeech": "noun",
       "definition": "a person who is being taught the skills for a job",
       "translation": "aprendiz, persona en prácticas",
-      "example": "As a ___ chef, he earns very little, but he learns a lot from the head chef.",
-      "answer": "trainee"
+      "example": "The bank takes on twenty graduate ___ every September and teaches them the job for a year.",
+      "answer": "trainees"
     },
     {
       "id": "b2-word-workaholic-noun",
@@ -151,7 +151,8 @@
       "definition": "the main office of a large company or organisation",
       "translation": "sede central",
       "example": "The company has its ___ in Madrid and offices all over Spain.",
-      "answer": "headquarters"
+      "answer": "headquarters",
+      "accepted": ["HQ"]
     },
     {
       "id": "b2-word-client-noun",
@@ -166,9 +167,9 @@
       "id": "b2-word-conference-noun",
       "word": "conference",
       "partOfSpeech": "noun",
-      "definition": "a large formal meeting, often lasting several days, where people discuss a subject",
+      "definition": "a large formal meeting, often lasting several days, where people discuss a subject (in English this is more usual than 'congress')",
       "translation": "congreso",
-      "example": "She is flying to Berlin to give a talk at a three-day medical ___.",
+      "example": "She's giving a talk at an international ___ on climate change.",
       "answer": "conference"
     },
     {
@@ -184,10 +185,10 @@
       "id": "b2-word-qualification-noun",
       "word": "qualification",
       "partOfSpeech": "noun",
-      "definition": "an official record that shows you have finished a course or passed an exam",
+      "definition": "an exam you have passed or a course you have finished that makes you suitable for a job",
       "translation": "titulación",
-      "example": "You need a teaching ___ to work in a state school.",
-      "answer": "qualification"
+      "example": "What ___ do you need to work as a nurse in Spain?",
+      "answer": "qualifications"
     },
     {
       "id": "b2-word-self-employed-adj",

@@ -33,7 +33,8 @@
       "definition": "goods that are bought and sold, especially products connected with a band, team, etc.",
       "translation": "productos, mercancía",
       "example": "The band earns more from ___ like T-shirts and posters than from selling music.",
-      "answer": "merchandise"
+      "answer": "merchandise",
+      "accepted": ["merch"]
     },
     {
       "id": "b2-word-browse-verb",
@@ -41,7 +42,7 @@
       "partOfSpeech": "verb",
       "definition": "to look at things in a shop without a plan to buy anything in particular",
       "translation": "mirar, curiosear",
-      "example": "'Can I help you?' 'No, thanks, I'm just ___.'",
+      "example": "I spent the whole afternoon ___ in second-hand bookshops without buying anything.",
       "answer": "browsing"
     },
     {
@@ -60,8 +61,9 @@
       "partOfSpeech": "noun",
       "definition": "a small paper or cardboard container in which goods are sold",
       "translation": "paquete",
-      "example": "He ate a whole ___ of biscuits while watching the match.",
-      "answer": "packet"
+      "example": "He smokes a ___ of cigarettes a day.",
+      "answer": "packet",
+      "accepted": ["pack"]
     },
     {
       "id": "b2-word-faulty-adj",
@@ -97,7 +99,8 @@
       "definition": "a large basket on wheels that you push round a supermarket",
       "translation": "carro de la compra",
       "example": "You need a one-euro coin to get a ___ at the supermarket entrance.",
-      "answer": "trolley"
+      "answer": "trolley",
+      "accepted": ["cart"]
     },
     {
       "id": "b2-word-shopkeeper-noun",
@@ -196,8 +199,8 @@
       "partOfSpeech": "noun",
       "definition": "a person who buys goods or services for their own use",
       "translation": "consumidor/a",
-      "example": "The new law protects ___ who buy things online.",
-      "answer": "consumers"
+      "example": "The government has set up a new ___ protection agency to deal with complaints about online shopping.",
+      "answer": "consumer"
     },
     {
       "id": "b2-word-advertise-verb",

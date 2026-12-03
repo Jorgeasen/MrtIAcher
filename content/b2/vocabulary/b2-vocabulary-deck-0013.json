@@ -159,7 +159,7 @@
       "partOfSpeech": "adjective",
       "definition": "belonging to the present time",
       "translation": "contemporáneo",
-      "example": "The museum has a large collection of ___ art by living artists.",
+      "example": "Picasso's work is modern art; ___ art is made by artists who are alive today.",
       "answer": "contemporary"
     },
     {
@@ -177,7 +177,7 @@
       "partOfSpeech": "verb",
       "definition": "to hit your hands together several times to show that you liked something",
       "translation": "aplaudir",
-      "example": "The audience ___ for ten minutes at the end of the concert.",
+      "example": "The audience ___ along to the music during the last song.",
       "answer": "clapped"
     },
     {
@@ -195,8 +195,8 @@
       "partOfSpeech": "noun",
       "definition": "a work of art made by shaping stone, wood, metal, etc.",
       "translation": "escultura",
-      "example": "There is a bronze ___ of a horse in the middle of the square.",
-      "answer": "sculpture"
+      "example": "She makes abstract ___ out of old car parts and broken bicycles.",
+      "answer": "sculptures"
     },
     {
       "id": "b2-word-portrait-noun",

@@ -50,7 +50,7 @@
       "partOfSpeech": "noun",
       "definition": "a person who teaches at a university or college",
       "translation": "profesor/a universitario/a",
-      "example": "My chemistry ___ explains difficult ideas very clearly.",
+      "example": "She's a ___ in chemistry at the University of Seville, but she isn't a professor yet.",
       "answer": "lecturer"
     },
     {
@@ -66,7 +66,7 @@
       "id": "b2-word-compulsory-adj",
       "word": "compulsory",
       "partOfSpeech": "adjective",
-      "definition": "that must be done because of a rule or a law",
+      "definition": "that must be done because of a rule or law (the usual word for school and education, rather than 'obligatory')",
       "translation": "obligatorio",
       "example": "In Spain, school is ___ until the age of sixteen.",
       "answer": "compulsory"
@@ -130,7 +130,7 @@
       "id": "b2-word-assessment-noun",
       "word": "assessment",
       "partOfSpeech": "noun",
-      "definition": "the process of judging a student's work or ability",
+      "definition": "the process of judging a student's work or ability (the usual word in British schools, rather than 'evaluation')",
       "translation": "evaluación",
       "example": "With continuous ___, the work you do all year counts towards your final grade.",
       "answer": "assessment"
