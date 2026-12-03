@@ -596,8 +596,10 @@
       "today": "Today you'd be: {{outcome}}",
       "holdingBack": "Holding you back: {{activity}}",
       "waitingFor": "Waiting for marks: {{activity}}",
+      "notPractised": "Not practised yet: {{activity}}",
       "newerPending": "There is a newer section waiting for its marks",
       "pending": "Pending",
+      "untried": "Not practised yet",
       "reached": "Reached",
       "toValue": "To {{value}}"
     },
@@ -661,6 +663,7 @@
       "dueError": "Could not load the cards for today.",
       "weakest": "Weakest skill",
       "waitingFor": "Waiting for marks",
+      "untried": "Not practised yet",
       "noData": "Do a first task to see how you are doing",
       "firstTask": "Start practising",
       "allGood": "You are above the pass mark in every skill",

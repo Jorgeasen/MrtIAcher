@@ -72,6 +72,30 @@ it('shows the estimate, the activity holding back and the distances to 5 and 6.5
   // a pending mark says so once; the distances show a dash (keeps the table narrow)
   expect(within(row('Writing')).getAllByText('Pending')).toHaveLength(1);
   expect(within(row('Writing')).getAllByText('–')).toHaveLength(2);
+  // never practised at this level: said as such, not as pending
+  expect(within(row('Speaking')).getByText('Not practised yet')).toBeInTheDocument();
+  expect(within(row('Speaking')).queryByText('Pending')).not.toBeInTheDocument();
+});
+
+it('names the activity not practised yet when nothing fails', async () => {
+  const now = Date.now();
+  await show([
+    attempt({ id: 'r1', activity: 'reading', sectionMark: 8, finishedAt: now }),
+    attempt({ id: 'w1', activity: 'writing', tasks: [], finishedAt: now }),
+  ]);
+  expect(await screen.findByText('Not practised yet: Listening')).toBeInTheDocument();
+  expect(screen.queryByText(/Waiting for marks/)).not.toBeInTheDocument();
+  expect(within(row('Writing')).getByText('Pending')).toBeInTheDocument();
+});
+
+it('names the activity waiting for its marks', async () => {
+  const now = Date.now();
+  await show([
+    attempt({ id: 'r1', activity: 'reading', sectionMark: 8, finishedAt: now }),
+    attempt({ id: 'l1', activity: 'listening', sectionMark: 8, finishedAt: now }),
+    attempt({ id: 'w1', activity: 'writing', tasks: [], finishedAt: now }),
+  ]);
+  expect(await screen.findByText('Waiting for marks: Writing')).toBeInTheDocument();
 });
 
 it('draws one SVG line per activity with an accessible title, legend and data table', async () => {

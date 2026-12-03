@@ -52,6 +52,12 @@ function DueRow({ dueCount, dueRetry }: Pick<TodayCardProps, 'dueCount' | 'dueRe
   );
 }
 
+const FOCUS_LABEL = {
+  low: 'home.today.weakest',
+  pending: 'home.today.waitingFor',
+  untried: 'home.today.untried',
+} as const;
+
 function FocusRow({ focus }: { focus: HomeFocus }) {
   const { t } = useTranslation();
   if (focus === 'all-good') return <Row>{t('home.today.allGood')}</Row>;
@@ -67,7 +73,7 @@ function FocusRow({ focus }: { focus: HomeFocus }) {
   }
   return (
     <Row>
-      <span>{t(focus.kind === 'low' ? 'home.today.weakest' : 'home.today.waitingFor')}</span>
+      <span>{t(FOCUS_LABEL[focus.kind])}</span>
       <Link
         to={`/${focus.activity}`}
         className={`rounded-full px-3 py-1 text-sm font-extrabold text-ink underline-offset-2 hover:underline ${skillTheme(focus.activity).bg}`}

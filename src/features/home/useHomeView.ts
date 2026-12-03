@@ -14,7 +14,8 @@ import { useProgress } from '../progress/useProgress';
 /** Mock exams read to find the newest one not abandoned. */
 const MOCK_LOOKBACK = 20;
 
-export type HomeFocus = { kind: 'low' | 'pending'; activity: Activity } | 'all-good' | 'no-data';
+export type HomeFocus =
+  { kind: 'low' | 'pending' | 'untried'; activity: Activity } | 'all-good' | 'no-data';
 
 export type LastMock =
   | { status: 'completed'; id: string; passed: boolean | 'pending' }
@@ -115,16 +116,17 @@ export function useHomeView(): HomeView {
     if (progress.phase === 'loading' || mockState === undefined || mockState.level !== level) {
       return { phase: 'loading' };
     }
-    const { result } = progress.estimate;
+    const { result, untried } = progress.estimate;
     const rule = progress.ctx.spec.passRule;
     const noData = progress.attemptCount === 0;
     const marks = {} as Record<Activity, HomeMark>;
     for (const activity of ACTIVITIES) {
       const { mark } = result.activities[activity];
+      // An untried skill has no mark yet; 'pending' is kept for marks waiting to be entered.
       marks[activity] =
-        typeof mark === 'number' ? mark : mark === 'pending' && !noData ? mark : null;
+        typeof mark === 'number' ? mark : mark === 'pending' && !untried[activity] ? mark : null;
     }
-    const back = holdingBack(result, rule);
+    const back = holdingBack(result, rule, untried);
     const { vocab } = progress;
     return {
       phase: 'ready',

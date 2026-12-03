@@ -3,11 +3,10 @@ import { useSettings } from '../../app/settings/SettingsProvider';
 import { useContent } from '../../content/ContentProvider';
 import type { Attempt } from '../../data/attempts';
 import { useRepositories } from '../../data/RepositoryProvider';
-import { estimatedResult } from '../../domain/progress/estimate';
+import { estimatedResult, type Estimate } from '../../domain/progress/estimate';
 import { markHistory, type MarkPoint } from '../../domain/progress/history';
 import type { MarkContext } from '../../domain/progress/marks';
 import { practiceDays, streak } from '../../domain/progress/streak';
-import type { ExamResult } from '../../domain/scoring';
 import type { Activity, Level } from '../../domain/types';
 import { useVocabOverview } from '../vocabulary/useVocabOverview';
 import { buildMarkContext } from './markContext';
@@ -26,7 +25,7 @@ export type ProgressView =
       ctx: MarkContext;
       /** Completed attempts of the target level. */
       attemptCount: number;
-      estimate: { result: ExamResult; newerPending: Partial<Record<Activity, boolean>> };
+      estimate: Estimate;
       history: Record<Activity, MarkPoint[]>;
       days: Set<number>;
       streak: number;

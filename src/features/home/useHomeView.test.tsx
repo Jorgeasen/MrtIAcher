@@ -94,14 +94,27 @@ it('the weakest skill below the pass mark, and the marks of the target level', a
   expect(view.focus).toEqual({ kind: 'low', activity: 'listening' });
   expect(view.marks.reading).toBe(8);
   expect(view.marks.listening).toBe(3.5);
-  expect(view.marks.writing).toBe('pending');
+  // never tried at this level: no mark, not a pending one
+  expect(view.marks.writing).toBeNull();
 });
 
-it('a skill waiting for its marks when the marked ones pass', async () => {
+it('a skill never tried when the marked ones pass', async () => {
   const repos = createMemoryRepositories();
   await repos.attempts.save(attempt({ id: 'r', activity: 'reading', sectionMark: 8 }));
   const view = await ready(repos);
-  expect(view.focus).toEqual({ kind: 'pending', activity: 'listening' });
+  expect(view.focus).toEqual({ kind: 'untried', activity: 'listening' });
+  expect(view.marks.listening).toBeNull();
+});
+
+it('a skill waiting for its marks', async () => {
+  const repos = createMemoryRepositories();
+  await repos.attempts.save(attempt({ id: 'r', activity: 'reading', sectionMark: 8 }));
+  await repos.attempts.save(attempt({ id: 'l', activity: 'listening', sectionMark: 8 }));
+  await repos.attempts.save(attempt({ id: 'w', activity: 'writing', tasks: [] }));
+  const view = await ready(repos);
+  expect(view.focus).toEqual({ kind: 'pending', activity: 'writing' });
+  expect(view.marks.writing).toBe('pending');
+  expect(view.marks.speaking).toBeNull();
 });
 
 it('the newest mock exam of the level that was not abandoned', async () => {

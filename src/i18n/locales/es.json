@@ -596,8 +596,10 @@
       "today": "Hoy serías: {{outcome}}",
       "holdingBack": "Te frena: {{activity}}",
       "waitingFor": "Esperando notas: {{activity}}",
+      "notPractised": "Aún sin practicar: {{activity}}",
       "newerPending": "Hay una sección más reciente esperando sus notas",
       "pending": "Pendiente",
+      "untried": "Aún sin practicar",
       "reached": "Alcanzado",
       "toValue": "Hasta {{value}}"
     },
@@ -661,6 +663,7 @@
       "dueError": "No se pudieron cargar las tarjetas de hoy.",
       "weakest": "Lo que más flojea",
       "waitingFor": "Pendiente de nota",
+      "untried": "Aún sin practicar",
       "noData": "Haz una primera tarea para ver cómo vas",
       "firstTask": "Empezar a practicar",
       "allGood": "Vas por encima del aprobado en todo",

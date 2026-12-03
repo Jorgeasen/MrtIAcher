@@ -30,6 +30,23 @@ describe('holdingBack', () => {
   it('is a pending activity when nothing fails', () => {
     expect(holdingBack(result({ reading: 8, listening: 7 }), rule)?.kind).toBe('pending');
   });
+  it('an untried activity takes the place of a pending one, in the same order', () => {
+    const r = result({ reading: 8, writing: 'pending' });
+    expect(holdingBack(r, rule, { listening: true })).toEqual({
+      activity: 'listening',
+      kind: 'untried',
+    });
+    expect(holdingBack(r, rule, { writing: true })).toEqual({
+      activity: 'listening',
+      kind: 'pending',
+    });
+  });
+  it('a low mark still comes before an untried activity', () => {
+    expect(holdingBack(result({ reading: 4 }), rule, { listening: true })).toEqual({
+      activity: 'reading',
+      kind: 'low',
+    });
+  });
   it('is the lowest mark when all passed but the mean is short', () => {
     const r = result({ reading: 5, listening: 5, writing: 5, speaking: 6, mediation: 6 });
     expect(holdingBack(r, rule)).toEqual({ activity: 'reading', kind: 'low' });

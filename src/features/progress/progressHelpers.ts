@@ -10,13 +10,15 @@ export interface PassThresholds {
 }
 
 /**
- * The activity holding the learner back: the lowest mark below the per-activity minimum; else an
- * activity still pending; else, when the mean is short, the lowest mark. Undefined when none.
+ * The activity holding the learner back: the lowest mark below the per-activity minimum; else the
+ * first activity without a mark (`untried` if never practised, `pending` if waiting for marks);
+ * else, when the mean is short, the lowest mark. Undefined when none.
  */
 export function holdingBack(
   result: ExamResult,
   rule: PassThresholds,
-): { activity: Activity; kind: 'low' | 'pending' } | undefined {
+  untried: Partial<Record<Activity, boolean>> = {},
+): { activity: Activity; kind: 'low' | 'pending' | 'untried' } | undefined {
   const numeric = ACTIVITIES.flatMap((activity) => {
     const mark = result.activities[activity].mark;
     return typeof mark === 'number' ? [{ activity, mark }] : [];
@@ -25,7 +27,7 @@ export function holdingBack(
   if (lowest && lowest.mark < rule.minPerActivity)
     return { activity: lowest.activity, kind: 'low' };
   const pending = ACTIVITIES.find((a) => result.activities[a].mark === 'pending');
-  if (pending) return { activity: pending, kind: 'pending' };
+  if (pending) return { activity: pending, kind: untried[pending] ? 'untried' : 'pending' };
   if (lowest && result.mean !== null && result.mean < rule.minMean) {
     return { activity: lowest.activity, kind: 'low' };
   }

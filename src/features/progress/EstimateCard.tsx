@@ -23,13 +23,19 @@ function Distance({ mark, target }: { mark: number | string; target: number }) {
   return <>{`+${formatMark(i18n.language, missing)}`}</>;
 }
 
+const BACK_LABEL = {
+  low: 'progress.estimate.holdingBack',
+  pending: 'progress.estimate.waitingFor',
+  untried: 'progress.estimate.notPractised',
+} as const;
+
 /** Estimated result of the target level, per activity mark and distance to the pass thresholds. */
 export function EstimateCard({ view }: { view: Ready }) {
   const { t, i18n } = useTranslation();
   const outcomeLabel = useOutcomeLabel();
-  const { result, newerPending } = view.estimate;
+  const { result, newerPending, untried } = view.estimate;
   const rule = view.ctx.spec.passRule;
-  const back = holdingBack(result, rule);
+  const back = holdingBack(result, rule, untried);
   const name = (a: Activity) => t(`nav.${a}`);
 
   return (
@@ -44,16 +50,7 @@ export function EstimateCard({ view }: { view: Ready }) {
           <p className="font-semibold">
             {t('progress.estimate.today', { outcome: outcomeLabel(result.outcome) })}
           </p>
-          {back && (
-            <p>
-              {t(
-                back.kind === 'low'
-                  ? 'progress.estimate.holdingBack'
-                  : 'progress.estimate.waitingFor',
-                { activity: name(back.activity) },
-              )}
-            </p>
-          )}
+          {back && <p>{t(BACK_LABEL[back.kind], { activity: name(back.activity) })}</p>}
           <table className="w-full text-left">
             <thead>
               <tr className="text-sm text-slate-600">
@@ -91,7 +88,9 @@ export function EstimateCard({ view }: { view: Ready }) {
                     <td className="py-1 pr-2">
                       {typeof mark === 'number'
                         ? formatMark(i18n.language, mark)
-                        : t('progress.estimate.pending')}
+                        : untried[activity]
+                          ? t('progress.estimate.untried')
+                          : t('progress.estimate.pending')}
                     </td>
                     <td className="py-1 pr-2">
                       <Distance mark={mark} target={rule.minPerActivity} />

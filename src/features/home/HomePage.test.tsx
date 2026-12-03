@@ -111,6 +111,32 @@ describe('the page', () => {
     );
   });
 
+  it('only a reading attempt: the next skill is not practised yet', async () => {
+    const repos = createMemoryRepositories();
+    await repos.attempts.save(attempt({ id: 'r', activity: 'reading', sectionMark: 8 }));
+    renderRoute({ path: '/', routes: { '/': <HomePage /> }, repos });
+    expect(await screen.findByText('Not practised yet')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Listening' })).toHaveAttribute('href', '/listening');
+    expect(screen.queryByText('Waiting for marks')).not.toBeInTheDocument();
+    const skills = screen.getByRole('list', { name: 'Your skills' });
+    expect(within(skills).queryByText('pending')).not.toBeInTheDocument();
+    expect(within(skills).getAllByText('No data yet')).toHaveLength(4);
+  });
+
+  it('a writing section without marks is waiting for them', async () => {
+    const repos = createMemoryRepositories();
+    await repos.attempts.save(attempt({ id: 'r', activity: 'reading', sectionMark: 8 }));
+    await repos.attempts.save(attempt({ id: 'l', activity: 'listening', sectionMark: 8 }));
+    await repos.attempts.save(attempt({ id: 'w', activity: 'writing', tasks: [] }));
+    renderRoute({ path: '/', routes: { '/': <HomePage /> }, repos });
+    expect(await screen.findByText('Waiting for marks')).toBeInTheDocument();
+    const today = screen.getByRole('region', { name: 'For today' });
+    expect(within(today).getByRole('link', { name: 'Writing' })).toHaveAttribute(
+      'href',
+      '/writing',
+    );
+  });
+
   it('a load failure shows the error with a retry', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => undefined);
     const repos = createMemoryRepositories();
@@ -164,6 +190,12 @@ describe('TodayCard', () => {
     renderCard({ focus: { kind: 'pending', activity: 'writing' } });
     expect(screen.getByText('Waiting for marks')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Writing' })).toHaveAttribute('href', '/writing');
+  });
+
+  it('focus untried: the skill not practised yet, linked to its screen', () => {
+    renderCard({ focus: { kind: 'untried', activity: 'speaking' } });
+    expect(screen.getByText('Not practised yet')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Speaking' })).toHaveAttribute('href', '/speaking');
   });
 
   it('focus no-data: an invitation to do a first task', () => {
