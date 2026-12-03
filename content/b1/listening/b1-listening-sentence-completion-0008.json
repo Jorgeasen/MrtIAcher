@@ -1,0 +1,165 @@
+{
+  "id": "b1-listening-sentence-completion-0008",
+  "level": "B1",
+  "activity": "listening",
+  "slot": "listening-3",
+  "topic": "emergency services",
+  "title": "The life of a firefighter",
+  "instructions": "You will hear a radio interview with a firefighter. Complete the sentences (1-10) with ONE word from the recording. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "sentence-completion",
+  "items": [
+    {
+      "id": "1",
+      "prompt": "When Gary arrives at work, the first thing he does is check his ___.",
+      "answers": ["equipment"],
+      "explanation": "\"When I arrive at the station, the first thing I do is check my equipment.\""
+    },
+    {
+      "id": "2",
+      "prompt": "Firefighters spend a couple of hours on ___ so that they stay fit.",
+      "answers": ["training"],
+      "explanation": "\"Then we usually spend a couple of hours training, because we have to stay fit.\""
+    },
+    {
+      "id": "3",
+      "prompt": "Firefighters often help people get out of cars after ___.",
+      "answers": ["accidents"],
+      "explanation": "\"We go to a lot of car accidents, where we help to get people out\"."
+    },
+    {
+      "id": "4",
+      "prompt": "After heavy rain, they help people when there are ___.",
+      "answers": ["floods"],
+      "explanation": "\"We get called to floods when rivers come up after heavy rain.\""
+    },
+    {
+      "id": "5",
+      "prompt": "Last month the team saved a ___ from a swimming pool.",
+      "answers": ["horse"],
+      "explanation": "\"Last month we rescued a horse that had fallen into a swimming pool.\""
+    },
+    {
+      "id": "6",
+      "prompt": "Most fires in the home start in the ___.",
+      "answers": ["kitchen"],
+      "explanation": "Asked what causes most fires at home, Gary answers: \"The kitchen, without a doubt.\""
+    },
+    {
+      "id": "7",
+      "prompt": "You should test your smoke alarm once a ___.",
+      "answers": ["month"],
+      "explanation": "\"Test it once a month by pressing the button.\""
+    },
+    {
+      "id": "8",
+      "prompt": "Candles must not be near ___.",
+      "answers": ["curtains"],
+      "explanation": "\"Keep them away from curtains\"."
+    },
+    {
+      "id": "9",
+      "prompt": "Gary says firefighters will rescue your ___, so you should not go back in for it.",
+      "answers": ["pet"],
+      "explanation": "\"Never go back in for your pet. Leave that to us.\" Things is wrong: Gary tells people not to stop for their things, but he does not say firefighters will rescue them."
+    },
+    {
+      "id": "10",
+      "prompt": "To open the door quickly, it helps if your ___ are close to it.",
+      "answers": ["keys"],
+      "explanation": "\"Keep your keys near the door, so you can open it quickly.\""
+    }
+  ],
+  "properNouns": ["Sophie", "Gary", "Hall"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Sophie",
+        "voice": "en_GB-vctk-medium:p236",
+        "text": "My guest this morning is Gary Hall, who has been a firefighter in this city for fifteen years. Gary, what does a normal day look like?"
+      },
+      {
+        "speaker": "Gary",
+        "voice": "en_GB-vctk-medium:p298",
+        "text": "Well, there's no such thing as a normal day! We work long shifts, and when I arrive at the station, the first thing I do is check my equipment. Then we usually spend a couple of hours training, because we have to stay fit."
+      },
+      {
+        "speaker": "Sophie",
+        "voice": "en_GB-vctk-medium:p236",
+        "text": "Is it all fires?"
+      },
+      {
+        "speaker": "Gary",
+        "voice": "en_GB-vctk-medium:p298",
+        "text": "Not at all. In fact, fires are only about a third of our calls. We go to a lot of car accidents, where we help to get people out. And we get called to floods when rivers come up after heavy rain."
+      },
+      {
+        "speaker": "Sophie",
+        "voice": "en_GB-vctk-medium:p236",
+        "text": "Any unusual ones?"
+      },
+      {
+        "speaker": "Gary",
+        "voice": "en_GB-vctk-medium:p298",
+        "text": "Plenty. Last month we rescued a horse that had fallen into a swimming pool. And we often get people who've locked themselves out of the house with a baby inside."
+      },
+      {
+        "speaker": "Sophie",
+        "voice": "en_GB-vctk-medium:p236",
+        "text": "What causes most fires at home?"
+      },
+      {
+        "speaker": "Gary",
+        "voice": "en_GB-vctk-medium:p298",
+        "text": "The kitchen, without a doubt. Someone puts a pan of oil on the cooker, the phone rings, and they forget about it. Never leave your cooking, not even for a minute."
+      },
+      {
+        "speaker": "Sophie",
+        "voice": "en_GB-vctk-medium:p236",
+        "text": "And what's the most important thing people can do?"
+      },
+      {
+        "speaker": "Gary",
+        "voice": "en_GB-vctk-medium:p298",
+        "text": "Put a smoke alarm on every floor, and test it once a month by pressing the button. It takes two seconds. Most people who die in house fires didn't have one that worked."
+      },
+      {
+        "speaker": "Sophie",
+        "voice": "en_GB-vctk-medium:p236",
+        "text": "What about candles?"
+      },
+      {
+        "speaker": "Gary",
+        "voice": "en_GB-vctk-medium:p298",
+        "text": "Candles are lovely, but keep them away from curtains, and blow them out before you go to sleep."
+      },
+      {
+        "speaker": "Sophie",
+        "voice": "en_GB-vctk-medium:p236",
+        "text": "And if there is a fire?"
+      },
+      {
+        "speaker": "Gary",
+        "voice": "en_GB-vctk-medium:p298",
+        "text": "Get out, stay out, and call us. Don't stop to collect your things, and never go back in for your pet. Leave that to us. It's also a good idea to plan how you'd get out with the whole family before anything happens. And keep your keys near the door, so you can open it quickly."
+      },
+      {
+        "speaker": "Sophie",
+        "voice": "en_GB-vctk-medium:p236",
+        "text": "What's the best part of the job?"
+      },
+      {
+        "speaker": "Gary",
+        "voice": "en_GB-vctk-medium:p298",
+        "text": "Visiting schools. The kids love sitting in the fire engine, and if they remember one thing about safety, it's worth it."
+      }
+    ],
+    "audio": "content-audio/b1/b1-listening-sentence-completion-0008.opus",
+    "durationSeconds": 128,
+    "scriptHash": "a2417b0926012bae200e67ce1cdca75d422fccb3cd750f39a71d696a36d9d39c"
+  }
+}

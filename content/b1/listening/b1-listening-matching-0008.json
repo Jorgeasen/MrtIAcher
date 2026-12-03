@@ -1,0 +1,161 @@
+{
+  "id": "b1-listening-matching-0008",
+  "level": "B1",
+  "activity": "listening",
+  "slot": "listening-1",
+  "topic": "hotels",
+  "title": "Arriving at the Lakeside Hotel",
+  "instructions": "You will hear a hotel receptionist telling a guest about different parts of the hotel. Match each place (1-6) with the sentence (A-H) that is true about it. There are two sentences you do not need. Use each sentence only once. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    {
+      "id": "A",
+      "text": "It costs extra to use it."
+    },
+    {
+      "id": "B",
+      "text": "It is closed at the moment."
+    },
+    {
+      "id": "C",
+      "text": "Guests need to choose a time to use it."
+    },
+    {
+      "id": "D",
+      "text": "It is only open in the evening."
+    },
+    {
+      "id": "E",
+      "text": "Young guests cannot go there alone."
+    },
+    {
+      "id": "F",
+      "text": "It has a good view."
+    },
+    {
+      "id": "G",
+      "text": "Hotel guests get a lower price there."
+    },
+    {
+      "id": "H",
+      "text": "Guests have to walk a few minutes to get there."
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "The swimming pool",
+      "answer": "C",
+      "explanation": "\"It's quite small, though, so we ask people to choose a time at reception\". A is wrong: \"it's free for all guests\"."
+    },
+    {
+      "id": "2",
+      "prompt": "The restaurant",
+      "answer": "G",
+      "explanation": "\"If you show your room card when you pay, you'll get fifteen percent off the bill.\""
+    },
+    {
+      "id": "3",
+      "prompt": "The gym",
+      "answer": "B",
+      "explanation": "\"This week they're putting in new machines, so you can't use it until Monday.\""
+    },
+    {
+      "id": "4",
+      "prompt": "The garden",
+      "answer": "F",
+      "explanation": "\"From there you can see the whole lake and the mountains behind it.\""
+    },
+    {
+      "id": "5",
+      "prompt": "The car park",
+      "answer": "H",
+      "explanation": "\"Our car park isn't at the hotel itself. It's about five minutes on foot, next to the station.\""
+    },
+    {
+      "id": "6",
+      "prompt": "The games room",
+      "answer": "E",
+      "explanation": "\"Children under twelve need to have an adult with them, though.\" D is wrong: \"It's open from nine in the morning.\""
+    }
+  ],
+  "properNouns": ["Lakeside", "Martin", "Paul"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Receptionist",
+        "voice": "en_GB-vctk-medium:p266",
+        "text": "Good afternoon, and welcome to the Lakeside Hotel. Can I have your name, please?"
+      },
+      {
+        "speaker": "Guest",
+        "voice": "en_GB-vctk-medium:p360",
+        "text": "Hi. It's Martin, Paul Martin. I booked a room for three nights."
+      },
+      {
+        "speaker": "Receptionist",
+        "voice": "en_GB-vctk-medium:p266",
+        "text": "Yes, here you are, Mr Martin. Room two one four, on the second floor. Let me tell you a bit about the hotel. First, the swimming pool. It's on the ground floor, and it's free for all guests. It's quite small, though, so we ask people to choose a time at reception, and then you have forty-five minutes in the water. As for food, our restaurant is next to the bar. It serves breakfast, lunch and dinner, and the chef uses fish from the lake. If you show your room card when you pay, you'll get fifteen percent off the bill."
+      },
+      {
+        "speaker": "Guest",
+        "voice": "en_GB-vctk-medium:p360",
+        "text": "Nice. Is there a gym? I like to go running on a machine in the morning."
+      },
+      {
+        "speaker": "Receptionist",
+        "voice": "en_GB-vctk-medium:p266",
+        "text": "I'm afraid there's a problem there. The gym is usually open day and night, but this week they're putting in new machines, so you can't use it until Monday. You can go running along the lake, though. It's beautiful."
+      },
+      {
+        "speaker": "Guest",
+        "voice": "en_GB-vctk-medium:p360",
+        "text": "I'll do that. And I saw some chairs outside when I arrived."
+      },
+      {
+        "speaker": "Receptionist",
+        "voice": "en_GB-vctk-medium:p266",
+        "text": "That's our garden, right behind the hotel. It's on a small hill, and from there you can see the whole lake and the mountains behind it. It's a lovely place for a drink in the evening."
+      },
+      {
+        "speaker": "Guest",
+        "voice": "en_GB-vctk-medium:p360",
+        "text": "Sounds good. Where can I leave my car?"
+      },
+      {
+        "speaker": "Receptionist",
+        "voice": "en_GB-vctk-medium:p266",
+        "text": "Our car park isn't at the hotel itself. It's about five minutes on foot, next to the station. It's free, and you'll find a space easily at this time of year."
+      },
+      {
+        "speaker": "Guest",
+        "voice": "en_GB-vctk-medium:p360",
+        "text": "OK. One last thing. My kids are arriving tomorrow with my wife. Is there anything for them to do?"
+      },
+      {
+        "speaker": "Receptionist",
+        "voice": "en_GB-vctk-medium:p266",
+        "text": "Yes, there's a games room downstairs, with table tennis and video games. It's free, and it's open from nine in the morning. Children under twelve need to have an adult with them, though."
+      },
+      {
+        "speaker": "Guest",
+        "voice": "en_GB-vctk-medium:p360",
+        "text": "Perfect. Thank you very much."
+      },
+      {
+        "speaker": "Receptionist",
+        "voice": "en_GB-vctk-medium:p266",
+        "text": "You're welcome. Enjoy your stay."
+      }
+    ],
+    "audio": "content-audio/b1/b1-listening-matching-0008.opus",
+    "durationSeconds": 131.7,
+    "scriptHash": "d6f52daec35ac43bfe9a0297839ff971d49c92f434b388e5856191dd0a80e2d7"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "id": "b1-listening-sentence-completion-0005",
+  "level": "B1",
+  "activity": "listening",
+  "slot": "listening-3",
+  "topic": "cycling",
+  "title": "Why I cycle to work",
+  "instructions": "You will hear a man on a podcast talking about cycling to work. Complete the sentences (1-10) with ONE word from the recording. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "sentence-completion",
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Dan's journey to work by car was slow because of the ___.",
+      "answers": ["traffic"],
+      "explanation": "\"It's only eight kilometres, but the traffic was so bad that it often took me forty-five minutes.\""
+    },
+    {
+      "id": "2",
+      "prompt": "He started cycling after borrowing a bike from his ___.",
+      "answers": ["neighbour", "neighbor"],
+      "explanation": "\"One morning my car wouldn't start, and I borrowed my neighbour's old bike.\""
+    },
+    {
+      "id": "3",
+      "prompt": "The most important thing he bought was a good ___.",
+      "answers": ["helmet"],
+      "explanation": "\"The most important was a good helmet.\""
+    },
+    {
+      "id": "4",
+      "prompt": "So that drivers can see him in winter, he wears a bright ___.",
+      "answers": ["jacket"],
+      "explanation": "\"A bright jacket so drivers can see me in the dark winter months.\""
+    },
+    {
+      "id": "5",
+      "prompt": "At the beginning, he took the ___ on the days he did not cycle.",
+      "answers": ["bus"],
+      "explanation": "\"I cycled only three days a week and took the bus on the other days.\""
+    },
+    {
+      "id": "6",
+      "prompt": "He keeps an extra ___ at work in case it rains.",
+      "answers": ["shirt"],
+      "explanation": "\"I keep a spare shirt in my desk drawer at work, just in case.\""
+    },
+    {
+      "id": "7",
+      "prompt": "He spent the money he saved on a ___ in Portugal.",
+      "answers": ["holiday"],
+      "explanation": "\"Last summer, I used that money to pay for a holiday in Portugal.\""
+    },
+    {
+      "id": "8",
+      "prompt": "Someone took his first bike from outside the ___.",
+      "answers": ["station"],
+      "explanation": "\"My first bike was stolen outside the station, even though it was locked.\""
+    },
+    {
+      "id": "9",
+      "prompt": "On his way to work he often sees a ___.",
+      "answers": ["fox"],
+      "explanation": "\"There's a fox that lives near the river, and I see her most mornings.\""
+    },
+    {
+      "id": "10",
+      "prompt": "His boss has agreed to put ___ in the office building.",
+      "answers": ["showers"],
+      "explanation": "\"We've even asked our boss to put showers in the building, and she's said yes.\""
+    }
+  ],
+  "properNouns": ["Dan", "Portugal"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Dan",
+        "voice": "en_GB-vctk-medium:p243",
+        "text": "Hi, I'm Dan, and on today's show I want to talk about something that changed my life: riding my bike to work. Two years ago, I drove to the office every day. It's only eight kilometres, but the traffic was so bad that it often took me forty-five minutes. Then one morning my car wouldn't start, and I borrowed my neighbour's old bike. I got to work in twenty-five minutes, and I arrived smiling. I never went back to the car. Of course, I had to buy a few things. The most important was a good helmet. After that, I bought lights for the front and back of the bike, and a bright jacket so drivers can see me in the dark winter months. At first, my legs hurt a lot. For the first two weeks I cycled only three days a week and took the bus on the other days. After a month, it felt easy. People always ask me about the rain. Honestly, it rains less than you think. And I keep a spare shirt in my desk drawer at work, just in case. Something else I didn't expect was the money I'd save. I worked it out, and I'm saving about a hundred and fifty pounds a month on petrol and parking. Last summer, I used that money to pay for a holiday in Portugal. My health is better, too. I've lost six kilos, and I sleep much better than before. My doctor was very pleased when I saw her last month. There are some problems, I have to admit. My first bike was stolen outside the station, even though it was locked. Now I always use two locks, and I never leave it in the street at night. And the best part? I see things I never noticed from the car. There's a fox that lives near the river, and I see her most mornings. Since I started, three people from my office have started cycling too. We've even asked our boss to put showers in the building, and she's said yes. So if you're thinking about it, try it just once a week. You might love it."
+      }
+    ],
+    "audio": "content-audio/b1/b1-listening-sentence-completion-0005.opus",
+    "durationSeconds": 140.3,
+    "scriptHash": "3aef2b5ff23fa58c17617074552664bc327e783d1c1dad9601ced12c7eb0dd94"
+  }
+}

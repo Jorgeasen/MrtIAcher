@@ -1,0 +1,197 @@
+{
+  "id": "b1-listening-matching-0015",
+  "level": "B1",
+  "activity": "listening",
+  "slot": "listening-2",
+  "topic": "leisure centre",
+  "title": "The new Westfield Leisure Centre",
+  "instructions": "You will hear a radio interview with the manager of a leisure centre that has just reopened. Match each part of the centre (1-10) with the sentence (A-K) that is true about it. There is one sentence you do not need. Use each sentence only once. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    {
+      "id": "A",
+      "text": "It closes later than it used to."
+    },
+    {
+      "id": "B",
+      "text": "Members can take a friend with them."
+    },
+    {
+      "id": "C",
+      "text": "It is larger than before."
+    },
+    {
+      "id": "D",
+      "text": "It is only for adults."
+    },
+    {
+      "id": "E",
+      "text": "People must do some training before using it."
+    },
+    {
+      "id": "F",
+      "text": "It is not open one day a week."
+    },
+    {
+      "id": "G",
+      "text": "Members don't have to pay extra to use it."
+    },
+    {
+      "id": "H",
+      "text": "It costs less than before."
+    },
+    {
+      "id": "I",
+      "text": "At certain times, men cannot use it."
+    },
+    {
+      "id": "J",
+      "text": "You can reserve it on the internet."
+    },
+    {
+      "id": "K",
+      "text": "Its equipment has been replaced."
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "The main pool",
+      "answer": "I",
+      "explanation": "\"On Tuesday and Thursday evenings, from seven to nine, it's for women only.\""
+    },
+    {
+      "id": "2",
+      "prompt": "The climbing wall",
+      "answer": "E",
+      "explanation": "\"Before anyone climbs for the first time, they do a thirty-minute safety class with one of our instructors.\""
+    },
+    {
+      "id": "3",
+      "prompt": "The sauna",
+      "answer": "D",
+      "explanation": "\"For safety reasons nobody under eighteen can use it.\""
+    },
+    {
+      "id": "4",
+      "prompt": "The tennis courts",
+      "answer": "J",
+      "explanation": "\"You can book one through our website or the app\". G is wrong: \"They cost six pounds an hour\"."
+    },
+    {
+      "id": "5",
+      "prompt": "The dance studio",
+      "answer": "C",
+      "explanation": "\"We've taken down a wall and joined it to the old meeting room, so now it's twice the size.\""
+    },
+    {
+      "id": "6",
+      "prompt": "The running track",
+      "answer": "G",
+      "explanation": "\"Members can use it as often as they want; it's all included in what they already pay.\""
+    },
+    {
+      "id": "7",
+      "prompt": "The gym",
+      "answer": "K",
+      "explanation": "\"All the old machines have gone and we've got thirty new ones.\" B is wrong: \"members can't bring guests into the gym\"."
+    },
+    {
+      "id": "8",
+      "prompt": "The cafe",
+      "answer": "A",
+      "explanation": "\"People always complained that it shut at six. So now it stays open until nine in the evening\"."
+    },
+    {
+      "id": "9",
+      "prompt": "The kids' club",
+      "answer": "H",
+      "explanation": "\"It used to be five pounds a session, but now it's only three.\""
+    },
+    {
+      "id": "10",
+      "prompt": "The small pool",
+      "answer": "F",
+      "explanation": "\"It's open six days a week, but on Mondays we close it all day for cleaning.\""
+    }
+  ],
+  "properNouns": ["Rachel", "Peter", "Hughes", "Westfield", "Leisure", "Centre"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Rachel",
+        "voice": "en_GB-vctk-medium:p244",
+        "text": "This morning I'm with Peter Hughes, the manager of Westfield Leisure Centre, which opened again last week after six months of building work. Peter, what's new?"
+      },
+      {
+        "speaker": "Peter",
+        "voice": "en_GB-vctk-medium:p278",
+        "text": "Lots, Rachel! Let's start with the main pool. It's open to everyone most of the time, but on Tuesday and Thursday evenings, from seven to nine, it's for women only. A lot of our users asked for this, and it's been very popular."
+      },
+      {
+        "speaker": "Rachel",
+        "voice": "en_GB-vctk-medium:p244",
+        "text": "And there's a climbing wall now, I hear."
+      },
+      {
+        "speaker": "Peter",
+        "voice": "en_GB-vctk-medium:p278",
+        "text": "Yes, twelve metres high. Before anyone climbs for the first time, they do a thirty-minute safety class with one of our instructors. After that, you can come whenever you like."
+      },
+      {
+        "speaker": "Rachel",
+        "voice": "en_GB-vctk-medium:p244",
+        "text": "What about the sauna?"
+      },
+      {
+        "speaker": "Peter",
+        "voice": "en_GB-vctk-medium:p278",
+        "text": "The sauna is next to the changing rooms. It's very hot in there, so for safety reasons nobody under eighteen can use it. Next, tennis. We have four tennis courts. They cost six pounds an hour, and you can book one through our website or the app, so there's no need to phone or wait at reception."
+      },
+      {
+        "speaker": "Rachel",
+        "voice": "en_GB-vctk-medium:p244",
+        "text": "Great. Now, the dance studio used to be tiny."
+      },
+      {
+        "speaker": "Peter",
+        "voice": "en_GB-vctk-medium:p278",
+        "text": "It did! We've taken down a wall and joined it to the old meeting room, so now it's twice the size. We can have forty people in a class instead of twenty. Outside, there's the running track. It's four hundred metres, and members can use it as often as they want; it's all included in what they already pay. The gym has changed completely. All the old machines have gone and we've got thirty new ones. Just a reminder, though: members can't bring guests into the gym, not even once. Then there's the cafe. People always complained that it shut at six. So now it stays open until nine in the evening, and you can have something to eat after your evening class."
+      },
+      {
+        "speaker": "Rachel",
+        "voice": "en_GB-vctk-medium:p244",
+        "text": "Is there anything for parents?"
+      },
+      {
+        "speaker": "Peter",
+        "voice": "en_GB-vctk-medium:p278",
+        "text": "Yes, the kids' club. While you exercise, our staff look after your children. It used to be five pounds a session, but now it's only three."
+      },
+      {
+        "speaker": "Rachel",
+        "voice": "en_GB-vctk-medium:p244",
+        "text": "And finally, the small pool."
+      },
+      {
+        "speaker": "Peter",
+        "voice": "en_GB-vctk-medium:p278",
+        "text": "That's the warm pool for babies and beginners. It's open six days a week, but on Mondays we close it all day for cleaning."
+      },
+      {
+        "speaker": "Rachel",
+        "voice": "en_GB-vctk-medium:p244",
+        "text": "Peter Hughes, thank you very much."
+      }
+    ],
+    "audio": "content-audio/b1/b1-listening-matching-0015.opus",
+    "durationSeconds": 142.4,
+    "scriptHash": "f19f94bf1382bc8f0fa8dbb3966aa11cbc6517f5569a1abefc42d8e8612ab9f5"
+  }
+}

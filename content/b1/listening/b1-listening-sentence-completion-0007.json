@@ -1,0 +1,135 @@
+{
+  "id": "b1-listening-sentence-completion-0007",
+  "level": "B1",
+  "activity": "listening",
+  "slot": "listening-3",
+  "topic": "history",
+  "title": "The story of Ashby Mill",
+  "instructions": "You will hear a guide telling visitors the history of an old building. Complete the sentences (1-10) with ONE word from the recording. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "sentence-completion",
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Thomas Ashby built the mill in this place because of the ___.",
+      "answers": ["river"],
+      "explanation": "\"He chose this spot because of the river. In those days there was no electricity\"."
+    },
+    {
+      "id": "2",
+      "prompt": "The cloth made in the mill came from the ___ of local sheep.",
+      "answers": ["wool"],
+      "explanation": "\"The mill made cloth from wool, which came from the sheep on the hills around the town.\""
+    },
+    {
+      "id": "3",
+      "prompt": "Many of the workers were ___, some as young as eight.",
+      "answers": ["children"],
+      "explanation": "\"Many of them were children. Some were only eight years old.\""
+    },
+    {
+      "id": "4",
+      "prompt": "Thomas Ashby's son opened a ___ for the young workers.",
+      "answers": ["school"],
+      "explanation": "\"He built a school next to the mill, so the young workers could learn to read and write\"."
+    },
+    {
+      "id": "5",
+      "prompt": "The building across the yard is now a ___.",
+      "answers": ["cafe", "café"],
+      "explanation": "\"You can still see it across the yard; today it's a cafe.\""
+    },
+    {
+      "id": "6",
+      "prompt": "All the families on Mill Lane had to share one ___.",
+      "answers": ["tap"],
+      "explanation": "\"There was one tap for the whole street.\""
+    },
+    {
+      "id": "7",
+      "prompt": "Nobody was hurt in the fire because the mill was closed that day; it was a ___.",
+      "answers": ["Sunday"],
+      "explanation": "\"Luckily, it happened on a Sunday, when the mill was empty, so nobody was hurt.\""
+    },
+    {
+      "id": "8",
+      "prompt": "After the mill closed, some people wanted to build a ___ there.",
+      "answers": ["supermarket"],
+      "explanation": "\"Some people wanted to knock it down and build a supermarket.\""
+    },
+    {
+      "id": "9",
+      "prompt": "Upstairs, ___ now work and sell what they make.",
+      "answers": ["artists"],
+      "explanation": "\"Upstairs there are studios where artists work and sell their paintings and pottery.\""
+    },
+    {
+      "id": "10",
+      "prompt": "Today the old wheel produces ___ for the building.",
+      "answers": ["electricity"],
+      "explanation": "\"Now it produces electricity for the whole building again.\""
+    }
+  ],
+  "properNouns": ["Claire", "Ashby", "Mill", "Thomas", "Lane", "Sunday"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Claire",
+        "voice": "en_GB-vctk-medium:p266",
+        "text": "Hello, and welcome to Ashby Mill. My name's Claire, and I'm going to tell you the story of this building, which is now more than two hundred years old."
+      },
+      {
+        "speaker": "Claire",
+        "voice": "en_GB-vctk-medium:p266",
+        "text": "The mill was built by a man called Thomas Ashby. He chose this spot because of the river. In those days there was no electricity, so a huge wheel turned by the water gave the mill its power."
+      },
+      {
+        "speaker": "Claire",
+        "voice": "en_GB-vctk-medium:p266",
+        "text": "The mill made cloth from wool, which came from the sheep on the hills around the town. At its busiest, more than three hundred people worked here, and many of them were children. Some were only eight years old. They worked twelve hours a day and were paid almost nothing."
+      },
+      {
+        "speaker": "Claire",
+        "voice": "en_GB-vctk-medium:p266",
+        "text": "Life changed a little when Thomas Ashby's son took over. He was kinder than his father. He built a school next to the mill, so the young workers could learn to read and write in the evenings. You can still see it across the yard; today it's a cafe."
+      },
+      {
+        "speaker": "Claire",
+        "voice": "en_GB-vctk-medium:p266",
+        "text": "The workers lived in the small stone houses on Mill Lane, just up the hill. Each house had two rooms, and families of eight or nine people lived in them. There was one tap for the whole street."
+      },
+      {
+        "speaker": "Claire",
+        "voice": "en_GB-vctk-medium:p266",
+        "text": "About a hundred years ago, there was a terrible fire. It started in the room where the wool was dried, and it destroyed the whole top floor. Luckily, it happened on a Sunday, when the mill was empty, so nobody was hurt."
+      },
+      {
+        "speaker": "Claire",
+        "voice": "en_GB-vctk-medium:p266",
+        "text": "The mill closed for good about sixty years ago, because cheaper cloth was coming from abroad. For thirty years the building stood empty, and the windows were broken. Some people wanted to knock it down and build a supermarket."
+      },
+      {
+        "speaker": "Claire",
+        "voice": "en_GB-vctk-medium:p266",
+        "text": "But a group of local people started a campaign to save it. They collected money for ten years, and in the end the building was bought by the town."
+      },
+      {
+        "speaker": "Claire",
+        "voice": "en_GB-vctk-medium:p266",
+        "text": "Today, it's full of life again. On the ground floor there's a museum, and upstairs there are studios where artists work and sell their paintings and pottery."
+      },
+      {
+        "speaker": "Claire",
+        "voice": "en_GB-vctk-medium:p266",
+        "text": "And finally, look at the old wheel by the river. It was repaired last year, and now it produces electricity for the whole building again. Thank you for listening, and enjoy your visit."
+      }
+    ],
+    "audio": "content-audio/b1/b1-listening-sentence-completion-0007.opus",
+    "durationSeconds": 136.8,
+    "scriptHash": "2f827a19fa26fae42dcef077ccbd18201d509b919b36cc0d00f447535589bd90"
+  }
+}

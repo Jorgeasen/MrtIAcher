@@ -1,0 +1,125 @@
+{
+  "id": "b1-listening-matching-0007",
+  "level": "B1",
+  "activity": "listening",
+  "slot": "listening-1",
+  "topic": "sleep",
+  "title": "How well do you sleep?",
+  "instructions": "You will hear six people talking about how they sleep. Match each speaker (1-6) with the sentence (A-H) that is true about them. There are two sentences you do not need. Use each sentence only once. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    {
+      "id": "A",
+      "text": "They sleep better since they changed something in their bedroom."
+    },
+    {
+      "id": "B",
+      "text": "They often have a short sleep in the afternoon."
+    },
+    {
+      "id": "C",
+      "text": "Their job means they go to bed at an unusual time."
+    },
+    {
+      "id": "D",
+      "text": "Another person often wakes them up."
+    },
+    {
+      "id": "E",
+      "text": "They do some exercise to help them sleep."
+    },
+    {
+      "id": "F",
+      "text": "They stopped using a screen before bed."
+    },
+    {
+      "id": "G",
+      "text": "They need less sleep than when they were younger."
+    },
+    {
+      "id": "H",
+      "text": "They can remember their dreams very clearly."
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Speaker 1",
+      "answer": "C",
+      "explanation": "She is a baker who starts at four in the morning, so \"I have to be in bed by eight in the evening, when everyone else is watching TV or going out.\" E is wrong: \"I've tried going for a run in the evening ... but it doesn't help\"."
+    },
+    {
+      "id": "2",
+      "prompt": "Speaker 2",
+      "answer": "F",
+      "explanation": "He used to look at his phone in bed, but \"now I leave it in the kitchen at ten o'clock, and I read a book instead.\""
+    },
+    {
+      "id": "3",
+      "prompt": "Speaker 3",
+      "answer": "D",
+      "explanation": "\"My husband ... snores like a train. Two or three times a night he wakes me up\"."
+    },
+    {
+      "id": "4",
+      "prompt": "Speaker 4",
+      "answer": "A",
+      "explanation": "\"Last spring I bought thick dark curtains, and I also moved the bed away from the window. Now I sleep until the alarm goes off.\""
+    },
+    {
+      "id": "5",
+      "prompt": "Speaker 5",
+      "answer": "H",
+      "explanation": "\"I write them down in a notebook next to my bed ... I can still tell you every detail of a dream I had years ago.\""
+    },
+    {
+      "id": "6",
+      "prompt": "Speaker 6",
+      "answer": "B",
+      "explanation": "\"Most days after lunch I sit in my armchair and sleep for half an hour.\" G is wrong: \"people say older people need less sleep, but not me!\""
+    }
+  ],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Speaker 1",
+        "voice": "en_GB-vctk-medium:p335",
+        "text": "I'm a baker, and I start work at four in the morning, so I have to be in bed by eight in the evening, when everyone else is watching TV or going out. In summer it's still light outside, which makes it really hard. I've tried going for a run in the evening to make myself tired, but it doesn't help much."
+      },
+      {
+        "speaker": "Speaker 2",
+        "voice": "en_GB-vctk-medium:p245",
+        "text": "I used to look at my phone in bed for an hour every night, reading the news and watching videos, and then I couldn't sleep. My sister told me that the light from the screen keeps your brain awake. So now I leave it in the kitchen at ten o'clock, and I read a book instead. I fall asleep much faster."
+      },
+      {
+        "speaker": "Speaker 3",
+        "voice": "en_GB-vctk-medium:p297",
+        "text": "I'd sleep perfectly if I lived alone! My husband falls asleep the moment he lies down, but he snores like a train. Two or three times a night he wakes me up, and then it takes me ages to fall asleep again. I've bought some earplugs, but they hurt my ears."
+      },
+      {
+        "speaker": "Speaker 4",
+        "voice": "en_GB-vctk-medium:p376",
+        "text": "Our bedroom is at the front of the house, and the street lamps used to shine through the thin curtains all night. Last spring I bought thick dark curtains, and I also moved the bed away from the window. Now I sleep until the alarm goes off. I wish I'd done it years ago."
+      },
+      {
+        "speaker": "Speaker 5",
+        "voice": "en_GB-vctk-medium:p233",
+        "text": "I sleep about eight hours, like most people, but my nights are never boring. I fly over cities, I talk to famous people, and once I was a fish! I write them down in a notebook next to my bed as soon as I wake up, and I can still tell you every detail of a dream I had years ago."
+      },
+      {
+        "speaker": "Speaker 6",
+        "voice": "en_US-libritts_r-medium:439",
+        "text": "I stopped working two years ago, and I have to say, I love a nap. Most days after lunch I sit in my armchair and sleep for half an hour. I still go to bed at eleven and sleep well at night. People say older people need less sleep, but not me!"
+      }
+    ],
+    "audio": "content-audio/b1/b1-listening-matching-0007.opus",
+    "durationSeconds": 131.5,
+    "scriptHash": "8581e51eff031150b44b9b8b434c4b94858df8a5e1ba917217eeb449ef958bb3"
+  }
+}

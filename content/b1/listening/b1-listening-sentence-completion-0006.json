@@ -1,0 +1,135 @@
+{
+  "id": "b1-listening-sentence-completion-0006",
+  "level": "B1",
+  "activity": "listening",
+  "slot": "listening-3",
+  "topic": "clothes",
+  "title": "The clothes repair cafe",
+  "instructions": "You will hear a radio interview with a woman who runs a cafe where people repair their clothes. Complete the sentences (1-10) with ONE word from the recording. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "sentence-completion",
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Every Saturday the group meets in a hall that belongs to a ___.",
+      "answers": ["church"],
+      "explanation": "\"We meet every Saturday afternoon in the hall of St Mark's Church.\""
+    },
+    {
+      "id": "2",
+      "prompt": "Priya decided to learn after finding many pairs of ___ that only needed small repairs.",
+      "answers": ["jeans"],
+      "explanation": "\"I found eleven pairs of jeans. Most of them only had a small hole or a broken zip.\""
+    },
+    {
+      "id": "3",
+      "prompt": "She learned to sew from her ___.",
+      "answers": ["aunt"],
+      "explanation": "\"My aunt taught me.\""
+    },
+    {
+      "id": "4",
+      "prompt": "Her teacher spent thirty years working in a ___.",
+      "answers": ["factory"],
+      "explanation": "\"She worked in a factory making shirts for thirty years\"."
+    },
+    {
+      "id": "5",
+      "prompt": "The cafe has a large box of ___ that people have given.",
+      "answers": ["buttons"],
+      "explanation": "\"We keep a big box of buttons in every size and colour, given by people who don't need them.\""
+    },
+    {
+      "id": "6",
+      "prompt": "The thing people bring most often is a ___ with holes in it.",
+      "answers": ["jumper", "jumpers"],
+      "explanation": "\"The most common thing, I'd say, is jumpers with holes in the elbows.\" Coats are wrong: they have \"missing buttons\", not holes."
+    },
+    {
+      "id": "7",
+      "prompt": "The youngest visitor came to repair her favourite ___.",
+      "answers": ["dress"],
+      "explanation": "\"She came with her grandmother to repair her favourite dress.\""
+    },
+    {
+      "id": "8",
+      "prompt": "The cafe got its sewing machines from a ___ that was closing.",
+      "answers": ["shop"],
+      "explanation": "\"As for equipment, we have four sewing machines, which were given to us by a local shop when it closed down.\""
+    },
+    {
+      "id": "9",
+      "prompt": "They write down every repair in a ___.",
+      "answers": ["notebook"],
+      "explanation": "\"We count everything in a notebook.\""
+    },
+    {
+      "id": "10",
+      "prompt": "At the ___ table, visitors can leave clothes and take others.",
+      "answers": ["swap"],
+      "explanation": "\"We've started a swap table, too, where people leave clothes they don't wear and take something else.\""
+    }
+  ],
+  "properNouns": ["Chris", "Priya", "Shah", "St", "Mark", "Church"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Chris",
+        "voice": "en_GB-vctk-medium:p232",
+        "text": "My guest today is Priya Shah, who runs a clothes repair cafe in the town centre. Priya, what exactly is a repair cafe?"
+      },
+      {
+        "speaker": "Priya",
+        "voice": "en_GB-vctk-medium:p248",
+        "text": "It's a place where people bring clothes that are damaged, and volunteers help them to fix them for free. We meet every Saturday afternoon in the hall of St Mark's Church."
+      },
+      {
+        "speaker": "Chris",
+        "voice": "en_GB-vctk-medium:p232",
+        "text": "How did it start?"
+      },
+      {
+        "speaker": "Priya",
+        "voice": "en_GB-vctk-medium:p248",
+        "text": "A few years ago I was clearing out my wardrobe, and I found eleven pairs of jeans. Most of them only had a small hole or a broken zip. I realised I'd been throwing away good clothes for years, just because I didn't know how to repair them. So I decided to learn. My aunt taught me. She worked in a factory making shirts for thirty years, so she knows everything about sewing. She still comes to the cafe every week."
+      },
+      {
+        "speaker": "Chris",
+        "voice": "en_GB-vctk-medium:p232",
+        "text": "What do people usually bring?"
+      },
+      {
+        "speaker": "Priya",
+        "voice": "en_GB-vctk-medium:p248",
+        "text": "Lots of trousers that are too long, and coats with missing buttons. We keep a big box of buttons in every size and colour, given by people who don't need them. But the most common thing, I'd say, is jumpers with holes in the elbows."
+      },
+      {
+        "speaker": "Chris",
+        "voice": "en_GB-vctk-medium:p232",
+        "text": "Do you just fix things for people?"
+      },
+      {
+        "speaker": "Priya",
+        "voice": "en_GB-vctk-medium:p248",
+        "text": "No, and that's important. We don't do it for you; we show you how, so next time you can do it at home. Our oldest visitor is ninety-one, and our youngest is nine. She came with her grandmother to repair her favourite dress. As for equipment, we have four sewing machines, which were given to us by a local shop when it closed down. But most repairs only need a needle and some thread. And it's very popular. Last year we repaired over two thousand things. We count everything in a notebook. And we've started a swap table, too, where people leave clothes they don't wear and take something else."
+      },
+      {
+        "speaker": "Chris",
+        "voice": "en_GB-vctk-medium:p232",
+        "text": "What would you say to our listeners?"
+      },
+      {
+        "speaker": "Priya",
+        "voice": "en_GB-vctk-medium:p248",
+        "text": "Before you throw something away, look at it again. A small repair can give it many more years of life."
+      }
+    ],
+    "audio": "content-audio/b1/b1-listening-sentence-completion-0006.opus",
+    "durationSeconds": 140.1,
+    "scriptHash": "311b7aa2979ea72d32ba20c73c9a3222aac63c4c162743baf0ba79800bed5cd7"
+  }
+}

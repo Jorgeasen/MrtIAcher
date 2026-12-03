@@ -1,0 +1,161 @@
+{
+  "id": "b1-listening-matching-0009",
+  "level": "B1",
+  "activity": "listening",
+  "slot": "listening-1",
+  "topic": "birthdays",
+  "title": "Ideas for a child's birthday party",
+  "instructions": "You will hear two radio presenters talking about six ideas for a child's birthday party. Match each idea (1-6) with the sentence (A-H) that is true about it. There are two sentences you do not need. Use each sentence only once. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    {
+      "id": "A",
+      "text": "It can be done at any time of year."
+    },
+    {
+      "id": "B",
+      "text": "It needs a lot of space."
+    },
+    {
+      "id": "C",
+      "text": "Parents have to stay with their children."
+    },
+    {
+      "id": "D",
+      "text": "It works best with a small group."
+    },
+    {
+      "id": "E",
+      "text": "Children learn about plants and animals."
+    },
+    {
+      "id": "F",
+      "text": "It needs to be organised a long time before."
+    },
+    {
+      "id": "G",
+      "text": "Children take home something they made."
+    },
+    {
+      "id": "H",
+      "text": "It is better for older children."
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "A treasure hunt",
+      "answer": "B",
+      "explanation": "\"You need a big garden or a large house, because twenty children running around a small flat isn't fun for anyone.\""
+    },
+    {
+      "id": "2",
+      "prompt": "A cooking party",
+      "answer": "G",
+      "explanation": "\"At the end everyone goes home with a box of the things they baked\"."
+    },
+    {
+      "id": "3",
+      "prompt": "A sleepover",
+      "answer": "D",
+      "explanation": "\"Don't invite the whole class. Three or four friends is plenty.\""
+    },
+    {
+      "id": "4",
+      "prompt": "A swimming party",
+      "answer": "F",
+      "explanation": "\"Call the centre at least two months in advance, or you won't get a date.\" C is wrong: \"their staff look after the children, so the parents can relax in the cafe.\""
+    },
+    {
+      "id": "5",
+      "prompt": "A film night",
+      "answer": "H",
+      "explanation": "\"This one works better for ten- to fourteen-year-olds. Little ones usually can't sit still for a whole film\"."
+    },
+    {
+      "id": "6",
+      "prompt": "A party in the park",
+      "answer": "A",
+      "explanation": "\"It's not just for summer. I've been to a great one in December\"."
+    }
+  ],
+  "properNouns": ["Lucy", "Sam", "Family", "Time"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Lucy",
+        "voice": "en_GB-vctk-medium:p250",
+        "text": "Welcome back to Family Time. Today we're talking about children's birthday parties. Sam, you've got six ideas for us."
+      },
+      {
+        "speaker": "Sam",
+        "voice": "en_US-libritts_r-medium:329",
+        "text": "I have, Lucy. Number one is a treasure hunt. You hide small presents and write messages that lead the children from one place to the next. Kids love it, but be careful: you need a big garden or a large house, because twenty children running around a small flat isn't fun for anyone."
+      },
+      {
+        "speaker": "Lucy",
+        "voice": "en_GB-vctk-medium:p250",
+        "text": "I can imagine! What's next?"
+      },
+      {
+        "speaker": "Sam",
+        "voice": "en_US-libritts_r-medium:329",
+        "text": "A cooking party. Each child makes their own little pizza or decorates some cakes. It's messy, but at the end everyone goes home with a box of the things they baked, so you don't need to buy party bags."
+      },
+      {
+        "speaker": "Lucy",
+        "voice": "en_GB-vctk-medium:p250",
+        "text": "Clever. And number three?"
+      },
+      {
+        "speaker": "Sam",
+        "voice": "en_US-libritts_r-medium:329",
+        "text": "A sleepover. The children bring their pyjamas and spend the night at your house. But my advice is: don't invite the whole class. Three or four friends is plenty. With more than that, nobody sleeps and you'll be very tired the next day."
+      },
+      {
+        "speaker": "Lucy",
+        "voice": "en_GB-vctk-medium:p250",
+        "text": "Ha! Yes. Number four?"
+      },
+      {
+        "speaker": "Sam",
+        "voice": "en_US-libritts_r-medium:329",
+        "text": "A swimming party. Lots of sports centres offer these, with games in the water. The good news is that their staff look after the children, so the parents can relax in the cafe. But they're very popular, so call the centre at least two months in advance, or you won't get a date."
+      },
+      {
+        "speaker": "Lucy",
+        "voice": "en_GB-vctk-medium:p250",
+        "text": "Good tip. What about number five?"
+      },
+      {
+        "speaker": "Sam",
+        "voice": "en_US-libritts_r-medium:329",
+        "text": "A film night at home. Make some popcorn, close the curtains and put cushions on the floor. Honestly, this one works better for ten- to fourteen-year-olds. Little ones usually can't sit still for a whole film, and they get bored."
+      },
+      {
+        "speaker": "Lucy",
+        "voice": "en_GB-vctk-medium:p250",
+        "text": "And finally?"
+      },
+      {
+        "speaker": "Sam",
+        "voice": "en_US-libritts_r-medium:329",
+        "text": "A picnic party in the park. Take some sandwiches, a football and a few games, and you're done. And it's not just for summer. I've been to a great one in December, with hot chocolate and everyone in their coats."
+      },
+      {
+        "speaker": "Lucy",
+        "voice": "en_GB-vctk-medium:p250",
+        "text": "Lovely. Thanks, Sam."
+      }
+    ],
+    "audio": "content-audio/b1/b1-listening-matching-0009.opus",
+    "durationSeconds": 128.4,
+    "scriptHash": "38985db5689e75de71f9b9ca88efeecb6f5e5264d1e3592da79abd9d079e2bc9"
+  }
+}
