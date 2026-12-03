@@ -1,0 +1,16 @@
+{
+  "id": "b1-speaking-oral-monologue-0005",
+  "level": "B1",
+  "activity": "speaking",
+  "type": "oral-monologue",
+  "slot": "speaking-1",
+  "topic": "free time",
+  "title": "When I have some free time",
+  "instructions": "Talk about free time. Use the three questions below to help you: answer all of them and give reasons and examples.",
+  "questions": [
+    "How much free time do you have during the week and at the weekend? What do you usually do with it?",
+    "Tell us about a hobby or activity you enjoy, or one you did in the past. How did you start, and why do you like it?",
+    "Many people say they are too busy to have hobbies. Do you think free time is important? Why or why not?"
+  ],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

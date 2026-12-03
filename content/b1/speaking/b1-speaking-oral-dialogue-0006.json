@@ -1,0 +1,24 @@
+{
+  "id": "b1-speaking-oral-dialogue-0006",
+  "level": "B1",
+  "activity": "speaking",
+  "type": "oral-dialogue",
+  "slot": "speaking-2",
+  "topic": "pets",
+  "title": "A pet for the flat",
+  "instructions": "Talk with your partner about getting a pet. Give your ideas, listen to your partner's ideas and try to reach an agreement on every point below.",
+  "situation": "You and your partner share a small flat with a balcony but no garden. You both work, but at different times. The owner of the flat has just told you that you can now have a pet, and you are thinking about getting one.",
+  "roles": {
+    "candidateA": "You would love to adopt a dog from the animal centre in your town, which has many dogs that need a home. A dog is great company, and walking it every day would help you both do more exercise. You work in the mornings and are at home in the afternoons, so the dog would not be alone for long.",
+    "candidateB": "Likes animals but thinks a dog needs too much time and space for a small flat with no garden, and worries about holidays, the cost of the vet and who walks the dog early in the morning and late at night. Prefers a cat, which is happy inside and can stay alone for longer, or no pet at all. Accepts a dog only if it is small and older (calmer), if candidate A does most of the walks and they agree a plan for holidays (for example a neighbour or a family member who can look after it); also suggests looking after a dog from the centre for a few weeks first, to see if it works."
+  },
+  "goals": [
+    "Decide whether to get a pet and which one.",
+    "Agree who looks after it and when.",
+    "Make a plan for when you go away on holiday."
+  ],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

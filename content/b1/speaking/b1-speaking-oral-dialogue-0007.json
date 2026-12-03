@@ -1,0 +1,24 @@
+{
+  "id": "b1-speaking-oral-dialogue-0007",
+  "level": "B1",
+  "activity": "speaking",
+  "type": "oral-dialogue",
+  "slot": "speaking-2",
+  "topic": "films",
+  "title": "Film night for the English club",
+  "instructions": "Talk with your partner about the next film night. Give your ideas, listen to your partner's ideas and try to reach an agreement on every point below.",
+  "situation": "You are both members of the English club at your school, which has a film night once a month. This time the two of you have to organise it. The club has 50 euros, and about 20 students usually come. The school has a room with a big screen that you can use for free.",
+  "roles": {
+    "candidateA": "You want to go to the cinema in town to see a new film in English. Tickets are 5 euros each for groups of more than 10 people, so each student pays for their own ticket, and the club's 50 euros can pay for drinks in a café after the film, where people can talk about it in English. You think a real cinema is more exciting than a classroom.",
+    "candidateB": "Prefers watching a film in the school room with English subtitles, because it is free for everyone, the club can stop the film to explain difficult parts, and there is time to talk about it in English afterwards. Would like a classic film that many people know, and would spend the 50 euros on popcorn, drinks and pizza for everyone. Thinks some students cannot pay 5 euros and that new films at the cinema are often too fast to understand without subtitles. Accepts the cinema only if the club pays part of the ticket for students who need it; otherwise suggests the cinema this month and the school room next month."
+  },
+  "goals": [
+    "Decide where to watch the film.",
+    "Choose what kind of film to see.",
+    "Agree how to spend the club's 50 euros."
+  ],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

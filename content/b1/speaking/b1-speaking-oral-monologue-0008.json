@@ -1,0 +1,16 @@
+{
+  "id": "b1-speaking-oral-monologue-0008",
+  "level": "B1",
+  "activity": "speaking",
+  "type": "oral-monologue",
+  "slot": "speaking-1",
+  "topic": "houses and homes",
+  "title": "The place where I live",
+  "instructions": "Talk about houses and homes. Use the three questions below to help you: answer all of them and give reasons and examples.",
+  "questions": [
+    "Describe your home. Is it a flat or a house, what is it like, and which is your favourite room? Why?",
+    "Tell us about a home you lived in before or one you visited and remember well. How was it different from where you live now?",
+    "Some people prefer to live in the city centre and others in a small town or in the country. Where would you like to live in the future, and why?"
+  ],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

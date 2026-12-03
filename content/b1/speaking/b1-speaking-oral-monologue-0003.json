@@ -1,0 +1,16 @@
+{
+  "id": "b1-speaking-oral-monologue-0003",
+  "level": "B1",
+  "activity": "speaking",
+  "type": "oral-monologue",
+  "slot": "speaking-1",
+  "topic": "food and cooking",
+  "title": "What we eat",
+  "instructions": "Talk about food and cooking. Use the three questions below to help you: answer all of them and give reasons and examples.",
+  "questions": [
+    "What do you usually eat on a normal day? Describe your meals and say who cooks them and where you eat them.",
+    "Can you cook? Tell us about a dish you know how to make, or one you would like to learn, and how you learned or could learn it.",
+    "Some people say that young people today eat worse than their parents did. Do you agree? Give reasons and examples."
+  ],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

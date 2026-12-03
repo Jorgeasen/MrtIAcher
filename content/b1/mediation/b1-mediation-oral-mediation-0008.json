@@ -1,0 +1,63 @@
+{
+  "id": "b1-mediation-oral-mediation-0008",
+  "level": "B1",
+  "activity": "mediation",
+  "type": "oral-mediation",
+  "slot": "mediation-oral",
+  "topic": "health services",
+  "title": "The health centre for Kate",
+  "instructions": "Look at the information about the health centre. Leave a voice message for Kate of about two minutes. Start by saying who you are and why you are calling, give her the information she needs and end the message in a suitable way.",
+  "recipient": "Kate, an English friend who has just moved to your neighbourhood.",
+  "situation": "Kate arrived two weeks ago and has not seen a doctor here yet. She is going to have a baby in four months. She works from 9:00 am to 3:00 pm, Monday to Friday. She wants to have the flu vaccine before the winter and asked you how the local health centre works. You have found this information.",
+  "infographic": {
+    "title": "Northgate Health Centre: how we work from 1 October",
+    "source": "Northgate Health Centre",
+    "sections": [
+      {
+        "heading": "Opening times",
+        "facts": [
+          "Monday to Friday: 8:00 am to 8:00 pm.",
+          "Saturday: 9:00 am to 1:00 pm, only for urgent problems.",
+          "In an emergency, call 112 or go to the town hospital."
+        ]
+      },
+      {
+        "heading": "New patients",
+        "facts": [
+          "Come to the front desk with your passport or ID card and something that shows your address.",
+          "It takes about one week before you can make your first appointment."
+        ]
+      },
+      {
+        "heading": "Appointments",
+        "facts": [
+          "Make an appointment with the Northgate Health app or by phone from 8:00 am.",
+          "Video appointments with your doctor for simple questions.",
+          "Urgent problems: you will be seen the same day."
+        ]
+      },
+      {
+        "heading": "Flu vaccine",
+        "facts": [
+          "Free for people over 65, women who are going to have a baby, and children from 6 months to 5 years.",
+          "Other adults: 15 euros.",
+          "Tuesdays and Thursdays, 3:00 pm to 7:00 pm. No appointment needed, but only for patients of the centre."
+        ]
+      },
+      {
+        "heading": "Also",
+        "facts": [
+          "Blood tests: Monday to Friday, 8:00 am to 10:00 am.",
+          "Car park for patients: free for the first hour."
+        ]
+      }
+    ]
+  },
+  "mediationFocus": "Tell Kate what she has to do first, how she can get the flu vaccine and how to make appointments with a doctor. Choose only the information she needs.",
+  "mediationKey": "Expected selection: first she must register as a new patient at the front desk with her passport or ID card and something that shows her address, because the vaccine is only for patients of the centre, and registration takes about one week; the flu vaccine is free for her because she is going to have a baby; it is on Tuesdays and Thursdays from 3 to 7 pm with no appointment, so she can go straight after work; she can make appointments with the app or by phone from 8 am, and there are video appointments for simple questions; urgent problems are seen the same day, and in an emergency she should call 112 or go to the town hospital. A good message puts the steps in order (register first, then the vaccine) and links the information to her situation (the free vaccine, the times after work). Optional: the weekday opening times, the Saturday morning for urgent problems. Not needed: the 15-euro price (it does not apply to her), the other groups for the free vaccine, the blood tests, the car park.",
+  "properNouns": ["Kate", "Northgate"],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "b1-speaking-oral-dialogue-0004",
+  "level": "B1",
+  "activity": "speaking",
+  "type": "oral-dialogue",
+  "slot": "speaking-2",
+  "topic": "parties and celebrations",
+  "title": "A surprise for Daniel",
+  "instructions": "Talk with your partner about a surprise party for a friend. Give your ideas, listen to your partner's ideas and try to reach an agreement on every point below.",
+  "situation": "Your friend Daniel will be 30 next month, and the two of you want to organise a surprise party for him. His birthday is on a Friday. His girlfriend, Emma, will help you, but you two have to make the plan.",
+  "roles": {
+    "candidateA": "You want a big party on the Saturday night in the back room of a bar in the town centre, which you can use for free if everyone buys their drinks there. You would like to invite about 40 people: friends from school, from work and from his football team. You think a 30th birthday is special and should be a big night with music and dancing.",
+    "candidateB": "Thinks Daniel is quite shy and does not enjoy being the centre of attention in front of lots of people, so prefers a dinner at Daniel and Emma's flat with his 10 or 12 closest friends and his family, with food that everyone brings. Worries that with 40 people somebody will tell him about the surprise, and that a bar is noisy and expensive for some friends. Accepts a bigger party only if the dinner comes first: for example dinner with close friends at home and then the bar later for everyone else, or the bar with fewer people on a quieter night."
+  },
+  "goals": [
+    "Decide what kind of party to have and where.",
+    "Agree who to invite.",
+    "Decide how to keep it a surprise."
+  ],
+  "properNouns": ["Daniel", "Emma"],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}
