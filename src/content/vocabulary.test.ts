@@ -158,6 +158,19 @@ describe('B1 content decks', () => {
   });
 });
 
+describe('B2 content decks', () => {
+  it('B2 has 16 decks with distinct topics', async () => {
+    expect(defaultVocabulary.listDecks('B2')).toHaveLength(16);
+    const decks = await defaultVocabulary.loadDecks('B2');
+    expect(decks).toHaveLength(16);
+    expect(new Set(decks.map((d) => d.topic)).size).toBe(16);
+    expect(decks.every((d) => d.words.length === 25)).toBe(true);
+    expect(defaultVocabulary.listDecks('B2').map((d) => d.wordCount)).toEqual(
+      decks.map((d) => d.words.length),
+    );
+  });
+});
+
 describe('task catalog glob', () => {
   it('excludes content/<level>/vocabulary/ so decks are never read as tasks', () => {
     expect(catalogSource).toContain("'/content/*/*/*.json'");

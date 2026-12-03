@@ -1,0 +1,238 @@
+{
+  "id": "b2-vocabulary-deck-0004",
+  "level": "B2",
+  "topic": "travel",
+  "title": "Travel and tourism",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "words": [
+    {
+      "id": "b2-word-excursion-noun",
+      "word": "excursion",
+      "partOfSpeech": "noun",
+      "definition": "a short trip made for pleasure, usually by a group of people",
+      "translation": "excursión",
+      "example": "The hotel organises a day ___ to the Alhambra every Thursday.",
+      "answer": "excursion"
+    },
+    {
+      "id": "b2-word-expedition-noun",
+      "word": "expedition",
+      "partOfSpeech": "noun",
+      "definition": "an organised journey to a distant or dangerous place, often to explore it",
+      "translation": "expedición",
+      "example": "They joined a scientific ___ to the Arctic to study polar bears.",
+      "answer": "expedition"
+    },
+    {
+      "id": "b2-word-getaway-noun",
+      "word": "getaway",
+      "partOfSpeech": "noun",
+      "definition": "a short holiday, usually somewhere not far from home",
+      "translation": "escapada",
+      "example": "We're planning a romantic weekend ___ to Lisbon for our anniversary.",
+      "answer": "getaway"
+    },
+    {
+      "id": "b2-word-stopover-noun",
+      "word": "stopover",
+      "partOfSpeech": "noun",
+      "definition": "a short stay somewhere during a long journey, especially between two flights",
+      "translation": "escala",
+      "example": "We had a two-day ___ in Dubai on our way to Australia.",
+      "answer": "stopover"
+    },
+    {
+      "id": "b2-word-overbook-verb",
+      "word": "overbook",
+      "partOfSpeech": "verb",
+      "definition": "to sell more tickets or rooms than there are available",
+      "translation": "vender más plazas de las disponibles",
+      "example": "The airline had ___ the flight, so three passengers could not get on.",
+      "answer": "overbooked"
+    },
+    {
+      "id": "b2-word-brochure-noun",
+      "word": "brochure",
+      "partOfSpeech": "noun",
+      "definition": "a thin magazine with pictures and information about a product or service, such as holidays",
+      "translation": "folleto",
+      "example": "The hotel looked much bigger in the travel ___ than in real life.",
+      "answer": "brochure"
+    },
+    {
+      "id": "b2-word-picturesque-adj",
+      "word": "picturesque",
+      "partOfSpeech": "adjective",
+      "definition": "(of a place) pretty, especially in an old-fashioned way",
+      "translation": "pintoresco",
+      "example": "Frigiliana is a ___ white village with narrow streets and flowers on every balcony.",
+      "answer": "picturesque"
+    },
+    {
+      "id": "b2-word-breathtaking-adj",
+      "word": "breathtaking",
+      "partOfSpeech": "adjective",
+      "definition": "so beautiful or surprising that it makes you feel very excited",
+      "translation": "impresionante, sobrecogedor",
+      "example": "The view from the top of the mountain was absolutely ___.",
+      "answer": "breathtaking"
+    },
+    {
+      "id": "b2-word-exotic-adj",
+      "word": "exotic",
+      "partOfSpeech": "adjective",
+      "definition": "from or typical of a distant country, and seeming exciting and unusual",
+      "translation": "exótico",
+      "example": "The market sells ___ fruits like papaya and passion fruit.",
+      "answer": "exotic"
+    },
+    {
+      "id": "b2-word-trek-noun",
+      "word": "trek",
+      "partOfSpeech": "noun",
+      "definition": "a long, hard walk that lasts several days, usually in the mountains",
+      "translation": "travesía, caminata",
+      "example": "We did a five-day ___ through the Himalayas with local guides.",
+      "answer": "trek"
+    },
+    {
+      "id": "b2-word-caravan-noun",
+      "word": "caravan",
+      "partOfSpeech": "noun",
+      "definition": "a vehicle with beds and a kitchen that is pulled by a car",
+      "translation": "caravana",
+      "example": "We pulled a ___ behind the car and stayed at campsites all over France.",
+      "answer": "caravan"
+    },
+    {
+      "id": "b2-word-landing-noun",
+      "word": "landing",
+      "partOfSpeech": "noun",
+      "definition": "the moment when a plane comes down to the ground at the end of a flight",
+      "translation": "aterrizaje",
+      "example": "Please keep your seat belt fastened until after ___.",
+      "answer": "landing"
+    },
+    {
+      "id": "b2-word-aircraft-noun",
+      "word": "aircraft",
+      "partOfSpeech": "noun",
+      "definition": "a plane, helicopter or other vehicle that flies",
+      "translation": "avión, aeronave",
+      "example": "All passengers must stay seated while the ___ is taking off.",
+      "answer": "aircraft"
+    },
+    {
+      "id": "b2-word-crew-noun",
+      "word": "crew",
+      "partOfSpeech": "noun",
+      "definition": "the people who work on a ship or a plane",
+      "translation": "tripulación",
+      "example": "The cabin ___ served drinks shortly after take-off.",
+      "answer": "crew"
+    },
+    {
+      "id": "b2-word-route-noun",
+      "word": "route",
+      "partOfSpeech": "noun",
+      "definition": "the way you take to go from one place to another",
+      "translation": "ruta, itinerario",
+      "example": "We took the coastal ___ from Málaga to Almería, which is slower but more beautiful.",
+      "answer": "route"
+    },
+    {
+      "id": "b2-word-navigate-verb",
+      "word": "navigate",
+      "partOfSpeech": "verb",
+      "definition": "to find the way to a place, for example by using a map",
+      "translation": "orientarse",
+      "example": "Without a phone, we had to ___ using an old paper map.",
+      "answer": "navigate"
+    },
+    {
+      "id": "b2-word-sail-verb",
+      "word": "sail",
+      "partOfSpeech": "verb",
+      "definition": "to travel on water in a ship or boat",
+      "translation": "navegar, ir en barco",
+      "example": "We ___ from Algeciras to Tangier in under an hour.",
+      "answer": "sailed"
+    },
+    {
+      "id": "b2-word-tan-noun",
+      "word": "tan",
+      "partOfSpeech": "noun",
+      "definition": "the darker colour your skin gets after being in the sun",
+      "translation": "bronceado",
+      "example": "She came back from two weeks in Ibiza with a deep ___.",
+      "answer": "tan"
+    },
+    {
+      "id": "b2-word-heritage-noun",
+      "word": "heritage",
+      "partOfSpeech": "noun",
+      "definition": "the buildings, traditions, etc. from the past that a country considers important",
+      "translation": "patrimonio",
+      "example": "The mosque of Córdoba is part of Spain's rich cultural ___.",
+      "answer": "heritage"
+    },
+    {
+      "id": "b2-word-hospitality-noun",
+      "word": "hospitality",
+      "partOfSpeech": "noun",
+      "definition": "friendly and generous behaviour towards guests or visitors",
+      "translation": "hospitalidad",
+      "example": "We were amazed by the ___ of the villagers, who invited us to dinner.",
+      "answer": "hospitality"
+    },
+    {
+      "id": "b2-word-yacht-noun",
+      "word": "yacht",
+      "partOfSpeech": "noun",
+      "definition": "a large, expensive boat with sails or an engine, used for pleasure",
+      "translation": "yate",
+      "example": "Rich tourists moor their ___ in the harbour at Puerto Banús.",
+      "answer": "yachts",
+      "accepted": ["yacht"]
+    },
+    {
+      "id": "b2-word-resort-noun",
+      "word": "resort",
+      "partOfSpeech": "noun",
+      "definition": "a place where many people go on holiday",
+      "translation": "complejo turístico, centro vacacional",
+      "example": "Marbella is a popular beach ___ on the Costa del Sol.",
+      "answer": "resort"
+    },
+    {
+      "id": "b2-word-scenery-noun",
+      "word": "scenery",
+      "partOfSpeech": "noun",
+      "definition": "the natural features of an area, such as mountains and rivers, when they are beautiful",
+      "translation": "paisaje",
+      "example": "We drove slowly through the Pyrenees to enjoy the ___.",
+      "answer": "scenery"
+    },
+    {
+      "id": "b2-word-lifeguard-noun",
+      "word": "lifeguard",
+      "partOfSpeech": "noun",
+      "definition": "a person whose job is to watch swimmers and save them if they are in danger",
+      "translation": "socorrista",
+      "example": "The ___ jumped into the sea to help a boy who could not swim back to the beach.",
+      "answer": "lifeguard"
+    },
+    {
+      "id": "b2-word-cruise-noun",
+      "word": "cruise",
+      "partOfSpeech": "noun",
+      "definition": "a holiday on a large ship that stops at several places",
+      "translation": "crucero",
+      "example": "We went on a Mediterranean ___, stopping at Rome, Athens and Dubrovnik.",
+      "answer": "cruise"
+    }
+  ]
+}

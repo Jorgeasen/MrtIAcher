@@ -1,0 +1,239 @@
+{
+  "id": "b2-vocabulary-deck-0005",
+  "level": "B2",
+  "topic": "technology",
+  "title": "Science and technology",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "words": [
+    {
+      "id": "b2-word-browser-noun",
+      "word": "browser",
+      "partOfSpeech": "noun",
+      "definition": "a program that you use to look at websites",
+      "translation": "navegador",
+      "example": "Open a new tab in your ___ and type in the address of the website.",
+      "answer": "browser"
+    },
+    {
+      "id": "b2-word-cursor-noun",
+      "word": "cursor",
+      "partOfSpeech": "noun",
+      "definition": "a small arrow or line on a screen that shows where you are working",
+      "translation": "cursor",
+      "example": "Move the ___ to the end of the line and click.",
+      "answer": "cursor"
+    },
+    {
+      "id": "b2-word-spreadsheet-noun",
+      "word": "spreadsheet",
+      "partOfSpeech": "noun",
+      "definition": "a computer document that arranges numbers in rows and columns",
+      "translation": "hoja de cálculo",
+      "example": "I keep track of our monthly spending in a ___ with a column for each month.",
+      "answer": "spreadsheet"
+    },
+    {
+      "id": "b2-word-database-noun",
+      "word": "database",
+      "partOfSpeech": "noun",
+      "definition": "a large collection of information stored on a computer and organised so that it can be searched",
+      "translation": "base de datos",
+      "example": "The police checked the number plate against a national ___ of stolen cars.",
+      "answer": "database"
+    },
+    {
+      "id": "b2-word-backup-noun",
+      "word": "backup",
+      "partOfSpeech": "noun",
+      "definition": "a copy of computer files that you keep in case the original is lost",
+      "translation": "copia de seguridad",
+      "example": "Always make a ___ of your photos before you reset your phone.",
+      "answer": "backup",
+      "accepted": ["back-up"]
+    },
+    {
+      "id": "b2-word-hardware-noun",
+      "word": "hardware",
+      "partOfSpeech": "noun",
+      "definition": "the physical parts of a computer, such as the hard drive and the screen",
+      "translation": "hardware, componentes",
+      "example": "The programs are fine; the problem is with the ___, so we need a new hard drive.",
+      "answer": "hardware"
+    },
+    {
+      "id": "b2-word-broadband-noun",
+      "word": "broadband",
+      "partOfSpeech": "noun",
+      "definition": "a fast connection to the internet",
+      "translation": "banda ancha",
+      "example": "Many villages still don't have ___, so working from home there is difficult.",
+      "answer": "broadband"
+    },
+    {
+      "id": "b2-word-laptop-noun",
+      "word": "laptop",
+      "partOfSpeech": "noun",
+      "definition": "a small computer that you can carry with you",
+      "translation": "portátil",
+      "example": "I take my ___ to the library so I can work there all afternoon.",
+      "answer": "laptop"
+    },
+    {
+      "id": "b2-word-user-noun",
+      "word": "user",
+      "partOfSpeech": "noun",
+      "definition": "a person who has an account on a website or an app",
+      "translation": "usuario/a",
+      "example": "The app now has over ten million ___ around the world.",
+      "answer": "users"
+    },
+    {
+      "id": "b2-word-upgrade-verb",
+      "word": "upgrade",
+      "partOfSpeech": "verb",
+      "definition": "to make a machine or service better or more modern, or to change to a better one",
+      "translation": "mejorar, pasar a una categoría superior",
+      "example": "If you pay ten euros more a month, you can ___ to a faster connection.",
+      "answer": "upgrade"
+    },
+    {
+      "id": "b2-word-innovation-noun",
+      "word": "innovation",
+      "partOfSpeech": "noun",
+      "definition": "a new idea, method or product",
+      "translation": "innovación",
+      "example": "The smartphone was the greatest ___ of the decade.",
+      "answer": "innovation"
+    },
+    {
+      "id": "b2-word-microscope-noun",
+      "word": "microscope",
+      "partOfSpeech": "noun",
+      "definition": "an instrument that makes very small things look much bigger",
+      "translation": "microscopio",
+      "example": "Under the ___, you can see the bacteria moving.",
+      "answer": "microscope"
+    },
+    {
+      "id": "b2-word-telescope-noun",
+      "word": "telescope",
+      "partOfSpeech": "noun",
+      "definition": "an instrument with lenses that makes distant objects such as stars look closer",
+      "translation": "telescopio",
+      "example": "From the observatory you can see Saturn's rings through a powerful ___.",
+      "answer": "telescope"
+    },
+    {
+      "id": "b2-word-laser-noun",
+      "word": "laser",
+      "partOfSpeech": "noun",
+      "definition": "a strong, narrow beam of light used for cutting, measuring, etc.",
+      "translation": "láser",
+      "example": "Eye surgeons can now correct short sight with a ___ in a few minutes.",
+      "answer": "laser"
+    },
+    {
+      "id": "b2-word-detect-verb",
+      "word": "detect",
+      "partOfSpeech": "verb",
+      "definition": "to discover or notice something that is hard to see, hear, etc.",
+      "translation": "detectar",
+      "example": "The airport scanner can ___ tiny amounts of metal in your luggage.",
+      "answer": "detect"
+    },
+    {
+      "id": "b2-word-cybercrime-noun",
+      "word": "cybercrime",
+      "partOfSpeech": "noun",
+      "definition": "illegal activity carried out using computers or the internet",
+      "translation": "ciberdelincuencia",
+      "example": "Stealing bank details online is a common form of ___.",
+      "answer": "cybercrime",
+      "accepted": ["cyber crime", "cyber-crime"]
+    },
+    {
+      "id": "b2-word-surveillance-noun",
+      "word": "surveillance",
+      "partOfSpeech": "noun",
+      "definition": "the careful watching of people, especially by the police or the state",
+      "translation": "vigilancia",
+      "example": "Cameras on every street corner have made ___ part of daily life.",
+      "answer": "surveillance"
+    },
+    {
+      "id": "b2-word-data-noun",
+      "word": "data",
+      "partOfSpeech": "noun",
+      "definition": "facts or information, especially when stored on a computer",
+      "translation": "datos",
+      "example": "The company was fined for selling its customers' personal ___.",
+      "answer": "data"
+    },
+    {
+      "id": "b2-word-icon-noun",
+      "word": "icon",
+      "partOfSpeech": "noun",
+      "definition": "a small picture on a screen that you click to open a program",
+      "translation": "icono",
+      "example": "Click on the printer ___ at the top of the page.",
+      "answer": "icon"
+    },
+    {
+      "id": "b2-word-zoom-verb",
+      "word": "zoom",
+      "partOfSpeech": "verb",
+      "definition": "(with a camera or screen) to make the image look bigger or smaller",
+      "translation": "ampliar, hacer zoom",
+      "example": "You can ___ in on the map with two fingers to read the street names.",
+      "answer": "zoom"
+    },
+    {
+      "id": "b2-word-compatible-adj",
+      "word": "compatible",
+      "partOfSpeech": "adjective",
+      "definition": "(of machines or programs) able to work together",
+      "translation": "compatible",
+      "example": "This charger isn't ___ with older phones.",
+      "answer": "compatible"
+    },
+    {
+      "id": "b2-word-inventor-noun",
+      "word": "inventor",
+      "partOfSpeech": "noun",
+      "definition": "a person who designs or creates something that did not exist before",
+      "translation": "inventor/a",
+      "example": "Thomas Edison was the ___ of the electric light bulb.",
+      "answer": "inventor"
+    },
+    {
+      "id": "b2-word-breakthrough-noun",
+      "word": "breakthrough",
+      "partOfSpeech": "noun",
+      "definition": "an important new discovery or development",
+      "translation": "gran avance",
+      "example": "Scientists say the new drug is a major ___ in the fight against cancer.",
+      "answer": "breakthrough"
+    },
+    {
+      "id": "b2-word-artificial-intelligence-noun",
+      "word": "artificial intelligence",
+      "partOfSpeech": "noun",
+      "definition": "the ability of computers to do things that normally need human thought",
+      "translation": "inteligencia artificial",
+      "example": "Some jobs may soon be done by machines using ___.",
+      "answer": "artificial intelligence"
+    },
+    {
+      "id": "b2-word-software-noun",
+      "word": "software",
+      "partOfSpeech": "noun",
+      "definition": "the programs that make a computer or phone work",
+      "translation": "software, programas",
+      "example": "You can download the ___ free from their website and install it in minutes.",
+      "answer": "software"
+    }
+  ]
+}

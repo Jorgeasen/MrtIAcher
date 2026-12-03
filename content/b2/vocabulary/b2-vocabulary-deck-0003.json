@@ -1,0 +1,238 @@
+{
+  "id": "b2-vocabulary-deck-0003",
+  "level": "B2",
+  "topic": "health",
+  "title": "Health and medicine",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "words": [
+    {
+      "id": "b2-word-vaccine-noun",
+      "word": "vaccine",
+      "partOfSpeech": "noun",
+      "definition": "a substance given to people to protect them against a particular disease",
+      "translation": "vacuna",
+      "example": "A new ___ against the flu is offered free to everyone over sixty.",
+      "answer": "vaccine"
+    },
+    {
+      "id": "b2-word-dose-noun",
+      "word": "dose",
+      "partOfSpeech": "noun",
+      "definition": "the amount of a medicine that you take at one time",
+      "translation": "dosis",
+      "example": "Don't take more than the recommended ___ of four tablets a day.",
+      "answer": "dose"
+    },
+    {
+      "id": "b2-word-injection-noun",
+      "word": "injection",
+      "partOfSpeech": "noun",
+      "definition": "the act of putting a drug into the body with a needle",
+      "translation": "inyección",
+      "example": "The nurse gave him an ___ of painkiller in his arm.",
+      "answer": "injection"
+    },
+    {
+      "id": "b2-word-inflammation-noun",
+      "word": "inflammation",
+      "partOfSpeech": "noun",
+      "definition": "a red, painful swelling on or inside part of the body",
+      "translation": "inflamación",
+      "example": "Ice can help to reduce the ___ around a twisted ankle.",
+      "answer": "inflammation"
+    },
+    {
+      "id": "b2-word-bruise-noun",
+      "word": "bruise",
+      "partOfSpeech": "noun",
+      "definition": "a dark mark on the skin caused by a hit or a fall",
+      "translation": "moratón, cardenal",
+      "example": "She has a big purple ___ on her leg where she hit the corner of the table.",
+      "answer": "bruise"
+    },
+    {
+      "id": "b2-word-scar-noun",
+      "word": "scar",
+      "partOfSpeech": "noun",
+      "definition": "a mark left on the skin after a cut or wound has healed",
+      "translation": "cicatriz",
+      "example": "He still has a long ___ on his stomach from an operation he had as a child.",
+      "answer": "scar"
+    },
+    {
+      "id": "b2-word-infectious-adj",
+      "word": "infectious",
+      "partOfSpeech": "adjective",
+      "definition": "(of a disease) easily passed from one person to another",
+      "translation": "contagioso, infeccioso",
+      "example": "Measles is highly ___, so children who have it must stay at home.",
+      "answer": "infectious"
+    },
+    {
+      "id": "b2-word-outbreak-noun",
+      "word": "outbreak",
+      "partOfSpeech": "noun",
+      "definition": "the sudden start of a disease that affects many people",
+      "translation": "brote",
+      "example": "There has been an ___ of food poisoning at a school in Granada.",
+      "answer": "outbreak"
+    },
+    {
+      "id": "b2-word-pandemic-noun",
+      "word": "pandemic",
+      "partOfSpeech": "noun",
+      "definition": "a disease that spreads across many countries at the same time",
+      "translation": "pandemia",
+      "example": "During the ___, millions of people around the world worked from home.",
+      "answer": "pandemic"
+    },
+    {
+      "id": "b2-word-quarantine-noun",
+      "word": "quarantine",
+      "partOfSpeech": "noun",
+      "definition": "a period when people or animals are kept apart to stop a disease from spreading",
+      "translation": "cuarentena",
+      "example": "Passengers from the ship were kept in ___ for two weeks.",
+      "answer": "quarantine"
+    },
+    {
+      "id": "b2-word-therapy-noun",
+      "word": "therapy",
+      "partOfSpeech": "noun",
+      "definition": "treatment that helps someone feel better or recover from an illness or injury",
+      "translation": "terapia",
+      "example": "After the accident she needed months of physical ___ to walk again.",
+      "answer": "therapy"
+    },
+    {
+      "id": "b2-word-hygiene-noun",
+      "word": "hygiene",
+      "partOfSpeech": "noun",
+      "definition": "the practice of keeping yourself and the things around you clean to prevent illness",
+      "translation": "higiene",
+      "example": "Good hand ___ is the best way to stop colds from spreading.",
+      "answer": "hygiene"
+    },
+    {
+      "id": "b2-word-vomit-verb",
+      "word": "vomit",
+      "partOfSpeech": "verb",
+      "definition": "to bring food from your stomach back out through your mouth",
+      "translation": "vomitar",
+      "example": "The child had a high temperature and ___ twice during the night.",
+      "answer": "vomited"
+    },
+    {
+      "id": "b2-word-pneumonia-noun",
+      "word": "pneumonia",
+      "partOfSpeech": "noun",
+      "definition": "a serious illness of the lungs that makes breathing difficult",
+      "translation": "neumonía",
+      "example": "My grandmother spent a week in hospital with ___ last winter.",
+      "answer": "pneumonia"
+    },
+    {
+      "id": "b2-word-itch-verb",
+      "word": "itch",
+      "partOfSpeech": "verb",
+      "definition": "to have a feeling on your skin that makes you want to scratch it",
+      "translation": "picar",
+      "example": "These mosquito bites ___ so much that I cannot sleep.",
+      "answer": "itch"
+    },
+    {
+      "id": "b2-word-paramedic-noun",
+      "word": "paramedic",
+      "partOfSpeech": "noun",
+      "definition": "a person trained to give emergency medical help, often in an ambulance",
+      "translation": "técnico/a sanitario/a de emergencias",
+      "example": "The ___ treated the injured cyclist at the side of the road.",
+      "answer": "paramedic"
+    },
+    {
+      "id": "b2-word-outpatient-noun",
+      "word": "outpatient",
+      "partOfSpeech": "noun",
+      "definition": "a person who goes to hospital for treatment but does not stay the night",
+      "translation": "paciente ambulatorio/a",
+      "example": "The operation is minor, so she will be treated as an ___ and go home the same day.",
+      "answer": "outpatient"
+    },
+    {
+      "id": "b2-word-respiratory-adj",
+      "word": "respiratory",
+      "partOfSpeech": "adjective",
+      "definition": "connected with breathing and the lungs",
+      "translation": "respiratorio",
+      "example": "Smoking causes many ___ diseases, such as bronchitis.",
+      "answer": "respiratory"
+    },
+    {
+      "id": "b2-word-acute-adj",
+      "word": "acute",
+      "partOfSpeech": "adjective",
+      "definition": "(of pain or an illness) very severe and starting suddenly",
+      "translation": "agudo",
+      "example": "He was rushed to hospital with ___ pain in his stomach.",
+      "answer": "acute"
+    },
+    {
+      "id": "b2-word-germ-noun",
+      "word": "germ",
+      "partOfSpeech": "noun",
+      "definition": "a very small living thing that can make you ill",
+      "translation": "germen, microbio",
+      "example": "Wash your hands before cooking to get rid of any ___.",
+      "answer": "germs"
+    },
+    {
+      "id": "b2-word-relieve-verb",
+      "word": "relieve",
+      "partOfSpeech": "verb",
+      "definition": "to make pain or a problem less severe",
+      "translation": "aliviar",
+      "example": "A hot bath can help to ___ back pain after a long day.",
+      "answer": "relieve"
+    },
+    {
+      "id": "b2-word-heal-verb",
+      "word": "heal",
+      "partOfSpeech": "verb",
+      "definition": "(of a cut or wound) to get better and close up",
+      "translation": "curarse, cicatrizar",
+      "example": "The cut on my finger took two weeks to ___ completely.",
+      "answer": "heal"
+    },
+    {
+      "id": "b2-word-check-up-noun",
+      "word": "check-up",
+      "partOfSpeech": "noun",
+      "definition": "a general medical examination to make sure that you are healthy",
+      "translation": "revisión médica",
+      "example": "I go to the dentist for a ___ every six months.",
+      "answer": "check-up",
+      "accepted": ["checkup"]
+    },
+    {
+      "id": "b2-word-pass-out-phrase",
+      "word": "pass out",
+      "partOfSpeech": "phrase",
+      "definition": "to become unconscious for a short time",
+      "translation": "desmayarse",
+      "example": "It was so hot in the queue that a man ___ and fell to the ground.",
+      "answer": "passed out"
+    },
+    {
+      "id": "b2-word-come-down-with-phrase",
+      "word": "come down with",
+      "partOfSpeech": "phrase",
+      "definition": "to start to have an illness that is not serious",
+      "translation": "caer enfermo de, pillar",
+      "example": "I think I'm ___ a cold; my throat feels awful.",
+      "answer": "coming down with"
+    }
+  ]
+}

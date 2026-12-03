@@ -1,0 +1,238 @@
+{
+  "id": "b2-vocabulary-deck-0001",
+  "level": "B2",
+  "topic": "home",
+  "title": "Housing and neighbourhoods",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "words": [
+    {
+      "id": "b2-word-accommodation-noun",
+      "word": "accommodation",
+      "partOfSpeech": "noun",
+      "definition": "a place to live or stay, such as a room, a flat or a house",
+      "translation": "alojamiento, vivienda",
+      "example": "Finding cheap student ___ near the university is almost impossible in September.",
+      "answer": "accommodation"
+    },
+    {
+      "id": "b2-word-landlady-noun",
+      "word": "landlady",
+      "partOfSpeech": "noun",
+      "definition": "a woman who owns a house or flat and rents it to other people",
+      "translation": "casera, arrendadora",
+      "example": "Our ___ lives downstairs, and she comes up on the first of every month to collect the rent.",
+      "answer": "landlady"
+    },
+    {
+      "id": "b2-word-lease-noun",
+      "word": "lease",
+      "partOfSpeech": "noun",
+      "definition": "a legal agreement that lets you rent a property for a fixed period of time",
+      "translation": "contrato de arrendamiento",
+      "example": "We signed a two-year ___ on the flat, so we cannot leave before next summer without paying a penalty.",
+      "answer": "lease"
+    },
+    {
+      "id": "b2-word-rental-noun",
+      "word": "rental",
+      "partOfSpeech": "noun",
+      "definition": "an arrangement in which you pay to use a home, a car, etc. for a period of time",
+      "translation": "alquiler",
+      "example": "Short-term holiday ___ for tourists have pushed up house prices in the old town.",
+      "answer": "rentals"
+    },
+    {
+      "id": "b2-word-mortgage-noun",
+      "word": "mortgage",
+      "partOfSpeech": "noun",
+      "definition": "a loan from a bank to buy a home, which you pay back over many years",
+      "translation": "hipoteca",
+      "example": "They took out a 30-year ___ to buy their first flat.",
+      "answer": "mortgage"
+    },
+    {
+      "id": "b2-word-suburb-noun",
+      "word": "suburb",
+      "partOfSpeech": "noun",
+      "definition": "an area where people live on the edge of a city, away from the centre",
+      "translation": "barrio residencial de las afueras",
+      "example": "They live in a leafy ___ of Málaga, twenty minutes from the centre by train.",
+      "answer": "suburb"
+    },
+    {
+      "id": "b2-word-cottage-noun",
+      "word": "cottage",
+      "partOfSpeech": "noun",
+      "definition": "a small house, usually old and in the countryside",
+      "translation": "casita de campo",
+      "example": "We spent the summer in a stone ___ in the hills, with roses round the door and no wifi.",
+      "answer": "cottage"
+    },
+    {
+      "id": "b2-word-mansion-noun",
+      "word": "mansion",
+      "partOfSpeech": "noun",
+      "definition": "a very large, impressive and expensive house",
+      "translation": "mansión",
+      "example": "The footballer bought a ten-bedroom ___ with two pools and a private cinema.",
+      "answer": "mansion"
+    },
+    {
+      "id": "b2-word-lawn-noun",
+      "word": "lawn",
+      "partOfSpeech": "noun",
+      "definition": "an area of short grass that is cut regularly, in a garden or a park",
+      "translation": "césped",
+      "example": "Can you mow the ___ this weekend? The grass is getting very long.",
+      "answer": "lawn"
+    },
+    {
+      "id": "b2-word-hedge-noun",
+      "word": "hedge",
+      "partOfSpeech": "noun",
+      "definition": "a row of bushes growing close together that forms a border round a garden or field",
+      "translation": "seto",
+      "example": "Our neighbours planted a thick ___ along the fence, so now nobody can see into their garden.",
+      "answer": "hedge"
+    },
+    {
+      "id": "b2-word-ceiling-noun",
+      "word": "ceiling",
+      "partOfSpeech": "noun",
+      "definition": "the inside surface at the top of a room",
+      "translation": "techo (de una habitación)",
+      "example": "There's a damp patch on the bathroom ___ because the flat upstairs has a burst pipe.",
+      "answer": "ceiling"
+    },
+    {
+      "id": "b2-word-leak-verb",
+      "word": "leak",
+      "partOfSpeech": "verb",
+      "definition": "(of a roof, pipe, container, etc.) to let water or gas escape through a hole or crack",
+      "translation": "gotear, tener una fuga",
+      "example": "The roof ___ every time it rains, so we keep a bucket in the attic.",
+      "answer": "leaks"
+    },
+    {
+      "id": "b2-word-demolish-verb",
+      "word": "demolish",
+      "partOfSpeech": "verb",
+      "definition": "to destroy a building completely, usually on purpose",
+      "translation": "derribar, demoler",
+      "example": "The council plans to ___ the old factory and build a park in its place.",
+      "answer": "demolish"
+    },
+    {
+      "id": "b2-word-cosy-adj",
+      "word": "cosy",
+      "partOfSpeech": "adjective",
+      "definition": "warm and comfortable, especially because it is small",
+      "translation": "acogedor",
+      "example": "It's a small but ___ flat, with soft lamps and a wood-burning stove.",
+      "answer": "cosy",
+      "accepted": ["cozy"]
+    },
+    {
+      "id": "b2-word-belongings-noun",
+      "word": "belongings",
+      "partOfSpeech": "noun",
+      "definition": "the things that a person owns, especially those they can carry",
+      "translation": "pertenencias",
+      "example": "Please make sure you take all your personal ___ with you when you leave the train.",
+      "answer": "belongings"
+    },
+    {
+      "id": "b2-word-utility-noun",
+      "word": "utility",
+      "partOfSpeech": "noun",
+      "definition": "a service such as water, gas or electricity that is supplied to homes",
+      "translation": "suministro (agua, luz, gas)",
+      "example": "The rent is 650 euros a month including all ___, so there are no extra bills to pay.",
+      "answer": "utilities"
+    },
+    {
+      "id": "b2-word-laundry-noun",
+      "word": "laundry",
+      "partOfSpeech": "noun",
+      "definition": "clothes and sheets that need washing or have just been washed",
+      "translation": "colada, ropa para lavar",
+      "example": "The building has a shared ___ room in the basement with four washing machines.",
+      "answer": "laundry"
+    },
+    {
+      "id": "b2-word-shabby-adj",
+      "word": "shabby",
+      "partOfSpeech": "adjective",
+      "definition": "in poor condition because it is old and has been used a lot",
+      "translation": "desgastado, destartalado",
+      "example": "The hotel looked ___ from outside, with peeling paint and broken shutters, but the rooms were fine.",
+      "answer": "shabby"
+    },
+    {
+      "id": "b2-word-spare-adj",
+      "word": "spare",
+      "partOfSpeech": "adjective",
+      "definition": "kept in addition to what you normally need, so that it can be used if necessary",
+      "translation": "de repuesto, de sobra",
+      "example": "I keep a ___ key under a flowerpot in case I lock myself out.",
+      "answer": "spare"
+    },
+    {
+      "id": "b2-word-plumber-noun",
+      "word": "plumber",
+      "partOfSpeech": "noun",
+      "definition": "a person whose job is to fit and repair water pipes, baths and toilets",
+      "translation": "fontanero/a",
+      "example": "Water was pouring out from under the sink, so we called a ___ straight away.",
+      "answer": "plumber"
+    },
+    {
+      "id": "b2-word-electrician-noun",
+      "word": "electrician",
+      "partOfSpeech": "noun",
+      "definition": "a person whose job is to fit and repair wires and switches in buildings",
+      "translation": "electricista",
+      "example": "The lights keep going off, so we have asked an ___ to check the wiring.",
+      "answer": "electrician"
+    },
+    {
+      "id": "b2-word-overlook-verb",
+      "word": "overlook",
+      "partOfSpeech": "verb",
+      "definition": "(of a building or room) to have a view of something from above",
+      "translation": "dar a, tener vistas a",
+      "example": "Our balcony ___ the harbour, so we wake up to the sound of boats.",
+      "answer": "overlooks"
+    },
+    {
+      "id": "b2-word-urban-adj",
+      "word": "urban",
+      "partOfSpeech": "adjective",
+      "definition": "connected with a town or city",
+      "translation": "urbano",
+      "example": "Air pollution is a serious health problem in large ___ areas.",
+      "answer": "urban"
+    },
+    {
+      "id": "b2-word-move-out-phrase",
+      "word": "move out",
+      "partOfSpeech": "phrase",
+      "definition": "to leave the home where you live and go to live somewhere else",
+      "translation": "mudarse (de una casa)",
+      "example": "Our lease ends in June, so we have to ___ before the new tenants arrive.",
+      "answer": "move out"
+    },
+    {
+      "id": "b2-word-do-up-phrase",
+      "word": "do up",
+      "partOfSpeech": "phrase",
+      "definition": "to repair and decorate an old building so that it looks better",
+      "translation": "reformar, arreglar",
+      "example": "They are ___ an old farmhouse in the hills and hope to live there next year.",
+      "answer": "doing up"
+    }
+  ]
+}

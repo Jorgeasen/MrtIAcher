@@ -1,0 +1,239 @@
+{
+  "id": "b2-vocabulary-deck-0008",
+  "level": "B2",
+  "topic": "education",
+  "title": "Education and learning",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "words": [
+    {
+      "id": "b2-word-tuition-noun",
+      "word": "tuition",
+      "partOfSpeech": "noun",
+      "definition": "the money that you pay to be taught at a college or university",
+      "translation": "matrícula, tasas académicas",
+      "example": "University ___ fees in Britain are much higher than in Spain.",
+      "answer": "tuition"
+    },
+    {
+      "id": "b2-word-undergraduate-noun",
+      "word": "undergraduate",
+      "partOfSpeech": "noun",
+      "definition": "a university student who is studying for a first degree",
+      "translation": "estudiante de grado",
+      "example": "She is an ___ studying history at the University of Granada.",
+      "answer": "undergraduate"
+    },
+    {
+      "id": "b2-word-thesis-noun",
+      "word": "thesis",
+      "partOfSpeech": "noun",
+      "definition": "a long piece of writing based on research, done as part of a university degree",
+      "translation": "tesis, trabajo de fin de estudios",
+      "example": "He spent three years writing his doctoral ___ on Spanish poetry.",
+      "answer": "thesis"
+    },
+    {
+      "id": "b2-word-seminar-noun",
+      "word": "seminar",
+      "partOfSpeech": "noun",
+      "definition": "a class at a university where a small group discusses a subject with a teacher",
+      "translation": "seminario",
+      "example": "In tomorrow's ___ we'll discuss the novel in small groups.",
+      "answer": "seminar"
+    },
+    {
+      "id": "b2-word-lecturer-noun",
+      "word": "lecturer",
+      "partOfSpeech": "noun",
+      "definition": "a person who teaches at a university or college",
+      "translation": "profesor/a universitario/a",
+      "example": "My chemistry ___ explains difficult ideas very clearly.",
+      "answer": "lecturer"
+    },
+    {
+      "id": "b2-word-tutor-noun",
+      "word": "tutor",
+      "partOfSpeech": "noun",
+      "definition": "a teacher who works with one student or with a small group",
+      "translation": "profesor/a particular, tutor/a",
+      "example": "We pay a private ___ to help our son with maths twice a week.",
+      "answer": "tutor"
+    },
+    {
+      "id": "b2-word-compulsory-adj",
+      "word": "compulsory",
+      "partOfSpeech": "adjective",
+      "definition": "that must be done because of a rule or a law",
+      "translation": "obligatorio",
+      "example": "In Spain, school is ___ until the age of sixteen.",
+      "answer": "compulsory"
+    },
+    {
+      "id": "b2-word-optional-adj",
+      "word": "optional",
+      "partOfSpeech": "adjective",
+      "definition": "that you can choose to do or not to do",
+      "translation": "optativo, opcional",
+      "example": "Music is ___ in the final year, so not everyone takes it.",
+      "answer": "optional"
+    },
+    {
+      "id": "b2-word-enrol-verb",
+      "word": "enrol",
+      "partOfSpeech": "verb",
+      "definition": "to officially join a course, school or university",
+      "translation": "matricularse, inscribirse",
+      "example": "I've ___ on an evening course in photography.",
+      "answer": "enrolled"
+    },
+    {
+      "id": "b2-word-dropout-noun",
+      "word": "dropout",
+      "partOfSpeech": "noun",
+      "definition": "a person who leaves school or university before finishing their studies",
+      "translation": "persona que abandona los estudios",
+      "example": "He was a university ___ who later became a millionaire.",
+      "answer": "dropout",
+      "accepted": ["drop-out"]
+    },
+    {
+      "id": "b2-word-comprehension-noun",
+      "word": "comprehension",
+      "partOfSpeech": "noun",
+      "definition": "the ability to understand something",
+      "translation": "comprensión",
+      "example": "The exam has a reading ___ section with three texts.",
+      "answer": "comprehension"
+    },
+    {
+      "id": "b2-word-cheat-verb",
+      "word": "cheat",
+      "partOfSpeech": "verb",
+      "definition": "to behave dishonestly, for example to get a better mark in an exam",
+      "translation": "copiar, hacer trampa",
+      "example": "He was caught ___ in the exam with notes written on his hand.",
+      "answer": "cheating"
+    },
+    {
+      "id": "b2-word-attendance-noun",
+      "word": "attendance",
+      "partOfSpeech": "noun",
+      "definition": "the fact of going regularly to classes or other events",
+      "translation": "asistencia",
+      "example": "Students need 80% ___ to be allowed to take the final exam.",
+      "answer": "attendance"
+    },
+    {
+      "id": "b2-word-assessment-noun",
+      "word": "assessment",
+      "partOfSpeech": "noun",
+      "definition": "the process of judging a student's work or ability",
+      "translation": "evaluación",
+      "example": "With continuous ___, the work you do all year counts towards your final grade.",
+      "answer": "assessment"
+    },
+    {
+      "id": "b2-word-discipline-noun",
+      "word": "discipline",
+      "partOfSpeech": "noun",
+      "definition": "training people to obey rules and punishing them when they do not",
+      "translation": "disciplina",
+      "example": "The new head teacher wants stricter ___ in the classroom.",
+      "answer": "discipline"
+    },
+    {
+      "id": "b2-word-grasp-verb",
+      "word": "grasp",
+      "partOfSpeech": "verb",
+      "definition": "to understand something, especially something difficult",
+      "translation": "comprender, captar",
+      "example": "It took me weeks to ___ how the English tenses work.",
+      "answer": "grasp"
+    },
+    {
+      "id": "b2-word-nursery-noun",
+      "word": "nursery",
+      "partOfSpeech": "noun",
+      "definition": "a place where very young children are looked after while their parents work",
+      "translation": "guardería",
+      "example": "Our daughter goes to ___ three mornings a week.",
+      "answer": "nursery"
+    },
+    {
+      "id": "b2-word-handout-noun",
+      "word": "handout",
+      "partOfSpeech": "noun",
+      "definition": "a sheet of paper with information that a teacher gives to students",
+      "translation": "fotocopia, hoja de apuntes",
+      "example": "The teacher gave us a ___ with the main grammar rules.",
+      "answer": "handout"
+    },
+    {
+      "id": "b2-word-bully-verb",
+      "word": "bully",
+      "partOfSpeech": "verb",
+      "definition": "to frighten or hurt a weaker person, often again and again",
+      "translation": "acosar",
+      "example": "He was ___ at school because he wore glasses.",
+      "answer": "bullied"
+    },
+    {
+      "id": "b2-word-eligible-adj",
+      "word": "eligible",
+      "partOfSpeech": "adjective",
+      "definition": "having the right to do or to receive something",
+      "translation": "que reúne los requisitos",
+      "example": "Students from low-income families are ___ for a grant.",
+      "answer": "eligible"
+    },
+    {
+      "id": "b2-word-brush-up-on-phrase",
+      "word": "brush up on",
+      "partOfSpeech": "phrase",
+      "definition": "to improve a skill that you had before but have partly forgotten",
+      "translation": "repasar, refrescar",
+      "example": "I need to ___ my French before our trip to Paris.",
+      "answer": "brush up on",
+      "accepted": ["brush up"]
+    },
+    {
+      "id": "b2-word-fall-behind-phrase",
+      "word": "fall behind",
+      "partOfSpeech": "phrase",
+      "definition": "to fail to keep up with the work or with other people",
+      "translation": "quedarse atrás, retrasarse",
+      "example": "He was ill for a month and ___ with his schoolwork.",
+      "answer": "fell behind"
+    },
+    {
+      "id": "b2-word-curriculum-noun",
+      "word": "curriculum",
+      "partOfSpeech": "noun",
+      "definition": "all the subjects that are taught in a school or on a course",
+      "translation": "plan de estudios",
+      "example": "Coding is now part of the primary school ___.",
+      "answer": "curriculum"
+    },
+    {
+      "id": "b2-word-academic-adj",
+      "word": "academic",
+      "partOfSpeech": "adjective",
+      "definition": "connected with education, especially at a university",
+      "translation": "académico",
+      "example": "The ___ year starts in September and finishes in June.",
+      "answer": "academic"
+    },
+    {
+      "id": "b2-word-graduation-noun",
+      "word": "graduation",
+      "partOfSpeech": "noun",
+      "definition": "a ceremony at which students receive their degree",
+      "translation": "graduación",
+      "example": "Her parents flew from Argentina for her ___ ceremony.",
+      "answer": "graduation"
+    }
+  ]
+}
