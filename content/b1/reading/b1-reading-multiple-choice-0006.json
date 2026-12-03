@@ -66,33 +66,33 @@
       "id": "3",
       "prompt": "According to the writer, one advantage of a language exchange is that",
       "options": [
-        { "id": "A", "text": "you learn the language people use every day." },
-        { "id": "B", "text": "you get an official certificate." },
-        { "id": "C", "text": "you do not need to study at home." }
+        { "id": "A", "text": "you get an official certificate." },
+        { "id": "B", "text": "you do not need to study at home." },
+        { "id": "C", "text": "you learn the language people use every day." }
       ],
-      "answer": "A",
-      "explanation": "\"you learn the kind of language that people really use\". C is wrong: the writer \"continued with my course book at home\"."
+      "answer": "C",
+      "explanation": "\"you learn the kind of language that people really use\". B is wrong: the writer \"continued with my course book at home\"."
     },
     {
       "id": "4",
       "prompt": "How did the writer feel at the end of the first meeting?",
       "options": [
         { "id": "A", "text": "Still very nervous" },
-        { "id": "B", "text": "Calmer than at the start" },
-        { "id": "C", "text": "Disappointed with Jonas" }
+        { "id": "B", "text": "Disappointed with Jonas" },
+        { "id": "C", "text": "Calmer than at the start" }
       ],
-      "answer": "B",
+      "answer": "C",
       "explanation": "\"By the end of the hour I felt much more relaxed.\" The writer was nervous only at the start, so A is wrong."
     },
     {
       "id": "5",
       "prompt": "How did they divide their time in each meeting?",
       "options": [
-        { "id": "A", "text": "They spoke German one week and Spanish the next." },
-        { "id": "B", "text": "They spent the same time on each language." },
+        { "id": "A", "text": "They spent the same time on each language." },
+        { "id": "B", "text": "They spoke German one week and Spanish the next." },
         { "id": "C", "text": "They spoke mostly German." }
       ],
-      "answer": "B",
+      "answer": "A",
       "explanation": "\"thirty minutes in German and thirty in Spanish\", and they made sure \"neither language took more time than the other\"."
     },
     {
@@ -110,22 +110,22 @@
       "id": "7",
       "prompt": "When did Jonas stop the writer to correct a mistake?",
       "options": [
-        { "id": "A", "text": "Every time the writer made a mistake" },
-        { "id": "B", "text": "Only when the mistake made the meaning unclear" },
+        { "id": "A", "text": "Only when the mistake made the meaning unclear" },
+        { "id": "B", "text": "Every time the writer made a mistake" },
         { "id": "C", "text": "Never; he only corrected at the end" }
       ],
-      "answer": "B",
-      "explanation": "\"he would only stop me when a mistake made the meaning unclear.\" A is wrong: \"Jonas corrected me, but not all the time\". C is wrong because some mistakes were corrected straight away."
+      "answer": "A",
+      "explanation": "\"he would only stop me when a mistake made the meaning unclear.\" B is wrong: \"Jonas corrected me, but not all the time\". C is wrong because some mistakes were corrected straight away."
     },
     {
       "id": "8",
       "prompt": "What did Jonas do with the other mistakes?",
       "options": [
-        { "id": "A", "text": "He wrote them down to look at later." },
-        { "id": "B", "text": "He forgot about them." },
-        { "id": "C", "text": "He sent them to the writer by email." }
+        { "id": "A", "text": "He forgot about them." },
+        { "id": "B", "text": "He sent them to the writer by email." },
+        { "id": "C", "text": "He wrote them down to look at later." }
       ],
-      "answer": "A",
+      "answer": "C",
       "explanation": "\"The other mistakes he wrote on a paper napkin, and at the end we looked at them together.\""
     },
     {
@@ -143,12 +143,12 @@
       "id": "10",
       "prompt": "What happened at the last family dinner?",
       "options": [
-        { "id": "A", "text": "The writer spoke German without any mistakes." },
-        { "id": "B", "text": "The writer was able to communicate in German." },
+        { "id": "A", "text": "The writer was able to communicate in German." },
+        { "id": "B", "text": "The writer spoke German without any mistakes." },
         { "id": "C", "text": "Jonas came to the dinner too." }
       ],
-      "answer": "B",
-      "explanation": "\"It was not perfect, but they understood me, and I understood them.\" A is wrong because \"It was not perfect\", and C is wrong because Jonas \"went back to Germany\"."
+      "answer": "A",
+      "explanation": "\"It was not perfect, but they understood me, and I understood them.\" B is wrong because \"It was not perfect\", and C is wrong because Jonas \"went back to Germany\"."
     }
   ]
 }

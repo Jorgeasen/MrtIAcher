@@ -43,22 +43,22 @@
       "id": "1",
       "prompt": "According to the writer, most people who go to the festival",
       "options": [
-        { "id": "A", "text": "live in the same street." },
-        { "id": "B", "text": "do not know who organises it." },
+        { "id": "A", "text": "do not know that volunteers organise it." },
+        { "id": "B", "text": "live in the same street." },
         { "id": "C", "text": "help with the organisation." }
       ],
-      "answer": "B",
-      "explanation": "\"What most of them don't know is that the whole festival is organised by a small group of volunteers.\" A is wrong because many come \"from other parts of the city\"."
+      "answer": "A",
+      "explanation": "\"What most of them don't know is that the whole festival is organised by a small group of volunteers.\" B is wrong because many come \"from other parts of the city\"."
     },
     {
       "id": "2",
       "prompt": "What did the writer expect when joining the team?",
       "options": [
-        { "id": "A", "text": "Less work than there really was" },
-        { "id": "B", "text": "To know all the other members already" },
-        { "id": "C", "text": "To be in charge of the music" }
+        { "id": "A", "text": "To know all the other members already" },
+        { "id": "B", "text": "To be in charge of the music" },
+        { "id": "C", "text": "Less work than there really was" }
       ],
-      "answer": "A",
+      "answer": "C",
       "explanation": "\"I imagined a few meetings over coffee. In fact, we met every Wednesday evening for six months.\""
     },
     {
@@ -66,33 +66,33 @@
       "prompt": "Where does most of the money for the festival come from?",
       "options": [
         { "id": "A", "text": "The city council" },
-        { "id": "B", "text": "Local businesses and people who sell food" },
-        { "id": "C", "text": "The people who live on the street" }
+        { "id": "B", "text": "The people who live on the street" },
+        { "id": "C", "text": "Local businesses and people who sell food" }
       ],
-      "answer": "B",
+      "answer": "C",
       "explanation": "The council gives \"only a third\", and \"The rest comes from local businesses... and from the people who sell food\"."
     },
     {
       "id": "4",
       "prompt": "Why did most shop owners agree to help?",
       "options": [
-        { "id": "A", "text": "The festival is good for their business." },
-        { "id": "B", "text": "The city council asked them to." },
+        { "id": "A", "text": "The city council asked them to." },
+        { "id": "B", "text": "The festival is good for their business." },
         { "id": "C", "text": "They always give money to local events." }
       ],
-      "answer": "A",
+      "answer": "B",
       "explanation": "Most were happy to give something \"because the festival brings them a lot of customers\"."
     },
     {
       "id": "5",
       "prompt": "The team's discussion about the programme ended with",
       "options": [
-        { "id": "A", "text": "the students getting everything they wanted." },
-        { "id": "B", "text": "a plan that made everyone completely happy." },
-        { "id": "C", "text": "an agreement that mixed different ideas." }
+        { "id": "A", "text": "an agreement that mixed different ideas." },
+        { "id": "B", "text": "the students getting everything they wanted." },
+        { "id": "C", "text": "a plan that made everyone completely happy." }
       ],
-      "answer": "C",
-      "explanation": "\"In the end we agreed on a mix\". B is wrong: \"Not everyone was completely happy\". A is wrong because the music stopped at midnight, not at three."
+      "answer": "A",
+      "explanation": "\"In the end we agreed on a mix\". C is wrong: \"Not everyone was completely happy\". B is wrong because the music stopped at midnight, not at three."
     },
     {
       "id": "6",
@@ -110,10 +110,10 @@
       "prompt": "This year the number of complaints",
       "options": [
         { "id": "A", "text": "was about the same as last year." },
-        { "id": "B", "text": "went down a lot." },
-        { "id": "C", "text": "went up because of the storm." }
+        { "id": "B", "text": "went up because of the storm." },
+        { "id": "C", "text": "went down a lot." }
       ],
-      "answer": "B",
+      "answer": "C",
       "explanation": "\"The number of complaints fell from about forty last year to just six.\""
     },
     {
@@ -143,11 +143,11 @@
       "prompt": "How does the writer feel about the experience?",
       "options": [
         { "id": "A", "text": "Too tired to do it again" },
-        { "id": "B", "text": "Closer to the people in the neighbourhood" },
-        { "id": "C", "text": "Sorry for spending so little time with the family" }
+        { "id": "B", "text": "Sorry for spending so little time with the family" },
+        { "id": "C", "text": "Closer to the people in the neighbourhood" }
       ],
-      "answer": "B",
-      "explanation": "\"I have met more neighbours this year than in the previous ten... people stop to say hello.\" A is wrong: \"I have already said yes to next year.\" The writer mentions the family but does not say they are sorry, so C is wrong."
+      "answer": "C",
+      "explanation": "\"I have met more neighbours this year than in the previous ten... people stop to say hello.\" A is wrong: \"I have already said yes to next year.\" The writer mentions the family but does not say they are sorry, so B is wrong."
     }
   ]
 }

@@ -67,88 +67,88 @@
       "prompt": "How did Inés invite people to join the group?",
       "options": [
         { "id": "A", "text": "She knocked on every door." },
-        { "id": "B", "text": "She left a written message for every home." },
-        { "id": "C", "text": "She put a poster up in the street." }
+        { "id": "B", "text": "She put a poster up in the street." },
+        { "id": "C", "text": "She left a written message for every home." }
       ],
-      "answer": "B",
+      "answer": "C",
       "explanation": "\"Inés put a note through every door inviting neighbours to join a group chat.\" She did not knock or speak to them, so A is wrong."
     },
     {
       "id": "4",
       "prompt": "At first, the group chat was mostly used for",
       "options": [
-        { "id": "A", "text": "borrowing things." },
-        { "id": "B", "text": "sharing news about the street." },
+        { "id": "A", "text": "sharing news about the street." },
+        { "id": "B", "text": "borrowing things." },
         { "id": "C", "text": "organising parties." }
       ],
-      "answer": "B",
-      "explanation": "\"At first it was used mainly to share information: a lost cat, a broken street light, a parcel\". Borrowing came later (\"But soon people started using it in another way\"), so A is wrong."
+      "answer": "A",
+      "explanation": "\"At first it was used mainly to share information: a lost cat, a broken street light, a parcel\". Borrowing came later (\"But soon people started using it in another way\"), so B is wrong."
     },
     {
       "id": "5",
       "prompt": "Where did the idea for the list come from?",
       "options": [
-        { "id": "A", "text": "Neighbours started asking to borrow things." },
-        { "id": "B", "text": "Inés saw a list in another street." },
-        { "id": "C", "text": "The town hall suggested it." }
+        { "id": "A", "text": "Inés saw a list in another street." },
+        { "id": "B", "text": "The town hall suggested it." },
+        { "id": "C", "text": "Neighbours started asking to borrow things." }
       ],
-      "answer": "A",
-      "explanation": "After people asked for a ladder, a sewing machine and a tent, \"Inés had an idea\". Other streets copied the idea later, so B is wrong."
+      "answer": "C",
+      "explanation": "After people asked for a ladder, a sewing machine and a tent, \"Inés had an idea\". Other streets copied the idea later, so A is wrong."
     },
     {
       "id": "6",
       "prompt": "What must people do if they break something they have borrowed?",
       "options": [
         { "id": "A", "text": "Pay the owner twice the price" },
-        { "id": "B", "text": "Repair it or get a new one" },
-        { "id": "C", "text": "Leave the group" }
+        { "id": "B", "text": "Leave the group" },
+        { "id": "C", "text": "Repair it or get a new one" }
       ],
-      "answer": "B",
+      "answer": "C",
       "explanation": "\"if you break something, you repair it or replace it.\""
     },
     {
       "id": "7",
       "prompt": "What does Pilar do for her neighbours?",
       "options": [
-        { "id": "A", "text": "She teaches them to make bread." },
-        { "id": "B", "text": "She does their shopping." },
+        { "id": "A", "text": "She does their shopping." },
+        { "id": "B", "text": "She teaches them to make bread." },
         { "id": "C", "text": "She repairs their lamps." }
       ],
-      "answer": "A",
-      "explanation": "Pilar \"teaches anyone who is interested how to make bread\". B is wrong: the younger neighbours do her shopping, not the other way round. C is wrong: the retired electrician repairs lamps."
+      "answer": "B",
+      "explanation": "Pilar \"teaches anyone who is interested how to make bread\". A is wrong: the younger neighbours do her shopping, not the other way round. C is wrong: the retired electrician repairs lamps."
     },
     {
       "id": "8",
       "prompt": "What does Inés say about neighbours who have not joined?",
       "options": [
-        { "id": "A", "text": "They should join as soon as possible." },
-        { "id": "B", "text": "It is their choice." },
+        { "id": "A", "text": "It is their choice." },
+        { "id": "B", "text": "They should join as soon as possible." },
         { "id": "C", "text": "They are not very kind." }
       ],
-      "answer": "B",
+      "answer": "A",
       "explanation": "Inés \"says that is completely fine\": \"Nobody has to take part.\""
     },
     {
       "id": "9",
       "prompt": "What has happened recently?",
       "options": [
-        { "id": "A", "text": "Other streets have started doing the same." },
-        { "id": "B", "text": "The town hall has made its own list." },
+        { "id": "A", "text": "The town hall has made its own list." },
+        { "id": "B", "text": "Other streets have started doing the same." },
         { "id": "C", "text": "Inés has stopped organising the group." }
       ],
-      "answer": "A",
-      "explanation": "\"Two streets nearby have created their own lists.\" The town hall only invited Inés to talk at a meeting, so B is wrong."
+      "answer": "B",
+      "explanation": "\"Two streets nearby have created their own lists.\" The town hall only invited Inés to talk at a meeting, so A is wrong."
     },
     {
       "id": "10",
       "prompt": "What does Inés think about the project?",
       "options": [
-        { "id": "A", "text": "It is a completely new idea." },
-        { "id": "B", "text": "It is an old way of living with a modern tool." },
+        { "id": "A", "text": "It is an old way of living with a modern tool." },
+        { "id": "B", "text": "It is a completely new idea." },
         { "id": "C", "text": "It could only work in a small street." }
       ],
-      "answer": "B",
-      "explanation": "\"We didn't invent anything... Our grandparents did this all the time. They just didn't need a phone to do it.\" A is the opposite of what she says."
+      "answer": "A",
+      "explanation": "\"We didn't invent anything... Our grandparents did this all the time. They just didn't need a phone to do it.\" B is the opposite of what she says."
     }
   ]
 }

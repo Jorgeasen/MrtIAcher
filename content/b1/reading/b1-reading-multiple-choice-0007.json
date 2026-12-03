@@ -44,11 +44,11 @@
       "id": "1",
       "prompt": "What does Andrés do every morning?",
       "options": [
-        { "id": "A", "text": "He takes a photo of the same view." },
-        { "id": "B", "text": "He walks around the town taking photos." },
-        { "id": "C", "text": "He sells his photos in the square." }
+        { "id": "A", "text": "He walks around the town taking photos." },
+        { "id": "B", "text": "He sells his photos in the square." },
+        { "id": "C", "text": "He takes a photo of the same view." }
       ],
-      "answer": "A",
+      "answer": "C",
       "explanation": "He \"stands in the same corner of the main square of his town and takes one photograph\"."
     },
     {
@@ -75,46 +75,46 @@
     },
     {
       "id": "4",
-      "prompt": "What did his family think of the photos at first?",
+      "prompt": "What did his family think of his new habit at first?",
       "options": [
-        { "id": "A", "text": "They thought it was a strange thing to do." },
-        { "id": "B", "text": "They thought the photos were very important." },
-        { "id": "C", "text": "They wanted him to sell them." }
+        { "id": "A", "text": "They thought the photos were very important." },
+        { "id": "B", "text": "They wanted him to sell them." },
+        { "id": "C", "text": "They thought it was a strange thing to do." }
       ],
-      "answer": "A",
-      "explanation": "\"At first, his family thought it was a strange habit.\" People understood that the photos were important only later (\"But slowly\"), so B is wrong."
+      "answer": "C",
+      "explanation": "\"At first, his family thought it was a strange habit.\" People understood that the photos were important only later (\"But slowly\"), so A is wrong."
     },
     {
       "id": "5",
       "prompt": "According to the text, some of the changes in the square",
       "options": [
-        { "id": "A", "text": "can only be seen by looking at many photos in order." },
-        { "id": "B", "text": "happened because of Andrés's photos." },
+        { "id": "A", "text": "happened because of Andrés's photos." },
+        { "id": "B", "text": "can only be seen by looking at many photos in order." },
         { "id": "C", "text": "all happened in the same year." }
       ],
-      "answer": "A",
+      "answer": "B",
       "explanation": "Some changes \"only appear when you look at the photos one after another\". C is wrong: the text gives two different years, 2011 and 2015."
     },
     {
       "id": "6",
       "prompt": "Why do the same people often appear in the photos?",
       "options": [
-        { "id": "A", "text": "Andrés asks them to stand in the picture." },
-        { "id": "B", "text": "He always takes the photo at the same time." },
+        { "id": "A", "text": "He always takes the photo at the same time." },
+        { "id": "B", "text": "Andrés asks them to stand in the picture." },
         { "id": "C", "text": "They are all members of his family." }
       ],
-      "answer": "B",
+      "answer": "A",
       "explanation": "\"Because he takes the photo at the same time every day, the same faces often appear for years.\""
     },
     {
       "id": "7",
       "prompt": "How did the exhibition happen?",
       "options": [
-        { "id": "A", "text": "Andrés organised it himself." },
-        { "id": "B", "text": "A teacher saw the photos online and suggested it." },
+        { "id": "A", "text": "A teacher saw the photos online and suggested it." },
+        { "id": "B", "text": "Andrés organised it himself." },
         { "id": "C", "text": "The town hall bought all the photos." }
       ],
-      "answer": "B",
+      "answer": "A",
       "explanation": "\"a local teacher saw some of the photos on social media and asked Andrés if he would show them in an exhibition\"."
     },
     {
@@ -122,11 +122,11 @@
       "prompt": "The exhibition",
       "options": [
         { "id": "A", "text": "was only open to people from the town." },
-        { "id": "B", "text": "was very popular." },
-        { "id": "C", "text": "lasted only one weekend." }
+        { "id": "B", "text": "lasted only one weekend." },
+        { "id": "C", "text": "was very popular." }
       ],
-      "answer": "B",
-      "explanation": "\"more than 5,000 people came in two months, many from other towns.\" This also shows that A and C are wrong."
+      "answer": "C",
+      "explanation": "\"more than 5,000 people came in two months, many from other towns.\" This also shows that A and B are wrong."
     },
     {
       "id": "9",
@@ -144,10 +144,10 @@
       "prompt": "How does Andrés see himself?",
       "options": [
         { "id": "A", "text": "As a great artist" },
-        { "id": "B", "text": "As an ordinary man who just took photos" },
-        { "id": "C", "text": "As an expert on the history of the town" }
+        { "id": "B", "text": "As an expert on the history of the town" },
+        { "id": "C", "text": "As an ordinary man who just took photos" }
       ],
-      "answer": "B",
+      "answer": "C",
       "explanation": "\"I am not an artist... I just pressed a button every morning. The square did the rest.\""
     }
   ]

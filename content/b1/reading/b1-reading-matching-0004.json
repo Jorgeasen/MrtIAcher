@@ -13,50 +13,50 @@
   "type": "matching",
   "reusableOptions": false,
   "options": [
-    { "id": "A", "text": "Do not try to do too much at first" },
-    { "id": "B", "text": "Spend your money on the right shoes" },
-    { "id": "C", "text": "It is easier with company" },
-    { "id": "D", "text": "Your body needs days off" },
-    { "id": "E", "text": "Give yourself something to aim for" },
-    { "id": "F", "text": "Running is not for everyone" },
-    { "id": "G", "text": "Know when to stop" },
-    { "id": "H", "text": "Eat well before you go out" }
+    { "id": "A", "text": "It is easier with company" },
+    { "id": "B", "text": "Know when to stop" },
+    { "id": "C", "text": "Running is not for everyone" },
+    { "id": "D", "text": "Spend your money on the right shoes" },
+    { "id": "E", "text": "Eat well before you go out" },
+    { "id": "F", "text": "Your body needs days off" },
+    { "id": "G", "text": "Do not try to do too much at first" },
+    { "id": "H", "text": "Give yourself something to aim for" }
   ],
   "items": [
     {
       "id": "1",
       "prompt": "Most beginners make the same mistake: on the first day they try to run for half an hour without stopping. After ten minutes they cannot breathe, and the next day their legs hurt so much that they never try again. Instead, start by running for one minute and walking for two, and repeat this eight times. Each week, run a little more and walk a little less.",
-      "answer": "A",
+      "answer": "G",
       "explanation": "The paragraph warns against running too long on the first day and suggests a slow start: \"start by running for one minute and walking for two\"."
     },
     {
       "id": "2",
       "prompt": "You do not need expensive clothes to start. An old T-shirt and a pair of shorts are perfectly fine. The one thing worth spending money on is your shoes. Go to a sports shop where the staff can watch you run for a few minutes and suggest the right pair for your feet. It may cost more than a cheap pair from the supermarket, but your knees will be grateful.",
-      "answer": "B",
+      "answer": "D",
       "explanation": "\"The one thing worth spending money on is your shoes.\" Clothes can be old and cheap, but the shoes should be chosen carefully."
     },
     {
       "id": "3",
       "prompt": "Running alone can be boring, and on a cold, dark morning it is very easy to stay in bed. If you have arranged to meet a friend at the park at seven, you are much more likely to go. Many towns also have free running groups that meet once or twice a week, where people of every level are welcome.",
-      "answer": "C",
+      "answer": "A",
       "explanation": "The paragraph suggests running with a friend or a group: \"If you have arranged to meet a friend at the park at seven, you are much more likely to go.\""
     },
     {
       "id": "4",
       "prompt": "Your body gets stronger on the days when you do not run, not on the days when you do. Beginners should never run two days in a row. Three times a week is enough, with a day off between each run. On your free days you can go for a walk or a swim, but give your legs time to recover.",
-      "answer": "D",
-      "explanation": "The paragraph is about resting: \"Beginners should never run two days in a row\" and \"give your legs time to recover\". A is wrong because paragraph 1, not this one, is about how much to run at the start."
+      "answer": "F",
+      "explanation": "The paragraph is about resting: \"Beginners should never run two days in a row\" and \"give your legs time to recover\". G is wrong because paragraph 1, not this one, is about how much to run at the start."
     },
     {
       "id": "5",
       "prompt": "Feeling tired after a run is normal, and so is a little pain in your legs the next morning. But a sharp pain in your knee, ankle or foot is a different thing. If something really hurts, stop immediately and walk home. Do not run again until the pain has completely gone, and if it lasts for more than a week, see a doctor.",
-      "answer": "G",
+      "answer": "B",
       "explanation": "The paragraph explains which pain is a warning sign: \"If something really hurts, stop immediately and walk home.\""
     },
     {
       "id": "6",
       "prompt": "After a month or two, many people lose interest. One way to keep going is to enter a five-kilometre race a few months in the future. You do not have to be fast; most people at these events just want to finish. Having a date in your diary gives every training session a purpose, and crossing the finish line is a wonderful feeling.",
-      "answer": "E",
+      "answer": "H",
       "explanation": "Entering a race gives you a goal: \"Having a date in your diary gives every training session a purpose.\""
     }
   ]

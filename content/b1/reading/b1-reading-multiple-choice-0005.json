@@ -55,55 +55,55 @@
       "id": "2",
       "prompt": "Why did the writer wait before joining?",
       "options": [
-        { "id": "A", "text": "The writer was afraid the other members would know more." },
-        { "id": "B", "text": "The writer did not have enough free time." },
-        { "id": "C", "text": "The list of members was already full." }
+        { "id": "A", "text": "The writer did not have enough free time." },
+        { "id": "B", "text": "The list of members was already full." },
+        { "id": "C", "text": "The writer was afraid the other members would know more." }
       ],
-      "answer": "A",
+      "answer": "C",
       "explanation": "\"I was worried that the other members would be university teachers or writers who would laugh at my opinions.\""
     },
     {
       "id": "3",
       "prompt": "What is the only rule of the club?",
       "options": [
-        { "id": "A", "text": "Members must like the book." },
-        { "id": "B", "text": "Members must try to read the whole book." },
+        { "id": "A", "text": "Members must try to read the whole book." },
+        { "id": "B", "text": "Members must like the book." },
         { "id": "C", "text": "Members must buy their own copy." }
       ],
-      "answer": "B",
-      "explanation": "\"everyone has to finish the book, or at least try.\" A is wrong: \"You are allowed to hate it\"."
+      "answer": "A",
+      "explanation": "\"everyone has to finish the book, or at least try.\" B is wrong: \"You are allowed to hate it\"."
     },
     {
       "id": "4",
       "prompt": "How are the books chosen?",
       "options": [
         { "id": "A", "text": "The librarian chooses them." },
-        { "id": "B", "text": "Each member chooses one in turn." },
-        { "id": "C", "text": "The members vote for them." }
+        { "id": "B", "text": "The members vote for them." },
+        { "id": "C", "text": "Each member chooses one in turn." }
       ],
-      "answer": "B",
+      "answer": "C",
       "explanation": "\"We meet on the first Monday of every month and take turns choosing the book.\""
     },
     {
       "id": "5",
       "prompt": "What does the writer say about the books read in the club?",
       "options": [
-        { "id": "A", "text": "The writer enjoyed all of them." },
-        { "id": "B", "text": "Many were books the writer would not normally choose." },
+        { "id": "A", "text": "Many were books the writer would not normally choose." },
+        { "id": "B", "text": "The writer enjoyed all of them." },
         { "id": "C", "text": "Most of them were novels." }
       ],
-      "answer": "B",
-      "explanation": "\"I have read many things I would never have picked up myself.\" A is wrong: \"Not all of them were good\"."
+      "answer": "A",
+      "explanation": "\"I have read many things I would never have picked up myself.\" B is wrong: \"Not all of them were good\"."
     },
     {
       "id": "6",
       "prompt": "Why did Rafa love the novel about the farm?",
       "options": [
-        { "id": "A", "text": "It made him think of his grandparents." },
-        { "id": "B", "text": "It was short and easy to read." },
+        { "id": "A", "text": "It was short and easy to read." },
+        { "id": "B", "text": "It made him think of his grandparents." },
         { "id": "C", "text": "He grew up on a farm himself." }
       ],
-      "answer": "A",
+      "answer": "B",
       "explanation": "He liked it \"because it reminded him of his grandparents\". The text does not say that Rafa lived on a farm, so C is wrong."
     },
     {
@@ -122,10 +122,10 @@
       "prompt": "How does the writer read now?",
       "options": [
         { "id": "A", "text": "Faster than before" },
-        { "id": "B", "text": "More slowly, taking notes" },
-        { "id": "C", "text": "Only on Mondays" }
+        { "id": "B", "text": "Only on Mondays" },
+        { "id": "C", "text": "More slowly, taking notes" }
       ],
-      "answer": "B",
+      "answer": "C",
       "explanation": "\"Now I read more slowly, and I make notes in a small notebook.\" A is the opposite: \"I used to read very fast\"."
     },
     {
@@ -143,12 +143,12 @@
       "id": "10",
       "prompt": "What does the writer suggest to readers?",
       "options": [
-        { "id": "A", "text": "Join a book club." },
-        { "id": "B", "text": "Only read books you like." },
-        { "id": "C", "text": "Start a reading group with your family." }
+        { "id": "A", "text": "Only read books you like." },
+        { "id": "B", "text": "Start a reading group with your family." },
+        { "id": "C", "text": "Join a book club." }
       ],
-      "answer": "A",
-      "explanation": "\"If you are thinking about joining a book club, my advice is simple: do it.\" B is wrong: even a book you don't like \"can be interesting\"."
+      "answer": "C",
+      "explanation": "\"If you are thinking about joining a book club, my advice is simple: do it.\" A is wrong: even a book you don't like \"can be interesting\"."
     }
   ]
 }

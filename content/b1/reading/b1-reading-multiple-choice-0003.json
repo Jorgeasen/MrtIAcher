@@ -45,32 +45,32 @@
       "prompt": "Why did the writer leave school at sixteen?",
       "options": [
         { "id": "A", "text": "The writer failed the final exams." },
-        { "id": "B", "text": "The family business needed the writer's help." },
-        { "id": "C", "text": "The writer wanted to earn money to get married." }
+        { "id": "B", "text": "The writer wanted to earn money to get married." },
+        { "id": "C", "text": "The family business needed the writer's help." }
       ],
-      "answer": "B",
-      "explanation": "\"My parents had a small bakery, and when my father became ill, I started working there full time.\" The writer got married later, so C is wrong."
+      "answer": "C",
+      "explanation": "\"My parents had a small bakery, and when my father became ill, I started working there full time.\" The writer got married later, so B is wrong."
     },
     {
       "id": "2",
       "prompt": "What made the writer decide to study again?",
       "options": [
-        { "id": "A", "text": "The writer's daughter said it was a good idea." },
-        { "id": "B", "text": "The writer could not help the daughter with her maths." },
+        { "id": "A", "text": "The writer could not help the daughter with her maths." },
+        { "id": "B", "text": "The writer's daughter said it was a good idea." },
         { "id": "C", "text": "The daughter's teacher suggested it." }
       ],
-      "answer": "B",
-      "explanation": "The daughter asked for help with maths, but the writer \"could not understand a single exercise\" and wanted \"to know how to do it\". The daughter asked for help, not for the writer to study, so A is wrong."
+      "answer": "A",
+      "explanation": "The daughter asked for help with maths, but the writer \"could not understand a single exercise\" and wanted \"to know how to do it\". The daughter asked for help, not for the writer to study, so B is wrong."
     },
     {
       "id": "3",
       "prompt": "How did the writer feel on the first night of the course?",
       "options": [
-        { "id": "A", "text": "Worried that the other students would be better" },
-        { "id": "B", "text": "Excited about meeting new people" },
+        { "id": "A", "text": "Excited about meeting new people" },
+        { "id": "B", "text": "Worried that the other students would be better" },
         { "id": "C", "text": "Unhappy because the centre was far from home" }
       ],
-      "answer": "A",
+      "answer": "B",
       "explanation": "\"I was sure that everyone else would be cleverer than me.\" C is wrong: the centre was \"two streets from the bakery\"."
     },
     {
@@ -88,34 +88,34 @@
       "id": "5",
       "prompt": "What does the writer say about the teachers?",
       "options": [
-        { "id": "A", "text": "They were patient when students asked questions." },
-        { "id": "B", "text": "They expected the adults to learn quickly." },
-        { "id": "C", "text": "They gave the students too much homework." }
+        { "id": "A", "text": "They expected the adults to learn quickly." },
+        { "id": "B", "text": "They gave the students too much homework." },
+        { "id": "C", "text": "They were patient when students asked questions." }
       ],
-      "answer": "A",
-      "explanation": "\"they never made us feel stupid for asking questions.\" B is wrong: Mr Ortega said that adults \"learn more slowly than children\"."
+      "answer": "C",
+      "explanation": "\"they never made us feel stupid for asking questions.\" A is wrong: Mr Ortega said that adults \"learn more slowly than children\"."
     },
     {
       "id": "6",
       "prompt": "According to Mr Ortega, adults",
       "options": [
-        { "id": "A", "text": "learn faster than children." },
-        { "id": "B", "text": "understand things better than children." },
+        { "id": "A", "text": "understand things better than children." },
+        { "id": "B", "text": "learn faster than children." },
         { "id": "C", "text": "should not try to learn languages." }
       ],
-      "answer": "B",
-      "explanation": "He \"used to say that adults learn more slowly than children, but they understand more deeply\". A is the opposite of what he said."
+      "answer": "A",
+      "explanation": "He \"used to say that adults learn more slowly than children, but they understand more deeply\". B is the opposite of what he said."
     },
     {
       "id": "7",
       "prompt": "In the afternoons, the writer",
       "options": [
-        { "id": "A", "text": "studied at home with the children." },
-        { "id": "B", "text": "went back to work at the bakery." },
-        { "id": "C", "text": "had lessons at the adult education centre." }
+        { "id": "A", "text": "went back to work at the bakery." },
+        { "id": "B", "text": "had lessons at the adult education centre." },
+        { "id": "C", "text": "studied at home with the children." }
       ],
-      "answer": "A",
-      "explanation": "After work and lunch, the writer \"studied while the children did their homework. We sat at the same kitchen table\". The classes were in the evening, so C is wrong, and work finished at two, so B is wrong."
+      "answer": "C",
+      "explanation": "After work and lunch, the writer \"studied while the children did their homework. We sat at the same kitchen table\". The classes were in the evening, so B is wrong, and work finished at two, so A is wrong."
     },
     {
       "id": "8",
@@ -144,10 +144,10 @@
       "prompt": "What is the main message of the last paragraph?",
       "options": [
         { "id": "A", "text": "Studying is easier for older people." },
-        { "id": "B", "text": "Fear is a bigger problem than age." },
-        { "id": "C", "text": "Everyone should go to university." }
+        { "id": "B", "text": "Everyone should go to university." },
+        { "id": "C", "text": "Fear is a bigger problem than age." }
       ],
-      "answer": "B",
+      "answer": "C",
       "explanation": "\"you are never too old to learn, but you can easily become too afraid to start.\" The problem is being afraid, not being old."
     }
   ]

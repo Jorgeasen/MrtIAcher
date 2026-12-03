@@ -25,7 +25,7 @@
   "items": [
     {
       "id": "1",
-      "prompt": "You do not need to spend hours on the phone to stay close to someone. A quick message saying 'I saw this and thought of you', with a photo of a song or a place you both love, takes thirty seconds. These little signs tell your friends that they are still part of your life, even in the weeks when you cannot see them.",
+      "prompt": "You do not need to spend hours on the phone to stay close to someone. A quick message saying 'I saw this and thought of you', with a link to a song or a photo of a place you both love, takes thirty seconds. These little signs tell your friends that they are still part of your life, even in the weeks when you cannot see them.",
       "answer": "A",
       "explanation": "\"A quick message... takes thirty seconds\", and \"These little signs\" show friends that they are still important to you."
     },
@@ -33,7 +33,7 @@
       "id": "2",
       "prompt": "Since they had children, Marta and her three best friends from school found it almost impossible to meet. Every plan was cancelled at the last minute. Two years ago, they decided to have dinner together on the first Thursday of every month, whatever happens. 'Nobody has to organise anything,' says Marta. 'We just know the date, and we keep it free.'",
       "answer": "B",
-      "explanation": "The friends meet \"on the first Thursday of every month, whatever happens\". It is a regular dinner in their town, not a trip, so H is wrong."
+      "explanation": "The friends meet \"on the first Thursday of every month, whatever happens\". It is a regular dinner, not a trip, so H is wrong."
     },
     {
       "id": "3",
