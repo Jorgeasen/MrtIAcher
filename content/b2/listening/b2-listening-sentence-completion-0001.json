@@ -68,7 +68,7 @@
     },
     {
       "id": "10",
-      "prompt": "She recommends getting to know the habits of one ___ in depth.",
+      "prompt": "She recommends watching a single ___ closely until you understand how it behaves.",
       "answers": ["species"],
       "explanation": "\"Learn the habits of one species really well.\""
     }
