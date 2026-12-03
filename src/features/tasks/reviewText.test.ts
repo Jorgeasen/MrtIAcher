@@ -1,13 +1,13 @@
 import { expect, it } from 'vitest';
-import { createContentCatalog } from '../../content/contentCatalog';
 import type { TaskContent } from '../../content/taskContent';
 import { fixtureFiles } from '../../test/fixtures/content';
 import { readingText } from './reviewText';
+import { lookupOf } from '../../test/taskLookup';
 
-const catalog = createContentCatalog(fixtureFiles);
+const fixtureTasks = lookupOf(fixtureFiles);
 
 function task(id: string): TaskContent {
-  const found = catalog.get(id);
+  const found = fixtureTasks.get(id);
   if (!found) throw new Error(`no task ${id}`);
   return found;
 }

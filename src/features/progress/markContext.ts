@@ -7,11 +7,11 @@ import type { Level } from '../../domain/types';
 /** Mediation criteria of a written coproduction come from the mediation slot that shares its text. */
 function writingMarking(
   level: Level,
-  content: Pick<ContentCatalog, 'getWriting'>,
+  content: Pick<ContentCatalog, 'findRef'>,
   taskId: string,
 ): TaskMarking | undefined {
-  const task = content.getWriting(taskId);
-  if (!task || task.level !== level) return undefined;
+  const task = content.findRef(taskId);
+  if (task?.activity !== 'writing' || task.level !== level) return undefined;
   const spec = getExamSpec(level);
   const slot = spec.activities.writing.tasks.find((s) => s.id === task.slot);
   if (!slot) return undefined;
@@ -25,11 +25,13 @@ function writingMarking(
 
 function speakingMarking(
   level: Level,
-  content: Pick<ContentCatalog, 'getSpeaking'>,
+  content: Pick<ContentCatalog, 'findRef'>,
   taskId: string,
 ): TaskMarking | undefined {
-  const task = content.getSpeaking(taskId);
-  if (!task || task.level !== level) return undefined;
+  const task = content.findRef(taskId);
+  if ((task?.activity !== 'speaking' && task?.activity !== 'mediation') || task.level !== level) {
+    return undefined;
+  }
   const spec = getExamSpec(level);
   const slot = spec.activities[task.activity].tasks.find((s) => s.id === task.slot);
   if (!slot) return undefined;
@@ -38,10 +40,10 @@ function speakingMarking(
   return { part: task.type === 'oral-monologue' ? 'monologue' : 'dialogue', own, mediation: [] };
 }
 
-/** The marking rules of one level, from the exam spec and the content catalog. */
+/** The marking rules of one level, from the exam spec and the content index (no task bodies). */
 export function buildMarkContext(
   level: Level,
-  content: Pick<ContentCatalog, 'getWriting' | 'getSpeaking'>,
+  content: Pick<ContentCatalog, 'findRef'>,
 ): MarkContext {
   return {
     spec: getExamSpec(level),

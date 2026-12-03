@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useSettings } from '../../app/settings/SettingsProvider';
-import { useContent } from '../../content/ContentProvider';
 import { getExamSpec } from '../../content/examSpecs';
+import { useTaskContent } from '../../content/useTaskContent';
 import type { Attempt } from '../../data/attempts';
 import { useRepositories } from '../../data/RepositoryProvider';
 import type { Level, ObjectiveActivity } from '../../domain/types';
+import { LoadError } from '../../ui/LoadError';
 import { unlockAudio } from '../listening/sharedAudio';
 import { abandoned, resumePath } from '../practice/attemptHelpers';
 import { ListeningSection } from './ListeningSection';
@@ -57,9 +58,11 @@ export function SectionPage({
 function SectionFlow({ activity, mock }: { activity: ObjectiveActivity; mock?: MockSectionMode }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const content = useContent();
   const { attempts } = useRepositories();
   const [view, setView] = useState<View>({ phase: 'loading' });
+  const sectionAttempt =
+    view.phase === 'resume' ? view.existing : view.phase === 'run' ? view.attempt : undefined;
+  const loaded = useTaskContent(sectionAttempt?.tasks.map((t) => t.taskId) ?? []);
   const { start, starting, problem } = useSectionStart(
     activity,
     (attempt) => {
@@ -107,6 +110,12 @@ function SectionFlow({ activity, mock }: { activity: ObjectiveActivity; mock?: M
   const button = 'rounded border border-slate-300 bg-white px-3 py-2 text-sm';
   const primary = 'rounded bg-indigo-600 px-3 py-2 text-sm text-white disabled:opacity-60';
 
+  // Running needs the tasks; resuming shows the problem but keeps "Discard" (see below).
+  if (view.phase === 'run' && loaded.status === 'loading') return <p>{t('common.loading')}</p>;
+  if (view.phase === 'run' && loaded.status === 'error') {
+    return <LoadError onRetry={loaded.retry} />;
+  }
+
   switch (view.phase) {
     case 'loading':
       return <p>{t('practice.loading')}</p>;
@@ -127,10 +136,17 @@ function SectionFlow({ activity, mock }: { activity: ObjectiveActivity; mock?: M
         </div>
       );
     case 'resume': {
-      const playable = resolveSectionTasks(view.existing, content) !== null;
+      const playable =
+        loaded.status === 'ready' && resolveSectionTasks(view.existing, loaded.tasks) !== null;
       return (
         <div className="space-y-3">
-          <p>{t(playable ? 'section.inProgress' : 'section.unavailableTasks')}</p>
+          {loaded.status === 'error' ? (
+            <LoadError onRetry={loaded.retry} />
+          ) : loaded.status === 'loading' ? (
+            <p>{t('common.loading')}</p>
+          ) : (
+            <p>{t(playable ? 'section.inProgress' : 'section.unavailableTasks')}</p>
+          )}
           <div className="flex flex-wrap gap-2">
             {playable && (
               <button
@@ -153,7 +169,7 @@ function SectionFlow({ activity, mock }: { activity: ObjectiveActivity; mock?: M
       );
     }
     case 'run': {
-      const tasks = resolveSectionTasks(view.attempt, content);
+      const tasks = resolveSectionTasks(view.attempt, loaded.tasks);
       if (!tasks) return <Message text={t('section.unavailableTasks')} backPath={backPath} />;
       const finished = (done: Attempt) =>
         mock ? mock.onFinished(done) : void navigate(resultsPath(done), { replace: true });

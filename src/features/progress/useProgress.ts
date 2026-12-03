@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSettings } from '../../app/settings/SettingsProvider';
 import { useContent } from '../../content/ContentProvider';
-import { useVocabulary } from '../../content/VocabularyProvider';
 import type { Attempt } from '../../data/attempts';
 import { useRepositories } from '../../data/RepositoryProvider';
 import { estimatedResult } from '../../domain/progress/estimate';
@@ -31,19 +30,25 @@ export type ProgressView =
       history: Record<Activity, MarkPoint[]>;
       days: Set<number>;
       streak: number;
-      vocab: {
-        started: boolean;
-        dueCount: number | undefined;
-        learned: number;
-        learning: number;
-      };
+      /** The decks load on demand: the summary waits for them (or offers a retry) on its own. */
+      vocab: VocabView;
+    };
+
+export type VocabView =
+  | { status: 'loading' }
+  | { status: 'error'; retry: () => void }
+  | {
+      status: 'ready';
+      started: boolean;
+      dueCount: number | undefined;
+      learned: number;
+      learning: number;
     };
 
 /** Everything the Progress page shows, for the target level; recalculated when it changes. */
 export function useProgress(): ProgressView {
   const repos = useRepositories();
   const content = useContent();
-  const vocabulary = useVocabulary();
   const { settings, loaded } = useSettings();
   const overview = useVocabOverview();
   const level = settings.targetLevel;
@@ -81,11 +86,23 @@ export function useProgress(): ProgressView {
     const { attempts, logs, at } = raw;
     const ofLevel = attempts.filter((a) => a.level === level);
     const days = practiceDays(attempts, logs);
-    const wordIds = new Set([
-      ...vocabulary.getDecks(level).flatMap((d) => d.words.map((w) => w.id)),
-      ...overview.data.ownWords.filter((w) => w.level === level).map((w) => w.id),
-    ]);
-    const counts = vocabCounts(overview.data.cards, wordIds);
+    const decks = overview.decks;
+    let vocab: VocabView;
+    if (decks.status === 'error') vocab = { status: 'error', retry: decks.retry };
+    else if (decks.status === 'loading') vocab = { status: 'loading' };
+    else {
+      const wordIds = new Set([
+        ...decks.decks.flatMap((d) => d.words.map((w) => w.id)),
+        ...overview.data.ownWords.filter((w) => w.level === level).map((w) => w.id),
+      ]);
+      const counts = vocabCounts(overview.data.cards, wordIds);
+      vocab = {
+        status: 'ready',
+        started: counts.learned + counts.learning > 0,
+        dueCount: overview.dueCount,
+        ...counts,
+      };
+    }
     return {
       phase: 'ready',
       level,
@@ -96,11 +113,7 @@ export function useProgress(): ProgressView {
       history: markHistory(attempts, level, ctx),
       days,
       streak: streak(days, at),
-      vocab: {
-        started: counts.learned + counts.learning > 0,
-        dueCount: overview.dueCount,
-        ...counts,
-      },
+      vocab,
     };
-  }, [raw, overview.data, overview.error, overview.dueCount, loaded, level, ctx, vocabulary]);
+  }, [raw, overview.data, overview.error, overview.dueCount, overview.decks, loaded, level, ctx]);
 }

@@ -1,5 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
-import { expect, it } from 'vitest';
+import userEvent from '@testing-library/user-event';
+import { expect, it, vi } from 'vitest';
+import { createLazyVocabulary } from '../../content/vocabulary';
 import type { Attempt } from '../../data/attempts';
 import { createMemoryRepositories } from '../../data/memory/createMemoryRepositories';
 import { estimatedResult } from '../../domain/progress/estimate';
@@ -150,7 +152,7 @@ it('flags a section with newer marks pending', () => {
     history: markHistory(attempts, 'B1', CTX),
     days: new Set(),
     streak: 0,
-    vocab: { started: false, dueCount: 0, learned: 0, learning: 0 },
+    vocab: { status: 'ready', started: false, dueCount: 0, learned: 0, learning: 0 },
   };
   render(<EstimateCard view={view} />);
   expect(
@@ -173,4 +175,33 @@ it('lists only the mock exams of the target level, each showing its level', asyn
   expect(items).toHaveLength(1);
   expect(items[0]).toHaveTextContent('B2');
   expect(within(items[0] as HTMLElement).getByRole('link')).toHaveAttribute('href', '#/mock/b2');
+});
+
+it('a deck load failure keeps the marks visible and offers a retry in the vocabulary summary', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  const deck = deckFixture();
+  let calls = 0;
+  const vocabulary = createLazyVocabulary({
+    index: vocabularyOf(deck).listDecks('B1'),
+    loaders: {
+      [`/content/b1/vocabulary/${deck.id}.json`]: () => {
+        calls += 1;
+        return calls === 1 ? Promise.reject(new Error('Failed to fetch')) : Promise.resolve(deck);
+      },
+    },
+  });
+  const repos = createMemoryRepositories();
+  await repos.attempts.save(
+    attempt({ id: 'r1', activity: 'reading', sectionMark: 8, finishedAt: Date.now() }),
+  );
+  await repos.vocab.saveCard(card('c1', 'b1-word-rely-verb', 2));
+  window.location.hash = '#/progress';
+  renderApp({ repos, vocabulary });
+  const summary = (await screen.findByRole('heading', { name: 'Vocabulary' })).closest('section');
+  if (!summary) throw new Error('no vocabulary section');
+  expect(await within(summary).findByRole('alert')).toBeInTheDocument();
+  expect(within(row('Reading')).getByText('8')).toBeInTheDocument();
+  await userEvent.click(within(summary).getByRole('button', { name: 'Retry' }));
+  expect(await within(summary).findByText('1 word learned')).toBeInTheDocument();
+  expect(calls).toBe(2);
 });

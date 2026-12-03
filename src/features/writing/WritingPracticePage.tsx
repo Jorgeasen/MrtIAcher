@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
-import { useContent } from '../../content/ContentProvider';
 import type { TaskSpec } from '../../content/examSpec';
 import { getExamSpec } from '../../content/examSpecs';
+import { useTaskContent } from '../../content/useTaskContent';
 import type { WritingTaskContent } from '../../content/writingContent';
+import { LoadError } from '../../ui/LoadError';
 import type { Attempt } from '../../data/attempts';
 import { requestPersistentStorage } from '../../data/requestPersistentStorage';
 import { useRepositories } from '../../data/RepositoryProvider';
@@ -35,10 +36,12 @@ function Message({ text }: { text: string }) {
 
 export function WritingPracticePage() {
   const { t } = useTranslation();
-  const content = useContent();
   const { taskId } = useParams();
   const [search] = useSearchParams();
-  const task = taskId ? content.getWriting(taskId) : undefined;
+  const loaded = useTaskContent(taskId ? [taskId] : []);
+  if (loaded.status === 'loading') return <p>{t('common.loading')}</p>;
+  if (loaded.status === 'error') return <LoadError onRetry={loaded.retry} />;
+  const task = taskId ? loaded.tasks.getWriting(taskId) : undefined;
   const spec = task && writingTaskSpec(task.level, task.slot);
   if (!task || !spec) return <Message text={t('practice.notFound')} />;
   const medium: WritingMedium = search.get('medium') === 'paper' ? 'paper' : 'typed';

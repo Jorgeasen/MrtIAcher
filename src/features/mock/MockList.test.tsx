@@ -1,6 +1,6 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { expect, it } from 'vitest';
+import { beforeAll, expect, it } from 'vitest';
 import { createContentCatalog } from '../../content/contentCatalog';
 import { createMemoryRepositories } from '../../data/memory/createMemoryRepositories';
 import { attempt } from '../../test/progressFixtures';
@@ -9,6 +9,12 @@ import { newMockExam } from './mockHelpers';
 
 const catalog = createContentCatalog({});
 const DAY = 86_400_000;
+
+// The route is lazy: under a loaded full run, transforming its module graph for the first time
+// can outlast the default 1000 ms of `findBy*`. Load it up front (beforeAll has its own timeout).
+beforeAll(async () => {
+  await import('./MockHome');
+}, 30_000);
 
 it('lists the recent mock exams with date, status and result, linking to each', async () => {
   const repos = createMemoryRepositories();

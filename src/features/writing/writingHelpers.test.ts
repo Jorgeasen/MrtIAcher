@@ -1,5 +1,4 @@
 import { expect, it } from 'vitest';
-import { createContentCatalog } from '../../content/contentCatalog';
 import type { Attempt } from '../../data/attempts';
 import { writingFixtureFiles } from '../../test/fixtures/writing';
 import {
@@ -9,8 +8,9 @@ import {
   wordRangeState,
   writingAttemptPath,
 } from './writingHelpers';
+import { lookupOf } from '../../test/taskLookup';
 
-const catalog = createContentCatalog(writingFixtureFiles);
+const fixtureTasks = lookupOf(writingFixtureFiles);
 const PRODUCTION = 'b1-writing-written-production-0001';
 const COPRODUCTION = 'b1-writing-written-coproduction-mediation-0001';
 
@@ -19,7 +19,7 @@ it('builds the attempt path', () => {
 });
 
 it('creates a practice attempt with an empty text and the chosen medium', () => {
-  const task = catalog.getWriting(PRODUCTION);
+  const task = fixtureTasks.getWriting(PRODUCTION);
   if (!task) throw new Error('fixture');
   const a = newWritingTaskAttempt(task, 'paper', 1000);
   expect(a).toMatchObject({
@@ -57,14 +57,14 @@ it('resolves the content and the exam-spec slot of each task; null when one is m
     level: 'B1',
     tasks: [{ taskId: PRODUCTION }, { taskId: COPRODUCTION }],
   } as Attempt;
-  const resolved = resolveWritingTasks(attempt, catalog);
+  const resolved = resolveWritingTasks(attempt, fixtureTasks);
   expect(resolved?.map((r) => [r.task.id, r.spec.id, r.spec.wordsMin, r.spec.wordsMax])).toEqual([
     [PRODUCTION, 'writing-1', 125, 150],
     [COPRODUCTION, 'writing-2', 100, 125],
   ]);
-  expect(resolveWritingTasks({ ...attempt, tasks: [{ taskId: 'gone' }] } as Attempt, catalog)).toBe(
-    null,
-  );
+  expect(
+    resolveWritingTasks({ ...attempt, tasks: [{ taskId: 'gone' }] } as Attempt, fixtureTasks),
+  ).toBe(null);
 });
 
 it('says whether a word count is below, within or above the range', () => {

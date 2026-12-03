@@ -14,8 +14,10 @@ import { fakeSpeech, type FakeSpeech } from '../../test/fakes/speech';
 import { speakingFixtureFiles } from '../../test/fixtures/speaking';
 import { newSpeakingTaskAttempt } from './speakingHelpers';
 import { usePracticeSession } from './usePracticeSession';
+import { lookupOf } from '../../test/taskLookup';
 
 const catalog = createContentCatalog(speakingFixtureFiles);
+const fixtureTasks = lookupOf(speakingFixtureFiles);
 const MONOLOGUE = 'b1-speaking-oral-monologue-0001';
 const DIALOGUE = 'b1-speaking-oral-dialogue-0001';
 const MEDIATION = 'b1-mediation-oral-mediation-0001';
@@ -53,7 +55,7 @@ async function setup(
   }: { speech?: FakeSpeech; repos?: Repositories; transcription?: boolean } = {},
 ) {
   if (transcription) await repos.settings.update({ transcription: true });
-  const task = catalog.getSpeaking(taskId);
+  const task = fixtureTasks.getSpeaking(taskId);
   if (!task) throw new Error(taskId);
   const attempt = newSpeakingTaskAttempt(task, T0);
   await repos.attempts.save(attempt);

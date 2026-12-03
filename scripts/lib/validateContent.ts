@@ -246,7 +246,7 @@ export function validateContent(options: ValidateOptions): ValidateResult {
           if (!existsSync(join(publicDir, audio))) {
             fail(`stimulus.audio — audio file '${audio}' not found in ${publicDir}`);
           }
-          if (audioScriptHash(script) !== hash) {
+          if (audioScriptHash(level, script) !== hash) {
             fail('stimulus.scriptHash — does not match the script (regenerate the audio)');
           }
           const slot = spec.activities.listening.tasks.find((t) => t.id === task.slot);
@@ -475,6 +475,8 @@ export function validateContent(options: ValidateOptions): ValidateResult {
   // ---- Vocabulary decks: content/<level>/vocabulary/<id>.json ----
   // Word ids are unique across all decks of all levels (they are keys in IndexedDB).
   const wordFiles = new Map<string, string>();
+  const b1Words = new Set<string>(); // `<word>|<partOfSpeech>` of every B1 deck word
+  const b2Words: { label: string; index: number; key: string; word: string }[] = [];
   let decks = 0;
   for (const level of LEVELS) {
     const deckDir = join(contentDir, level.toLowerCase(), 'vocabulary');
@@ -504,21 +506,50 @@ export function validateContent(options: ValidateOptions): ValidateResult {
         fail(`level — '${deck.level}' does not match the folder '${level.toLowerCase()}'`);
       }
       const allowed = new Set((deck.allowedWords ?? []).map((w) => w.toLowerCase()));
+      let b2Count = 0;
       deck.words.forEach((word, index) => {
+        const key = `${word.word.toLowerCase()}|${word.partOfSpeech}`;
+        if (level === 'B1') b1Words.add(key);
+        else b2Words.push({ label, index, key, word: word.word });
+        // One pass over the tokens feeds both rules. A phrase weighs as its highest-ranked token;
+        // allowedWords count as B2 and are never above level.
+        const lowerWord = word.word.toLowerCase();
+        const phraseAllowed = allowed.has(lowerWord);
+        const aboveLevel: string[] = [];
+        let rank = phraseAllowed ? LEVEL_RANK.B2 : 0;
+        if (!phraseAllowed) {
+          for (const token of lowerWord.match(/\p{L}+(?:'\p{L}+)*/gu) ?? []) {
+            const tokenRank = allowed.has(token) ? LEVEL_RANK.B2 : wordRank(token);
+            rank = Math.max(rank, tokenRank);
+            if (!allowed.has(token) && tokenRank > LEVEL_RANK[deck.level]) aboveLevel.push(token);
+          }
+        }
+        if (rank === LEVEL_RANK.B2) b2Count += 1;
         const first = wordFiles.get(word.id);
         if (first) {
           fail(`words.${index}.id — duplicate word id '${word.id}' (also in ${first})`);
         } else wordFiles.set(word.id, label);
-        const lower = word.word.toLowerCase();
-        if (allowed.has(lower)) return;
-        for (const token of lower.match(/\p{L}+(?:'\p{L}+)*/gu) ?? []) {
-          if (!allowed.has(token) && wordRank(token) > LEVEL_RANK[deck.level]) {
-            fail(
-              `words.${index}.word — '${token}' is above ${deck.level} (CEFR-J); fix the word or add it to the deck's allowedWords`,
-            );
-          }
+        for (const token of aboveLevel) {
+          fail(
+            `words.${index}.word — '${token}' is above ${deck.level} (CEFR-J); fix the word or add it to the deck's allowedWords`,
+          );
         }
       });
+      if (deck.level === 'B2' && deck.words.length > 0) {
+        const share = Math.round((b2Count / deck.words.length) * 100);
+        if (b2Count / deck.words.length < 0.6) {
+          fail(
+            `words — only ${share}% of the words are B2 (CEFR-J); at least 60% are required (${b2Count} of ${deck.words.length})`,
+          );
+        }
+      }
+    }
+  }
+  for (const w of b2Words) {
+    if (b1Words.has(w.key)) {
+      errors.push(
+        `${w.label}: words.${w.index}.word — '${w.word}' (same part of speech) is already in a B1 deck`,
+      );
     }
   }
 

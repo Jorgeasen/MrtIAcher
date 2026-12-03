@@ -18,6 +18,7 @@ import {
   speakingAttemptPath,
   speakingPracticePath,
   speakingSectionPrepMinutes,
+  oralRef,
   speakingTaskSpec,
 } from './speakingHelpers';
 
@@ -87,7 +88,7 @@ export function SpeakingHome() {
   }
 
   function taskStatus(entry: Attempt['tasks'][number], a: Attempt): string {
-    const task = content.getSpeaking(entry.taskId);
+    const task = oralRef(content, entry.taskId);
     const criteria = (task && speakingTaskSpec(a.level, task)?.rubric?.criteria) ?? [];
     const points = pointsFor(entry.grading, criteria);
     return points === undefined || criteria.length === 0
@@ -99,7 +100,7 @@ export function SpeakingHome() {
     const first = a.tasks[0];
     if (a.mode === 'task' && first) {
       return t('speaking.recentTask', {
-        title: content.getSpeaking(first.taskId)?.title ?? first.taskId,
+        title: content.findRef(first.taskId)?.title ?? first.taskId,
         status: taskStatus(first, a),
       });
     }

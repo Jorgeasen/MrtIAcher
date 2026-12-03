@@ -155,7 +155,7 @@ export function ActivityHome({ activity }: { activity: ObjectiveActivity }) {
               const first = a.tasks[0];
               const date = new Date(a.finishedAt ?? a.startedAt).toLocaleDateString(i18n.language);
               if (a.mode === 'task' && first) {
-                const title = content.get(first.taskId)?.title ?? first.taskId;
+                const title = content.findRef(first.taskId)?.title ?? first.taskId;
                 const label = first.score
                   ? t('activity.recentTask', {
                       title,

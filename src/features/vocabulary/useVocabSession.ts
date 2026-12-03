@@ -34,6 +34,8 @@ export interface VocabSession {
   /** The last rating could not be saved: the card stays so the learner can rate it again. */
   saveError: boolean;
   rate: (rating: Rating) => Promise<void>;
+  /** After an error (the cards or the decks could not be read): try again. */
+  retry: () => void;
 }
 
 /**
@@ -57,6 +59,7 @@ export function useVocabSession({ now = Date.now }: { now?: () => number } = {})
   const vocabulary = useVocabulary();
   const [items, setItems] = useState<SessionItem[] | undefined>();
   const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [index, setIndex] = useState(0);
   const [ratings, setRatings] = useState<Rating[]>([]);
   const [saving, setSaving] = useState(false);
@@ -78,12 +81,12 @@ export function useVocabSession({ now = Date.now }: { now?: () => number } = {})
   useEffect(() => {
     if (!loaded || built.current) return;
     let active = true;
-    Promise.all([vocab.listCards(), vocab.listOwnWords()]).then(
-      ([cards, ownWords]) => {
+    // The decks load on demand (a chunk per deck); the session waits for them.
+    Promise.all([vocab.listCards(), vocab.listOwnWords(), vocabulary.loadDecks(level)]).then(
+      ([cards, ownWords, decks]) => {
         if (!active) return;
         built.current = true;
         const at = clock();
-        const decks = vocabulary.getDecks(level);
         const input = sessionInputFor({ cards, ownWords }, decks, vocabSettings, level, at);
         const words = wordIndex(decks, ownWordsOf(ownWords, level));
         const session = buildSession(input);
@@ -118,7 +121,12 @@ export function useVocabSession({ now = Date.now }: { now?: () => number } = {})
     return () => {
       active = false;
     };
-  }, [loaded, vocab, vocabulary, level, vocabSettings, clock]);
+  }, [loaded, vocab, vocabulary, level, vocabSettings, clock, attempt]);
+
+  const retry = useCallback(() => {
+    setFailed(false);
+    setAttempt((n) => n + 1);
+  }, []);
 
   const rate = useCallback(
     async (rating: Rating) => {
@@ -194,5 +202,6 @@ export function useVocabSession({ now = Date.now }: { now?: () => number } = {})
     saving,
     saveError,
     rate,
+    retry,
   };
 }

@@ -1,4 +1,4 @@
-import type { ContentCatalog } from '../../content/contentCatalog';
+import type { TaskLookup } from '../../content/contentCatalog';
 import { gradedCriteria } from '../../content/examSpec';
 import { getExamSpec } from '../../content/examSpecs';
 import type { SpeakingTaskContent } from '../../content/speakingContent';
@@ -45,7 +45,7 @@ export function selfAssessedCriteria(criteria: readonly CriterionId[]): Criterio
 
 export function speakingGradingTasks(
   attempt: Attempt,
-  content: Pick<ContentCatalog, 'getSpeaking'>,
+  content: Pick<TaskLookup, 'getSpeaking'>,
 ): SpeakingGradingTask[] | null {
   const resolved = resolveSpeakingTasks(attempt, content);
   if (!resolved) return null;

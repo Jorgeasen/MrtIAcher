@@ -1,4 +1,10 @@
 {
+  "common": {
+    "loading": "Cargando…",
+    "loadError": "No se pudo cargar este contenido. Comprueba la conexión y vuelve a intentarlo.",
+    "retry": "Reintentar",
+    "reload": "Recargar"
+  },
   "nav": {
     "label": "Navegación principal",
     "home": "Inicio",

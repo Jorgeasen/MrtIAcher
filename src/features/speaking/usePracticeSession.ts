@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSettings } from '../../app/settings/SettingsProvider';
-import { getConnectors } from '../../content/connectors';
+import { getConnectors, getOwnConnectors } from '../../content/connectors';
 import { useContent } from '../../content/ContentProvider';
 import type { Attempt } from '../../data/attempts';
 import { useRepositories } from '../../data/RepositoryProvider';
@@ -13,6 +13,7 @@ import {
   protectedRecordingIds,
   recordingFileName,
   speakingSectionPrepMinutes,
+  oralRef,
   speakingTaskSpec,
 } from './speakingHelpers';
 
@@ -97,7 +98,8 @@ export function usePracticeSession(attempt: Attempt, options: PracticeSessionOpt
   const speech = useSpeech();
 
   const entry = attempt.tasks[0];
-  const task = entry ? content.getSpeaking(entry.taskId) : undefined;
+  // Slot and type come from the index: the page has loaded the task body already.
+  const task = entry ? oralRef(content, entry.taskId) : undefined;
   const spec = task ? speakingTaskSpec(attempt.level, task) : undefined;
   const prepMs =
     (section ? speakingSectionPrepMinutes(attempt.level) : (spec?.prepMinutes ?? 0)) * MINUTE_MS;
@@ -243,7 +245,9 @@ export function usePracticeSession(attempt: Attempt, options: PracticeSessionOpt
             durationMs,
             // No recording, no silences: long pauses are left out rather than counted as zero.
             silences: result?.silences,
+            // Credit B1 connectors at B2 too, but only suggest the level's own ones as missing.
             connectors: getConnectors(attempt.level),
+            suggest: getOwnConnectors(attempt.level),
           })
         : undefined;
     if (result) setRecording(result);

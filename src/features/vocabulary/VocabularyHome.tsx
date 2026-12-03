@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { useSettings } from '../../app/settings/SettingsProvider';
 import { useVocabulary } from '../../content/VocabularyProvider';
+import { LoadError } from '../../ui/LoadError';
 import { OwnWordsList } from './OwnWordsList';
 import { TopicPicker } from './TopicPicker';
 import { useVocabOverview } from './useVocabOverview';
@@ -16,11 +17,12 @@ export function VocabularyHome() {
   const { t } = useTranslation();
   const { settings, loaded, error: settingsError, update } = useSettings();
   const vocabulary = useVocabulary();
-  const { data, error: dataError, dueCount, reload } = useVocabOverview();
+  const { data, error: dataError, dueCount, reload, decks: loadedDecks } = useVocabOverview();
   const [saveFailed, setSaveFailed] = useState(false);
 
   const level = settings.targetLevel;
-  const decks = vocabulary.getDecks(level);
+  // The index lists the topics at once; learned counts need the deck bodies (loadedDecks).
+  const decks = vocabulary.listDecks(level);
   const active = activeTopicsOf(settings.vocab, level);
 
   async function saveTopics(topics: string[]): Promise<boolean> {
@@ -53,6 +55,10 @@ export function VocabularyHome() {
     body = <p>{t('vocabulary.loading')}</p>;
   } else if (active === undefined && decks.length > 0) {
     body = <TopicPicker decks={decks} onSave={saveTopics} />;
+  } else if (loadedDecks.status === 'error') {
+    body = <LoadError onRetry={loadedDecks.retry} />;
+  } else if (loadedDecks.status === 'loading') {
+    body = <p>{t('vocabulary.loading')}</p>;
   } else {
     const count = dueCount ?? 0;
     body = (
@@ -76,7 +82,7 @@ export function VocabularyHome() {
             <p className="text-sm text-slate-600">{t('vocabulary.noTopics')}</p>
           ) : (
             <ul className="space-y-2">
-              {decks.map((deck) => (
+              {loadedDecks.decks.map((deck) => (
                 <li key={deck.id}>
                   <label className="flex items-center gap-3 rounded border border-slate-200 bg-white p-3">
                     <input

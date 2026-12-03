@@ -2,10 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useSettings } from '../../app/settings/SettingsProvider';
-import { useContent } from '../../content/ContentProvider';
 import type { TaskSpec } from '../../content/examSpec';
 import { getRubric } from '../../content/rubrics';
 import type { SpeakingTaskContent } from '../../content/speakingContent';
+import { useTaskContent } from '../../content/useTaskContent';
+import { LoadError } from '../../ui/LoadError';
 import type { Attempt } from '../../data/attempts';
 import { SPEAKING_CAPTURES, type SpeakingCapture } from '../../data/settings';
 import { requestPersistentStorage } from '../../data/requestPersistentStorage';
@@ -44,9 +45,11 @@ function Message({ text }: { text: string }) {
 
 export function SpeakingPracticePage() {
   const { t } = useTranslation();
-  const content = useContent();
   const { taskId } = useParams();
-  const task = taskId ? content.getSpeaking(taskId) : undefined;
+  const loaded = useTaskContent(taskId ? [taskId] : []);
+  if (loaded.status === 'loading') return <p>{t('common.loading')}</p>;
+  if (loaded.status === 'error') return <LoadError onRetry={loaded.retry} />;
+  const task = taskId ? loaded.tasks.getSpeaking(taskId) : undefined;
   const spec = task && speakingTaskSpec(task.level, task);
   if (!task || !spec) return <Message text={t('practice.notFound')} />;
   return <PracticeRunner key={task.id} task={task} spec={spec} />;

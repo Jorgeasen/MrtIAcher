@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router';
-import { useContent } from '../../content/ContentProvider';
 import type { TaskSpec } from '../../content/examSpec';
 import { getExamSpec } from '../../content/examSpecs';
 import type { TaskContent } from '../../content/taskContent';
 import { toScorableTask } from '../../content/toScorableTask';
+import { useTaskContent } from '../../content/useTaskContent';
 import type { Attempt } from '../../data/attempts';
 import { requestPersistentStorage } from '../../data/requestPersistentStorage';
 import { useRepositories } from '../../data/RepositoryProvider';
 import { scoreTask } from '../../domain/taskScoring';
 import type { ObjectiveActivity } from '../../domain/types';
+import { LoadError } from '../../ui/LoadError';
 import { audioUrl } from '../listening/audioUrl';
 import { PracticePlayer } from '../listening/PracticePlayer';
 import { TaskReview } from '../tasks/TaskReview';
@@ -41,9 +42,11 @@ function Message({ text, activity }: { text: string; activity?: string }) {
 
 export function PracticePage() {
   const { t } = useTranslation();
-  const content = useContent();
   const { activity, taskId } = useParams();
-  const task = taskId ? content.get(taskId) : undefined;
+  const loaded = useTaskContent(taskId ? [taskId] : []);
+  if (loaded.status === 'loading') return <p>{t('common.loading')}</p>;
+  if (loaded.status === 'error') return <LoadError onRetry={loaded.retry} />;
+  const task = taskId ? loaded.tasks.get(taskId) : undefined;
   if (!isObjectiveActivity(activity) || !task || task.activity !== activity) {
     return (
       <Message
@@ -253,9 +256,9 @@ function PracticeBody({
 
 export function PracticeReviewPage() {
   const { t } = useTranslation();
-  const content = useContent();
   const { attempts } = useRepositories();
   const { activity, taskId, attemptId } = useParams();
+  const loaded = useTaskContent(taskId ? [taskId] : []);
   const [attempt, setAttempt] = useState<Attempt | null | undefined | 'error'>();
 
   useEffect(() => {
@@ -274,8 +277,9 @@ export function PracticeReviewPage() {
     };
   }, [attempts, attemptId]);
 
-  const task = taskId ? content.get(taskId) : undefined;
-  if (attempt === undefined) return <p>{t('practice.loading')}</p>;
+  if (attempt === undefined || loaded.status === 'loading') return <p>{t('practice.loading')}</p>;
+  if (loaded.status === 'error') return <LoadError onRetry={loaded.retry} />;
+  const task = taskId ? loaded.tasks.get(taskId) : undefined;
   if (attempt === 'error') {
     return (
       <Message

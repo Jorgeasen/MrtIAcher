@@ -21,8 +21,19 @@ function BackLink() {
 export function ReviewSession() {
   const { t } = useTranslation();
   const session = useVocabSession();
-  const { status, items, index, current, done, ratings, reviewedCards, saving, saveError, rate } =
-    session;
+  const {
+    status,
+    items,
+    index,
+    current,
+    done,
+    ratings,
+    reviewedCards,
+    saving,
+    saveError,
+    rate,
+    retry,
+  } = session;
 
   let body;
   if (status === 'loading') {
@@ -33,7 +44,16 @@ export function ReviewSession() {
         <p role="alert" className="text-red-700">
           {t('vocabulary.loadError')}
         </p>
-        <BackLink />
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={retry}
+            className="rounded bg-indigo-600 px-3 py-2 text-sm text-white"
+          >
+            {t('common.retry')}
+          </button>
+          <BackLink />
+        </div>
       </div>
     );
   } else if (items.length === 0) {

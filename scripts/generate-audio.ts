@@ -17,6 +17,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { taskContentSchema } from '../src/content/taskContent.ts';
 import { LEVELS } from '../src/domain/types.ts';
+import type { Level } from '../src/domain/types.ts';
 import {
   DEFAULT_SILENCE_SECONDS,
   applyGenerated,
@@ -64,14 +65,19 @@ function speakerId(model: string, speaker: string | undefined): number | undefin
   return id;
 }
 
-function synthesise(voice: string, text: string, tmp: string): { sampleRate: number; pcm: Buffer } {
+function synthesise(
+  level: Level,
+  voice: string,
+  text: string,
+  tmp: string,
+): { sampleRate: number; pcm: Buffer } {
   const { model, speaker } = parseVoice(voice);
   const modelPath = join(voicesDir, `${model}.onnx`);
   if (!existsSync(modelPath)) throw new Error(`voice model not installed: ${model}`);
   const out = join(tmp, 'turn.wav');
   const result = spawnSync(
     piperExe,
-    piperArgs({ model, modelPath, speakerId: speakerId(model, speaker), outFile: out }),
+    piperArgs({ level, model, modelPath, speakerId: speakerId(model, speaker), outFile: out }),
     { input: text, encoding: 'utf8' },
   );
   if (result.status !== 0) throw new Error(`piper failed for '${text}': ${result.stderr}`);
@@ -133,7 +139,7 @@ for (const level of LEVELS) {
     if (stimulus?.kind !== 'audio') continue;
     checked += 1;
     const dest = join(publicDir, `content-audio/${level.toLowerCase()}/${parsed.id}.opus`);
-    if (!needsGeneration(stimulus, existsSync(dest), force)) continue;
+    if (!needsGeneration(level, stimulus, existsSync(dest), force)) continue;
 
     const tmp = mkdtempSync(join(tmpdir(), 'mrtiacher-audio-'));
     try {
@@ -144,7 +150,7 @@ for (const level of LEVELS) {
           parts.push(silencePcm(step.seconds, sampleRate));
           continue;
         }
-        const turn = synthesise(step.voice, step.text, tmp);
+        const turn = synthesise(level, step.voice, step.text, tmp);
         if (sampleRate && turn.sampleRate !== sampleRate) {
           throw new Error(`${parsed.id}: voices with different sample rates cannot be mixed`);
         }

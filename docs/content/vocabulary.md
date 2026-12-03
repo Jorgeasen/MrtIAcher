@@ -17,3 +17,10 @@
 ## Nivel (CEFR-J)
 
 `pnpm validate:content` comprueba que cada palabra del mazo (cada token de `word`, también en las frases) esté en el nivel del mazo o por debajo según el CEFR-J Vocabulary Profile (método y licencia: [level-check.md](level-check.md)). Una palabra que la lista no recoge o sitúa por encima del nivel solo se admite si se añade a `allowedWords` del mazo, con una justificación en el PR (p. ej. vocabulario de examen B1 que CEFR-J marca como B2). Los ejemplos y definiciones no se comprueban, pero deben ser de nivel B1 para un mazo B1.
+
+### Reglas de los mazos B2
+
+- **Al menos el 60 % de las palabras son B2.** Se cuentan las palabras cuyo rango CEFR-J (`wordRank`) es B2; en una frase cuenta el token de rango más alto. Las palabras de `allowedWords` cuentan como B2. Si no se llega, el validador da el porcentaje alcanzado.
+- **Sin repetir palabras del B1.** Una palabra de un mazo B2 no puede estar ya en un mazo B1 con la misma `word` (sin distinguir mayúsculas) y la misma `partOfSpeech`. Otra categoría gramatical sí se admite.
+
+Ambas reglas se aplican solo a los mazos B2.

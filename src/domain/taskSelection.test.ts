@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { getExamSpec } from '../content/examSpecs';
 import { composeSection, selectPracticeTask } from './taskSelection';
 import type { TaskRef } from './taskSelection';
 
@@ -71,6 +72,14 @@ describe('composeSection', () => {
   it('still returns a section when topics are forced to repeat', () => {
     const same = slots.map((s) => ref(`${s}-1`, s, 'same'));
     expect(composeSection(slots, same, [], () => 0)).toHaveLength(3);
+  });
+  it('treats "free-time" and "Free time" as the same topic', () => {
+    const s2 = [ref('b', 's2', 'Free time'), ref('c', 's2', 'sport')];
+    for (const options of [s2, [...s2].reverse()]) {
+      const pool = [ref('a', 's1', 'free-time'), ...options];
+      const section = composeSection(['s1', 's2'], pool, [], () => 0);
+      expect(section?.map((t) => t.id)).toEqual(['a', 'c']);
+    }
   });
   it('fallback picks the least recent per slot (recentIds newest first)', () => {
     const same = [ref('1a', 's1', 'same'), ref('1b', 's1', 'same'), ref('2a', 's2', 'same')];
@@ -158,4 +167,19 @@ describe('composeSection over full rounds', () => {
     }
     expect(ninth).toHaveLength(3);
   });
+});
+
+describe('composeSection with B2 slots', () => {
+  for (const activity of ['reading', 'listening'] as const) {
+    it(`composeSection builds a B2 ${activity} section from the B2 slots`, () => {
+      const slots = getExamSpec('B2').activities[activity].tasks.map((t) => t.id);
+      expect(slots).toHaveLength(3);
+      const pool = slots.flatMap((slot, s) =>
+        [0, 1].map((n) => ref(`b2-${slot}-${n}`, slot, `topic${s + n}`)),
+      );
+      const section = composeSection(slots, pool, [], mulberry32(7));
+      expect(section?.map((t) => t.slot)).toEqual(slots);
+      expect(new Set(section?.map((t) => t.topic)).size).toBe(3);
+    });
+  }
 });

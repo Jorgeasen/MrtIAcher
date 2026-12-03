@@ -12,11 +12,13 @@ import { oralRubricFixture } from '../../test/fixtures/speaking/rubric';
 import { renderRoute } from '../../test/renderRoute';
 import { newSpeakingTaskAttempt } from './speakingHelpers';
 import { SpeakingSectionPage } from './SpeakingSectionPage';
+import { lookupOf } from '../../test/taskLookup';
 
 const rubric = vi.hoisted(() => ({ current: undefined as Rubric | undefined }));
 vi.mock('../../content/rubrics', () => ({ getRubric: () => rubric.current }));
 
 const catalog = createContentCatalog(speakingFixtureFiles);
+const fixtureTasks = lookupOf(speakingFixtureFiles);
 const MONOLOGUE = 'b1-speaking-oral-monologue-0001';
 const DIALOGUE = 'b1-speaking-oral-dialogue-0001';
 const MEDIATION = 'b1-mediation-oral-mediation-0001';
@@ -176,7 +178,7 @@ it('offers to continue a section in progress or to discard it', async () => {
 
 it('does not start a section over a single-task practice in progress', async () => {
   const repos = createMemoryRepositories();
-  const task = catalog.getSpeaking(MONOLOGUE);
+  const task = fixtureTasks.getSpeaking(MONOLOGUE);
   if (!task) throw new Error('fixture');
   await repos.attempts.save(newSpeakingTaskAttempt(task, T0));
   await open({ repos });

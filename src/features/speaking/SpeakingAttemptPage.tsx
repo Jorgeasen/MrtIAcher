@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
-import { useContent } from '../../content/ContentProvider';
+import type { TaskLookup } from '../../content/contentCatalog';
 import { getRubric } from '../../content/rubrics';
 import type { Attempt } from '../../data/attempts';
 import { useRepositories } from '../../data/RepositoryProvider';
 import type { Band } from '../../domain/grading';
+import { WithTasks } from '../../ui/WithTasks';
 import { CopyPackage } from '../grading/CopyPackage';
 import { ManualMarks } from '../grading/ManualMarks';
 import { PasteMarks, type SaveGrading } from '../grading/PasteMarks';
@@ -93,12 +94,15 @@ export function SpeakingAttemptPage() {
     );
   }
   if (attempt.status !== 'completed') return <Message text={t('speaking.grading.notFound')} />;
-  return <AttemptGrading key={attempt.id} initial={attempt} />;
+  return (
+    <WithTasks ids={attempt.tasks.map((task) => task.taskId)}>
+      {(tasks) => <AttemptGrading key={attempt.id} initial={attempt} content={tasks} />}
+    </WithTasks>
+  );
 }
 
-function AttemptGrading({ initial }: { initial: Attempt }) {
+function AttemptGrading({ initial, content }: { initial: Attempt; content: TaskLookup }) {
   const { t } = useTranslation();
-  const content = useContent();
   const { attempts } = useRepositories();
   const [attempt, setAttempt] = useState(initial);
   // Saves run one after another and each builds on the attempt the previous one stored, so a save
@@ -197,7 +201,7 @@ function AttemptGrading({ initial }: { initial: Attempt }) {
         <h1 className="text-2xl font-bold">{t('nav.speaking')}</h1>
         <p className="text-sm text-slate-600">{t('speaking.grading.intro')}</p>
       </div>
-      <PassButtons attempt={attempt} />
+      <PassButtons attempt={attempt} content={content} />
       <PasteMarks
         tasks={tasks.map((task) => ({
           taskId: task.taskId,
@@ -281,9 +285,8 @@ function AttemptGrading({ initial }: { initial: Attempt }) {
  * The examiner pass (voice) for the tasks of the attempt and, for a solo practice with a
  * transcript, the transcript package.
  */
-function PassButtons({ attempt }: { attempt: Attempt }) {
+function PassButtons({ attempt, content }: { attempt: Attempt; content: TaskLookup }) {
   const { t } = useTranslation();
-  const content = useContent();
   const rubric = getRubric(attempt.level);
   const resolved = resolveSpeakingTasks(attempt, content) ?? [];
   const voicePass = speakingVoicePass(attempt.level, resolved, rubric);

@@ -1,6 +1,7 @@
-import { screen } from '@testing-library/react';
+import { act, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
+import { createLazyVocabulary } from '../../content/vocabulary';
 import { createMemoryRepositories } from '../../data/memory/createMemoryRepositories';
 import type { Repositories } from '../../data/repositories';
 import { newOwnWordId } from '../../data/vocab';
@@ -243,4 +244,41 @@ it('produce: a right answer is announced too', async () => {
   await user.click(screen.getByRole('button', { name: 'Check' }));
   expect(screen.getByRole('status')).toHaveTextContent('Correct!');
   expect(screen.getByRole('status')).toHaveFocus();
+});
+
+it('vocabulary session waits for decks', async () => {
+  const repos = createMemoryRepositories();
+  await repos.settings.update({ vocab: { activeTopics: { B1: ['work'] } } });
+  const deck = deckFixture();
+  let release: () => void = () => undefined;
+  let fail: () => void = () => undefined;
+  let calls = 0;
+  const vocabulary = createLazyVocabulary({
+    index: vocabularyOf(deck).listDecks('B1'),
+    loaders: {
+      [`/content/b1/vocabulary/${deck.id}.json`]: () =>
+        new Promise((resolve, reject) => {
+          calls += 1;
+          release = () => resolve(deck);
+          fail = () => reject(new Error('Failed to fetch'));
+        }),
+    },
+  });
+  vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  renderRoute({
+    path: '/vocabulary/review',
+    routes: { '/vocabulary/review': <ReviewSession /> },
+    repos,
+    vocabulary,
+  });
+  expect(await screen.findByText('Loading…')).toBeInTheDocument();
+  await vi.waitFor(() => expect(calls).toBe(1));
+  act(() => fail());
+  expect(await screen.findByRole('alert')).toBeInTheDocument();
+  await userEvent.click(screen.getByRole('button', { name: 'Retry' }));
+  expect(await screen.findByText('Loading…')).toBeInTheDocument();
+  await vi.waitFor(() => expect(calls).toBe(2));
+  expect(screen.queryByRole('heading', { level: 2, name: 'rely' })).not.toBeInTheDocument();
+  act(() => release());
+  expect(await screen.findByRole('heading', { level: 2, name: 'rely' })).toBeInTheDocument();
 });

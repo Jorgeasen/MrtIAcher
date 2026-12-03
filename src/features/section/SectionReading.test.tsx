@@ -1,7 +1,7 @@
 import { act, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { createContentCatalog } from '../../content/contentCatalog';
+import { createContentCatalog, createLazyContentCatalog } from '../../content/contentCatalog';
 import { createMemoryRepositories } from '../../data/memory/createMemoryRepositories';
 import { fixtureFiles } from '../../test/fixtures/content';
 import { renderApp } from '../../test/renderApp';
@@ -224,4 +224,34 @@ it('a loose section ignores a mock exam section of the same activity in progress
   expect(screen.queryByText(/already have a task in progress/)).not.toBeInTheDocument();
   expect(await repos.attempts.get(mockSection.id)).toEqual(mockSection);
   expect((await repos.attempts.getInProgress('reading'))?.id).not.toBe(mockSection.id);
+});
+
+it('a section to resume whose tasks fail to load still offers Discard, and Retry recovers', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  const id = 'b1-reading-matching-0001';
+  const path = `/content/b1/reading/${id}.json`;
+  const ref = catalog.findRef(id);
+  if (!ref) throw new Error('fixture');
+  let calls = 0;
+  const flaky = createLazyContentCatalog({
+    index: [ref],
+    loaders: {
+      [path]: () => {
+        calls += 1;
+        return calls === 1
+          ? Promise.reject(new Error('Failed to fetch'))
+          : Promise.resolve(fixtureFiles[path]);
+      },
+    },
+  });
+  const repos = createMemoryRepositories();
+  await repos.attempts.save(newSectionAttempt('B1', 'reading', [id], T0));
+  window.location.hash = '#/reading/section';
+  renderApp({ catalog: flaky, repos });
+  expect(await screen.findByRole('alert')).toHaveTextContent('Could not load this content');
+  expect(screen.getByRole('button', { name: 'Discard' })).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Continue' })).not.toBeInTheDocument();
+  await userEvent.click(screen.getByRole('button', { name: 'Retry' }));
+  expect(await screen.findByRole('button', { name: 'Continue' })).toBeInTheDocument();
+  expect(screen.getByText(/You have a section in progress/)).toBeInTheDocument();
 });

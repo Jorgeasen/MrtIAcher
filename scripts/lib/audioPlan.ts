@@ -1,5 +1,6 @@
 import { scriptHash } from '../../src/content/scriptHash.ts';
 import type { HashableTurn } from '../../src/content/scriptHash.ts';
+import type { Level } from '../../src/domain/types.ts';
 
 export const DEFAULT_SILENCE_SECONDS = 0.6;
 
@@ -16,26 +17,28 @@ export function parseVoice(voice: string): VoiceRef {
 }
 
 /**
- * Speech rate per Piper model, passed as `--length_scale` (higher = slower). The models' own
- * defaults (VCTK 1.4, LibriTTS-R 1.0) give about 175-210 words per minute, too fast for B1; these
- * values aim at roughly 140-165 wpm. A model without an entry keeps its own default.
+ * Speech rate per level and Piper model, passed as `--length_scale` (higher = slower). The
+ * models' own defaults (VCTK 1.4, LibriTTS-R 1.0) give about 175-210 words per minute, too fast
+ * for B1; the B1 values aim at roughly 140-165 wpm and the B2 ones (initial, to be calibrated) at
+ * 160-180 wpm. A model without an entry keeps its own default.
  * The value is part of the task's scriptHash (see audioScriptHash), so changing it here makes
- * `pnpm generate:audio` regenerate every task that uses the model, without --force.
+ * `pnpm generate:audio` regenerate every task of that level that uses the model, without --force.
  */
-export const LENGTH_SCALE: Readonly<Record<string, number>> = {
-  'en_GB-vctk-medium': 1.9,
-  'en_US-libritts_r-medium': 1.6,
+export const LENGTH_SCALE: Readonly<Record<Level, Readonly<Record<string, number>>>> = {
+  B1: { 'en_GB-vctk-medium': 1.9, 'en_US-libritts_r-medium': 1.6 },
+  B2: { 'en_GB-vctk-medium': 1.6, 'en_US-libritts_r-medium': 1.35 },
 };
 
 /** Command-line arguments for one Piper run (the text goes on stdin). */
 export function piperArgs(options: {
+  level: Level;
   model: string;
   modelPath: string;
   speakerId?: number;
   outFile: string;
 }): string[] {
-  const { model, modelPath, speakerId, outFile } = options;
-  const lengthScale = LENGTH_SCALE[model];
+  const { level, model, modelPath, speakerId, outFile } = options;
+  const lengthScale = LENGTH_SCALE[level][model];
   return [
     '-m',
     modelPath,
@@ -52,8 +55,8 @@ export function piperArgs(options: {
  * turns (--silence) is not included: it is a command-line option, not stored in the task, so the
  * validator could not recompute the hash of audio generated with a non-default pause.
  */
-export function audioScriptHash(script: readonly HashableTurn[]): string {
-  return scriptHash(script, (voice) => LENGTH_SCALE[voice.split(':')[0] ?? '']);
+export function audioScriptHash(level: Level, script: readonly HashableTurn[]): string {
+  return scriptHash(script, (voice) => LENGTH_SCALE[level][voice.split(':')[0] ?? '']);
 }
 
 export type PlanStep =
@@ -73,11 +76,12 @@ export function buildTurnPlan(
 }
 
 export function needsGeneration(
+  level: Level,
   stimulus: { script: readonly HashableTurn[]; scriptHash: string },
   audioExists: boolean,
   force: boolean,
 ): boolean {
-  return force || !audioExists || audioScriptHash(stimulus.script) !== stimulus.scriptHash;
+  return force || !audioExists || audioScriptHash(level, stimulus.script) !== stimulus.scriptHash;
 }
 
 export const audioPathFor = (level: string, id: string) =>
@@ -85,7 +89,7 @@ export const audioPathFor = (level: string, id: string) =>
 
 interface AudioTaskLike {
   id: string;
-  level: string;
+  level: Level;
   stimulus: {
     kind: 'audio';
     script: HashableTurn[];
@@ -103,7 +107,7 @@ export function applyGenerated<T extends AudioTaskLike>(task: T, durationSeconds
       ...task.stimulus,
       audio: audioPathFor(task.level, task.id),
       durationSeconds: Math.ceil(durationSeconds * 10 - 1e-9) / 10,
-      scriptHash: audioScriptHash(task.stimulus.script),
+      scriptHash: audioScriptHash(task.level, task.stimulus.script),
     },
   };
 }

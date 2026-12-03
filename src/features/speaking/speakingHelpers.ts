@@ -1,4 +1,4 @@
-import type { ContentCatalog } from '../../content/contentCatalog';
+import type { ContentCatalog, TaskLookup } from '../../content/contentCatalog';
 import { gradedCriteria, type TaskSpec } from '../../content/examSpec';
 import { getExamSpec } from '../../content/examSpecs';
 import type { Rubric } from '../../content/rubric';
@@ -28,7 +28,10 @@ export function recordingFileName(taskId: string, mimeType: string): string {
 }
 
 /** The exam-spec slot of an oral task (speaking-1, speaking-2 or mediation-oral). */
-export function speakingTaskSpec(level: Level, task: SpeakingTaskContent): TaskSpec | undefined {
+export function speakingTaskSpec(
+  level: Level,
+  task: { activity: SpeakingTaskContent['activity']; slot: string },
+): TaskSpec | undefined {
   return getExamSpec(level).activities[task.activity].tasks.find((s) => s.id === task.slot);
 }
 
@@ -73,18 +76,26 @@ export function completeSpeaking(attempt: Attempt, now: number, outcome: Speakin
  */
 export function protectedRecordingIds(
   attempts: readonly Attempt[],
-  content: Pick<ContentCatalog, 'getSpeaking'>,
+  content: Pick<ContentCatalog, 'findRef'>,
 ): string[] {
   const ids = new Set<string>();
   for (const attempt of attempts) {
     for (const entry of attempt.tasks) {
       if (entry.recordingId === undefined) continue;
-      const type = content.getSpeaking(entry.taskId)?.type;
+      const type = oralRef(content, entry.taskId)?.type;
       if (type !== 'oral-monologue' && type !== 'oral-dialogue') continue;
       if (entry.grading?.marks[PHONOLOGICAL_CONTROL] === undefined) ids.add(entry.recordingId);
     }
   }
   return [...ids];
+}
+
+/** Index entry (no body) of an oral task: speaking or oral mediation; undefined otherwise. */
+export function oralRef(content: Pick<ContentCatalog, 'findRef'>, taskId: string) {
+  const ref = content.findRef(taskId);
+  return ref && (ref.activity === 'speaking' || ref.activity === 'mediation')
+    ? { ...ref, activity: ref.activity }
+    : undefined;
 }
 
 /** The oral slots in exam order: monologue, dialogue and oral mediation. */
@@ -146,7 +157,7 @@ export interface ResolvedSpeakingTask {
 /** The content and slot of every task of the attempt; null if any of them no longer exists. */
 export function resolveSpeakingTasks(
   attempt: Attempt,
-  content: Pick<ContentCatalog, 'getSpeaking'>,
+  content: Pick<TaskLookup, 'getSpeaking'>,
 ): ResolvedSpeakingTask[] | null {
   const resolved: ResolvedSpeakingTask[] = [];
   for (const entry of attempt.tasks) {

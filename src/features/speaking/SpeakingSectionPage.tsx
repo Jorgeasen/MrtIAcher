@@ -4,10 +4,12 @@ import { Link, useNavigate } from 'react-router';
 import { useSettings } from '../../app/settings/SettingsProvider';
 import { useContent } from '../../content/ContentProvider';
 import { getRubric } from '../../content/rubrics';
+import { useTaskContent } from '../../content/useTaskContent';
 import type { Attempt } from '../../data/attempts';
 import { requestPersistentStorage } from '../../data/requestPersistentStorage';
 import { useRepositories } from '../../data/RepositoryProvider';
 import { useSpeech } from '../../speech/SpeechProvider';
+import { LoadError } from '../../ui/LoadError';
 import { CopyPackage } from '../grading/CopyPackage';
 import { abandoned, resumePath } from '../practice/attemptHelpers';
 import { forMock, sectionInProgress, type MockSectionMode } from '../section/sectionMock';
@@ -71,6 +73,9 @@ export function SpeakingSectionPage({ mock }: { mock?: MockSectionMode } = {}) {
   const [view, setView] = useState<View>({ phase: 'loading' });
   const [starting, setStarting] = useState(false);
   const [problem, setProblem] = useState<'noContent' | 'error' | undefined>();
+  const sectionAttempt =
+    view.phase === 'resume' ? view.existing : view.phase === 'run' ? view.attempt : undefined;
+  const loaded = useTaskContent(sectionAttempt?.tasks.map((task) => task.taskId) ?? []);
   const level = mock?.level ?? settings.targetLevel;
   const backPath = mock?.backPath ?? '/speaking';
   const mockExamId = mock?.mockExamId;
@@ -105,6 +110,12 @@ export function SpeakingSectionPage({ mock }: { mock?: MockSectionMode } = {}) {
         setProblem('noContent');
         return;
       }
+      // Load the cards before the attempt exists: offline, a task never opened fails here.
+      const tasks = await Promise.all(picked.map((ref) => content.loadSpeaking(ref.id)));
+      if (!tasks.every((task) => task !== undefined)) {
+        setProblem('error');
+        return;
+      }
       const attempt = forMock(
         newSpeakingSectionAttempt(
           level,
@@ -136,6 +147,12 @@ export function SpeakingSectionPage({ mock }: { mock?: MockSectionMode } = {}) {
     }
   }
 
+  // Running needs the tasks; resuming shows the problem but keeps "Discard" (see below).
+  if (view.phase === 'run' && loaded.status === 'loading') return <p>{t('common.loading')}</p>;
+  if (view.phase === 'run' && loaded.status === 'error') {
+    return <LoadError onRetry={loaded.retry} />;
+  }
+
   switch (view.phase) {
     case 'loading':
       return <p>{t('practice.loading')}</p>;
@@ -157,11 +174,18 @@ export function SpeakingSectionPage({ mock }: { mock?: MockSectionMode } = {}) {
         </div>
       );
     case 'resume': {
-      const playable = resolveSpeakingTasks(view.existing, content) !== null;
+      const playable =
+        loaded.status === 'ready' && resolveSpeakingTasks(view.existing, loaded.tasks) !== null;
       return (
         <div className="space-y-3">
           <Title />
-          <p>{t(playable ? 'speaking.section.inProgress' : 'section.unavailableTasks')}</p>
+          {loaded.status === 'error' ? (
+            <LoadError onRetry={loaded.retry} />
+          ) : loaded.status === 'loading' ? (
+            <p>{t('common.loading')}</p>
+          ) : (
+            <p>{t(playable ? 'speaking.section.inProgress' : 'section.unavailableTasks')}</p>
+          )}
           <div className="flex flex-wrap gap-2">
             {playable && (
               <button
@@ -180,7 +204,7 @@ export function SpeakingSectionPage({ mock }: { mock?: MockSectionMode } = {}) {
       );
     }
     case 'run': {
-      const tasks = resolveSpeakingTasks(view.attempt, content);
+      const tasks = resolveSpeakingTasks(view.attempt, loaded.tasks);
       if (!tasks) return <Message text={t('section.unavailableTasks')} backPath={backPath} />;
       return (
         <SectionRunner

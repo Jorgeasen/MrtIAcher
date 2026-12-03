@@ -2,6 +2,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import type { DeckWord, VocabularyDeck } from '../../src/content/vocabularyDeck.ts';
 import { deckFixture, wordAt } from '../../src/test/fixtures/vocabulary/decks.ts';
 import { taskContentSchema } from '../../src/content/taskContent.ts';
 import { levelText, validateContent } from './validateContent.ts';
@@ -528,6 +529,93 @@ describe('validateContent (vocabulary decks)', () => {
     };
     write(DECK, deck);
     expect(run().errors).toEqual([]);
+  });
+
+  describe('B2 deck rules', () => {
+    const B2DECK = 'b2/vocabulary/b2-vocabulary-deck-0001.json';
+    const mk = (id: string, word: string, partOfSpeech: DeckWord['partOfSpeech'] = 'verb') => ({
+      ...wordAt(deckFixture(), 0),
+      id: `b2-word-${id}`,
+      word,
+      partOfSpeech,
+      answer: word,
+    });
+    const b2Deck = (words: DeckWord[], extra: Partial<VocabularyDeck> = {}) =>
+      deckFixture({ id: 'b2-vocabulary-deck-0001', level: 'B2', words, ...extra });
+
+    it('accepts a B2 deck with at least 60% B2 words', () => {
+      write(
+        B2DECK,
+        b2Deck([
+          mk('tackle-verb', 'tackle'),
+          mk('reluctant-adj', 'reluctant', 'adjective'),
+          mk('rely-verb', 'rely'),
+        ]),
+      );
+      expect(run().errors).toEqual([]);
+    });
+
+    it('rejects a B2 deck with fewer than 60% B2 words', () => {
+      write(
+        B2DECK,
+        b2Deck([
+          mk('tackle-verb', 'tackle'),
+          mk('rely-verb', 'rely'),
+          mk('company-noun', 'company', 'noun'),
+        ]),
+      );
+      expect(errors()).toMatch(
+        /b2-vocabulary-deck-0001\.json: words — only 33% of the words are B2/,
+      );
+    });
+
+    it('weighs a phrase as its highest-ranked token', () => {
+      write(B2DECK, b2Deck([mk('rely-on-phrase', 'rely on tackle', 'phrase')]));
+      expect(run().errors).toEqual([]);
+    });
+
+    it('counts allowedWords as B2 for the 60% rule', () => {
+      write(
+        B2DECK,
+        b2Deck(
+          [
+            mk('ubiquitous-adj', 'ubiquitous', 'adjective'),
+            mk('omnipresent-adj', 'omnipresent', 'adjective'),
+            mk('rely-verb', 'rely'),
+          ],
+          {
+            allowedWords: ['ubiquitous', 'omnipresent'],
+          },
+        ),
+      );
+      expect(run().errors).toEqual([]);
+    });
+
+    it('does not apply the 60% rule to B1 decks', () => {
+      write(DECK, deckFixture());
+      expect(run().errors).toEqual([]);
+    });
+
+    it('rejects a B2 deck word already in a B1 deck', () => {
+      write(DECK, deckFixture());
+      write(B2DECK, b2Deck([mk('rely-verb', 'Rely'), mk('tackle-verb', 'tackle')]));
+      expect(errors()).toMatch(
+        /b2-vocabulary-deck-0001\.json: words\.0\.word — 'Rely' \(same part of speech\) is already in a B1 deck/,
+      );
+    });
+
+    it('allows the same word in B2 with another part of speech', () => {
+      write(DECK, deckFixture());
+      write(
+        B2DECK,
+        b2Deck([
+          mk('rely-noun', 'rely', 'noun'),
+          mk('tackle-verb', 'tackle'),
+          mk('reluctant-adj', 'reluctant', 'adjective'),
+        ]),
+      );
+      expect(run().errors).toEqual([]);
+    });
   });
 
   it('does not read the vocabulary folder as tasks', () => {

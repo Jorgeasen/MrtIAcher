@@ -98,4 +98,30 @@ describe('getRubric', () => {
       ].sort(),
     );
   });
+
+  it('has the B2 written criteria and the criteria of each oral task type', () => {
+    const rubric = getRubric('B2');
+    expect(rubric?.level).toBe('B2');
+    expect(Object.keys(rubric?.written ?? {}).sort()).toEqual(
+      [
+        'accuracy',
+        'mediation-strategies',
+        'mediation-task',
+        'organisation',
+        'range',
+        'task-fulfilment',
+      ].sort(),
+    );
+    const oral = rubric?.oral ?? {};
+    expect(Object.keys(oral).sort()).toEqual(['oral-dialogue', 'oral-mediation', 'oral-monologue']);
+    expect(Object.keys(oral['oral-monologue'] ?? {}).sort()).toEqual(
+      ['accuracy', 'organisation', 'phonological-control', 'range', 'task-fulfilment'].sort(),
+    );
+    expect(Object.keys(oral['oral-dialogue'] ?? {}).sort()).toEqual(
+      ['accuracy', 'interaction', 'phonological-control', 'range', 'task-fulfilment'].sort(),
+    );
+    expect(Object.keys(oral['oral-mediation'] ?? {}).sort()).toEqual(
+      ['mediation-strategies', 'mediation-task'].sort(),
+    );
+  });
 });

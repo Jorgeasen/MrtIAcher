@@ -2,6 +2,7 @@ import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
 import { afterEach, beforeEach, vi } from 'vitest';
 import { initI18n } from '../i18n';
+import { resetLoadErrorRetries } from '../ui/loadErrorState';
 
 // The PWA virtual module only exists in the Vite build; tests get a no-update stub.
 vi.mock('virtual:pwa-register/react', () => ({
@@ -31,6 +32,7 @@ beforeEach(async () => {
 });
 
 afterEach(() => {
+  resetLoadErrorRetries();
   cleanup();
   window.location.hash = '';
 });
