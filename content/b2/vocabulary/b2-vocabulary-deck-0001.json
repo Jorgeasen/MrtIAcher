@@ -39,10 +39,10 @@
       "id": "b2-word-rental-noun",
       "word": "rental",
       "partOfSpeech": "noun",
-      "definition": "an arrangement in which you pay to use a home, a car, etc. for a period of time",
+      "definition": "an arrangement in which you pay money regularly to use something that belongs to someone else",
       "translation": "alquiler",
-      "example": "Short-term holiday ___ such as Airbnb flats have pushed up housing costs in the old town.",
-      "answer": "rentals"
+      "example": "She lives on the ___ income from three flats that she owns in Cádiz.",
+      "answer": "rental"
     },
     {
       "id": "b2-word-mortgage-noun",

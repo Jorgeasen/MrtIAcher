@@ -66,7 +66,7 @@
       "id": "b2-word-trainee-noun",
       "word": "trainee",
       "partOfSpeech": "noun",
-      "definition": "a person who is being taught the skills for a job",
+      "definition": "a person who is being taught the skills for a job, especially in an office or a profession (rather than an 'apprentice', who learns a trade, or an 'intern')",
       "translation": "aprendiz, persona en prácticas",
       "example": "The bank takes on twenty graduate ___ every September and teaches them the job for a year.",
       "answer": "trainees"
@@ -167,7 +167,7 @@
       "id": "b2-word-conference-noun",
       "word": "conference",
       "partOfSpeech": "noun",
-      "definition": "a large formal meeting, often lasting several days, where people discuss a subject (in English this is more usual than 'congress')",
+      "definition": "a large formal meeting, often lasting several days, where people discuss a subject (more usual than 'congress'; a 'summit' is a meeting of leaders)",
       "translation": "congreso",
       "example": "She's giving a talk at an international ___ on climate change.",
       "answer": "conference"
@@ -187,8 +187,8 @@
       "partOfSpeech": "noun",
       "definition": "an exam you have passed or a course you have finished that makes you suitable for a job",
       "translation": "titulación",
-      "example": "What ___ do you need to work as a nurse in Spain?",
-      "answer": "qualifications"
+      "example": "A teaching ___ is not enough; you also need two years' experience.",
+      "answer": "qualification"
     },
     {
       "id": "b2-word-self-employed-adj",
