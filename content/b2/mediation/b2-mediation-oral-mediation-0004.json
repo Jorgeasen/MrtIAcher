@@ -34,7 +34,7 @@
         "heading": "Joining",
         "facts": [
           "Joining fee: 40 euros (free for anyone who joins in January).",
-          "Minimum contract: 3 months. After that, you can leave with one month’s notice.",
+          "Minimum contract: 3 months. After that, you can leave with one month's notice.",
           "Company discount: 15% off any membership for staff of companies in our partner scheme. Ask your HR department."
         ]
       },
@@ -48,7 +48,7 @@
       }
     ]
   },
-  "mediationFocus": "Recommend the membership that best suits Paul’s needs and timetable, tell him roughly what it will cost, and mention anything he should check before joining.",
+  "mediationFocus": "Recommend the membership that best suits Paul's needs and timetable, tell him roughly what it will cost, and mention anything he should check before joining.",
   "mediationKey": "Expected selection: Paul needs swimming plus pilates twice a week outside his working hours. The Full membership (55 euros a month) is the one that works: pilates on Monday and Wednesday at 7 pm fits after work (he is busy on Tuesday and Thursday evenings, so the Thursday back care class does not suit him), and he can swim before work (from 7 am), in the evening or at weekends. Off-peak (35 euros) only covers weekdays from 10 am to 4 pm, when he is at work, so he could only do the Saturday pilates class: once a week instead of twice. Pool only plus 8 classes would cost 62 euros, more than the Full membership. He starts on 1 February, so he pays the 40-euro joining fee (it is free only in January; joining in January is a possible suggestion), and he must stay at least three months: about 205 euros for the first three months (3 × 55 + 40). He should ask HR whether your company is in the partner scheme: if so, he gets 15% off (about 47 euros a month instead of 55). Optional: the free introduction session with a trainer (useful after an injury); swimming lessons for his daughter on Saturday mornings, as a short friendly extra. Not needed: yoga times, personal training. Accept approximate figures; a good message explains why one option fits his timetable and the others do not, instead of reading all the prices.",
   "allowedWords": ["pilates", "physiotherapist"],
   "properNouns": ["Paul", "Riverside"],

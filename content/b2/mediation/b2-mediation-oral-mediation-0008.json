@@ -4,51 +4,53 @@
   "activity": "mediation",
   "type": "oral-mediation",
   "slot": "mediation-oral",
-  "topic": "mobile phone plans",
-  "title": "A phone plan for Leo",
-  "instructions": "Look at the information about mobile phone plans. Leave a voice message for Leo of two to two and a half minutes. Start by saying who you are and why you are calling, give him the information he needs and end the message in a suitable way.",
-  "recipient": "Leo, your English cousin, who is coming to study at the university in your city.",
-  "situation": "Leo is 20 and will study in your city for ten months, from September to June. He has his own phone, which works with any company. He thinks he will use about 40 GB of data a month, because he watches series and makes video calls to his family, but he hardly ever makes normal phone calls. He will open a bank account in his first week, and he will go home to the UK for Christmas and Easter. He has asked you which plan to get, and you have found this information.",
+  "topic": "second-hand markets",
+  "title": "Selling up before the move",
+  "instructions": "Look at the information about the second-hand market. Leave a voice message for Megan of two to two and a half minutes. Start by saying who you are and why you are calling, give her the information she needs and end the message in a suitable way.",
+  "recipient": "Megan, your neighbour from Wales.",
+  "situation": "Megan is going back to Wales for good on Saturday 27 March, and she wants to sell the things she cannot take with her: a sofa, a large wardrobe, about a hundred books, some pictures, plates and glasses, a microwave and a toaster. She does not have a car, but you have offered to drive her and her things there in your car on a Sunday morning. She has asked you about the market in your town, and you have found this information.",
   "infographic": {
-    "title": "Find the right plan for you",
-    "source": "Nova Mobile",
+    "title": "Fairfield Second-Hand Market",
+    "source": "Fairfield Town Council, Markets Office",
     "sections": [
       {
-        "heading": "Monthly plans",
+        "heading": "When and where",
         "facts": [
-          "Light: 10 GB and 200 minutes. 9 euros a month.",
-          "Smart: 50 GB and unlimited calls. 18 euros a month.",
-          "Unlimited: unlimited data and calls. 29 euros a month.",
-          "Student offer: Smart plan for 12 euros a month for anyone under 26 with a student card."
+          "Every Sunday from 8 am to 1 pm, March to October, in the car park of the Fairfield Sports Ground.",
+          "First market of the year: Sunday 7 March.",
+          "Sellers can arrive from 6:30 am to set up."
         ]
       },
       {
-        "heading": "Contract conditions",
+        "heading": "Pitch prices (per Sunday)",
         "facts": [
-          "All monthly plans have a 12-month minimum contract. Leaving early costs 50 euros.",
-          "To sign a monthly contract you need a passport or ID card and a local bank account."
+          "Car pitch (sell from your car and a table next to it): 15 euros.",
+          "Van pitch: 25 euros.",
+          "Table only, for sellers who come on foot: 8 euros.",
+          "Book online by the Thursday before and pay 2 euros less."
         ]
       },
       {
-        "heading": "No contract? Pay as you go",
+        "heading": "Rules for sellers",
         "facts": [
-          "30 GB for 30 days: 15 euros. Top up when you need it.",
-          "Only a passport is needed. Pay by card."
+          "Large furniture (sofas, wardrobes, beds) can only be sold from van pitches.",
+          "Electrical items can only be sold with a safety test certificate.",
+          "No food or drink for sale.",
+          "Leave your pitch clean: anything left behind costs 20 euros."
         ]
       },
       {
-        "heading": "Travelling",
+        "heading": "Not sold?",
         "facts": [
-          "Use your data and minutes in EU countries at no extra cost.",
-          "United Kingdom: not included. Day pass for 5 euros."
+          "Second Chance, a charity shop, collects furniture in good condition from your home for free. Book at least a week in advance.",
+          "Recycling point at the market for books and clothes."
         ]
       }
     ]
   },
-  "mediationFocus": "Recommend the best plan for Leo’s needs and his stay, tell him how much it will cost in total and warn him about anything that could cost him extra.",
-  "mediationKey": "Expected selection: the student offer (the Smart plan, 50 GB with unlimited calls, for 12 euros a month) suits him best: he is under 26 and will have a student card, 50 GB covers his 40 GB a month, and he does not need unlimited data or many minutes; the Light plan (10 GB) is far too small and Unlimited (29 euros) is more than he needs. The contract lasts at least 12 months but he stays ten: leaving early costs 50 euros, while paying the two extra months costs only 24 euros, so it is cheaper to keep the contract for 12 months (144 euros in total; 170 euros if he leaves early). He needs a passport or ID and a local bank account, which he will have after his first week; until then, or as an alternative, pay as you go needs only a passport, but 30 GB for 15 euros is less data than he uses. When he goes home to the UK at Christmas and Easter, using data costs 5 euros a day, so he should use wifi at home or switch off data. Not needed: using the phone in EU countries (unless he mentions trips), the price of the normal Smart plan. Accept approximate figures; a good message compares the options for Leo and works out the total instead of reading the plans out.",
-  "allowedWords": ["wifi"],
-  "properNouns": ["Leo", "Nova Mobile", "UK", "United Kingdom", "EU"],
+  "mediationFocus": "Tell Megan how she can sell her things at the market before she leaves, what it will cost her and what to do with anything she cannot sell there.",
+  "mediationKey": "Expected selection: the market is on Sundays from 8 am to 1 pm and starts on Sunday 7 March, so before she leaves on 27 March she has three Sundays: 7, 14 and 21 March; sellers can arrive from 6:30 am to set up. As you are taking her by car, she needs a car pitch: 15 euros a Sunday, or 13 if she books online by the Thursday before (for example 26 euros for two Sundays, 39 for all three). The sofa and the wardrobe cannot be sold from a car pitch (large furniture only from van pitches, and you have no van), so the best option is to ask Second Chance to collect them from her home for free, booking at least a week in advance (so by about 20 March at the latest, to have them collected before she leaves). The microwave and the toaster can only be sold with a safety test certificate, so she should leave them out or find another way to get rid of them (for example giving them to a friend; any sensible idea is fine). Books she does not sell can go to the recycling point at the market, and she must leave the pitch clean or pay 20 euros. Not needed: the van pitch and table-only prices (unless used to explain why the car pitch is best), the rule about food and drink, the months from April to October. Accept approximate figures; a good message works out the dates and the cost for her and explains what she cannot sell and why, instead of reading out the rules.",
+  "properNouns": ["Megan", "Wales", "Fairfield", "Second Chance"],
   "source": {
     "origin": "original",
     "author": "Claude Code"
