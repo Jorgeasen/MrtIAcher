@@ -110,10 +110,19 @@ it('runs a step in mock mode, leaving a loose section alone, and goes back to th
   const loose = newSectionAttempt('B1', 'reading', ['b1-reading-matching-0001'], T0 - MIN);
   const repos = await seed({}, [loose]);
   open('/mock/m1/step/0', repos);
-  expect(await screen.findByText('Mock exam · activity 1 of 4')).toBeInTheDocument();
+  // The step sits in the section header's crumb, over the page's only h1; no separate banner.
+  const crumb = await screen.findByText('Mock exam · activity 1 of 4');
+  expect(crumb.closest('header')).not.toBeNull();
+  expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+  expect(within(crumb.closest('header')!).getByRole('heading', { level: 1 })).toHaveTextContent(
+    'Reading',
+  );
   // No conflict and no "section in progress": the loose section is not the mock's.
   await userEvent.click(await screen.findByRole('button', { name: 'Start section' }));
   await screen.findByLabelText('Item 1');
+  expect(screen.getByText('Mock exam · activity 1 of 4 · Task 1 of 3')).toBeInTheDocument();
+  expect(screen.queryByText('Mock exam · activity 1 of 4')).not.toBeInTheDocument();
+  expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
 
   const own = await repos.attempts.getInProgressForMock('m1', 'reading');
   expect(own?.mockExamId).toBe('m1');

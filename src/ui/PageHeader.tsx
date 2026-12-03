@@ -84,7 +84,7 @@ export function PageHeader({ variant, title, subtitle, skill, crumb, chips }: Pa
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0 pt-1">
             {crumb && (
-              <p className={`text-xs font-bold ${theme?.accent ?? 'text-cobalt'}`}>{crumb}</p>
+              <p className={`text-xs font-extrabold ${theme?.accent ?? 'text-cobalt'}`}>{crumb}</p>
             )}
             <h1 className="font-serif text-2xl leading-tight font-normal break-words">{title}</h1>
           </div>

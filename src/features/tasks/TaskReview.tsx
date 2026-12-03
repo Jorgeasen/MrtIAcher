@@ -69,7 +69,7 @@ function rows(task: TaskContent): ReviewRow[] {
 const STATUS_EDGE = {
   correct: 'border-l-success',
   incorrect: 'border-l-danger',
-  unanswered: 'border-l-danger',
+  unanswered: 'border-l-ink/30',
 } as const;
 
 export function TaskReview({

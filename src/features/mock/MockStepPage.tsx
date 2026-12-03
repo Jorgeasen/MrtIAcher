@@ -28,17 +28,19 @@ export function MockStepPage() {
   const { mock } = view;
   const activity = mock.steps[view.index]?.activity;
   const key = `${mock.id}-${view.index}`;
+  const banner = t('mock.stepBanner', { n: view.index + 1, total: mock.steps.length });
+  // Reading and listening show the step in their header's crumb; writing and speaking keep the
+  // banner above their page until they get the new header (redesign Task 7).
+  if (activity !== 'writing' && activity !== 'speaking') {
+    return <SectionPage key={key} activity={activity} mock={{ ...mode, crumb: banner }} />;
+  }
   return (
     <div className="space-y-3">
-      <p className="text-sm font-medium text-indigo-800">
-        {t('mock.stepBanner', { n: view.index + 1, total: mock.steps.length })}
-      </p>
+      <p className="text-sm font-medium text-indigo-800">{banner}</p>
       {activity === 'writing' ? (
         <WritingSectionPage key={key} mock={mode} />
-      ) : activity === 'speaking' ? (
-        <SpeakingSectionPage key={key} mock={mode} />
       ) : (
-        <SectionPage key={key} activity={activity} mock={mode} />
+        <SpeakingSectionPage key={key} mock={mode} />
       )}
     </div>
   );

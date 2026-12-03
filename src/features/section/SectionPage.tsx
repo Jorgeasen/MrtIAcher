@@ -10,7 +10,9 @@ import type { Level, ObjectiveActivity } from '../../domain/types';
 import { Button } from '../../ui/Button';
 import { buttonClass } from '../../ui/buttonClass';
 import { LoadError } from '../../ui/LoadError';
-import { PageHeader, type HeaderSkill } from '../../ui/PageHeader';
+import { LINK_CLASS } from '../../ui/linkClass';
+import type { HeaderSkill } from '../../ui/PageHeader';
+import { SkillFrame } from '../../ui/SkillFrame';
 import { unlockAudio } from '../listening/sharedAudio';
 import { abandoned, resumePath } from '../practice/attemptHelpers';
 import { ListeningSection } from './ListeningSection';
@@ -27,36 +29,16 @@ type View =
   | { phase: 'resume'; existing: Attempt }
   | { phase: 'run'; attempt: Attempt; audioUnlocked: boolean };
 
-const LINK = 'font-semibold text-cobalt underline underline-offset-2';
-
 function Message({ text, backPath }: { text: string; backPath?: string }) {
   const { t } = useTranslation();
   return (
     <div className="space-y-3">
       <p>{text}</p>
       {backPath && (
-        <Link to={backPath} className={LINK}>
+        <Link to={backPath} className={LINK_CLASS}>
           {t('practice.back')}
         </Link>
       )}
-    </div>
-  );
-}
-
-/** The section's header (skill name, strip) over every screen but a running reading section. */
-function Frame({
-  title,
-  skill,
-  children,
-}: {
-  title: string;
-  skill?: HeaderSkill;
-  children: ReactNode;
-}) {
-  return (
-    <div>
-      <PageHeader variant="compact" title={title} {...(skill ? { skill } : {})} />
-      <div className="space-y-4">{children}</div>
     </div>
   );
 }
@@ -74,9 +56,9 @@ export function SectionPage({
   const activity = given ?? params.activity;
   if (activity !== 'reading' && activity !== 'listening') {
     return (
-      <Frame title={t('nav.practice')}>
+      <SkillFrame title={t('nav.practice')}>
         <Message text={t('activity.notFound')} />
-      </Frame>
+      </SkillFrame>
     );
   }
   return <SectionFlow key={activity} activity={activity} mock={mock} />;
@@ -149,6 +131,7 @@ function SectionFlow({ activity, mock }: { activity: ObjectiveActivity; mock?: M
           initial={view.attempt}
           tasks={tasks}
           skill={skill}
+          {...(mock?.crumb ? { crumb: mock.crumb } : {})}
           onFinished={finished}
         />
       );
@@ -243,9 +226,9 @@ function SectionFlow({ activity, mock }: { activity: ObjectiveActivity; mock?: M
   })();
 
   return (
-    <Frame title={t(`nav.${activity}`)} skill={skill}>
+    <SkillFrame title={t(`nav.${activity}`)} skill={skill} crumb={mock?.crumb}>
       {body}
-    </Frame>
+    </SkillFrame>
   );
 }
 

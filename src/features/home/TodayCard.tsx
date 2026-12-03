@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { Button } from '../../ui/Button';
 import { buttonClass } from '../../ui/buttonClass';
 import { Card } from '../../ui/Card';
+import { LINK_CLASS } from '../../ui/linkClass';
 import { skillTheme } from '../../ui/skills';
 import { mockPath } from '../mock/mockHelpers';
 import type { HomeFocus, LastMock } from './useHomeView';
@@ -15,8 +16,6 @@ export interface TodayCardProps {
   focus: HomeFocus;
   lastMock: LastMock;
 }
-
-const LINK = 'font-semibold text-cobalt underline underline-offset-2';
 
 function Row({ children }: { children: ReactNode }) {
   return (
@@ -65,7 +64,7 @@ function FocusRow({ focus }: { focus: HomeFocus }) {
     return (
       <Row>
         <span>{t('home.today.noData')}</span>
-        <Link to="/practice" className={LINK}>
+        <Link to="/practice" className={LINK_CLASS}>
           {t('home.today.firstTask')}
         </Link>
       </Row>
@@ -91,7 +90,7 @@ function MockRow({ lastMock }: { lastMock: LastMock }) {
   let value: ReactNode;
   if (lastMock === null) {
     value = (
-      <Link to="/mock" className={LINK}>
+      <Link to="/mock" className={LINK_CLASS}>
         {t('home.today.startMock')}
       </Link>
     );
@@ -99,7 +98,7 @@ function MockRow({ lastMock }: { lastMock: LastMock }) {
     value = (
       <span className="flex items-center gap-3">
         <span>{t('home.today.mockInProgress')}</span>
-        <Link to={mockPath(lastMock.id)} className={LINK}>
+        <Link to={mockPath(lastMock.id)} className={LINK_CLASS}>
           {t('home.today.continueMock')}
         </Link>
       </span>
@@ -110,7 +109,7 @@ function MockRow({ lastMock }: { lastMock: LastMock }) {
         ? t('home.today.mockPending')
         : t(`mock.result.outcome.${lastMock.passed ? 'apto' : 'no-apto'}`);
     value = (
-      <Link to={mockPath(lastMock.id)} className={LINK}>
+      <Link to={mockPath(lastMock.id)} className={LINK_CLASS}>
         {label}
       </Link>
     );

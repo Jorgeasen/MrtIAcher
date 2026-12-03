@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 import { getExamSpec } from '../../content/examSpecs';
@@ -10,31 +10,11 @@ import { Card } from '../../ui/Card';
 import { formatMark } from '../../ui/formatMark';
 import { LoadError } from '../../ui/LoadError';
 import { MarkBar } from '../../ui/MarkBar';
-import { PageHeader } from '../../ui/PageHeader';
+import { SkillFrame } from '../../ui/SkillFrame';
 import { TaskReview } from '../tasks/TaskReview';
 
 function isObjective(value: string | undefined): value is 'reading' | 'listening' {
   return value === 'reading' || value === 'listening';
-}
-
-function Frame({
-  activity,
-  children,
-}: {
-  activity: 'reading' | 'listening' | undefined;
-  children: ReactNode;
-}) {
-  const { t } = useTranslation();
-  return (
-    <div>
-      <PageHeader
-        variant="compact"
-        title={t('section.results.title')}
-        {...(activity ? { skill: activity, crumb: t(`nav.${activity}`) } : {})}
-      />
-      <div className="space-y-4">{children}</div>
-    </div>
-  );
 }
 
 export function SectionResultsPage() {
@@ -69,27 +49,30 @@ export function SectionResultsPage() {
     </Link>
   ) : null;
 
-  const skill = isObjective(activity) ? activity : undefined;
+  const header = {
+    title: t('section.results.title'),
+    ...(isObjective(activity) ? { skill: activity, crumb: t(`nav.${activity}`) } : {}),
+  };
   if (attempt === undefined || loaded.status === 'loading') {
     return (
-      <Frame activity={skill}>
+      <SkillFrame {...header}>
         <p>{t('practice.loading')}</p>
-      </Frame>
+      </SkillFrame>
     );
   }
   if (loaded.status === 'error') {
     return (
-      <Frame activity={skill}>
+      <SkillFrame {...header}>
         <LoadError onRetry={loaded.retry} />
-      </Frame>
+      </SkillFrame>
     );
   }
   if (attempt === 'error' || attempt === null || attempt.mode !== 'section') {
     return (
-      <Frame activity={skill}>
+      <SkillFrame {...header}>
         <p>{t(attempt === 'error' ? 'practice.loadError' : 'practice.notFound')}</p>
         <div>{back}</div>
-      </Frame>
+      </SkillFrame>
     );
   }
 
@@ -103,7 +86,7 @@ export function SectionResultsPage() {
   const passed = (attempt.sectionMark ?? 0) >= minimum;
 
   return (
-    <Frame activity={skill}>
+    <SkillFrame {...header}>
       {attempt.timedOut && (
         <div role="status" className="rounded-xl border border-warning/30 bg-warning-soft p-4">
           <p className="font-semibold">{t('section.timeUp')}</p>
@@ -134,6 +117,6 @@ export function SectionResultsPage() {
         );
       })}
       <div>{back}</div>
-    </Frame>
+    </SkillFrame>
   );
 }
