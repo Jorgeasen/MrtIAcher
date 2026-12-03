@@ -184,7 +184,7 @@ function PracticeBody({
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">{task.title}</h1>
-      <SpeakingCard task={task} />
+      <SpeakingCard task={task} spec={spec} />
 
       {isDialogue && phase !== 'done' && (
         <section className="space-y-2">

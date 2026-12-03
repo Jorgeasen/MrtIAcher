@@ -17,6 +17,7 @@ import {
   speakingAttemptPath,
   speakingPassText,
   speakingTaskSpec,
+  speakingMinutesRange,
 } from './speakingHelpers';
 import { lookupOf } from '../../test/taskLookup';
 
@@ -211,5 +212,21 @@ describe('speaking section helpers', () => {
       }),
     ).toBeUndefined();
     expect(speakingVoicePass('B1', resolved, undefined)).toBeUndefined();
+  });
+});
+
+describe('speakingMinutesRange', () => {
+  it('formats the speaking time of a slot for the UI language', () => {
+    const monologue = speakingTaskSpec('B1', task(MONOLOGUE));
+    const dialogue = speakingTaskSpec('B1', task(DIALOGUE));
+    const mediation = speakingTaskSpec('B1', task(MEDIATION));
+    expect(monologue && speakingMinutesRange(monologue, 'en')).toBe('5–5.5');
+    expect(monologue && speakingMinutesRange(monologue, 'es')).toBe('5–5,5');
+    expect(dialogue && speakingMinutesRange(dialogue, 'en')).toBe('5');
+    expect(mediation && speakingMinutesRange(mediation, 'es')).toBe('2–2,5');
+  });
+
+  it('returns null when the slot has no speaking time', () => {
+    expect(speakingMinutesRange({ id: 'x' } as never, 'en')).toBeNull();
   });
 });

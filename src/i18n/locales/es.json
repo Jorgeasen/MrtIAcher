@@ -387,7 +387,8 @@
       "yourRole": "Tu papel",
       "goals": "Tenéis que acordar",
       "recipient": "Tu mensaje de voz es para",
-      "focus": "Qué hacer"
+      "focus": "Qué hacer",
+      "speakingTime": "Tiempo para hablar: {{minutes}} minutos"
     },
     "prepTime": "Preparación: {{time}}",
     "skipPrep": "Saltar la preparación",

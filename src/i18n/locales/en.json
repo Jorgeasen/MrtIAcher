@@ -387,7 +387,8 @@
       "yourRole": "Your role",
       "goals": "You must agree on",
       "recipient": "Your voice message is for",
-      "focus": "What to do"
+      "focus": "What to do",
+      "speakingTime": "Speaking time: {{minutes}} minutes"
     },
     "prepTime": "Preparation: {{time}}",
     "skipPrep": "Skip preparation",

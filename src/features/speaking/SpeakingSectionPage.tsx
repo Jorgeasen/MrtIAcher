@@ -344,12 +344,12 @@ function SectionRunner({
             <p className="font-medium">{t('speaking.prepOver')}</p>
           )}
         </div>
-        {tasks.map(({ task }, i) => (
+        {tasks.map(({ task, spec }, i) => (
           <section key={task.id} aria-labelledby={`section-card-${i}`} className="space-y-2">
             <h2 id={`section-card-${i}`} className="text-lg font-semibold">
               {t('speaking.section.cardHeading', { n: i + 1, title: task.title })}
             </h2>
-            <SpeakingCard task={task} />
+            <SpeakingCard task={task} spec={spec} />
           </section>
         ))}
         {notes}
@@ -412,7 +412,7 @@ function SectionRunner({
           )}
           <SpeakingProblems recordingState={recordingState} transcriptState="off" />
           <p className="font-medium">{entry.task.title}</p>
-          <SpeakingCard task={entry.task} />
+          <SpeakingCard task={entry.task} spec={entry.spec} />
         </section>
         {notes}
         <div className="flex flex-wrap gap-2">

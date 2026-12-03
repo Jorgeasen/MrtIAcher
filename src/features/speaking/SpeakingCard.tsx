@@ -1,17 +1,24 @@
 import { useTranslation } from 'react-i18next';
+import type { TaskSpec } from '../../content/examSpec';
 import type { SpeakingTaskContent } from '../../content/speakingContent';
+import { speakingMinutesRange } from './speakingHelpers';
 import { InfographicCard } from '../writing/InfographicCard';
 
 /**
  * The task card as the candidate sees it. What is only for the examiner (the partner's role in the
- * dialogue, the mediation key) is never shown.
+ * dialogue, the mediation key) is never shown. With the slot's spec it also says how long to speak,
+ * so the candidate knows before starting.
  */
-export function SpeakingCard({ task }: { task: SpeakingTaskContent }) {
-  const { t } = useTranslation();
+export function SpeakingCard({ task, spec }: { task: SpeakingTaskContent; spec?: TaskSpec }) {
+  const { t, i18n } = useTranslation();
+  const minutes = spec ? speakingMinutesRange(spec, i18n.language) : null;
   const label = 'text-sm font-semibold text-slate-700';
   return (
     <section className="min-w-0 space-y-3 break-words rounded border border-slate-200 bg-white p-3">
       <p className="text-sm text-slate-600">{t(`taskType.${task.type}`)}</p>
+      {minutes && (
+        <p className="text-sm font-medium">{t('speaking.card.speakingTime', { minutes })}</p>
+      )}
       <p>{task.instructions}</p>
       {task.type === 'oral-monologue' && (
         <div className="space-y-1">
