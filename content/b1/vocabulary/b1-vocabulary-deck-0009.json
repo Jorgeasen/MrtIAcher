@@ -45,8 +45,7 @@
       "definition": "to look again at what you have learned before an exam",
       "translation": "repasar (para un examen)",
       "example": "I need to ___ for my maths exam tomorrow, so I can't go out tonight.",
-      "answer": "revise",
-      "accepted": ["review"]
+      "answer": "revise"
     },
     {
       "id": "b1-word-fail-verb",

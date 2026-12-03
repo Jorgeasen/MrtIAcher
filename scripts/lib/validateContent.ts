@@ -475,6 +475,8 @@ export function validateContent(options: ValidateOptions): ValidateResult {
   // ---- Vocabulary decks: content/<level>/vocabulary/<id>.json ----
   // Word ids are unique across all decks of all levels (they are keys in IndexedDB).
   const wordFiles = new Map<string, string>();
+  const b1Words = new Set<string>(); // `<word>|<partOfSpeech>` of every B1 deck word
+  const b2Words: { label: string; index: number; key: string; word: string }[] = [];
   let decks = 0;
   for (const level of LEVELS) {
     const deckDir = join(contentDir, level.toLowerCase(), 'vocabulary');
@@ -504,7 +506,18 @@ export function validateContent(options: ValidateOptions): ValidateResult {
         fail(`level — '${deck.level}' does not match the folder '${level.toLowerCase()}'`);
       }
       const allowed = new Set((deck.allowedWords ?? []).map((w) => w.toLowerCase()));
+      let b2Count = 0;
       deck.words.forEach((word, index) => {
+        const key = `${word.word.toLowerCase()}|${word.partOfSpeech}`;
+        if (level === 'B1') b1Words.add(key);
+        else b2Words.push({ label, index, key, word: word.word });
+        // A phrase weighs as its highest-ranked token; allowedWords count as B2.
+        const lowerWord = word.word.toLowerCase();
+        const tokens = lowerWord.match(/\p{L}+(?:'\p{L}+)*/gu) ?? [];
+        const rank = allowed.has(lowerWord)
+          ? LEVEL_RANK.B2
+          : Math.max(0, ...tokens.map((t) => (allowed.has(t) ? LEVEL_RANK.B2 : wordRank(t))));
+        if (rank === LEVEL_RANK.B2) b2Count += 1;
         const first = wordFiles.get(word.id);
         if (first) {
           fail(`words.${index}.id — duplicate word id '${word.id}' (also in ${first})`);
@@ -519,6 +532,21 @@ export function validateContent(options: ValidateOptions): ValidateResult {
           }
         }
       });
+      if (deck.level === 'B2' && deck.words.length > 0) {
+        const share = Math.round((b2Count / deck.words.length) * 100);
+        if (b2Count / deck.words.length < 0.6) {
+          fail(
+            `words — only ${share}% of the words are B2 (CEFR-J); at least 60% are required (${b2Count} of ${deck.words.length})`,
+          );
+        }
+      }
+    }
+  }
+  for (const w of b2Words) {
+    if (b1Words.has(w.key)) {
+      errors.push(
+        `${w.label}: words.${w.index}.word — '${w.word}' (same part of speech) is already in a B1 deck`,
+      );
     }
   }
 
