@@ -1,0 +1,65 @@
+{
+  "id": "b2-reading-matching-0002",
+  "level": "B2",
+  "activity": "reading",
+  "slot": "reading-1",
+  "topic": "urban cycling",
+  "title": "The return of the city bicycle",
+  "instructions": "Read the article 'The return of the city bicycle'. Match each paragraph (1-6) with the heading (A-I) that best summarises it. There are three headings you do not need. Use each heading only once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "properNouns": ["Seville"],
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    { "id": "A", "text": "Courage at the top pays off" },
+    { "id": "B", "text": "Fear is the real obstacle" },
+    { "id": "C", "text": "Riders who break the rules" },
+    { "id": "D", "text": "A machine that opens cycling to more people" },
+    { "id": "E", "text": "Health gains outweigh the dangers" },
+    { "id": "F", "text": "Pushed aside for half a century" },
+    { "id": "G", "text": "Drivers finally on board" },
+    { "id": "H", "text": "A worry that the evidence does not support" },
+    { "id": "I", "text": "Some areas are left behind" }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "In the early twentieth century, bicycles were everywhere in European cities. Factory workers, office clerks and shopkeepers all rode to work. After the Second World War, however, planners became convinced that the car was the future. Wide roads were built through historic centres, trams were removed and bicycles came to be seen as old-fashioned, something for those who could not afford anything better. For several decades, a cyclist in many cities was an unusual sight, and the few who remained had to share the road with fast and heavy traffic.",
+      "answer": "F",
+      "explanation": "The paragraph describes how, from the end of the Second World War, cities were designed for cars and the bicycle \"came to be seen as old-fashioned\" for \"several decades\"."
+    },
+    {
+      "id": "2",
+      "prompt": "When researchers ask people why they do not cycle, the answers are surprisingly consistent. It is not the weather, the hills or even the distance that puts most of them off. It is the feeling of being exposed among buses and lorries. This explains why a painted line at the edge of the road has so little effect, while a lane physically separated from cars can transform the numbers almost overnight. Once parents believe that their children can ride to school without serious risk, whole families start to use bikes.",
+      "answer": "B",
+      "explanation": "The main reason people do not cycle is \"the feeling of being exposed among buses and lorries\"; when they feel protected, they start cycling. E is wrong: the paragraph does not compare health benefits with risks."
+    },
+    {
+      "id": "3",
+      "prompt": "Proposals to replace parking spaces with bike lanes almost always meet resistance from local shops. Their owners imagine that customers arrive by car and will go elsewhere if they cannot park outside. Yet studies in several cities have found the opposite. Cyclists and pedestrians tend to spend less on each visit, but they come back more often, and over a month they spend as much as drivers or more. In a number of streets where lanes were built despite protests, the businesses that had complained the loudest later reported higher sales.",
+      "answer": "H",
+      "explanation": "Shop owners feared they would lose customers, but \"studies in several cities have found the opposite\" and businesses \"later reported higher sales\"."
+    },
+    {
+      "id": "4",
+      "prompt": "The arrival of the electric bicycle has changed the picture further. A motor that helps with each push of the pedal means that a ten-kilometre journey no longer requires a shower at the other end, and a steep hill is no longer a reason to stay at home. As a result, riders are no longer mainly young and fit. Sales figures show strong demand among people over sixty, and many of them say they had not been on a bike for years before trying one.",
+      "answer": "D",
+      "explanation": "Electric bikes have made cycling possible for people who did not ride before: \"riders are no longer mainly young and fit\" and there is \"strong demand among people over sixty\"."
+    },
+    {
+      "id": "5",
+      "prompt": "Still, the benefits have not been shared fairly. In many cities, the first and best cycle routes were built in wealthy central districts, where distances are short and residents are already inclined to cycle. Outer neighbourhoods, where people often travel further and have fewer transport options, have received far less investment. Critics argue that this risks turning the bicycle into a lifestyle symbol for the better-off rather than a cheap and practical means of transport for those who need it most.",
+      "answer": "I",
+      "explanation": "The paragraph says that outer neighbourhoods \"have received far less investment\" than wealthy central districts, so the benefits \"have not been shared fairly\"."
+    },
+    {
+      "id": "6",
+      "prompt": "Experience suggests that slow, cautious progress rarely works. Seville is often given as an example of the opposite approach. In just a few years, the city built a complete network of protected lanes, despite fierce criticism at the time. Because the network connected real destinations from the start, people used it immediately, and the number of daily trips by bike multiplied many times over. The lesson for other mayors is clear: half-measures produce half-hearted results, while a brave political decision can change habits within a single term of office.",
+      "answer": "A",
+      "explanation": "The paragraph praises the brave decision of the city leaders in Seville, which changed habits quickly: \"a brave political decision can change habits within a single term of office.\" G is wrong: the text mentions \"fierce criticism\", not drivers supporting the change."
+    }
+  ]
+}

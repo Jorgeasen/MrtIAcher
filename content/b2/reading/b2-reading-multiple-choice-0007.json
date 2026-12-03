@@ -1,0 +1,156 @@
+{
+  "id": "b2-reading-multiple-choice-0007",
+  "level": "B2",
+  "activity": "reading",
+  "slot": "reading-3",
+  "topic": "misinformation",
+  "title": "Why false stories travel fast",
+  "instructions": "Read the article about false information online. For questions 1-10, choose the correct answer (A, B or C).",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "multiple-choice",
+  "stimulus": {
+    "kind": "text",
+    "title": "Why false stories travel fast",
+    "paragraphs": [
+      {
+        "text": "During a violent storm last winter, a message began circulating in my town's neighbourhood groups: the old bridge over the river had collapsed, and drivers should avoid it at all costs. Within an hour it had been forwarded hundreds of times, often with a photo of a broken bridge attached. Hundreds of people took a forty-minute detour through the hills. The bridge, as it turned out, was perfectly fine; the photo had been taken in another country years earlier. What struck me most was who had shared it. Not internet trolls, but worried parents, kind neighbours and my own aunt, all trying to protect the people they cared about."
+      },
+      {
+        "text": "Researchers who study how information spreads online have found that false stories tend to travel further and faster than true ones. One large study of social media posts concluded that false news was considerably more likely to be passed on than accurate reports. Interestingly, automatic accounts were not the main reason. The difference was explained mostly by human behaviour. False stories are often more surprising, and they tend to provoke strong emotions such as fear, anger or disgust, which are exactly the feelings that make us want to tell others."
+      },
+      {
+        "text": "It is tempting to believe that only poorly educated or gullible people fall for such stories. The evidence suggests otherwise. Studies of online behaviour show that a large proportion of articles are shared by people who have read nothing but the headline. When participants in experiments are asked directly whether a headline is true, they are usually quite good at telling the difference. The problem, researchers argue, is not so much that people cannot judge accuracy, but that, scrolling quickly through their phones, they simply do not stop to think about it."
+      },
+      {
+        "text": "Fact-checking organisations do valuable work, but they face serious limitations. Checking a claim properly takes hours or days, while a rumour can spread around the world in minutes. Corrections also tend to reach far fewer people than the original story, because they are less exciting. There is a further danger: if a correction repeats the false claim in large letters, for example in its title, some readers may remember the claim and forget that it was false."
+      },
+      {
+        "text": "For this reason, some researchers have turned their attention to prevention rather than cure. The idea, sometimes called 'prebunking', works rather like a vaccine. People are shown, in advance, the techniques commonly used to mislead: emotional language, false experts, photos taken out of context. In one series of experiments, short videos explaining these tricks noticeably improved viewers' ability to spot manipulation in posts they saw later. The protection does fade, however. After a few weeks, most of the effect had gone unless people received a reminder."
+      },
+      {
+        "text": "Other interventions are even simpler. In one study, people who were asked to rate the accuracy of a single neutral headline before using a social media platform went on to share noticeably fewer false stories afterwards. Nobody had lectured them or blocked anything. The question had simply shifted their attention, for a moment, from 'Is this interesting?' to 'Is this true?'"
+      },
+      {
+        "text": "In my town, the council has since created an official channel for emergency updates, which helps. But the lesson I have taken personally is more modest. When a message makes me feel a sudden rush of fear or anger, I now treat that feeling as a signal to slow down rather than a reason to press 'forward'. It costs me a minute. During the storm, a minute of doubt would have saved hundreds of people a long and dangerous drive."
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "1",
+      "prompt": "What does the story of the bridge show?",
+      "options": [
+        { "id": "A", "text": "Neighbourhood groups are usually controlled by trolls." },
+        { "id": "B", "text": "People who spread false information may be trying to help." },
+        { "id": "C", "text": "The bridge had been damaged in an earlier storm." }
+      ],
+      "answer": "B",
+      "explanation": "The message was shared by \"worried parents, kind neighbours and my own aunt, all trying to protect the people they cared about.\" A is wrong: it was \"Not internet trolls\". The bridge \"was perfectly fine\" (C)."
+    },
+    {
+      "id": "2",
+      "prompt": "According to research, why do false stories spread so widely?",
+      "options": [
+        { "id": "A", "text": "They are mostly shared by automatic accounts." },
+        { "id": "B", "text": "They usually come from official sources." },
+        { "id": "C", "text": "They are often unexpected and provoke strong feelings." }
+      ],
+      "answer": "C",
+      "explanation": "\"False stories are often more surprising, and they tend to provoke strong emotions.\" A is wrong: \"automatic accounts were not the main reason.\""
+    },
+    {
+      "id": "3",
+      "prompt": "What do studies of online behaviour show?",
+      "options": [
+        { "id": "A", "text": "Most false stories are shared by poorly educated people." },
+        { "id": "B", "text": "People read articles more carefully on their phones." },
+        { "id": "C", "text": "Many people share articles after reading only the title." }
+      ],
+      "answer": "C",
+      "explanation": "\"a large proportion of articles are shared by people who have read nothing but the headline.\" A is the belief that \"The evidence suggests otherwise\"."
+    },
+    {
+      "id": "4",
+      "prompt": "According to researchers, the main problem is that people",
+      "options": [
+        { "id": "A", "text": "do not stop to consider whether a story is true." },
+        { "id": "B", "text": "are unable to tell true headlines from false ones." },
+        { "id": "C", "text": "deliberately share stories they know are false." }
+      ],
+      "answer": "A",
+      "explanation": "\"the problem ... is not so much that people cannot judge accuracy, but that ... they simply do not stop to think about it.\" B is wrong: when asked, people \"are usually quite good at telling the difference\"."
+    },
+    {
+      "id": "5",
+      "prompt": "What is one limitation of fact-checking?",
+      "options": [
+        { "id": "A", "text": "Fact-checkers often make mistakes themselves." },
+        { "id": "B", "text": "Corrections are seen by a smaller audience than the false story." },
+        { "id": "C", "text": "Fact-checking is too expensive for most organisations." }
+      ],
+      "answer": "B",
+      "explanation": "\"Corrections also tend to reach far fewer people than the original story, because they are less exciting.\""
+    },
+    {
+      "id": "6",
+      "prompt": "When can a correction make things worse?",
+      "options": [
+        { "id": "A", "text": "When it gives the false claim too much prominence." },
+        { "id": "B", "text": "When it is published too quickly." },
+        { "id": "C", "text": "When it uses too many emotional words." }
+      ],
+      "answer": "A",
+      "explanation": "\"if a correction repeats the false claim in large letters, for example in its title, some readers may remember the claim and forget that it was false.\""
+    },
+    {
+      "id": "7",
+      "prompt": "How does 'prebunking' work?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It teaches people common tricks before they meet false information."
+        },
+        { "id": "B", "text": "It removes misleading posts before anyone can see them." },
+        { "id": "C", "text": "It corrects false stories as soon as they appear." }
+      ],
+      "answer": "A",
+      "explanation": "\"People are shown, in advance, the techniques commonly used to mislead.\" C describes fact-checking, the \"cure\" that prebunking is meant to replace with \"prevention\"."
+    },
+    {
+      "id": "8",
+      "prompt": "What did the experiments show about the effect of prebunking?",
+      "options": [
+        { "id": "A", "text": "It only worked for people who already used social media carefully." },
+        { "id": "B", "text": "It had no measurable effect on behaviour." },
+        { "id": "C", "text": "It became weaker over time without a reminder." }
+      ],
+      "answer": "C",
+      "explanation": "\"The protection does fade ... After a few weeks, most of the effect had gone unless people received a reminder.\" B is wrong: the videos \"noticeably improved\" viewers' ability."
+    },
+    {
+      "id": "9",
+      "prompt": "In the study described in paragraph 6, people shared fewer false stories after",
+      "options": [
+        { "id": "A", "text": "being warned about the dangers of false news." },
+        { "id": "B", "text": "thinking about whether one headline was accurate." },
+        { "id": "C", "text": "having some posts blocked by the platform." }
+      ],
+      "answer": "B",
+      "explanation": "They were \"asked to rate the accuracy of a single neutral headline\". \"Nobody had lectured them or blocked anything\", so A and C are wrong."
+    },
+    {
+      "id": "10",
+      "prompt": "What personal lesson has the writer learned?",
+      "options": [
+        { "id": "A", "text": "Only messages from the council should be trusted." },
+        { "id": "B", "text": "It is better not to use neighbourhood groups at all." },
+        { "id": "C", "text": "A strong emotional reaction is a reason to pause before sharing." }
+      ],
+      "answer": "C",
+      "explanation": "\"When a message makes me feel a sudden rush of fear or anger, I now treat that feeling as a signal to slow down.\" The council channel \"helps\", but the writer does not say only it can be trusted (A)."
+    }
+  ]
+}

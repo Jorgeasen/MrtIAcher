@@ -1,0 +1,64 @@
+{
+  "id": "b2-reading-matching-0005",
+  "level": "B2",
+  "activity": "reading",
+  "slot": "reading-1",
+  "topic": "fast fashion",
+  "title": "The true cost of a cheap T-shirt",
+  "instructions": "Read the article 'The true cost of a cheap T-shirt'. Match each paragraph (1-6) with the heading (A-I) that best summarises it. There are three headings you do not need. Use each heading only once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    { "id": "A", "text": "Governments close their borders" },
+    { "id": "B", "text": "The greenest item is already in the wardrobe" },
+    { "id": "C", "text": "Heavy demands on nature" },
+    { "id": "D", "text": "Designers run out of ideas" },
+    { "id": "E", "text": "Out of sight, but not gone" },
+    { "id": "F", "text": "Sending it back costs nothing" },
+    { "id": "G", "text": "Green claims under the microscope" },
+    { "id": "H", "text": "Fashion that never stands still" },
+    { "id": "I", "text": "Somebody else pays the difference" }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Not so long ago, clothes shops changed their stock twice a year, once for spring and summer and once for autumn and winter. Today, some of the largest brands add new designs to their websites every single week. The aim is to make customers feel that what they bought a month ago is already out of date. It works: the average shopper now buys far more items than twenty years ago but keeps each one for about half as long, and many garments are worn only a handful of times before they are thrown away.",
+      "answer": "H",
+      "explanation": "The paragraph describes how brands now bring out new designs \"every single week\" instead of twice a year, so that clothes quickly seem out of date. F is wrong: returning online purchases is not mentioned."
+    },
+    {
+      "id": "2",
+      "prompt": "Producing all these clothes requires vast resources. Growing enough cotton for one pair of jeans can use thousands of litres of water, often in regions where water is already scarce. The dyes and chemicals used to colour fabric frequently end up in local rivers. Meanwhile, more than half of our clothes are now made from polyester and other materials produced from oil, which release tiny plastic fibres every time they are washed. These fibres travel through waste water and eventually reach the sea.",
+      "answer": "C",
+      "explanation": "The paragraph lists the environmental damage of producing clothes: the water used for cotton, chemicals in rivers and plastic fibres reaching the sea."
+    },
+    {
+      "id": "3",
+      "prompt": "If a T-shirt costs less than a sandwich, someone along the supply chain is paying for it. In many of the countries where clothes are made, factory workers earn far less than they need to support a family, and working days of twelve hours or more are common. Several serious accidents in badly built factories have drawn international attention to these conditions. Some improvements have followed, but campaigners say that as long as brands compete mainly on price, the pressure on workers will remain.",
+      "answer": "I",
+      "explanation": "Cheap clothes are possible because factory workers \"earn far less than they need\"; the low price is paid by them. A is wrong: there is no mention of governments stopping imports."
+    },
+    {
+      "id": "4",
+      "prompt": "Many of us feel better about our old clothes when we put them in a charity bin. Unfortunately, only a small share of these donations is sold in local shops. The rest is pressed into large bundles and shipped abroad, mainly to Africa and Asia. There, traders sort through it, but much of the clothing is of such poor quality that nobody wants to buy it. It ends up in rubbish dumps or is burned in the open air, creating pollution for communities that had nothing to do with producing it.",
+      "answer": "E",
+      "explanation": "Donated clothes are often shipped to other countries, where much of it ends up in rubbish dumps, \"creating pollution for communities that had nothing to do with producing it\"."
+    },
+    {
+      "id": "5",
+      "prompt": "Aware of growing criticism, the industry has started to present itself as environmentally friendly. Shops offer discounts to customers who bring back old clothes, and labels speak of 'conscious' or 'responsible' collections. Experts urge caution. Less than one per cent of the material used for clothing is currently turned into new clothes, because most garments mix fibres that are very difficult to separate. A collection that contains a small amount of recycled material does not change the fact that the business model depends on selling ever larger quantities.",
+      "answer": "G",
+      "explanation": "The writer examines the industry's environmental claims and finds them weak: less than one per cent of material is turned into new clothes and the business still \"depends on selling ever larger quantities\"."
+    },
+    {
+      "id": "6",
+      "prompt": "So what can an individual do? According to most researchers, the most effective step is also the simplest: use what you have for longer. Wearing a garment for nine months more than usual reduces its environmental impact by around a quarter. Learning to sew on a button, buying second-hand, or borrowing an outfit for a special occasion all help. None of this is as exciting as a new purchase, but it does more good than any so-called sustainable collection.",
+      "answer": "B",
+      "explanation": "The most effective step is to \"use what you have for longer\": the clothes we already own are the most environmentally friendly option."
+    }
+  ]
+}

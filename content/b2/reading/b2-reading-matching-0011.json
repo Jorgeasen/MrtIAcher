@@ -1,0 +1,111 @@
+{
+  "id": "b2-reading-matching-0011",
+  "level": "B2",
+  "activity": "reading",
+  "slot": "reading-2",
+  "topic": "public speaking",
+  "title": "Facing the audience",
+  "instructions": "Read what five people say about speaking in public. For questions 1-10, choose the person (A-E) who says each thing. You can choose a person more than once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "properNouns": ["Daniel", "Grace", "Omar", "Nuria", "Kate"],
+  "stimulus": {
+    "kind": "text",
+    "title": "Facing the audience",
+    "paragraphs": [
+      {
+        "id": "A",
+        "text": "A. Daniel, engineer: My hands used to shake so badly that the audience could see my notes trembling. What finally worked for me was surprisingly simple. Before I go on stage, I breathe in slowly for four seconds, hold it, and breathe out for six. I repeat that five or six times, and my heart rate drops noticeably. I still use small cards with key words, because I am terrified of losing my place, but now I hardly look at them. Knowing they are there is enough."
+      },
+      {
+        "id": "B",
+        "text": "B. Grace, shop owner: I can tell you exactly when my fear began. I was eight, it was the school play, and I forgot my only line. The whole hall laughed, and for years afterwards I refused to read aloud in class. As an adult I have improved a lot. I can talk to suppliers and I recently gave a short speech at a local business meeting. But there are limits. When my brother got married, he asked me to say a few words at the dinner, and I politely said no. I just couldn't."
+      },
+      {
+        "id": "C",
+        "text": "C. Omar, student: Two years ago a friend dragged me to a debating society at university. We meet every Thursday, and everyone has to speak for three minutes on a topic they are given on the spot. At first it was a nightmare, but doing it week after week made it feel almost normal. The most valuable lesson was this: after one talk, I apologised for how nervous I had been, and several people told me they hadn't noticed at all. The panic you feel inside is mostly invisible from the outside."
+      },
+      {
+        "id": "D",
+        "text": "D. Nuria, sales director: I avoided presentations for most of my career, until I was promoted and suddenly had to present results to the whole company every three months. There was no escape. My method now is to practise each talk at home in front of my two teenagers, who are far more critical than any board of directors. They tell me immediately when I am boring. I also stopped reading from paper. I learn the structure of the talk, not the words, and speak freely. It sounds much more natural."
+      },
+      {
+        "id": "E",
+        "text": "E. Kate, actor: People imagine that actors are never nervous. That is completely untrue. I still feel sick before every performance, but I have learned to see it as a source of energy. If I am completely calm, my performance is usually flat. I would also warn people against rehearsing too much. When you repeat a speech fifty times, you start to sound like a machine, and you panic as soon as one sentence goes wrong. Know your ideas well, and leave a little room for the moment."
+      }
+    ]
+  },
+  "type": "matching",
+  "reusableOptions": true,
+  "options": [
+    { "id": "A", "text": "Daniel" },
+    { "id": "B", "text": "Grace" },
+    { "id": "C", "text": "Omar" },
+    { "id": "D", "text": "Nuria" },
+    { "id": "E", "text": "Kate" }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Which person believes that feeling nervous can improve a performance?",
+      "answer": "E",
+      "explanation": "Kate sees nerves \"as a source of energy\": \"If I am completely calm, my performance is usually flat.\""
+    },
+    {
+      "id": "2",
+      "prompt": "Which person can trace the problem back to an embarrassing moment in childhood?",
+      "answer": "B",
+      "explanation": "Grace: \"I was eight, it was the school play, and I forgot my only line. The whole hall laughed.\""
+    },
+    {
+      "id": "3",
+      "prompt": "Which person tries out talks in front of family members?",
+      "answer": "D",
+      "explanation": "Nuria practises \"at home in front of my two teenagers\". Grace mentions her brother, but she refused to speak at his wedding."
+    },
+    {
+      "id": "4",
+      "prompt": "Which person discovered that listeners are often unaware of the speaker's anxiety?",
+      "answer": "C",
+      "explanation": "Omar: \"several people told me they hadn't noticed at all. The panic you feel inside is mostly invisible from the outside.\" Daniel says the opposite about his past: the audience could see his notes trembling."
+    },
+    {
+      "id": "5",
+      "prompt": "Which person controls nerves through a breathing routine?",
+      "answer": "A",
+      "explanation": "Daniel: \"I breathe in slowly for four seconds, hold it, and breathe out for six.\""
+    },
+    {
+      "id": "6",
+      "prompt": "Which person no longer relies on a written text when speaking?",
+      "answer": "D",
+      "explanation": "Nuria: \"I also stopped reading from paper. I learn the structure of the talk, not the words.\" Daniel still uses cards, even if he hardly looks at them."
+    },
+    {
+      "id": "7",
+      "prompt": "Which person became more confident through regular practice with a group?",
+      "answer": "C",
+      "explanation": "Omar goes to a debating society every Thursday: \"doing it week after week made it feel almost normal.\""
+    },
+    {
+      "id": "8",
+      "prompt": "Which person thinks it is possible to prepare a speech too much?",
+      "answer": "E",
+      "explanation": "Kate: \"I would also warn people against rehearsing too much... you start to sound like a machine.\""
+    },
+    {
+      "id": "9",
+      "prompt": "Which person still refuses some invitations to speak?",
+      "answer": "B",
+      "explanation": "Grace refused to speak at her brother's wedding: \"I politely said no. I just couldn't.\""
+    },
+    {
+      "id": "10",
+      "prompt": "Which person had to start speaking in public because of a change at work?",
+      "answer": "D",
+      "explanation": "Nuria: \"until I was promoted and suddenly had to present results to the whole company every three months.\""
+    }
+  ]
+}

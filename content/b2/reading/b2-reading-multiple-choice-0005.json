@@ -1,0 +1,163 @@
+{
+  "id": "b2-reading-multiple-choice-0005",
+  "level": "B2",
+  "activity": "reading",
+  "slot": "reading-3",
+  "topic": "microplastics",
+  "title": "The plastic we cannot see",
+  "instructions": "Read the article about plastic pollution. For questions 1-10, choose the correct answer (A, B or C).",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "properNouns": ["Arctic"],
+  "type": "multiple-choice",
+  "stimulus": {
+    "kind": "text",
+    "title": "The plastic we cannot see",
+    "paragraphs": [
+      {
+        "text": "Most of us have seen the photographs: a sea turtle caught in a fishing net, a beach covered in bottles, a whale with its stomach full of bags. These images have done a great deal to change public attitudes, and many countries have banned plastic bags and straws as a result. Yet many scientists are now more worried about something that no camera can capture. Microplastics, fragments smaller than five millimetres, have been found almost everywhere researchers have looked, from the ice of the Arctic to the deepest parts of the ocean. They have even been detected in rain and snow falling on mountains far from any city."
+      },
+      {
+        "text": "It is natural to assume that these particles come mainly from large objects such as bottles that slowly break apart in the sea. That is part of the story, but a surprising share comes from sources we rarely think about. Every time a car brakes or turns, its tyres lose a thin layer of material, which is washed from the road into rivers or carried away by the wind. Clothes made from synthetic fabrics release thousands of tiny fibres in each wash. Even the paint on buildings and ships gradually wears off and adds to the total."
+      },
+      {
+        "text": "Inevitably, some of these particles end up inside us. Microplastics have been found in human blood, in lungs and in the placenta of pregnant women. We take them in with our food, especially seafood and salt, and with the water we drink. One study found that bottled water often contains considerably more particles than tap water, probably because tiny fragments come off the bottle itself, particularly when it is opened and closed repeatedly or left in the sun."
+      },
+      {
+        "text": "What all of this means for our health is still unclear, and responsible scientists are careful not to cause panic. Experiments on animals have shown that large amounts of microplastics can cause inflammation and other harmful effects, but the quantities used in these studies were often much higher than those most people are exposed to. Research on humans faces a basic difficulty: to measure the effect of something, you normally compare people who have been exposed with people who have not. In the case of microplastics, there is nobody left who has not."
+      },
+      {
+        "text": "Some solutions are already available. Filters that catch fibres before they leave a washing machine can remove most of them, and at least one European country has decided that all new machines sold there must include one. Tyre manufacturers are testing materials that wear down more slowly, and some cities have started sweeping roads more often and improving the drains that collect water from them. None of these measures is expensive, but they need to be applied on a large scale to make a real difference."
+      },
+      {
+        "text": "Recycling, unfortunately, cannot solve the problem by itself. Only a small proportion of the plastic produced worldwide is ever recycled, and much of it can only be recycled once or twice before its quality becomes too poor. Many experts believe that the only lasting answer is to produce less plastic in the first place. International negotiations on a global agreement have been taking place for several years, but progress has been slow, largely because some countries whose economies depend on oil and gas have opposed any limit on production."
+      },
+      {
+        "text": "So what should individuals do? Choosing tap water over bottled water, buying clothes made from natural materials and washing synthetic ones less often and at lower temperatures all help a little. But I am wary of messages that place the burden on consumers. The scale of the problem is set by decisions taken in factories and parliaments, not in our kitchens. Feeling guilty about a plastic toothbrush is understandable, but it should not distract us from asking much harder questions of those with the power to change the system."
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Why does the writer begin by describing photographs of animals and beaches?",
+      "options": [
+        {
+          "id": "A",
+          "text": "To contrast visible pollution with a problem that is harder to see."
+        },
+        { "id": "B", "text": "To show that bans on plastic bags have failed." },
+        { "id": "C", "text": "To suggest that the images have exaggerated the problem." }
+      ],
+      "answer": "A",
+      "explanation": "After the images, the writer says scientists are \"more worried about something that no camera can capture\": microplastics. B is wrong: the images helped bring bans; nothing says the bans failed."
+    },
+    {
+      "id": "2",
+      "prompt": "According to the first paragraph, microplastics have been found",
+      "options": [
+        { "id": "A", "text": "mainly in the seas close to big cities." },
+        { "id": "B", "text": "even in remote places and in falling rain and snow." },
+        { "id": "C", "text": "only in water, not on land." }
+      ],
+      "answer": "B",
+      "explanation": "They have been found \"from the ice of the Arctic to the deepest parts of the ocean\" and \"in rain and snow falling on mountains far from any city\"."
+    },
+    {
+      "id": "3",
+      "prompt": "What does the writer find unexpected about the sources of microplastics?",
+      "options": [
+        { "id": "A", "text": "Bottles in the sea do not break apart at all." },
+        { "id": "B", "text": "Ordinary driving is one of the causes." },
+        { "id": "C", "text": "Natural fabrics release more fibres than synthetic ones." }
+      ],
+      "answer": "B",
+      "explanation": "\"a surprising share comes from sources we rarely think about. Every time a car brakes or turns, its tyres lose a thin layer of material.\" A is wrong: bottles breaking apart are \"part of the story\". Only synthetic fabrics are mentioned (C)."
+    },
+    {
+      "id": "4",
+      "prompt": "What does the writer say about bottled water?",
+      "options": [
+        { "id": "A", "text": "It is safer than tap water in most countries." },
+        { "id": "B", "text": "It is the main way that microplastics enter the body." },
+        { "id": "C", "text": "It may contain more particles than water from the tap." }
+      ],
+      "answer": "C",
+      "explanation": "\"bottled water often contains considerably more particles than tap water\". The text lists several ways particles enter the body, so B is wrong."
+    },
+    {
+      "id": "5",
+      "prompt": "Why is it difficult to study the effects of microplastics on people?",
+      "options": [
+        { "id": "A", "text": "Everyone has already been exposed to them." },
+        { "id": "B", "text": "The particles cannot be found in the human body." },
+        { "id": "C", "text": "Scientists are not allowed to do experiments on humans." }
+      ],
+      "answer": "A",
+      "explanation": "Researchers normally compare exposed people with people who have not been exposed, but \"there is nobody left who has not.\" B contradicts paragraph 3."
+    },
+    {
+      "id": "6",
+      "prompt": "What does the writer say about the experiments on animals?",
+      "options": [
+        { "id": "A", "text": "They found no harmful effects at all." },
+        { "id": "B", "text": "They prove that microplastics are dangerous for humans." },
+        { "id": "C", "text": "They used larger amounts than people normally take in." }
+      ],
+      "answer": "C",
+      "explanation": "\"the quantities used in these studies were often much higher than those most people are exposed to.\" A is wrong: they showed \"inflammation and other harmful effects\"; B goes further than the writer, who says the meaning for health \"is still unclear\"."
+    },
+    {
+      "id": "7",
+      "prompt": "Which measure has one country made compulsory?",
+      "options": [
+        { "id": "A", "text": "New types of tyre that wear down more slowly." },
+        { "id": "B", "text": "A filter in every new washing machine." },
+        { "id": "C", "text": "More frequent cleaning of roads." }
+      ],
+      "answer": "B",
+      "explanation": "\"at least one European country has decided that all new machines sold there must include one.\" Tyre makers are only \"testing\" new materials (A), and some cities clean roads more, but this is not a law (C)."
+    },
+    {
+      "id": "8",
+      "prompt": "Why has progress on a global agreement been slow?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Some countries that depend on fossil fuels resist limits on production."
+        },
+        { "id": "B", "text": "Scientists disagree about how much plastic is produced." },
+        { "id": "C", "text": "Most countries prefer to invest in recycling." }
+      ],
+      "answer": "A",
+      "explanation": "Progress has been slow \"largely because some countries whose economies depend on oil and gas have opposed any limit on production.\""
+    },
+    {
+      "id": "9",
+      "prompt": "According to the writer, recycling",
+      "options": [
+        { "id": "A", "text": "is the most important long-term answer." },
+        { "id": "B", "text": "can be repeated many times without losing quality." },
+        { "id": "C", "text": "is not enough on its own to deal with the problem." }
+      ],
+      "answer": "C",
+      "explanation": "\"Recycling, unfortunately, cannot solve the problem by itself.\" A is wrong: the \"only lasting answer\" is to produce less plastic; B is wrong: plastic can be recycled \"only once or twice\"."
+    },
+    {
+      "id": "10",
+      "prompt": "What is the writer's view of individual actions?",
+      "options": [
+        {
+          "id": "A",
+          "text": "They help slightly, but the main responsibility lies with industry and politicians."
+        },
+        { "id": "B", "text": "They are pointless and people should stop worrying about them." },
+        { "id": "C", "text": "They are the most effective way to reduce microplastics." }
+      ],
+      "answer": "A",
+      "explanation": "Individual choices \"all help a little\", but \"The scale of the problem is set by decisions taken in factories and parliaments, not in our kitchens.\" B is too strong: the writer says they help."
+    }
+  ]
+}

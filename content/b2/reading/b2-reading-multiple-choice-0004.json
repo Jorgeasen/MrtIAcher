@@ -1,0 +1,154 @@
+{
+  "id": "b2-reading-multiple-choice-0004",
+  "level": "B2",
+  "activity": "reading",
+  "slot": "reading-3",
+  "topic": "four-day week",
+  "title": "Four days, same pay",
+  "instructions": "Read the article from a business magazine. For questions 1-10, choose the correct answer (A, B or C).",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "properNouns": ["Ines", "Navarro"],
+  "type": "multiple-choice",
+  "stimulus": {
+    "kind": "text",
+    "title": "Four days, same pay: can it really work?",
+    "paragraphs": [
+      {
+        "text": "When Ines Navarro told the twenty employees of her design agency that they would soon be working four days a week for the same salary, she expected cheers. Instead, there was an uncomfortable silence. 'They thought it was a trick,' she remembers. 'Some assumed I was planning to cut their pay later. Others were sure we would lose clients and that they would end up doing five days of work in four.' The agency agreed to a six-month trial based on a simple rule: one hundred per cent of the pay for eighty per cent of the time, in exchange for one hundred per cent of the results."
+      },
+      {
+        "text": "Her agency was one of dozens of companies that took part in a national experiment. The findings, published at the end of the year, were striking. Almost every company that took part decided to continue with the shorter week, and most reported that their income had remained stable or even risen slightly. Employees reported fewer days off sick, and far fewer described themselves as exhausted at the end of the week. Several firms also found it easier to recruit, since a free Friday turned out to be more attractive to many candidates than a higher salary."
+      },
+      {
+        "text": "How is it possible to produce the same amount in less time? At Navarro's agency, the answer lay mainly in what people stopped doing. Weekly meetings were cut from an hour to twenty minutes, and anything that could be settled by a short message was no longer discussed in person. Every morning, the team now has two hours in which nobody sends messages or makes calls unless something is genuinely urgent. 'We discovered how much of our week had simply been wasted,' she says. 'Not through laziness, but through constant interruptions.'"
+      },
+      {
+        "text": "Not every organisation can follow this model so easily, however. A design agency can close on Fridays; a hospital, a school or a supermarket cannot. In these sectors, giving staff an extra day off usually means employing more people to cover the missing hours, which increases costs considerably. Some have experimented with rotating the free day, so that the service stays open while each employee still works four days, but this requires careful planning and is not always popular with staff who lose a fixed routine."
+      },
+      {
+        "text": "Critics also point to the risk of intensity. Packing five days of work into four can leave employees under more pressure, not less, especially if managers keep the same expectations without changing how the work is organised. In some of the companies in the trial, employees admitted that they regularly checked emails on their day off, either because a client needed something or simply out of anxiety about falling behind. A shorter week on paper does not automatically mean a lighter one in practice."
+      },
+      {
+        "text": "Economists who support the idea point out that what matters is not how many hours people work, but how much they produce in each of them. Several of the world's most productive economies have shorter average working hours than countries where long days are the norm. They also remind sceptics of history. A century ago, the idea of a two-day weekend was considered dangerously radical by many employers, who predicted that it would ruin their businesses. Today, it is so normal that few people question it."
+      },
+      {
+        "text": "The four-day week is unlikely to suit every workplace, and it is certainly not a magic solution. But the evidence so far suggests that it deserves to be taken seriously. The companies where it has succeeded have one thing in common: they did not simply remove a day and hope for the best. They used the change as an opportunity to rethink the way work is done. Those that tried to squeeze the old week into fewer hours tended to give up within months."
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "1",
+      "prompt": "How did the agency's employees first react to the plan?",
+      "options": [
+        { "id": "A", "text": "They were delighted and thanked their manager." },
+        { "id": "B", "text": "They were suspicious about what it might mean for them." },
+        { "id": "C", "text": "They refused to take part in the trial." }
+      ],
+      "answer": "B",
+      "explanation": "\"They thought it was a trick\": some feared a pay cut later, others more work. A is the reaction Navarro \"expected\", not the real one. They did agree to a trial, so C is wrong."
+    },
+    {
+      "id": "2",
+      "prompt": "What did the national experiment show about the companies?",
+      "options": [
+        { "id": "A", "text": "Most of them earned much more money than before." },
+        { "id": "B", "text": "Many of them returned to a five-day week after the trial." },
+        { "id": "C", "text": "Nearly all of them chose to keep the four-day week." }
+      ],
+      "answer": "C",
+      "explanation": "\"Almost every company that took part decided to continue with the shorter week.\" A is wrong: income remained \"stable or even risen slightly\", not much higher."
+    },
+    {
+      "id": "3",
+      "prompt": "According to the trial, one effect on employees was that",
+      "options": [
+        { "id": "A", "text": "fewer of them felt worn out." },
+        { "id": "B", "text": "they asked for higher salaries." },
+        { "id": "C", "text": "they took more days off sick." }
+      ],
+      "answer": "A",
+      "explanation": "\"far fewer described themselves as exhausted at the end of the week.\" C is the opposite. Salaries are mentioned only because candidates preferred a free Friday to a higher salary, so B is wrong."
+    },
+    {
+      "id": "4",
+      "prompt": "How did Navarro's agency manage to do the same work in less time?",
+      "options": [
+        { "id": "A", "text": "By employing more designers." },
+        { "id": "B", "text": "By cutting meetings and protecting time from interruptions." },
+        { "id": "C", "text": "By working longer hours from Monday to Thursday." }
+      ],
+      "answer": "B",
+      "explanation": "Meetings \"were cut from an hour to twenty minutes\" and there are \"two hours in which nobody sends messages or makes calls\"."
+    },
+    {
+      "id": "5",
+      "prompt": "What did Navarro's team realise?",
+      "options": [
+        { "id": "A", "text": "A lot of their working time had been lost to distractions." },
+        { "id": "B", "text": "Some employees had not been working hard enough." },
+        { "id": "C", "text": "Their clients did not need such frequent contact." }
+      ],
+      "answer": "A",
+      "explanation": "\"We discovered how much of our week had simply been wasted ... Not through laziness, but through constant interruptions.\" B is wrong: she says it was \"Not through laziness\"."
+    },
+    {
+      "id": "6",
+      "prompt": "What problem does the writer mention for hospitals and schools?",
+      "options": [
+        { "id": "A", "text": "Their employees do not want a shorter week." },
+        { "id": "B", "text": "They are not allowed to change working hours." },
+        { "id": "C", "text": "They would need to hire extra staff." }
+      ],
+      "answer": "C",
+      "explanation": "\"giving staff an extra day off usually means employing more people to cover the missing hours\". Some staff dislike rotating the free day, but that does not mean they do not want a shorter week (A)."
+    },
+    {
+      "id": "7",
+      "prompt": "What concern do critics raise?",
+      "options": [
+        { "id": "A", "text": "Clients will move to companies that open five days a week." },
+        { "id": "B", "text": "Managers will lose control of their teams." },
+        { "id": "C", "text": "Employees may end up feeling more pressure than before." }
+      ],
+      "answer": "C",
+      "explanation": "\"Packing five days of work into four can leave employees under more pressure, not less.\""
+    },
+    {
+      "id": "8",
+      "prompt": "Why do economists mention the two-day weekend?",
+      "options": [
+        { "id": "A", "text": "To show that businesses were right to be worried about it." },
+        { "id": "B", "text": "To show that an idea once seen as extreme can become normal." },
+        { "id": "C", "text": "To suggest that people today work longer hours than a century ago." }
+      ],
+      "answer": "B",
+      "explanation": "The weekend \"was considered dangerously radical\", but \"Today, it is so normal that few people question it.\" Employers predicted ruin, but the text implies they were wrong, so A is incorrect."
+    },
+    {
+      "id": "9",
+      "prompt": "According to the economists, countries with shorter working hours",
+      "options": [
+        { "id": "A", "text": "can still be among the most productive in the world." },
+        { "id": "B", "text": "always have weaker economies." },
+        { "id": "C", "text": "have recently introduced the four-day week." }
+      ],
+      "answer": "A",
+      "explanation": "\"Several of the world's most productive economies have shorter average working hours than countries where long days are the norm.\""
+    },
+    {
+      "id": "10",
+      "prompt": "What, according to the writer, do the successful companies have in common?",
+      "options": [
+        { "id": "A", "text": "They are all small and work in creative sectors." },
+        { "id": "B", "text": "They changed the way work is organised." },
+        { "id": "C", "text": "They kept the shorter week for a limited period only." }
+      ],
+      "answer": "B",
+      "explanation": "\"They used the change as an opportunity to rethink the way work is done.\" Those that only squeezed the old week into fewer hours gave up."
+    }
+  ]
+}

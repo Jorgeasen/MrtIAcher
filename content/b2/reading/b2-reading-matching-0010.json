@@ -1,0 +1,111 @@
+{
+  "id": "b2-reading-matching-0010",
+  "level": "B2",
+  "activity": "reading",
+  "slot": "reading-2",
+  "topic": "minimalism",
+  "title": "Living with less: five views",
+  "instructions": "Read what five people say about owning fewer things. For questions 1-10, choose the person (A-E) who says each thing. You can choose a person more than once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "properNouns": ["Jonas", "Ana", "Bea", "Sam", "Rosa"],
+  "stimulus": {
+    "kind": "text",
+    "title": "Living with less: five views",
+    "paragraphs": [
+      {
+        "id": "A",
+        "text": "A. Jonas: When I first got into minimalism, I took it to extremes. I set myself a limit of one hundred possessions and counted them every month, including socks. If a friend gave me a present, I felt anxious rather than grateful. My girlfriend found the whole thing exhausting, especially when I gave away a lamp she rather liked without asking her. Looking back, I had simply replaced one fixation with another. These days I am far more relaxed: I still think carefully before buying anything, but I no longer count, and the lamp has been replaced."
+      },
+      {
+        "id": "B",
+        "text": "B. Ana: It all started with a series of online videos I came across one evening, in which people showed their nearly empty flats. I was fascinated, and over the following year I sold or gave away about two thirds of what I owned. I have never been tidier. The biggest change, though, is financial. Because I hardly buy anything for the house any more, I have money left at the end of the month, and I spend it on concerts and trips with friends. I remember those far better than any shopping I ever did."
+      },
+      {
+        "id": "C",
+        "text": "C. Bea: I didn't choose this lifestyle out of any philosophy. Three years ago a pipe burst in the flat above mine while I was away, and almost everything I owned was ruined. Clearing it all out was awful, but afterwards I noticed something strange: I couldn't remember most of what had been thrown away. So I never replaced it. When I need something I only use once a year, like a ladder or a sewing machine, I ask the neighbours or use the tool library in our street. It is cheaper and, honestly, it is a good excuse to chat."
+      },
+      {
+        "id": "D",
+        "text": "D. Sam: For me, owning fewer things was only the first step. I realised that my calendar was just as cluttered as my cupboards. I belonged to three clubs, said yes to every invitation and never had an evening at home. So I did the same thing with my time that I had done with my belongings: I kept what really mattered and let the rest go. My family were a bit surprised at first, but they understood, and now my kids say I am much less stressed."
+      },
+      {
+        "id": "E",
+        "text": "E. Rosa: I have to say I find the whole fashion rather irritating. Getting rid of everything and buying it again when you need it is easy if you have plenty of money. Families on low incomes keep things precisely because they cannot afford to throw them away. Besides, objects are not just objects. I have my grandmother's sewing box and a chair my father made, and I would never part with them, even though I hardly use either. They remind me of people I loved, and no tidy, empty room can replace that."
+      }
+    ]
+  },
+  "type": "matching",
+  "reusableOptions": true,
+  "options": [
+    { "id": "A", "text": "Jonas" },
+    { "id": "B", "text": "Ana" },
+    { "id": "C", "text": "Bea" },
+    { "id": "D", "text": "Sam" },
+    { "id": "E", "text": "Rosa" }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Which person began living with less because of an unexpected accident?",
+      "answer": "C",
+      "explanation": "Bea: \"a pipe burst in the flat above mine ... almost everything I owned was ruined\" and she \"never replaced it\"."
+    },
+    {
+      "id": "2",
+      "prompt": "Which person admits that the idea once became an unhealthy obsession?",
+      "answer": "A",
+      "explanation": "Jonas: \"I took it to extremes\" and \"I had simply replaced one fixation with another.\""
+    },
+    {
+      "id": "3",
+      "prompt": "Which person suggests that living with less is a privilege of the better-off?",
+      "answer": "E",
+      "explanation": "Rosa: \"Getting rid of everything and buying it again when you need it is easy if you have plenty of money.\""
+    },
+    {
+      "id": "4",
+      "prompt": "Which person caused tension with a partner?",
+      "answer": "A",
+      "explanation": "Jonas: \"My girlfriend found the whole thing exhausting, especially when I gave away a lamp she rather liked.\" Sam's family were surprised but \"they understood\"."
+    },
+    {
+      "id": "5",
+      "prompt": "Which person applied the same approach to their free time?",
+      "answer": "D",
+      "explanation": "Sam: \"my calendar was just as cluttered as my cupboards\" and \"I did the same thing with my time\"."
+    },
+    {
+      "id": "6",
+      "prompt": "Which person now spends money on shared experiences rather than things?",
+      "answer": "B",
+      "explanation": "Ana: \"I have money left at the end of the month, and I spend it on concerts and trips with friends.\" Bea saves money by borrowing, but she does not say what she spends it on."
+    },
+    {
+      "id": "7",
+      "prompt": "Which person values certain objects because of the memories attached to them?",
+      "answer": "E",
+      "explanation": "Rosa keeps her grandmother's sewing box and her father's chair: \"They remind me of people I loved.\""
+    },
+    {
+      "id": "8",
+      "prompt": "Which person borrows things that they rarely need?",
+      "answer": "C",
+      "explanation": "Bea: \"When I need something I only use once a year ... I ask the neighbours or use the tool library.\""
+    },
+    {
+      "id": "9",
+      "prompt": "Which person has become less strict over time?",
+      "answer": "A",
+      "explanation": "Jonas: \"These days I am far more relaxed ... I no longer count.\""
+    },
+    {
+      "id": "10",
+      "prompt": "Which person was inspired by content found on the internet?",
+      "answer": "B",
+      "explanation": "Ana: \"It all started with a series of online videos I came across one evening.\""
+    }
+  ]
+}

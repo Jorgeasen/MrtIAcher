@@ -1,0 +1,123 @@
+{
+  "id": "b2-reading-matching-0012",
+  "level": "B2",
+  "activity": "reading",
+  "slot": "reading-2",
+  "topic": "moving abroad",
+  "title": "A new life in another country",
+  "instructions": "Read what five people say about moving to another country. For questions 1-10, choose the person (A-E) who says each thing. You can choose a person more than once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "properNouns": [
+    "Leo",
+    "Mei",
+    "Javier",
+    "Ingrid",
+    "Faisal",
+    "Dublin",
+    "Toronto",
+    "Lisbon",
+    "Berlin",
+    "Manchester",
+    "Norway"
+  ],
+  "stimulus": {
+    "kind": "text",
+    "title": "A new life in another country",
+    "paragraphs": [
+      {
+        "id": "A",
+        "text": "A. Leo, from Valencia, living in Dublin: I had studied English for ten years and had a certificate to prove it, so I assumed I would be fine. On my first day at work, I understood about half of what my colleagues said. Nobody speaks like the recordings in textbooks. It took me almost a year to feel comfortable. Most of my friends here are other Spaniards, which makes life easier, I admit. Strangely, what I miss most is not my family, whom I speak to every day, but proper bread and my mother's cooking."
+      },
+      {
+        "id": "B",
+        "text": "B. Mei, from Shanghai, living in Toronto: We came here because my husband was offered a position at a hospital. I had a good job in China, but my qualifications were not recognised in Canada. Language was never the problem, because I had studied here years before. The hard part was waking up every morning with nothing to do while he went off to work. For months I felt invisible. In the end, I took a course and found work, and everything changed, but nobody had warned me how lonely that first period would be."
+      },
+      {
+        "id": "C",
+        "text": "C. Javier, from Mexico City, living in Lisbon: Everybody told me how cheap Lisbon was, but that information was clearly out of date. Rents have risen enormously, and I spent most of my savings in the first three months. The paperwork was another shock. Getting a residence permit took nearly eight months and endless visits to different offices. Even so, I love it here. The light, the sea, the pace of life. My only regret is that I waited until I was forty. I spent fifteen years thinking about it instead of doing it."
+      },
+      {
+        "id": "D",
+        "text": "D. Ingrid, from Bergen, living in Berlin: As a European citizen, moving was easy in practical terms: I just registered my address and that was it. I came for a three-year research contract, and I am enjoying the city enormously. But I have never seen this as permanent. My parents are getting older, and I want my children, when I have them, to grow up near their grandparents and speak Norwegian at home. So in a couple of years I expect to go back, with good memories and probably more books than I can carry."
+      },
+      {
+        "id": "E",
+        "text": "E. Faisal, from Cairo, living in Manchester: My advice to anyone moving abroad is to avoid staying only with people from your own country. It is comfortable, but you never really arrive. I joined a running club and a neighbourhood choir, and that is where I met most of my friends. Living here has also made me look at Egypt differently. I used to complain about many things there; now I appreciate the warmth and the sense of community much more, and at the same time I can see more clearly what needs to change."
+      }
+    ]
+  },
+  "type": "matching",
+  "reusableOptions": true,
+  "options": [
+    { "id": "A", "text": "Leo" },
+    { "id": "B", "text": "Mei" },
+    { "id": "C", "text": "Javier" },
+    { "id": "D", "text": "Ingrid" },
+    { "id": "E", "text": "Faisal" }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Which person was overconfident about their ability to communicate?",
+      "answer": "A",
+      "explanation": "Leo had \"a certificate to prove it, so I assumed I would be fine\", but on his first day he \"understood about half\" of what was said. Mei says language \"was never the problem\"."
+    },
+    {
+      "id": "2",
+      "prompt": "Which person wishes they had made the move sooner?",
+      "answer": "C",
+      "explanation": "Javier: \"My only regret is that I waited until I was forty.\""
+    },
+    {
+      "id": "3",
+      "prompt": "Which person recommends mixing with local people?",
+      "answer": "E",
+      "explanation": "Faisal: \"avoid staying only with people from your own country.\" Leo does the opposite: most of his friends are \"other Spaniards\"."
+    },
+    {
+      "id": "4",
+      "prompt": "Which person moved because of their partner's career?",
+      "answer": "B",
+      "explanation": "Mei: \"We came here because my husband was offered a position at a hospital.\""
+    },
+    {
+      "id": "5",
+      "prompt": "Which person found the official procedures slow and complicated?",
+      "answer": "C",
+      "explanation": "Javier: \"Getting a residence permit took nearly eight months and endless visits to different offices.\" For Ingrid it was easy: \"I just registered my address\"."
+    },
+    {
+      "id": "6",
+      "prompt": "Which person intends to return to their home country?",
+      "answer": "D",
+      "explanation": "Ingrid: \"in a couple of years I expect to go back\"."
+    },
+    {
+      "id": "7",
+      "prompt": "Which person misses home cooking more than family?",
+      "answer": "A",
+      "explanation": "Leo: \"what I miss most is not my family ... but proper bread and my mother's cooking.\""
+    },
+    {
+      "id": "8",
+      "prompt": "Which person now has a more balanced view of their home country?",
+      "answer": "E",
+      "explanation": "Faisal now appreciates \"the warmth and the sense of community\" of Egypt but can also see \"what needs to change\"."
+    },
+    {
+      "id": "9",
+      "prompt": "Which person suffered from isolation because they could not work at first?",
+      "answer": "B",
+      "explanation": "Mei's qualifications were not recognised: \"waking up every morning with nothing to do\" made her feel \"invisible\" and lonely."
+    },
+    {
+      "id": "10",
+      "prompt": "Which person was misinformed about how much it would cost to live there?",
+      "answer": "C",
+      "explanation": "Javier: \"Everybody told me how cheap Lisbon was, but that information was clearly out of date.\""
+    }
+  ]
+}

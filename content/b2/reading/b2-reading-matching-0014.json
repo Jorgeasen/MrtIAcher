@@ -1,0 +1,111 @@
+{
+  "id": "b2-reading-matching-0014",
+  "level": "B2",
+  "activity": "reading",
+  "slot": "reading-2",
+  "topic": "artificial intelligence",
+  "title": "Working alongside AI",
+  "instructions": "Read what five people say about using artificial intelligence (AI) in their jobs. For questions 1-10, choose the person (A-E) who says each thing. You can choose a person more than once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "properNouns": ["Paula", "Ahmed", "Irene", "Lukas", "Clara", "AI"],
+  "stimulus": {
+    "kind": "text",
+    "title": "Working alongside AI",
+    "paragraphs": [
+      {
+        "id": "A",
+        "text": "A. Paula, secondary school teacher: My biggest concern is not that students cheat, although some obviously do. It is that they hand over the difficult part of learning, the struggle to organise their own ideas, to a machine that produces a neat answer in seconds. A well-written essay no longer proves that someone has understood anything. That is why I have stopped setting essays as homework. Students now write in class, by hand, and I ask them to defend their arguments out loud. It is more work for me, but it tells me what they really know."
+      },
+      {
+        "id": "B",
+        "text": "B. Ahmed, translator: For many ordinary documents, such as instructions or business letters, automatic translation is now good enough for most clients, and they are no longer willing to pay a professional. My earnings dropped by about forty per cent in two years. I have had to adapt. I now concentrate on novels and advertising, where tone and cultural references matter and machines still sound wooden, and I also offer a service checking and improving texts that a machine has translated first."
+      },
+      {
+        "id": "C",
+        "text": "C. Irene, family doctor: We have a system that listens to the consultation, with the patient's permission, and writes a summary for the medical record. It used to take me two hours every evening to complete those notes. Now I check them in a few minutes, and I can actually look at patients while they talk instead of at my keyboard. However, it would be dangerous to go further than that. The software can suggest possibilities, but the responsibility for a diagnosis must always stay with a doctor."
+      },
+      {
+        "id": "D",
+        "text": "D. Lukas, software developer: These tools write code incredibly fast, and that is exactly what makes them risky. The code they produce usually looks correct and often runs without errors, but it may contain a small logical problem that only appears months later. You need real experience to notice it. That is what worries me about the junior members of my team. If they always let the machine write the first version, I am not sure they will ever build the experience that would allow them to check it."
+      },
+      {
+        "id": "E",
+        "text": "E. Clara, owner of an online gift shop: I'll admit I didn't trust any of this at first; I assumed it was mostly marketing. A friend persuaded me to try it for product descriptions and customer emails, and I was won over within a week. Since then my shop has doubled its sales, and I have managed it without taking on any extra staff, which would have been impossible for me before. I still write the important messages myself, though. Customers can tell when nobody has really listened to them."
+      }
+    ]
+  },
+  "type": "matching",
+  "reusableOptions": true,
+  "options": [
+    { "id": "A", "text": "Paula" },
+    { "id": "B", "text": "Ahmed" },
+    { "id": "C", "text": "Irene" },
+    { "id": "D", "text": "Lukas" },
+    { "id": "E", "text": "Clara" }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Which person spends less time on paperwork and more attention on the people they serve?",
+      "answer": "C",
+      "explanation": "Irene's notes used to take \"two hours every evening\"; now she can \"look at patients while they talk instead of at my keyboard\"."
+    },
+    {
+      "id": "2",
+      "prompt": "Which person warns that errors produced by AI are not always obvious?",
+      "answer": "D",
+      "explanation": "Lukas: the code \"usually looks correct\" but \"may contain a small logical problem that only appears months later\". Ahmed says machine translations sound wooden, which is easy to hear, not a hidden error."
+    },
+    {
+      "id": "3",
+      "prompt": "Which person fears that AI allows learners to skip the hardest part of thinking?",
+      "answer": "A",
+      "explanation": "Paula: students \"hand over the difficult part of learning, the struggle to organise their own ideas, to a machine\"."
+    },
+    {
+      "id": "4",
+      "prompt": "Which person has expanded a business without employing more people?",
+      "answer": "E",
+      "explanation": "Clara: \"my shop has doubled its sales, and I have managed it without taking on any extra staff\"."
+    },
+    {
+      "id": "5",
+      "prompt": "Which person has lost a significant amount of income because of AI?",
+      "answer": "B",
+      "explanation": "Ahmed: \"My earnings dropped by about forty per cent in two years.\""
+    },
+    {
+      "id": "6",
+      "prompt": "Which person is concerned about how beginners in their profession will learn?",
+      "answer": "D",
+      "explanation": "Lukas worries about \"the junior members of my team\": they may never \"build the experience\" needed to check the code. Paula worries about students, but they are not beginners in her profession."
+    },
+    {
+      "id": "7",
+      "prompt": "Which person insists that important decisions must remain in human hands?",
+      "answer": "C",
+      "explanation": "Irene: \"the responsibility for a diagnosis must always stay with a doctor\". Clara writes important messages herself, but she is talking about customer relations, not responsibility for decisions."
+    },
+    {
+      "id": "8",
+      "prompt": "Which person has changed the services they offer to survive?",
+      "answer": "B",
+      "explanation": "Ahmed now concentrates \"on novels and advertising\" and offers \"a service checking and improving texts that a machine has translated first\"."
+    },
+    {
+      "id": "9",
+      "prompt": "Which person has changed the way they check what others have learned?",
+      "answer": "A",
+      "explanation": "Paula has \"stopped setting essays as homework\"; students write in class and defend their arguments out loud."
+    },
+    {
+      "id": "10",
+      "prompt": "Which person was doubtful about AI before trying it?",
+      "answer": "E",
+      "explanation": "Clara: \"I didn't trust any of this at first; I assumed it was mostly marketing.\""
+    }
+  ]
+}

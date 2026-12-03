@@ -1,0 +1,65 @@
+{
+  "id": "b2-reading-matching-0008",
+  "level": "B2",
+  "activity": "reading",
+  "slot": "reading-1",
+  "topic": "lifelong learning",
+  "title": "Never too old to learn",
+  "instructions": "Read the article 'Never too old to learn'. Match each paragraph (1-6) with the heading (A-I) that best summarises it. There are three headings you do not need. Use each heading only once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "properNouns": ["Carmen"],
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    { "id": "A", "text": "The biggest barrier is in the mind" },
+    { "id": "B", "text": "Comfortable habits are not enough" },
+    { "id": "C", "text": "Science changes its mind" },
+    { "id": "D", "text": "Decline is unavoidable" },
+    { "id": "E", "text": "A second chance, decades later" },
+    { "id": "F", "text": "The grandchildren become the teachers" },
+    { "id": "G", "text": "Benefits beyond the brain" },
+    { "id": "H", "text": "What the years bring" },
+    { "id": "I", "text": "No places for older students" }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "For much of the twentieth century, scientists believed that the adult brain was more or less fixed. Once we reached maturity, the story went, we could only lose brain cells, never create new connections. This idea has now been largely abandoned. Research using modern scanning techniques shows that the brain continues to reorganise itself throughout life in response to new experiences. Learning becomes slower with age, but the capacity to learn does not simply disappear.",
+      "answer": "C",
+      "explanation": "Scientists used to think the adult brain was fixed, but \"This idea has now been largely abandoned\". D is wrong: the paragraph says the opposite, that the capacity to learn \"does not simply disappear\"."
+    },
+    {
+      "id": "2",
+      "prompt": "In some respects, older learners actually have the advantage. They usually have a much wider vocabulary and general knowledge than young people, which gives them more to connect new information to. They also tend to be highly motivated: nobody forces a retired engineer to study history, so if he enrols in a course, it is because he genuinely wants to. Teachers of adult classes often comment that their older students are the ones who do the reading and ask the most thoughtful questions.",
+      "answer": "H",
+      "explanation": "The paragraph lists the strengths that come with age: more vocabulary and knowledge, and strong motivation."
+    },
+    {
+      "id": "3",
+      "prompt": "Carmen left school at fourteen to work in her family's shop. She always regretted not finishing her education, but there never seemed to be the right moment: first there was the business, then the children, then the grandchildren. At sixty-eight, she finally signed up for a university programme for senior citizens. 'The first week I nearly gave up,' she admits. 'I hadn't written an essay in more than fifty years.' Three years later, she has completed her studies in art history and is now volunteering as a guide in a local museum.",
+      "answer": "E",
+      "explanation": "Carmen left school young and returned to study at sixty-eight, more than fifty years later. F is wrong: her grandchildren are mentioned, but they do not teach her. I is wrong: she found a place on a university programme."
+    },
+    {
+      "id": "4",
+      "prompt": "Not every mental activity is equally useful, though. Many people assume that doing the crossword every morning will keep their minds sharp. Researchers say that this kind of routine, while enjoyable, does little once we have mastered it. What seems to make the difference is a real challenge, something that feels slightly uncomfortable at the start, such as learning a language, a musical instrument or a complex new skill. The effort of struggling with something unfamiliar is precisely what stimulates the brain.",
+      "answer": "B",
+      "explanation": "Routine activities such as the daily crossword \"do little once we have mastered it\"; the brain needs something new and challenging."
+    },
+    {
+      "id": "5",
+      "prompt": "Why, then, do so few older people take up new studies? According to adult education specialists, the main obstacle is rarely money or time. It is fear: of looking foolish, of being the oldest in the room, of discovering that they are no longer capable. Many have absorbed the message that learning is for the young. Those who overcome this initial anxiety are usually surprised by how quickly their confidence returns.",
+      "answer": "A",
+      "explanation": "The main obstacle \"is rarely money or time. It is fear\": older people doubt their own abilities."
+    },
+    {
+      "id": "6",
+      "prompt": "The advantages are not only intellectual. After retirement, many people lose the daily contact with colleagues that structured their lives, and loneliness can become a serious problem. A weekly class provides a reason to leave the house, a group of people with a shared interest and, often, new friendships. Some doctors now recommend courses to their older patients alongside exercise and a healthy diet, as part of a general approach to staying well.",
+      "answer": "G",
+      "explanation": "Studying also helps against loneliness and gives people new friends: \"The advantages are not only intellectual.\""
+    }
+  ]
+}

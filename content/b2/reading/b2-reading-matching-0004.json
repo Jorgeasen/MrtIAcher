@@ -1,0 +1,64 @@
+{
+  "id": "b2-reading-matching-0004",
+  "level": "B2",
+  "activity": "reading",
+  "slot": "reading-1",
+  "topic": "teenage sleep",
+  "title": "Why teenagers struggle to get up",
+  "instructions": "Read the article 'Why teenagers struggle to get up'. Match each paragraph (1-6) with the heading (A-I) that best summarises it. There are three headings you do not need. Use each heading only once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    { "id": "A", "text": "What happened when the bell rang later" },
+    { "id": "B", "text": "Not a question of character" },
+    { "id": "C", "text": "Adults are no better" },
+    { "id": "D", "text": "Help begins at home" },
+    { "id": "E", "text": "Good idea, difficult to organise" },
+    { "id": "F", "text": "Making a natural tendency worse" },
+    { "id": "G", "text": "Teachers say no" },
+    { "id": "H", "text": "The night-time work of the brain" },
+    { "id": "I", "text": "A debt that keeps growing" }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Every morning, in millions of homes, the same scene takes place: a parent calls upstairs for the third time while a teenager remains under the covers. It is tempting to see this as a sign of laziness or bad attitude. Sleep scientists, however, have a different explanation. During puberty, the body's internal clock shifts by up to two hours, so that the hormone which makes us feel sleepy is released much later in the evening. A sixteen-year-old who cannot fall asleep before midnight is not being difficult; their body is simply working on a different timetable.",
+      "answer": "B",
+      "explanation": "The writer says that teenagers' difficulty getting up is not \"laziness or bad attitude\" but the result of a change in \"the body's internal clock\" during puberty."
+    },
+    {
+      "id": "2",
+      "prompt": "The trouble is that school does not adapt to this timetable. If a teenager falls asleep at midnight and has to get up at seven, they lose an hour or two of the rest they need every night. Over a week, this adds up to the equivalent of a whole night without sleep, and the missing hours are never really recovered. The effects accumulate: concentration and memory suffer, moods become more unstable, and the risk of accidents rises, particularly among young people who have just started driving.",
+      "answer": "I",
+      "explanation": "The paragraph explains that the hours of lost sleep add up every night and \"are never really recovered\", so the problems \"accumulate\". H is wrong: the paragraph is about the effects of not sleeping, not about what the brain does during sleep."
+    },
+    {
+      "id": "3",
+      "prompt": "Mobile phones are often blamed for the situation, and they certainly play a part. The light from a screen tells the brain that it is still daytime, and messages from friends arriving late at night make it hard to stop. But researchers are careful to point out that phones are not the original cause. Teenagers were going to bed late long before smartphones existed. What screens do is push an already late bedtime even later, turning a biological tendency into a serious lack of sleep.",
+      "answer": "F",
+      "explanation": "Phones \"are not the original cause\"; they \"push an already late bedtime even later\", so they make a natural tendency worse."
+    },
+    {
+      "id": "4",
+      "prompt": "A number of school districts have decided to act on the science. In one American state, secondary schools moved the start of lessons from half past seven to half past eight. The results surprised even the supporters of the change. Students slept on average around forty minutes longer, fewer arrived late or missed class altogether, and their exam results improved slightly. Teachers also reported that classes in the first hour were noticeably more lively than before.",
+      "answer": "A",
+      "explanation": "The paragraph describes schools that started lessons an hour later and the positive results of that change."
+    },
+    {
+      "id": "5",
+      "prompt": "Persuading other schools to follow has proved difficult, though. A later start affects far more than the classroom. Parents who need to leave for work early may have no one to take younger children to school. Bus companies that serve several schools would have to reorganise their routes, and sports clubs worry that training sessions after lessons would finish too late in winter. None of these obstacles is impossible to overcome, but together they explain why most schools still open at the same hour as before.",
+      "answer": "E",
+      "explanation": "A later start is a good idea, but it causes practical problems for parents, buses and sports clubs. G is wrong: teachers are not mentioned as opposing it; in paragraph 4 they even liked the change."
+    },
+    {
+      "id": "6",
+      "prompt": "While they wait for schools to change, families are not completely powerless. Experts recommend keeping a similar bedtime every day, including at weekends, since sleeping until noon on Saturday makes it even harder to get up on Monday. Leaving phones to charge outside the bedroom removes the temptation to check them. And a bit of daylight in the morning, even a short walk to school, helps to move the body clock gradually in the right direction.",
+      "answer": "D",
+      "explanation": "The paragraph gives advice that families can follow at home: similar bedtimes, phones outside the bedroom and morning daylight."
+    }
+  ]
+}

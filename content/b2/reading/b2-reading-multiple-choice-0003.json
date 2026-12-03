@@ -1,0 +1,159 @@
+{
+  "id": "b2-reading-multiple-choice-0003",
+  "level": "B2",
+  "activity": "reading",
+  "slot": "reading-3",
+  "topic": "space tourism",
+  "title": "Holidays above the clouds",
+  "instructions": "Read the opinion article from a weekend newspaper. For questions 1-10, choose the correct answer (A, B or C).",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "multiple-choice",
+  "stimulus": {
+    "kind": "text",
+    "title": "Holidays above the clouds: progress or vanity?",
+    "paragraphs": [
+      {
+        "text": "Not long ago, travelling to space was something only highly trained astronauts did, after years of preparation and on behalf of their governments. Today, anyone with enough money can buy a seat. The first commercial flights for paying passengers carry a handful of people just beyond the edge of the atmosphere, where they float in their seats for a few minutes, admire the curve of the Earth and then return to the ground. The whole trip lasts less than a quarter of an hour, and a ticket costs several hundred thousand dollars."
+      },
+      {
+        "text": "Supporters of the industry like to remind us of the early days of aviation. The first passenger flights were also expensive, uncomfortable and reserved for the wealthy, yet within a few decades flying had become an ordinary experience for millions. In the same way, they argue, the money paid by today's space tourists will fund the development of cheaper, more reliable rockets, which will eventually benefit scientists, satellite companies and perhaps one day the general public."
+      },
+      {
+        "text": "It is an attractive argument, but I am not sure the comparison holds. Aeroplanes became part of everyday life because they did something useful: they took people and goods from one city to another faster than any alternative. A short trip to the edge of space takes you nowhere. You land where you started. Its value lies entirely in the experience itself, which makes it much more similar to an extremely expensive fairground ride than to the beginnings of a new transport system."
+      },
+      {
+        "text": "Then there is the environment. Each launch burns large quantities of fuel, and some types of rocket release tiny particles of black carbon high into the atmosphere, where, unlike pollution near the ground, they can remain for years and contribute to warming. Calculated per passenger, the climate impact of a few minutes in space is many times greater than that of a long-haul flight. With only a few launches a year, the total effect is still small. The companies involved, however, are openly planning to offer flights every day."
+      },
+      {
+        "text": "Defenders of space tourism have one more argument, and it is perhaps the most interesting. Many astronauts describe a profound change in the way they see the world after looking at it from above: borders disappear, the atmosphere looks shockingly thin, and the planet suddenly seems fragile. This experience, sometimes called the 'overview effect', has turned several of them into passionate defenders of the environment. If more people could see the Earth in this way, the argument goes, we would all take better care of it. Perhaps. But astronauts typically spend weeks or months in orbit. Whether a few minutes of floating can have the same effect is far from clear, and in any case the people who can afford the ticket are hardly a typical sample of humanity."
+      },
+      {
+        "text": "Safety is another open question. In several countries, the authorities have deliberately chosen to keep the rules for commercial space flights to a minimum, in order to give a young industry room to grow. Instead of the strict checks applied to passenger aircraft, travellers are simply asked to sign a document stating that they understand the risks and accept them. Critics fear that it may take a serious accident before this approach is reconsidered."
+      },
+      {
+        "text": "I would not ban space tourism. Adults should be free to spend their money on extraordinary experiences, even ones that I personally find hard to justify. But freedom should come with responsibility. If someone can afford a ticket costing as much as a house, they can also afford a tax that reflects the true environmental cost of the flight, with the money going directly into climate research. That would at least ensure that a few minutes of wonder for the very few did something for the rest of us."
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "1",
+      "prompt": "What does the writer say about the first commercial space flights?",
+      "options": [
+        { "id": "A", "text": "They take passengers on journeys lasting several days." },
+        { "id": "B", "text": "They are cheaper than the writer had expected." },
+        { "id": "C", "text": "They offer a very brief experience at an enormous price." }
+      ],
+      "answer": "C",
+      "explanation": "\"The whole trip lasts less than a quarter of an hour, and a ticket costs several hundred thousand dollars.\""
+    },
+    {
+      "id": "2",
+      "prompt": "Why do supporters of space tourism mention the early days of aviation?",
+      "options": [
+        { "id": "A", "text": "To show that new forms of transport are always dangerous at first." },
+        {
+          "id": "B",
+          "text": "To suggest that something only the rich can do now may later benefit many others."
+        },
+        {
+          "id": "C",
+          "text": "To argue that governments should pay for the development of rockets."
+        }
+      ],
+      "answer": "B",
+      "explanation": "Flying was \"reserved for the wealthy\" but became \"an ordinary experience for millions\"; in the same way, space tourism money will \"eventually benefit\" scientists, companies and perhaps the public. Governments are not mentioned, so C is wrong."
+    },
+    {
+      "id": "3",
+      "prompt": "Why does the writer think the comparison with aviation is weak?",
+      "options": [
+        { "id": "A", "text": "The first aeroplane tickets were much cheaper than space flights." },
+        { "id": "B", "text": "Aeroplanes met a practical need that space tourism does not." },
+        { "id": "C", "text": "Space flights are safer than the first aeroplanes were." }
+      ],
+      "answer": "B",
+      "explanation": "Planes \"did something useful: they took people and goods from one city to another\", while a trip to space \"takes you nowhere\"."
+    },
+    {
+      "id": "4",
+      "prompt": "According to the writer, the particles released by some rockets are a particular concern because",
+      "options": [
+        { "id": "A", "text": "they stay in the upper atmosphere for a long time." },
+        { "id": "B", "text": "they fall back to the ground near the launch sites." },
+        { "id": "C", "text": "they are produced in larger amounts than by all aeroplanes." }
+      ],
+      "answer": "A",
+      "explanation": "The particles go \"high into the atmosphere, where, unlike pollution near the ground, they can remain for years\". C is wrong: the comparison with flights is per passenger, not in total."
+    },
+    {
+      "id": "5",
+      "prompt": "The writer mentions the companies' plans in order to suggest that",
+      "options": [
+        { "id": "A", "text": "the industry is not making as much money as it claims." },
+        { "id": "B", "text": "the total climate impact is already very large." },
+        { "id": "C", "text": "a currently small problem could become much bigger." }
+      ],
+      "answer": "C",
+      "explanation": "\"With only a few launches a year, the total effect is still small\", but the companies plan \"to offer flights every day\". B contradicts \"still small\"."
+    },
+    {
+      "id": "6",
+      "prompt": "The 'overview effect' refers to",
+      "options": [
+        { "id": "A", "text": "a new way of seeing the planet after observing it from space." },
+        { "id": "B", "text": "the physical effects of floating for a long time." },
+        { "id": "C", "text": "the training astronauts receive before a mission." }
+      ],
+      "answer": "A",
+      "explanation": "Astronauts describe \"a profound change in the way they see the world after looking at it from above\"; this is called the overview effect."
+    },
+    {
+      "id": "7",
+      "prompt": "What is the writer's opinion of the 'overview effect' argument?",
+      "options": [
+        { "id": "A", "text": "It proves that space tourism is good for the environment." },
+        { "id": "B", "text": "It is not based on what astronauts have actually said." },
+        { "id": "C", "text": "It may not apply to short trips taken by wealthy tourists." }
+      ],
+      "answer": "C",
+      "explanation": "\"Whether a few minutes of floating can have the same effect is far from clear\", and those who can pay \"are hardly a typical sample of humanity\". B is wrong: the writer accepts that many astronauts describe the effect."
+    },
+    {
+      "id": "8",
+      "prompt": "What does the writer say about the rules for commercial space flights?",
+      "options": [
+        { "id": "A", "text": "They are stricter than those for passenger aircraft." },
+        { "id": "B", "text": "They have been kept limited on purpose." },
+        { "id": "C", "text": "They were changed after a serious accident." }
+      ],
+      "answer": "B",
+      "explanation": "\"the authorities have deliberately chosen to keep the rules ... to a minimum\". A is the opposite, and C is wrong: critics fear an accident may be needed before the rules change; none has happened."
+    },
+    {
+      "id": "9",
+      "prompt": "Before flying, passengers have to",
+      "options": [
+        { "id": "A", "text": "confirm in writing that they accept the dangers." },
+        { "id": "B", "text": "pass the same checks as airline pilots." },
+        { "id": "C", "text": "take out special insurance." }
+      ],
+      "answer": "A",
+      "explanation": "\"travellers are simply asked to sign a document stating that they understand the risks and accept them.\""
+    },
+    {
+      "id": "10",
+      "prompt": "What does the writer propose in the final paragraph?",
+      "options": [
+        { "id": "A", "text": "Space tourism should be banned." },
+        { "id": "B", "text": "The number of flights should be limited each year." },
+        { "id": "C", "text": "Passengers should pay an extra charge to fund climate research." }
+      ],
+      "answer": "C",
+      "explanation": "\"they can also afford a tax that reflects the true environmental cost of the flight, with the money going directly into climate research.\" A is wrong: \"I would not ban space tourism.\""
+    }
+  ]
+}

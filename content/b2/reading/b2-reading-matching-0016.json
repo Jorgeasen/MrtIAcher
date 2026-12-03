@@ -1,0 +1,111 @@
+{
+  "id": "b2-reading-matching-0016",
+  "level": "B2",
+  "activity": "reading",
+  "slot": "reading-2",
+  "topic": "electric cars",
+  "title": "Going electric?",
+  "instructions": "Read what five people say about electric cars. For questions 1-10, choose the person (A-E) who says each thing. You can choose a person more than once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "properNouns": ["Martin", "Sofia", "Raj", "Agnes", "Pedro"],
+  "stimulus": {
+    "kind": "text",
+    "title": "Going electric?",
+    "paragraphs": [
+      {
+        "id": "A",
+        "text": "A. Martin: What nobody tells you is how pleasant it is to drive. There is no engine noise, no vibration, and the car moves off smoothly the moment you touch the pedal. After a week I found my old car unbearably loud. My neighbour laughed at me when I bought it, so I offered him a ride to the shops. He was quiet the whole way, and two months later there was an electric car in his drive too. I like to think I had something to do with it."
+      },
+      {
+        "id": "B",
+        "text": "B. Sofia: I chose the cheapest model, which has a fairly small battery. For driving around town it is perfect, but I hadn't thought enough about the trips to my parents, who live four hundred kilometres away. I should have borrowed one for a weekend before deciding. Now that journey involves two stops to charge, and I have to check in advance which service stations have working chargers. It takes over an hour longer than it used to. It is manageable, but it is not what I imagined."
+      },
+      {
+        "id": "C",
+        "text": "C. Raj: I live in a flat without a garage, and that is the real problem. People who can charge at home overnight have no idea what it is like to drive around looking for a free charging point, only to find it occupied or out of order. There are simply not enough of them in my area. If the authorities want people to give up petrol, they cannot leave it to private companies to decide where chargers go. Public money has to be spent on this, and quickly."
+      },
+      {
+        "id": "D",
+        "text": "D. Agnes: I am all in favour of cleaner air, but I am not convinced that these cars are the miracle they are presented as. Making the batteries requires metals that are extracted in ways that harm people and landscapes, and in many places the electricity still comes partly from coal. My petrol car is fifteen years old and runs perfectly well. Building a new car of any kind has a cost for the planet, so I intend to keep driving mine until it really cannot go any further."
+      },
+      {
+        "id": "E",
+        "text": "E. Pedro: I would love to say I did it to save the planet, but the honest reason was money. I drive a lot for work, and petrol was costing me a fortune. On top of that, my company offered to pay part of the monthly lease and installed chargers in the car park. Once I did the sums, it would have been foolish to refuse. My running costs are now about a third of what they were, and I have to admit that I feel quite good about the environmental side as well."
+      }
+    ]
+  },
+  "type": "matching",
+  "reusableOptions": true,
+  "options": [
+    { "id": "A", "text": "Martin" },
+    { "id": "B", "text": "Sofia" },
+    { "id": "C", "text": "Raj" },
+    { "id": "D", "text": "Agnes" },
+    { "id": "E", "text": "Pedro" }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Which person was mainly motivated by the chance to save money?",
+      "answer": "E",
+      "explanation": "Pedro: \"I would love to say I did it to save the planet, but the honest reason was money.\" Sofia chose a cheap model, but she does not say that saving money was why she changed."
+    },
+    {
+      "id": "2",
+      "prompt": "Which person often struggles to find somewhere to charge the car?",
+      "answer": "C",
+      "explanation": "Raj lives \"in a flat without a garage\" and has to drive around \"looking for a free charging point\"."
+    },
+    {
+      "id": "3",
+      "prompt": "Which person wishes they had tried the car for longer before buying it?",
+      "answer": "B",
+      "explanation": "Sofia: \"I should have borrowed one for a weekend before deciding.\""
+    },
+    {
+      "id": "4",
+      "prompt": "Which person doubts the environmental benefits of electric cars?",
+      "answer": "D",
+      "explanation": "Agnes is \"not convinced that these cars are the miracle they are presented as\" because of how batteries are made and how electricity is produced."
+    },
+    {
+      "id": "5",
+      "prompt": "Which person most enjoys the experience of driving the car?",
+      "answer": "A",
+      "explanation": "Martin: \"What nobody tells you is how pleasant it is to drive. There is no engine noise, no vibration...\""
+    },
+    {
+      "id": "6",
+      "prompt": "Which person now needs to prepare long journeys more carefully?",
+      "answer": "B",
+      "explanation": "Sofia: \"I have to check in advance which service stations have working chargers.\""
+    },
+    {
+      "id": "7",
+      "prompt": "Which person got support from their employer?",
+      "answer": "E",
+      "explanation": "Pedro: \"my company offered to pay part of the monthly lease and installed chargers in the car park.\""
+    },
+    {
+      "id": "8",
+      "prompt": "Which person believes the state should invest more in charging points?",
+      "answer": "C",
+      "explanation": "Raj: \"they cannot leave it to private companies to decide where chargers go. Public money has to be spent on this.\""
+    },
+    {
+      "id": "9",
+      "prompt": "Which person influenced someone else's decision?",
+      "answer": "A",
+      "explanation": "After a ride in Martin's car, \"two months later there was an electric car in his drive too\"."
+    },
+    {
+      "id": "10",
+      "prompt": "Which person has decided not to replace their current car for now?",
+      "answer": "D",
+      "explanation": "Agnes: \"I intend to keep driving mine until it really cannot go any further.\""
+    }
+  ]
+}

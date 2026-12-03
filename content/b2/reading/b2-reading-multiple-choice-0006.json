@@ -1,0 +1,159 @@
+{
+  "id": "b2-reading-multiple-choice-0006",
+  "level": "B2",
+  "activity": "reading",
+  "slot": "reading-3",
+  "topic": "procrastination",
+  "title": "Why we put things off",
+  "instructions": "Read the article from a psychology magazine. For questions 1-10, choose the correct answer (A, B or C).",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "multiple-choice",
+  "stimulus": {
+    "kind": "text",
+    "title": "Why we put things off",
+    "paragraphs": [
+      {
+        "text": "I should confess at the start that this article was due a week ago. In the days before I finally sat down to write it, I reorganised my bookshelves, answered emails I had ignored for months and, for the first time in two years, cleaned the oven. None of these jobs is pleasant, yet each of them seemed strangely attractive compared with the one I was supposed to be doing. If you recognise this pattern, you are in good company. Surveys suggest that around one adult in five regularly delays important tasks to the point where it harms their work, health or relationships."
+      },
+      {
+        "text": "We tend to explain this behaviour as a problem of time management or simple laziness. Psychologists who study it have reached a different conclusion. Procrastination, they argue, is primarily a way of managing emotions. We put off tasks that make us feel bad, whether because they are boring, confusing or likely to expose our weaknesses. Turning to something else brings a quick sense of relief. The trouble is that the relief does not last, and the task, of course, is still waiting, now accompanied by a growing feeling of guilt."
+      },
+      {
+        "text": "The long-term costs can be considerable. In one well-known study, researchers followed university students over a term. Early on, those who delayed their work reported less stress than their classmates and seemed, if anything, more relaxed. By the end of the term, the situation had reversed completely. The procrastinators were more stressed, had more health complaints and obtained lower marks. The short break they had given themselves at the start had been paid back, with interest, a few weeks later."
+      },
+      {
+        "text": "There is also a close link between procrastination and perfectionism. People who set extremely high standards for themselves often find it hardest to begin, because a blank page represents a threat: whatever they produce might not be good enough, and that might say something unflattering about them. As long as the work has not started, it cannot be judged. Paradoxically, then, some of the most chronic procrastinators are not people who care too little about their work, but people who care too much."
+      },
+      {
+        "text": "So what actually helps? One of the most effective strategies is to make the first step ridiculously small. Instead of 'write the report', the goal becomes 'open the document and write one sentence'. Starting is usually the hardest part, and once we have begun, continuing feels far less threatening. Another surprisingly powerful approach is self-forgiveness. In a study of students preparing for two exams, those who forgave themselves for delaying their revision for the first exam procrastinated significantly less before the second."
+      },
+      {
+        "text": "Some popular remedies, on the other hand, seem to do more harm than good. Being harsh with yourself is perhaps the most common. Telling ourselves that we are hopeless only makes the task feel more unpleasant, which, if the emotional explanation is correct, makes us even more likely to avoid it next time. Productivity apps can be useful, but they carry their own risk: it is remarkably easy to spend an entire morning organising lists of tasks, choosing colours and setting reminders without completing a single item on the list."
+      },
+      {
+        "text": "Understanding procrastination as an emotional habit rather than a weakness of character does not make it disappear, but it does change the question we ask ourselves. Instead of 'Why am I so lazy?', we can ask 'What is it about this task that I am trying to avoid?' The answer is often more interesting, and more useful, than we expect. As for me, the article is finally finished. And, I must admit, the oven has never looked better."
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Why does the writer mention cleaning the oven?",
+      "options": [
+        { "id": "A", "text": "To show that the writer enjoys housework." },
+        { "id": "B", "text": "To explain why the article was finished early." },
+        {
+          "id": "C",
+          "text": "As an example of doing an unpleasant job to avoid a more important one."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"None of these jobs is pleasant, yet each of them seemed strangely attractive compared with the one I was supposed to be doing.\" B is wrong: the article \"was due a week ago\"."
+    },
+    {
+      "id": "2",
+      "prompt": "According to psychologists, procrastination is mainly",
+      "options": [
+        { "id": "A", "text": "a way of escaping uncomfortable feelings." },
+        { "id": "B", "text": "the result of poor planning." },
+        { "id": "C", "text": "a sign that a person is lazy." }
+      ],
+      "answer": "A",
+      "explanation": "\"Procrastination, they argue, is primarily a way of managing emotions. We put off tasks that make us feel bad.\" B and C are the common explanations that psychologists reject."
+    },
+    {
+      "id": "3",
+      "prompt": "What happens when we turn to another activity instead of the task?",
+      "options": [
+        { "id": "A", "text": "We forget about the task completely." },
+        { "id": "B", "text": "We feel guilty immediately." },
+        { "id": "C", "text": "We feel better for a short time only." }
+      ],
+      "answer": "C",
+      "explanation": "It \"brings a quick sense of relief. The trouble is that the relief does not last\". The guilt grows later, so B is wrong, and \"the task ... is still waiting\" (A)."
+    },
+    {
+      "id": "4",
+      "prompt": "The study of university students found that those who delayed their work",
+      "options": [
+        { "id": "A", "text": "were more stressed than others throughout the term." },
+        { "id": "B", "text": "felt calmer at first but suffered more later." },
+        { "id": "C", "text": "obtained better marks because they worked under pressure." }
+      ],
+      "answer": "B",
+      "explanation": "Early on they \"reported less stress\", but by the end they \"were more stressed, had more health complaints and obtained lower marks.\""
+    },
+    {
+      "id": "5",
+      "prompt": "Why do some perfectionists find it hard to start a task?",
+      "options": [
+        { "id": "A", "text": "They do not care enough about the result." },
+        { "id": "B", "text": "They fear the result might reflect badly on them." },
+        { "id": "C", "text": "They prefer to plan every detail first." }
+      ],
+      "answer": "B",
+      "explanation": "Whatever they produce \"might not be good enough, and that might say something unflattering about them.\" A is the opposite: they \"care too much\"."
+    },
+    {
+      "id": "6",
+      "prompt": "What does the writer recommend about getting started?",
+      "options": [
+        { "id": "A", "text": "Making the first step extremely easy." },
+        { "id": "B", "text": "Writing a detailed plan of the whole task." },
+        { "id": "C", "text": "Waiting until you feel motivated." }
+      ],
+      "answer": "A",
+      "explanation": "\"make the first step ridiculously small ... 'open the document and write one sentence'.\""
+    },
+    {
+      "id": "7",
+      "prompt": "The study of students preparing for two exams suggests that",
+      "options": [
+        { "id": "A", "text": "students who revise early get better results." },
+        { "id": "B", "text": "the second exam is usually easier than the first." },
+        { "id": "C", "text": "being kind to yourself can reduce later delays." }
+      ],
+      "answer": "C",
+      "explanation": "Students \"who forgave themselves for delaying ... procrastinated significantly less before the second.\""
+    },
+    {
+      "id": "8",
+      "prompt": "According to the writer, being harsh with yourself",
+      "options": [
+        { "id": "A", "text": "is likely to make you avoid the task again." },
+        { "id": "B", "text": "helps for a short time." },
+        { "id": "C", "text": "works well for perfectionists." }
+      ],
+      "answer": "A",
+      "explanation": "It \"makes the task feel more unpleasant, which ... makes us even more likely to avoid it next time.\""
+    },
+    {
+      "id": "9",
+      "prompt": "What risk of productivity apps does the writer mention?",
+      "options": [
+        { "id": "A", "text": "They are too expensive for most people." },
+        { "id": "B", "text": "They send too many reminders." },
+        { "id": "C", "text": "Using them can become another way of not working." }
+      ],
+      "answer": "C",
+      "explanation": "\"it is remarkably easy to spend an entire morning organising lists of tasks ... without completing a single item on the list.\" Setting reminders is part of that, but the problem is not their number (B)."
+    },
+    {
+      "id": "10",
+      "prompt": "What is the writer's main conclusion?",
+      "options": [
+        { "id": "A", "text": "Procrastination can be cured completely with the right method." },
+        {
+          "id": "B",
+          "text": "It is more useful to look at what we are avoiding than to blame ourselves."
+        },
+        { "id": "C", "text": "People who procrastinate have a weak character." }
+      ],
+      "answer": "B",
+      "explanation": "Instead of asking \"Why am I so lazy?\", we can ask \"What is it about this task that I am trying to avoid?\" A is wrong: understanding it \"does not make it disappear\"; C is what the writer rejects."
+    }
+  ]
+}

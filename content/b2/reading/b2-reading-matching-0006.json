@@ -1,0 +1,64 @@
+{
+  "id": "b2-reading-matching-0006",
+  "level": "B2",
+  "activity": "reading",
+  "slot": "reading-1",
+  "topic": "mass tourism",
+  "title": "When the visitors outnumber the locals",
+  "instructions": "Read the article 'When the visitors outnumber the locals'. Match each paragraph (1-6) with the heading (A-I) that best summarises it. There are three headings you do not need. Use each heading only once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    { "id": "A", "text": "Squeezed out of their own homes" },
+    { "id": "B", "text": "A clear message: stay away" },
+    { "id": "C", "text": "A short stay with a big impact" },
+    { "id": "D", "text": "Airlines cut back" },
+    { "id": "E", "text": "Background actors in their own city" },
+    { "id": "F", "text": "Paying to get in" },
+    { "id": "G", "text": "Where the money really goes" },
+    { "id": "H", "text": "Good times for traditional shops" },
+    { "id": "I", "text": "The power of the individual traveller" }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Walk through the old centre of certain European cities on a summer morning and you will find it hard to hear the local language. On some days, visitors outnumber residents by more than ten to one. Locals describe a strange feeling of being out of place in the streets where they grew up, as if they had become part of the scenery for other people's holiday photos. Some say they avoid the centre altogether from June to September, leaving it to groups following a guide with a raised umbrella.",
+      "answer": "E",
+      "explanation": "Residents feel \"out of place\" in their own streets, \"as if they had become part of the scenery for other people's holiday photos\". B is wrong: the paragraph describes how residents feel; nobody tells tourists to stay away."
+    },
+    {
+      "id": "2",
+      "prompt": "The most serious consequence, however, concerns housing. Owners have discovered that renting a flat to tourists by the night is far more profitable than letting it to a family on a long-term contract. As more and more properties are converted, the supply of ordinary homes falls and rents climb. Young people who were born in these neighbourhoods often cannot afford to stay, and schools and local shops close as the permanent population shrinks.",
+      "answer": "A",
+      "explanation": "Flats are rented to tourists instead of families, rents rise and young people \"cannot afford to stay\" in the neighbourhoods where they were born."
+    },
+    {
+      "id": "3",
+      "prompt": "Defenders of tourism point out that it creates jobs and brings money into the local economy, which is true. But the picture is more complicated than it first appears. Many of the jobs are seasonal and badly paid, and a considerable part of the income ends up with international hotel chains, booking platforms and tour operators based elsewhere. The cleaning, the noise and the pressure on public services, meanwhile, remain a cost for the city itself.",
+      "answer": "G",
+      "explanation": "Tourism creates income, but much of it \"ends up with international hotel chains, booking platforms and tour operators based elsewhere\", while the city pays the costs. H is wrong: the paragraph does not say that traditional shops do well; paragraph 2 even says local shops close."
+    },
+    {
+      "id": "4",
+      "prompt": "Cruise ships illustrate the problem particularly well. A single large ship can release several thousand passengers into a small port at the same moment. Most of them stay for only a few hours, eat and sleep on board, and spend relatively little on land. Yet during those hours they fill the narrow streets around the main sights, making it difficult for residents to get to work or simply to buy bread.",
+      "answer": "C",
+      "explanation": "Cruise passengers stay \"only a few hours\" and spend little, but they fill the streets and cause problems for residents."
+    },
+    {
+      "id": "5",
+      "prompt": "Several destinations have decided that the situation cannot continue as it is. One Italian city now requires day visitors to buy a ticket before entering its historic centre on the busiest days, while a number of famous beaches and viewpoints can only be visited after booking a time slot online. Supporters argue that this is the only way to protect places that would otherwise be destroyed by their own popularity. Opponents fear that cities will turn into museums that only the wealthy can enter.",
+      "answer": "F",
+      "explanation": "The paragraph describes measures that make visitors buy a ticket or book before they can enter certain places."
+    },
+    {
+      "id": "6",
+      "prompt": "Travellers themselves are not without influence. Visiting popular places outside the high season, staying in a hotel rather than a flat in a residential building, or choosing a less famous town nearby all reduce the pressure on the most crowded spots. Spending money in family-run restaurants and shops also makes sure that more of it stays in the community. Tourism will not disappear, nor should it, but the way each of us chooses to travel can make a real difference.",
+      "answer": "I",
+      "explanation": "The paragraph explains that each traveller's choices can reduce the problem: \"the way each of us chooses to travel can make a real difference.\""
+    }
+  ]
+}
