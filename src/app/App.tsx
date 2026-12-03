@@ -9,6 +9,7 @@ import type { Repositories } from '../data/repositories';
 import { RepositoryProvider } from '../data/RepositoryProvider';
 import { ActivityHome } from '../features/activity/ActivityHome';
 import { HomePage } from '../features/home/HomePage';
+import { PracticeHub } from '../features/practice-hub/PracticeHub';
 import { MediationHub } from '../features/mediation/MediationHub';
 import { SettingsPage } from '../features/settings/SettingsPage';
 import { SpeakingHome } from '../features/speaking/SpeakingHome';
@@ -108,6 +109,7 @@ export function App({
                 <Routes>
                   <Route element={<AppLayout />}>
                     <Route index element={<HomePage />} />
+                    <Route path="practice" element={<PracticeHub />} />
                     <Route path="settings" element={<SettingsPage />} />
                     <Route path="reading" element={<ActivityHome activity="reading" />} />
                     <Route path="listening" element={<ActivityHome activity="listening" />} />

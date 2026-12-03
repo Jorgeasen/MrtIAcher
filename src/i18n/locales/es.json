@@ -8,6 +8,7 @@
   "nav": {
     "label": "Navegación principal",
     "home": "Inicio",
+    "practice": "Practicar",
     "reading": "Lectura",
     "listening": "Comprensión oral",
     "writing": "Escritura",
@@ -628,5 +629,12 @@
       "pendingLabel": "Nota pendiente, aprobado en {{min}}",
       "none": "Sin nota todavía, aprobado en {{min}}"
     }
+  },
+  "practiceHub": {
+    "reading": "Tres partes con textos de opinión y divulgación",
+    "listening": "Tres partes con audio",
+    "writing": "Producción y mediación escrita",
+    "speaking": "Monólogo y diálogo",
+    "mediation": "Mediación oral a partir de una infografía"
   }
 }

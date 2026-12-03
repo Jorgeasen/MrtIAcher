@@ -8,6 +8,7 @@
   "nav": {
     "label": "Main navigation",
     "home": "Home",
+    "practice": "Practice",
     "reading": "Reading",
     "listening": "Listening",
     "writing": "Writing",
@@ -628,5 +629,12 @@
       "pendingLabel": "Mark pending, pass mark {{min}}",
       "none": "No mark yet, pass mark {{min}}"
     }
+  },
+  "practiceHub": {
+    "reading": "Three parts with opinion and popular-science texts",
+    "listening": "Three parts with audio",
+    "writing": "Written production and mediation",
+    "speaking": "Monologue and dialogue",
+    "mediation": "Spoken mediation from an infographic"
   }
 }
