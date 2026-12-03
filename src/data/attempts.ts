@@ -51,7 +51,7 @@ export interface AttemptRepository {
   /** Completed attempts, newest first (by finishedAt). */
   listRecent(activity: AttemptActivity, limit: number): Promise<Attempt[]>;
   /** Task ids of completed attempts, newest first (index 0 = most recent), without duplicates. */
-  recentTaskIds(activity: AttemptActivity, limit: number): Promise<string[]>;
+  recentTaskIds(activity: AttemptActivity, limit?: number): Promise<string[]>;
 }
 
 const MODES: readonly string[] = ['task', 'section'];

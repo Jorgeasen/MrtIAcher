@@ -51,7 +51,7 @@ export function createMemoryRepositories(): Repositories {
         Promise.resolve(
           taskIdsNewestFirst(
             newestCompleted(ofActivity(activity), Number.POSITIVE_INFINITY),
-            limit,
+            limit ?? Number.POSITIVE_INFINITY,
           ),
         ),
     },

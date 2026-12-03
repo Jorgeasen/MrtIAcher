@@ -134,6 +134,29 @@ export function runAttemptRepositoryContract(
       expect(await repo.recentTaskIds('reading', 2)).toEqual(['t3', 't2']);
     });
 
+    it('recentTaskIds without a limit returns every completed task id', async () => {
+      const repo = await makeRepo();
+      for (let i = 0; i < 12; i++) await repo.save(completed(`a${i}`, 1000 + i, [`t${i}`]));
+      const ids = await repo.recentTaskIds('reading');
+      expect(ids).toHaveLength(12);
+      expect(ids[0]).toBe('t11');
+      expect(ids[11]).toBe('t0');
+    });
+
+    it('recentTaskIds ignores abandoned attempts', async () => {
+      const repo = await makeRepo();
+      await repo.save(
+        makeAttempt({
+          id: 'gone',
+          status: 'abandoned',
+          finishedAt: 5000,
+          tasks: [{ taskId: 't-x', answers: {}, plays: 0 }],
+        }),
+      );
+      await repo.save(completed('done', 1000, ['t-y']));
+      expect(await repo.recentTaskIds('reading')).toEqual(['t-y']);
+    });
+
     it('stores writing attempts with text and grading and finds them by activity', async () => {
       const repo = await makeRepo();
       const task = {

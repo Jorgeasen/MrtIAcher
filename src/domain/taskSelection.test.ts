@@ -29,6 +29,12 @@ describe('selectPracticeTask', () => {
   it('returns the least recent when all are recent (recentIds newest first)', () => {
     expect(selectPracticeTask(pool, {}, ['a', 'c', 'b'], () => 0)?.id).toBe('b');
   });
+  it('returns the only task not yet recent', () => {
+    const eight = Array.from({ length: 8 }, (_, i) => ref(`t${i}`, 's', `topic${i}`));
+    const recent = eight.slice(0, 7).map((t) => t.id);
+    for (const r of [0, 0.5, 0.99])
+      expect(selectPracticeTask(eight, {}, recent, () => r)?.id).toBe('t7');
+  });
   it('returns null when the type has no tasks', () => {
     expect(selectPracticeTask(pool, { type: 'gapped-text' }, [], () => 0)).toBeNull();
   });
@@ -119,5 +125,37 @@ describe('composeSection', () => {
       const section = composeSection(['s1', 's2'], pool2, ['2b'], mulberry32(seed));
       expect(section?.map((t) => t.id)).toEqual(['1b', '2a']);
     }
+  });
+});
+
+describe('composeSection over full rounds', () => {
+  const slots = ['s1', 's2', 's3'];
+  const pool = slots.flatMap((s, si) =>
+    Array.from({ length: 8 }, (_, i) => ref(`${s}-${i}`, s, `topic-${si}-${i}`)),
+  );
+  it('uses every task of each slot before repeating', () => {
+    let recent: string[] = [];
+    const seen = new Set<string>();
+    for (let n = 0; n < 8; n++) {
+      const section = composeSection(slots, pool, recent, () => 0.5);
+      expect(section).not.toBeNull();
+      const ids = (section ?? []).map((t) => t.id);
+      ids.forEach((id) => seen.add(id));
+      recent = [...ids, ...recent];
+    }
+    expect(seen.size).toBe(24);
+  });
+  it('after a full round, composeSection starts again from the least recent', () => {
+    let recent: string[] = [];
+    for (let n = 0; n < 8; n++) {
+      const ids = (composeSection(slots, pool, recent, () => 0.5) ?? []).map((t) => t.id);
+      recent = [...ids, ...recent];
+    }
+    const ninth = composeSection(slots, pool, recent, () => 0.5);
+    for (const t of ninth ?? []) {
+      const ofSlot = recent.filter((id) => pool.find((p) => p.id === id)?.slot === t.slot);
+      expect(t.id).toBe(ofSlot[ofSlot.length - 1]);
+    }
+    expect(ninth).toHaveLength(3);
   });
 });

@@ -17,7 +17,6 @@ import { resultsPath } from '../section/sectionHelpers';
 import { abandoned, resumePath, reviewPath } from '../practice/attemptHelpers';
 
 const RECENT_RESULTS = 5;
-const RECENT_TASKS = 10;
 
 export function ActivityHome({ activity }: { activity: ObjectiveActivity }) {
   const { t, i18n } = useTranslation();
@@ -36,7 +35,7 @@ export function ActivityHome({ activity }: { activity: ObjectiveActivity }) {
     let active = true;
     void Promise.all([
       attempts.listRecent(activity, RECENT_RESULTS),
-      attempts.recentTaskIds(activity, RECENT_TASKS),
+      attempts.recentTaskIds(activity),
       attempts.getInProgress(activity),
     ]).then(([results, ids, current]) => {
       if (!active) return;
