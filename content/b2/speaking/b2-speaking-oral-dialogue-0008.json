@@ -1,0 +1,25 @@
+{
+  "id": "b2-speaking-oral-dialogue-0008",
+  "level": "B2",
+  "activity": "speaking",
+  "type": "oral-dialogue",
+  "slot": "speaking-2",
+  "topic": "community gardens",
+  "title": "What to do with the empty land",
+  "instructions": "Talk with your partner about how to use a piece of land next to your building. Explain and defend your point of view, respond to your partner's arguments and try to reach an agreement on every point below.",
+  "situation": "You and your partner live in a block of flats with a large piece of empty land behind it. The owners' association has 5,000 euros to transform it and has asked the two of you to present a proposal at the next meeting. About 60 people live in the building, including many families with young children and several retired neighbours.",
+  "roles": {
+    "candidateA": "You want a community garden: 20 small plots where neighbours can grow vegetables, a compost area and a shed for tools, for about 4,000 euros. You think it would bring neighbours together, teach children where food comes from and give retired neighbours a useful activity.",
+    "candidateB": "Prefers a play area for children with some benches and trees, for about 4,500 euros, because there is no park nearby and the families in the building have nowhere safe to play. Worries that a garden would be used by only a few people, that the plots would be abandoned after one summer, and that nobody would look after the shared areas. Accepts the garden only if it is smaller (10 plots, about 2,000 euros), so that there is money for a small play area (about 3,000 euros), and a group of neighbours agrees to look after it; otherwise suggests the play area with a few raised beds of herbs and flowers that everyone can share."
+  },
+  "goals": [
+    "Decide how the land will be used.",
+    "Agree how to share the 5,000 euros.",
+    "Decide who will be responsible for looking after it."
+  ],
+  "allowedWords": ["compost"],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

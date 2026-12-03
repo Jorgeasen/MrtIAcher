@@ -1,0 +1,19 @@
+{
+  "id": "b2-speaking-oral-monologue-0007",
+  "level": "B2",
+  "activity": "speaking",
+  "type": "oral-monologue",
+  "slot": "speaking-1",
+  "topic": "university education",
+  "title": "Is university for everyone?",
+  "instructions": "Talk about studying after school. Use the three questions below to help you: answer all of them and develop your ideas with reasons, examples and your own opinion.",
+  "questions": [
+    "What did you or the people you know study after finishing school, and how did you or they make that decision?",
+    "Compare going to university with doing vocational training. What are the strengths of each option for finding a good job today?",
+    "Some people believe that university should be free for every student and paid for by taxes. Others think students should pay at least part of the cost. What is your view, and why?"
+  ],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

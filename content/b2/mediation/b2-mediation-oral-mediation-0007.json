@@ -1,0 +1,66 @@
+{
+  "id": "b2-mediation-oral-mediation-0007",
+  "level": "B2",
+  "activity": "mediation",
+  "type": "oral-mediation",
+  "slot": "mediation-oral",
+  "topic": "theatre",
+  "title": "A theatre season for Helen and Ian",
+  "instructions": "Look at the information about the theatre's winter season. Leave a voice message for Helen of two to two and a half minutes. Start by saying who you are and why you are calling, give her the information she needs and end the message in a suitable way.",
+  "recipient": "Helen, a Scottish friend who has just moved to your town with her husband, Ian.",
+  "situation": "Helen is 63 and Ian is 67. They both love plays, especially comedies and dramas, and Ian is also a big jazz fan, but neither of them enjoys dance. Ian uses a wheelchair. They always go to the theatre together, and Helen is happy to go to a concert with Ian. They will be away visiting family from 1 to 10 February. Helen has asked you about the theatre in your town, and you have found this information.",
+  "infographic": {
+    "title": "Northbridge Grand Theatre: winter season",
+    "source": "Northbridge Grand Theatre",
+    "sections": [
+      {
+        "heading": "What's on",
+        "facts": [
+          "The Lighthouse Keeper (drama): 15 to 17 January, 8 pm. 28 euros.",
+          "Swan Lake (ballet): 6 February, 7 pm. 40 euros.",
+          "Twelve Small Lies (comedy): 20 and 21 February, 8 pm. 24 euros.",
+          "Jazz in the Dark (concert): 5 March, 9 pm. 22 euros.",
+          "The Snow Queen (family show for ages 4 to 10): 13 March, 5 pm. 12 euros."
+        ]
+      },
+      {
+        "heading": "Save money",
+        "facts": [
+          "Season ticket: choose 3 or more shows and get 20% off each ticket.",
+          "Over-65s: 20% off single tickets. This cannot be combined with the season ticket."
+        ]
+      },
+      {
+        "heading": "Access for everyone",
+        "facts": [
+          "Four wheelchair spaces at every performance, in row F of the stalls, each with a seat next to it for a companion. Book these by phone only.",
+          "Lifts to all floors; adapted toilets on the ground floor.",
+          "Parking under the theatre: 2 euros an evening for ticket holders, with 2 spaces for disabled drivers."
+        ]
+      },
+      {
+        "heading": "Booking",
+        "facts": [
+          "Season tickets on sale from 1 December; single tickets from 15 December.",
+          "Box office and phone bookings: Tuesday to Saturday, 11 am to 2 pm and 5 to 8 pm."
+        ]
+      }
+    ]
+  },
+  "mediationFocus": "Tell Helen which shows they would enjoy and can go to, the cheapest way for them to buy tickets, and what Ian needs to know about access and booking.",
+  "mediationKey": "Expected selection: the shows for them are The Lighthouse Keeper (drama, 15 to 17 January), Twelve Small Lies (comedy, 20 or 21 February, after they are back) and Jazz in the Dark (5 March); Swan Lake is ballet, which they do not enjoy, and it is on 6 February, when they are away; The Snow Queen is a show for children. Jazz in the Dark is for Ian, but they always go together and Helen is happy to go with him. Three shows cost 74 euros per person at full price (28 + 24 + 22). For Ian (67) both discounts give 20% (the over-65 discount on single tickets or the season ticket), so he pays 59.20 either way; Helen (63) only gets a discount with the season ticket, otherwise she pays the full 74. Two season tickets are therefore the simplest and cheapest option: 59.20 each, 118.40 euros for the two (instead of 133.20 with single tickets). Wheelchair spaces (only four per performance, in row F, with a companion seat for Helen) must be booked by phone, so they should phone the box office (Tuesday to Saturday, 11 am to 2 pm or 5 to 8 pm) soon; season tickets are on sale from 1 December. Optional: lifts and adapted toilets; parking under the theatre for 2 euros an evening, with spaces for disabled drivers (useful if they come by car). Not needed: the date single tickets go on sale, the full list of prices. Accept approximate figures; a good message selects and compares for them instead of reading out the programme.",
+  "properNouns": [
+    "Helen",
+    "Ian",
+    "Northbridge",
+    "The Lighthouse Keeper",
+    "Swan Lake",
+    "Twelve Small Lies",
+    "Jazz in the Dark",
+    "The Snow Queen"
+  ],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

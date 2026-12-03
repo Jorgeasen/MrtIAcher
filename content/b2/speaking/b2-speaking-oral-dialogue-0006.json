@@ -1,0 +1,25 @@
+{
+  "id": "b2-speaking-oral-dialogue-0006",
+  "level": "B2",
+  "activity": "speaking",
+  "type": "oral-dialogue",
+  "slot": "speaking-2",
+  "topic": "home improvements",
+  "title": "A new kitchen or warmer rooms?",
+  "instructions": "Talk with your partner about how to spend your savings on your home. Explain and defend your point of view, respond to your partner's arguments and try to reach an agreement on every point below.",
+  "situation": "You and your partner live together in a house you bought five years ago. You have saved 9,000 euros to improve it this year, and a local builder has given you two prices: a new kitchen for 8,500 euros, or new windows and insulation for 7,000 euros, which would cut your heating and cooling bills by about 40%. At the moment these bills come to around 1,500 euros a year.",
+  "roles": {
+    "candidateA": "You want the new kitchen. The current one is twenty years old, the cupboards are falling apart and there is very little space to work, and you both enjoy cooking and having friends round for dinner. You think it would make the house a much nicer place to live every day and would increase its value if you ever sell it.",
+    "candidateB": "Prefers the windows and insulation: the house is cold in winter and very hot in summer, and saving about 600 euros a year means the work would pay for itself in under twelve years; there may also be a public grant for this kind of work. Thinks the old kitchen still works and can wait. Accepts a new kitchen only if it is a cheaper version (keeping the same layout and changing only the cupboards and worktop, about 4,000 euros), so that 3,000 euros can go to new windows in the bedrooms; otherwise suggests doing the insulation this year and the kitchen next year."
+  },
+  "goals": [
+    "Decide which work to do this year.",
+    "Agree how to spend the 9,000 euros.",
+    "Make a plan for the rest of the improvements."
+  ],
+  "allowedWords": ["worktop"],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

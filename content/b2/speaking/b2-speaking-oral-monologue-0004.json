@@ -1,0 +1,19 @@
+{
+  "id": "b2-speaking-oral-monologue-0004",
+  "level": "B2",
+  "activity": "speaking",
+  "type": "oral-monologue",
+  "slot": "speaking-1",
+  "topic": "advertising",
+  "title": "The power of advertising",
+  "instructions": "Talk about advertising. Use the three questions below to help you: answer all of them and develop your ideas with reasons, examples and your own opinion.",
+  "questions": [
+    "Think of an advertisement you remember well, for example on TV, online or in the street. What made it memorable, and did it influence what you thought or bought?",
+    "How does advertising affect children and young people? Should there be stricter rules about advertising aimed at them? Why or why not?",
+    "Some people argue that without advertising we would not have free websites, apps or TV channels. Is advertising a fair price to pay for this? Give reasons for your answer."
+  ],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

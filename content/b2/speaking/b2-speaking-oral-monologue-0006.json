@@ -1,0 +1,19 @@
+{
+  "id": "b2-speaking-oral-monologue-0006",
+  "level": "B2",
+  "activity": "speaking",
+  "type": "oral-monologue",
+  "slot": "speaking-1",
+  "topic": "fame",
+  "title": "The price of fame",
+  "instructions": "Talk about fame and famous people. Use the three questions below to help you: answer all of them and develop your ideas with reasons, examples and your own opinion.",
+  "questions": [
+    "Who is a well-known person you admire, and what has this person achieved? Why do you think he or she deserves to be famous?",
+    "Nowadays anyone can become famous on the internet. Why do you think so many young people want to be influencers, and what are the advantages and risks of this kind of fame?",
+    "Do famous people have a responsibility to set a good example? Should their private lives be protected from the media? Give your opinion with examples."
+  ],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "b2-speaking-oral-dialogue-0005",
+  "level": "B2",
+  "activity": "speaking",
+  "type": "oral-dialogue",
+  "slot": "speaking-2",
+  "topic": "fundraising",
+  "title": "Raising money for the shelter",
+  "instructions": "Talk with your partner about an event to raise money for a local charity. Explain and defend your point of view, respond to your partner's arguments and try to reach an agreement on every point below.",
+  "situation": "You and your partner volunteer for a local shelter for homeless people, which needs 3,000 euros to repair its kitchen before the winter. You have been asked to organise one fundraising event in November. You have six weeks to prepare it, and the shelter can give you 300 euros to cover the costs.",
+  "roles": {
+    "candidateA": "You want a charity concert at the town theatre with local bands, who have agreed to play for free. The theatre costs 300 euros for one evening and has 400 seats, so tickets at 10 euros could raise up to 4,000 euros. You think a concert would attract a lot of people, get attention in the local press and make the shelter better known.",
+    "candidateB": "Prefers a sponsored walk in the park, where participants pay 5 euros to enter and ask friends and family to sponsor them, with prizes given by local shops; it would cost almost nothing. Thinks the concert is risky: it uses the whole 300 euros, and if only half the seats are sold it would raise 2,000 euros, or 1,700 after paying for the theatre. Accepts the concert only if tickets are sold in advance and it goes ahead only when at least 330 tickets (enough to reach 3,000 euros after costs) have been sold two weeks before; otherwise suggests the sponsored walk with one band playing in the park at the finish."
+  },
+  "goals": [
+    "Choose the event.",
+    "Decide how to reduce the risk of not raising 3,000 euros.",
+    "Agree how to advertise the event."
+  ],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "b2-speaking-oral-dialogue-0004",
+  "level": "B2",
+  "activity": "speaking",
+  "type": "oral-dialogue",
+  "slot": "speaking-2",
+  "topic": "phones at school",
+  "title": "Phones at school",
+  "instructions": "Talk with your partner about the rules on mobile phones at your school. Explain and defend your point of view, respond to your partner's arguments and try to reach an agreement on every point below.",
+  "situation": "You and your partner are the parents' representatives on the council of a secondary school with students aged 12 to 18. The school is going to change its rules on mobile phones next year, and the council will vote on a proposal next month. The two of you have to agree on what the parents' representatives will propose.",
+  "roles": {
+    "candidateA": "You want a complete ban: students should leave their phones in lockers at the entrance from 8:30 am to 3 pm, including the breaks. You have read that phones distract students in class, harm their concentration and make bullying easier, and you have noticed that at break time students no longer talk or play together.",
+    "candidateB": "Thinks a complete ban is unrealistic and old-fashioned: phones are useful for learning (dictionaries, research, apps that teachers use) and many parents want to be able to contact their children, especially those who travel to school alone. Worries that older students will simply break the rule. Accepts a ban only for students under 16, with older students allowed to use their phones at break time, and phones allowed in class whenever a teacher asks for them; otherwise suggests keeping phones switched off in bags, with clear punishments for misuse."
+  },
+  "goals": [
+    "Decide which rule to propose.",
+    "Agree whether the same rule should apply to all ages.",
+    "Decide what should happen when a student breaks the rule."
+  ],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

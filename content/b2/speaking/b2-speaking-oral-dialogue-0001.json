@@ -1,0 +1,24 @@
+{
+  "id": "b2-speaking-oral-dialogue-0001",
+  "level": "B2",
+  "activity": "speaking",
+  "type": "oral-dialogue",
+  "slot": "speaking-2",
+  "topic": "sharing housework",
+  "title": "Fair shares in a shared flat",
+  "instructions": "Talk with your partner about how to organise the housework in your flat. Explain and defend your point of view, respond to your partner's arguments and try to reach an agreement on every point below.",
+  "situation": "You and your partner share a flat with two other people. There have been several arguments about cleaning and the state of the kitchen, and the two of you have offered to propose a new system at the flat meeting on Sunday. The household account has 240 euros left over from last year.",
+  "roles": {
+    "candidateA": "You want to use the 240 euros to pay a cleaner to come every two weeks for three hours. Each visit costs 60 euros, so the money would last two months; after that, each of the four flatmates would pay 30 euros a month to keep the service. You think everyone is too busy with work and studies to clean properly, and a professional cleaner would put an end to the arguments.",
+    "candidateB": "Prefers a weekly rota in which each flatmate is responsible for one area (kitchen, bathroom, living room, rubbish and recycling), with the areas changing every week, and would spend the 240 euros on a dishwasher, which would solve most of the kitchen arguments. Thinks 30 euros a month each is too much for the two flatmates who are students, and that adults should learn to clean up after themselves. Accepts a cleaner only once a month for a deep clean of the kitchen and bathroom, paid from the 240 euros (so it lasts four months), with the rota for everyday tasks; otherwise suggests the dishwasher plus the rota, with a 5-euro payment into the household account from anyone who skips their turn."
+  },
+  "goals": [
+    "Decide how the cleaning will be organised.",
+    "Agree how to spend the 240 euros.",
+    "Agree what happens if someone does not do their part."
+  ],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

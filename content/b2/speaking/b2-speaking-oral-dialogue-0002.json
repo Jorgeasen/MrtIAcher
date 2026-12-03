@@ -1,0 +1,24 @@
+{
+  "id": "b2-speaking-oral-dialogue-0002",
+  "level": "B2",
+  "activity": "speaking",
+  "type": "oral-dialogue",
+  "slot": "speaking-2",
+  "topic": "team building",
+  "title": "A day out for the team",
+  "instructions": "Talk with your partner about an activity for your team at work. Explain and defend your point of view, respond to your partner's arguments and try to reach an agreement on every point below.",
+  "situation": "You and your partner work in the same department of a company, a team of 14 people. Since two departments were joined last year there have been some tensions, so your manager has given you 700 euros to organise an activity to improve relations. It will take place on a Friday next month, during working hours (9 am to 5 pm), and the company will pay for any transport.",
+  "roles": {
+    "candidateA": "You want an outdoor adventure day at a park one hour away by coach: a climbing and zip-line course in the morning and a barbecue lunch, for 45 euros a person (630 euros for the team). You think doing something physical and a bit challenging together will help people trust each other and talk to colleagues they do not usually work with.",
+    "candidateB": "Prefers a cookery workshop in the city, within walking distance of the office, where the team cooks a meal in small groups and then eats it together, for 40 euros a person (560 euros). Points out that some colleagues are older, have back problems or are afraid of heights, and that anyone who cannot take part will feel left out, which would make the tensions worse. Accepts the adventure day only if there is a gentler option for those who want it (for example a guided walk in the park at the same time) and everyone has lunch together; otherwise suggests the cookery workshop, with the 140 euros left over spent on drinks after work."
+  },
+  "goals": [
+    "Choose the activity.",
+    "Make sure everyone in the team can take part.",
+    "Decide how to use the budget."
+  ],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

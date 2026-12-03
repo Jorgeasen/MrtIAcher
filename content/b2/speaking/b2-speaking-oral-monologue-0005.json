@@ -1,0 +1,19 @@
+{
+  "id": "b2-speaking-oral-monologue-0005",
+  "level": "B2",
+  "activity": "speaking",
+  "type": "oral-monologue",
+  "slot": "speaking-1",
+  "topic": "growing older",
+  "title": "A longer life",
+  "instructions": "Talk about older people and an ageing society. Use the three questions below to help you: answer all of them and develop your ideas with reasons, examples and your own opinion.",
+  "questions": [
+    "How do the older people in your family or community spend their time, and what role do they play in the lives of younger generations?",
+    "In many countries people are living longer than ever. What challenges does this create for families and for society, and how should they be dealt with?",
+    "When older people need help in their daily lives, is it better for them to stay at home with their family or to move to a care home? Discuss the advantages and disadvantages of both options."
+  ],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

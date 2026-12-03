@@ -1,0 +1,19 @@
+{
+  "id": "b2-speaking-oral-monologue-0001",
+  "level": "B2",
+  "activity": "speaking",
+  "type": "oral-monologue",
+  "slot": "speaking-1",
+  "topic": "working from home",
+  "title": "Working from home",
+  "instructions": "Talk about working from home. Use the three questions below to help you: answer all of them and develop your ideas with reasons, examples and your own opinion.",
+  "questions": [
+    "How common is working from home in your country or among the people you know, and how has it changed their daily lives since it became more widespread?",
+    "What are the main advantages and disadvantages of working from home, both for employees and for companies? Which of them matter most, in your opinion?",
+    "Some people believe that in the future most offices will disappear. To what extent do you agree, and what consequences could this have for cities and for our social lives?"
+  ],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

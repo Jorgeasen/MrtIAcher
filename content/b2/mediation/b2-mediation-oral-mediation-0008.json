@@ -1,0 +1,58 @@
+{
+  "id": "b2-mediation-oral-mediation-0008",
+  "level": "B2",
+  "activity": "mediation",
+  "type": "oral-mediation",
+  "slot": "mediation-oral",
+  "topic": "second-hand markets",
+  "title": "Selling up before the move",
+  "instructions": "Look at the information about the second-hand market. Leave a voice message for Megan of two to two and a half minutes. Start by saying who you are and why you are calling, give her the information she needs and end the message in a suitable way.",
+  "recipient": "Megan, your neighbour from Wales.",
+  "situation": "Megan is going back to Wales for good on Saturday 27 March, and she wants to sell the things she cannot take with her: a sofa, a large wardrobe, about a hundred books, some pictures, plates and glasses, a microwave and a toaster. She does not have a car, but you have offered to drive her and her things to the market in your car on Sunday mornings. She has asked you about the market in your town, and you have found this information.",
+  "infographic": {
+    "title": "Fairfield Second-Hand Market",
+    "source": "Fairfield Town Council, Markets Office",
+    "sections": [
+      {
+        "heading": "When and where",
+        "facts": [
+          "Every Sunday from 8 am to 1 pm, March to October, in the car park of the Fairfield Sports Ground.",
+          "First market of the year: Sunday 7 March.",
+          "Sellers can arrive from 6:30 am to set up."
+        ]
+      },
+      {
+        "heading": "Pitch prices (per Sunday)",
+        "facts": [
+          "Car pitch (sell from your car and a table next to it): 15 euros.",
+          "Van pitch: 25 euros.",
+          "Table only, for sellers who come on foot: 8 euros.",
+          "Book online by the Thursday before and pay 2 euros less."
+        ]
+      },
+      {
+        "heading": "Rules for sellers",
+        "facts": [
+          "Large furniture (sofas, wardrobes, beds) can only be sold from van pitches.",
+          "Electrical items can only be sold with a safety test certificate.",
+          "No food or drink for sale.",
+          "Leave your pitch clean: anything left behind costs 20 euros."
+        ]
+      },
+      {
+        "heading": "Not sold?",
+        "facts": [
+          "Second Chance, a charity shop, collects furniture in good condition from your home for free. Book at least a week in advance.",
+          "Recycling point at the market for books and clothes."
+        ]
+      }
+    ]
+  },
+  "mediationFocus": "Tell Megan how she can sell her things at the market before she leaves, what it will cost her and what to do with anything she cannot sell there.",
+  "mediationKey": "Expected selection: the market is on Sundays from 8 am to 1 pm and starts on Sunday 7 March, so before she leaves on 27 March she has three Sundays: 7, 14 and 21 March; sellers can arrive from 6:30 am to set up. As you are taking her by car, she needs a car pitch: 15 euros a Sunday, or 13 if she books online by the Thursday before (for example 26 euros for two Sundays, 39 for all three). The sofa and the wardrobe cannot be sold from a car pitch (large furniture only from van pitches, and you have no van), so the best option is to ask Second Chance to collect them from her home for free, booking at least a week in advance (ideally by mid-March and no later than 19 March, to have them collected before she leaves). The microwave and the toaster can only be sold with a safety test certificate, so she should leave them out or find another way to get rid of them (for example giving them to a friend; any sensible idea is fine). Books she does not sell can go to the recycling point at the market, and she must leave the pitch clean or pay 20 euros. Not needed: the van pitch and table-only prices (unless used to explain why the car pitch is best), the rule about food and drink, the months from April to October. Accept approximate figures; a good message works out the dates and the cost for her and explains what she cannot sell and why, instead of reading out the rules.",
+  "properNouns": ["Megan", "Wales", "Fairfield", "Second Chance"],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}
