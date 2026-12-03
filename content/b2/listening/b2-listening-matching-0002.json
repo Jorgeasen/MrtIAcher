@@ -1,0 +1,125 @@
+{
+  "id": "b2-listening-matching-0002",
+  "level": "B2",
+  "activity": "listening",
+  "slot": "listening-1",
+  "topic": "adult education",
+  "title": "Back to the classroom",
+  "instructions": "You will hear six adults talking about going back to study. Match each speaker (1-6) with the statement (A-H) that best describes their experience. There are two statements you do not need. Use each statement only once. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    {
+      "id": "A",
+      "text": "They were afraid they would feel out of place because of their age."
+    },
+    {
+      "id": "B",
+      "text": "They had to cut down their working hours."
+    },
+    {
+      "id": "C",
+      "text": "They chose to study something completely unrelated to their work."
+    },
+    {
+      "id": "D",
+      "text": "A bad memory from their schooldays nearly put them off."
+    },
+    {
+      "id": "E",
+      "text": "They intend to start a new career when they finish."
+    },
+    {
+      "id": "F",
+      "text": "Distance learning has worked out better than they had imagined."
+    },
+    {
+      "id": "G",
+      "text": "Their company is covering the cost of the course."
+    },
+    {
+      "id": "H",
+      "text": "They get more anxious about tests now than when they were young."
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Speaker 1",
+      "answer": "F",
+      "explanation": "She thought online courses \"were second best\", but \"I've honestly found it easier than sitting in a lecture hall.\""
+    },
+    {
+      "id": "2",
+      "prompt": "Speaker 2",
+      "answer": "C",
+      "explanation": "An accountant, he \"deliberately picked something that had nothing to do with spreadsheets\". E is wrong: his colleagues think he will leave, \"but I'm not. I like my job.\""
+    },
+    {
+      "id": "3",
+      "prompt": "Speaker 3",
+      "answer": "A",
+      "explanation": "\"I'd convinced myself the room would be full of eighteen-year-olds who'd look at me as if I was someone's mother who'd got lost.\" G is wrong: \"My company wouldn't contribute to the fees\"."
+    },
+    {
+      "id": "4",
+      "prompt": "Speaker 4",
+      "answer": "H",
+      "explanation": "\"Exams don't get easier with age. If anything, they're worse ... Now I lie awake the night before\"."
+    },
+    {
+      "id": "5",
+      "prompt": "Speaker 5",
+      "answer": "D",
+      "explanation": "A teacher read out her low marks in front of everyone, \"For thirty years I believed I was stupid ... I nearly didn't send the application.\""
+    },
+    {
+      "id": "6",
+      "prompt": "Speaker 6",
+      "answer": "B",
+      "explanation": "\"I went to my manager and asked to go down to four days a week.\""
+    }
+  ],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Speaker 1",
+        "voice": "en_GB-vctk-medium:p240",
+        "text": "I'd always assumed online courses were second best, that you'd sit alone in front of a screen and give up after three weeks. I only signed up for an online history degree because there's no university within two hours of where I live. But actually, the discussion groups are really lively, and I can study at five in the morning, before the kids wake up, which is when my brain works best. I've honestly found it easier than sitting in a lecture hall."
+      },
+      {
+        "speaker": "Speaker 2",
+        "voice": "en_GB-vctk-medium:p256",
+        "text": "I've been an accountant for twenty-two years. Numbers, all day long. So when I decided to go back to college, I deliberately picked something that had nothing to do with spreadsheets. I'm doing a part-time course in garden design. My colleagues are convinced I'm going to leave and become a gardener, but I'm not. I like my job. This just uses a part of my brain that had been asleep for years."
+      },
+      {
+        "speaker": "Speaker 3",
+        "voice": "en_GB-vctk-medium:p297",
+        "text": "On the first day, I almost turned round at the door. I was fifty-three, and I'd convinced myself the room would be full of eighteen-year-olds who'd look at me as if I was someone's mother who'd got lost. In fact, there were people of all ages, and the woman next to me was nearly seventy. My company wouldn't contribute to the fees, which annoyed me, but I'm paying for it myself, and I don't regret a single dollar."
+      },
+      {
+        "speaker": "Speaker 4",
+        "voice": "en_GB-vctk-medium:p364",
+        "text": "What nobody tells you is that exams don't get easier with age. If anything, they're worse. At eighteen I'd walk into an exam hall without a care in the world. Now I lie awake the night before, going over everything again and again. I think it's because I've got more to lose. My wife says I'm far more nervous than our son was before his final exams last year."
+      },
+      {
+        "speaker": "Speaker 5",
+        "voice": "en_GB-vctk-medium:p253",
+        "text": "I left school at sixteen, and to be honest, I was glad to. I had a maths teacher who used to read our marks out loud in front of everyone, and mine were always the lowest. For thirty years I believed I was stupid. When my daughter suggested an evening class, my first reaction was panic. I nearly didn't send the application. Now I'm halfway through a psychology course, purely for my own interest, and I got the top grade in my last piece of work."
+      },
+      {
+        "speaker": "Speaker 6",
+        "voice": "en_GB-vctk-medium:p374",
+        "text": "For the first year I tried to fit the course around a full-time job, and it nearly broke me. I was writing essays at midnight and falling asleep in meetings. In the end I went to my manager and asked to go down to four days a week. It means less money, obviously, but it was the only way to do the course properly and still see my family."
+      }
+    ],
+    "audio": "content-audio/b2/b2-listening-matching-0002.opus",
+    "durationSeconds": 159.9,
+    "scriptHash": "b221410ad1ca5aad5845cb7199743ba2f05dff268d1b8623a653dd803f2e24a7"
+  }
+}

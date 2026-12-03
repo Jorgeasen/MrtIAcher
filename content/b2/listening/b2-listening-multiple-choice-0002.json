@@ -1,0 +1,325 @@
+{
+  "id": "b2-listening-multiple-choice-0002",
+  "level": "B2",
+  "activity": "listening",
+  "slot": "listening-2",
+  "topic": "smart homes",
+  "title": "Is your home too clever?",
+  "instructions": "You will hear a radio programme about smart devices in the home, with a technology journalist and an older listener. For questions 1-10, choose the correct answer (A, B or C). You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "multiple-choice",
+  "items": [
+    {
+      "id": "1",
+      "prompt": "How did Arjun's feelings about the connected house change during the month?",
+      "options": [
+        {
+          "id": "A",
+          "text": "He liked it more as he learned how to use it."
+        },
+        {
+          "id": "B",
+          "text": "He was disappointed with it from the very first day."
+        },
+        {
+          "id": "C",
+          "text": "His early enthusiasm soon gave way to irritation."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"The first few days were genuinely exciting ... But the novelty wore off quickly, and by the second week, I was spending more time fixing things than enjoying them.\""
+    },
+    {
+      "id": "2",
+      "prompt": "Which device did Arjun find most worthwhile?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The one that controlled the temperature."
+        },
+        {
+          "id": "B",
+          "text": "The one that kept track of the food."
+        },
+        {
+          "id": "C",
+          "text": "The one that locked the front door."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"The heating system was the real winner ... it used about fifteen percent less energy\". The fridge was \"a complete waste of money\" and the lock left him outside."
+    },
+    {
+      "id": "3",
+      "prompt": "What does Arjun think about privacy?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Smart speakers secretly record everything people say and send it to the companies."
+        },
+        {
+          "id": "B",
+          "text": "The bigger danger is data people agree to share without noticing."
+        },
+        {
+          "id": "C",
+          "text": "Companies are not permitted to pass on personal information."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"The bigger issue is the information they collect quite openly ... the terms and conditions, which almost nobody reads, often allow companies to share it.\" A is wrong: most speakers \"aren't recording everything you say\"."
+    },
+    {
+      "id": "4",
+      "prompt": "What does Arjun advise listeners to do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Avoid buying devices that share data automatically."
+        },
+        {
+          "id": "B",
+          "text": "Check the options as soon as they install a device."
+        },
+        {
+          "id": "C",
+          "text": "Read the terms and conditions before buying anything."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"Spend ten minutes going through the settings when you first set a device up.\" C is wrong: \"I'm not going to tell people to read forty pages of terms and conditions\"."
+    },
+    {
+      "id": "5",
+      "prompt": "Why was Margaret against the devices at first?",
+      "options": [
+        {
+          "id": "A",
+          "text": "She expected them to be too complicated."
+        },
+        {
+          "id": "B",
+          "text": "She did not want her son to spend money on her."
+        },
+        {
+          "id": "C",
+          "text": "She was afraid of losing her independence."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"I thought it was a way of keeping an eye on me, and I value my independence.\""
+    },
+    {
+      "id": "6",
+      "prompt": "What problem does Margaret still have?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The app looks different every time it changes."
+        },
+        {
+          "id": "B",
+          "text": "The speaker cannot understand anything she says."
+        },
+        {
+          "id": "C",
+          "text": "Her granddaughter is rarely available to help her."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"Every time it updates, everything moves around.\" B is wrong: the speaker \"doesn't always understand my accent\", which is not the same as never."
+    },
+    {
+      "id": "7",
+      "prompt": "Why, according to Arjun, are many products unsuitable for older users?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The people who design them are thinking mainly of users like themselves."
+        },
+        {
+          "id": "B",
+          "text": "They are too expensive for people on a pension."
+        },
+        {
+          "id": "C",
+          "text": "Older people are simply not interested in buying new kinds of technology for their homes."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"The products are designed by young engineers for people like themselves, people who enjoy setting things up.\""
+    },
+    {
+      "id": "8",
+      "prompt": "What worries Arjun about the cost of smart devices?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Most families still cannot afford them."
+        },
+        {
+          "id": "B",
+          "text": "They may stop working properly even when they are not broken."
+        },
+        {
+          "id": "C",
+          "text": "Repairing a broken device usually costs more than buying a completely new one."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"Companies stop supporting them after a few years, and then they stop working properly, even though there's nothing wrong with the hardware.\" A is wrong: \"Prices have fallen a lot.\""
+    },
+    {
+      "id": "9",
+      "prompt": "What does Margaret tell her friends?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Make sure somebody will be there to help when problems come up."
+        },
+        {
+          "id": "B",
+          "text": "Only buy devices that you can set up on your own."
+        },
+        {
+          "id": "C",
+          "text": "Wait until the prices come down further."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"Get someone you trust to set it up, and make sure they'll still be around to help when things go wrong.\""
+    },
+    {
+      "id": "10",
+      "prompt": "What does Arjun predict for the future?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Most people will give up smart technology completely."
+        },
+        {
+          "id": "B",
+          "text": "Within ten years, almost every object in the home will be connected to the internet."
+        },
+        {
+          "id": "C",
+          "text": "People will keep only the devices they find really useful."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"People will keep the two or three things that genuinely make life easier, and forget the rest.\""
+    }
+  ],
+  "properNouns": ["Fiona", "Arjun", "Mehta", "Margaret", "Hill"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Fiona",
+        "voice": "en_GB-vctk-medium:p230",
+        "text": "More and more of us are filling our homes with so-called smart devices: speakers we talk to, lights we control from our phones, even fridges that tell us when we're running out of milk. But are they making our lives easier, or just more complicated? With me is technology journalist Arjun Mehta. Arjun, you've just spent a month living in a fully connected house for a magazine article. How was it?"
+      },
+      {
+        "speaker": "Arjun",
+        "voice": "en_GB-vctk-medium:p376",
+        "text": "Mixed, I'd say. The first few days were genuinely exciting. I'd walk in, the lights would come on, and the heating would already be at the perfect temperature. But the novelty wore off quickly, and by the second week, I was spending more time fixing things than enjoying them. At one point the front door lock decided it needed an update at eleven at night, and I was stuck outside for twenty minutes."
+      },
+      {
+        "speaker": "Fiona",
+        "voice": "en_GB-vctk-medium:p230",
+        "text": "That sounds stressful. Was anything actually useful?"
+      },
+      {
+        "speaker": "Arjun",
+        "voice": "en_GB-vctk-medium:p376",
+        "text": "Oh, definitely. The heating system was the real winner. It learns when you're usually at home and adjusts itself, and over the month it used about fifteen percent less energy than my own flat normally does. That's not a small number. The talking fridge, on the other hand, was a complete waste of money. It kept telling me I'd run out of eggs when there were six of them sitting right in front of it."
+      },
+      {
+        "speaker": "Fiona",
+        "voice": "en_GB-vctk-medium:p230",
+        "text": "A lot of listeners have written in about privacy. Should we be worried that these devices are listening to us?"
+      },
+      {
+        "speaker": "Arjun",
+        "voice": "en_GB-vctk-medium:p376",
+        "text": "It's a fair concern, but I think people often worry about the wrong thing. Most smart speakers aren't recording everything you say and sending it off somewhere, whatever you might read online. The bigger issue is the information they collect quite openly: when you get up, when the house is empty, what you buy. That data is valuable, and the terms and conditions, which almost nobody reads, often allow companies to share it."
+      },
+      {
+        "speaker": "Fiona",
+        "voice": "en_GB-vctk-medium:p230",
+        "text": "So what would you advise?"
+      },
+      {
+        "speaker": "Arjun",
+        "voice": "en_GB-vctk-medium:p376",
+        "text": "Look, I'm not going to tell people to read forty pages of terms and conditions. Nobody will. But spend ten minutes going through the settings when you first set a device up. Most of them let you switch off the data sharing, but it's never the default option. Companies count on people being too lazy to change it."
+      },
+      {
+        "speaker": "Fiona",
+        "voice": "en_GB-vctk-medium:p230",
+        "text": "Our second guest is Margaret Hill, who's eighty-two and lives alone. Margaret, I understand your family installed some of these devices for you?"
+      },
+      {
+        "speaker": "Margaret",
+        "voice": "en_GB-vctk-medium:p236",
+        "text": "That's right. My son put everything in last year, after I had a fall. I'll be honest, I was against it. I thought it was a way of keeping an eye on me, and I value my independence. But I've changed my mind. If I fall now, I can just call out and the speaker phones my son. And I can turn the lights on without going down the stairs in the dark."
+      },
+      {
+        "speaker": "Fiona",
+        "voice": "en_GB-vctk-medium:p230",
+        "text": "Was it difficult to learn?"
+      },
+      {
+        "speaker": "Margaret",
+        "voice": "en_GB-vctk-medium:p236",
+        "text": "Not the speaker. You just talk to it like a person, although it doesn't always understand my accent. The phone app was another story. The buttons are tiny, and every time it updates, everything moves around. My granddaughter has written me instructions on a card, but they're out of date every few months."
+      },
+      {
+        "speaker": "Fiona",
+        "voice": "en_GB-vctk-medium:p230",
+        "text": "Arjun, is the industry thinking enough about older users?"
+      },
+      {
+        "speaker": "Arjun",
+        "voice": "en_GB-vctk-medium:p376",
+        "text": "Not nearly enough. It's ironic, because older people living alone are probably the ones who benefit most. But the products are designed by young engineers for people like themselves, people who enjoy setting things up. Margaret's experience with the app is very common."
+      },
+      {
+        "speaker": "Fiona",
+        "voice": "en_GB-vctk-medium:p230",
+        "text": "And what about cost? Is this only for the wealthy?"
+      },
+      {
+        "speaker": "Arjun",
+        "voice": "en_GB-vctk-medium:p376",
+        "text": "Prices have fallen a lot. A basic smart speaker costs less than a family meal out. But what people forget is that the devices don't last. Companies stop supporting them after a few years, and then they stop working properly, even though there's nothing wrong with the hardware. That's bad for your wallet and terrible for the environment."
+      },
+      {
+        "speaker": "Fiona",
+        "voice": "en_GB-vctk-medium:p230",
+        "text": "Margaret, would you recommend them to your friends?"
+      },
+      {
+        "speaker": "Margaret",
+        "voice": "en_GB-vctk-medium:p236",
+        "text": "Some of them, yes. Several of my friends have asked about the speaker since I told them about my fall. But I tell them: get someone you trust to set it up, and make sure they'll still be around to help when things go wrong. Because they will."
+      },
+      {
+        "speaker": "Fiona",
+        "voice": "en_GB-vctk-medium:p230",
+        "text": "Arjun, finally: in ten years, will every home be smart?"
+      },
+      {
+        "speaker": "Arjun",
+        "voice": "en_GB-vctk-medium:p376",
+        "text": "Most will have some of it, but I suspect we'll be more selective. The idea of a home where absolutely everything is connected will look a bit silly. People will keep the two or three things that genuinely make life easier, and forget the rest. Nobody's going to miss the fridge."
+      }
+    ],
+    "audio": "content-audio/b2/b2-listening-multiple-choice-0002.opus",
+    "durationSeconds": 286.7,
+    "scriptHash": "efed70f3adffe8f5df0f6562bec3596ff855bbe2fa1dfeaf231d4c21e4a8e309"
+  }
+}

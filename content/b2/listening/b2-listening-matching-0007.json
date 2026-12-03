@@ -1,0 +1,126 @@
+{
+  "id": "b2-listening-matching-0007",
+  "level": "B2",
+  "activity": "listening",
+  "slot": "listening-1",
+  "topic": "taking up a sport",
+  "title": "Never too late to start",
+  "instructions": "You will hear six people talking about a sport they took up as adults. Match each speaker (1-6) with the statement (A-H) that best describes them. There are two statements you do not need. Use each statement only once. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    {
+      "id": "A",
+      "text": "They started on a doctor's advice."
+    },
+    {
+      "id": "B",
+      "text": "They value the company more than the exercise."
+    },
+    {
+      "id": "C",
+      "text": "They hurt themselves by trying to progress too quickly."
+    },
+    {
+      "id": "D",
+      "text": "They now compete at a national level."
+    },
+    {
+      "id": "E",
+      "text": "They began after a child pointed out that they were inactive."
+    },
+    {
+      "id": "F",
+      "text": "It helps them to forget about pressure at work."
+    },
+    {
+      "id": "G",
+      "text": "They chose it because it cost very little to start."
+    },
+    {
+      "id": "H",
+      "text": "They were inspired by watching a major sporting event."
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Speaker 1",
+      "answer": "G",
+      "explanation": "\"Running appealed to me because all you need is a pair of decent shoes. No membership, no equipment\". A is wrong: \"My doctor's pleased ... but that wasn't why I started.\""
+    },
+    {
+      "id": "2",
+      "prompt": "Speaker 2",
+      "answer": "H",
+      "explanation": "\"I watched the women's rowing final at the Olympics, and something just clicked.\""
+    },
+    {
+      "id": "3",
+      "prompt": "Speaker 3",
+      "answer": "C",
+      "explanation": "He rode a hundred kilometres every weekend from the start, his knee hurt, and \"I'd simply tried to do far too much, far too fast.\""
+    },
+    {
+      "id": "4",
+      "prompt": "Speaker 4",
+      "answer": "E",
+      "explanation": "\"One of them said, but Mum, you never do any. She was right.\""
+    },
+    {
+      "id": "5",
+      "prompt": "Speaker 5",
+      "answer": "B",
+      "explanation": "\"The football itself is secondary. What I really go for is the conversation afterwards\". D is wrong: some teammates were picked for a national team, \"Not me.\""
+    },
+    {
+      "id": "6",
+      "prompt": "Speaker 6",
+      "answer": "F",
+      "explanation": "\"After a bad day at work, an hour of climbing clears my head better than anything else I've tried.\""
+    }
+  ],
+  "properNouns": ["Olympics"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Speaker 1",
+        "voice": "en_GB-vctk-medium:p279",
+        "text": "I'd tried gyms before, but I always ended up paying for months I didn't use. Running appealed to me because all you need is a pair of decent shoes. No membership, no equipment, no fixed times. I've been doing it for two years now, and I've done three half-marathons. My doctor's pleased, obviously, but that wasn't why I started."
+      },
+      {
+        "speaker": "Speaker 2",
+        "voice": "en_GB-vctk-medium:p249",
+        "text": "I'd never been sporty. At school I was always the last one to be picked for a team. But I watched the women's rowing final at the Olympics, and something just clicked. Those women were so strong and so calm. The next week I went along to the rowing club near my house. I was forty-one, and terrified, but they were very welcoming. I'm not fast, but I love it."
+      },
+      {
+        "speaker": "Speaker 3",
+        "voice": "en_GB-vctk-medium:p311",
+        "text": "I got really excited about cycling and bought an expensive road bike. In the first month I was riding a hundred kilometres every weekend, because I wanted to catch up with friends who'd been riding for years. Then my knee started to hurt, and I ignored it. I ended up unable to ride at all for three months. The physical therapist told me I'd simply tried to do far too much, far too fast."
+      },
+      {
+        "speaker": "Speaker 4",
+        "voice": "en_GB-vctk-medium:p313",
+        "text": "My two daughters were spending hours on their phones, and I kept telling them to get some exercise. Then one of them said, but Mum, you never do any. She was right. So I joined a beginners' swimming class, partly to prove a point. Now we all go together on Saturday mornings, and the girls race me. They usually win."
+      },
+      {
+        "speaker": "Speaker 5",
+        "voice": "en_GB-vctk-medium:p252",
+        "text": "I joined a walking football team. It's football for over-fifties, and you're not allowed to run. Honestly, the football itself is secondary. What I really go for is the conversation afterwards in the café. Since I retired, it's the main time in the week when I'm with other people. Some of the lads take it very seriously, and a couple have just been picked for a national team. Not me. I just like the company."
+      },
+      {
+        "speaker": "Speaker 6",
+        "voice": "en_GB-vctk-medium:p270",
+        "text": "I work in a hospital emergency department, and some shifts are really tough. About a year ago I started climbing at an indoor wall, and I've found that when I'm on the wall, I can't think about anything else. You have to concentrate completely on the next move. After a bad day at work, an hour of climbing clears my head better than anything else I've tried."
+      }
+    ],
+    "audio": "content-audio/b2/b2-listening-matching-0007.opus",
+    "durationSeconds": 135.8,
+    "scriptHash": "896857df70911c6334de248b123a7559229e45db2bd7a94871d458bae70dc0be"
+  }
+}

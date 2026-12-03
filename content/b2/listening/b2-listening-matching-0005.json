@@ -1,0 +1,125 @@
+{
+  "id": "b2-listening-matching-0005",
+  "level": "B2",
+  "activity": "listening",
+  "slot": "listening-1",
+  "topic": "second-hand shopping",
+  "title": "Pre-loved: buying second-hand",
+  "instructions": "You will hear six people talking about buying second-hand things. Match each speaker (1-6) with the statement (A-H) that best describes them. There are two statements you do not need. Use each statement only once. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    {
+      "id": "A",
+      "text": "They get rid of things as well as buying them."
+    },
+    {
+      "id": "B",
+      "text": "They often change the clothes they buy so that they fit."
+    },
+    {
+      "id": "C",
+      "text": "They love not knowing what they will find."
+    },
+    {
+      "id": "D",
+      "text": "They were let down by a seller they never met."
+    },
+    {
+      "id": "E",
+      "text": "Something they learned about the clothing industry changed their habits."
+    },
+    {
+      "id": "F",
+      "text": "They prefer not to tell people where their clothes come from."
+    },
+    {
+      "id": "G",
+      "text": "They feel prices in some shops have become unreasonable."
+    },
+    {
+      "id": "H",
+      "text": "They mainly buy things for their children."
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Speaker 1",
+      "answer": "C",
+      "explanation": "\"For me, it's the treasure hunt. You walk into a charity shop with no idea what you'll find.\" B is wrong: \"I can't even sew on a button.\""
+    },
+    {
+      "id": "2",
+      "prompt": "Speaker 2",
+      "answer": "E",
+      "explanation": "\"Then I watched a documentary about the factories where they're made ... It genuinely shocked me. Now I haven't bought anything new in two years.\""
+    },
+    {
+      "id": "3",
+      "prompt": "Speaker 3",
+      "answer": "H",
+      "explanation": "\"Almost everything they wear comes from second-hand sites or swap groups with other parents.\" F is wrong: \"I used to feel a bit awkward about it ... but now I tell everyone.\""
+    },
+    {
+      "id": "4",
+      "prompt": "Speaker 4",
+      "answer": "D",
+      "explanation": "A jacket bought online had a hidden tear \"and the seller stopped answering my messages\"; now he only buys in person."
+    },
+    {
+      "id": "5",
+      "prompt": "Speaker 5",
+      "answer": "G",
+      "explanation": "\"Vintage has become fashionable, and the prices have gone crazy ... the trendy vintage shops in town have lost the point completely.\""
+    },
+    {
+      "id": "6",
+      "prompt": "Speaker 6",
+      "answer": "A",
+      "explanation": "\"Whenever I buy something second-hand, something else has to go. I list it online that evening.\""
+    }
+  ],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Speaker 1",
+        "voice": "en_GB-vctk-medium:p264",
+        "text": "For me, it's the treasure hunt. You walk into a charity shop with no idea what you'll find. Last month I found a wool coat, beautifully made, probably forty years old, for twelve pounds. You can't get that feeling in a normal shop, where there are fifty copies of everything on the rails. People always ask if I take things in or shorten them, but I can't even sew on a button. If it doesn't fit, it goes back on the rail."
+      },
+      {
+        "speaker": "Speaker 2",
+        "voice": "en_GB-vctk-medium:p226",
+        "text": "I never gave clothes much thought, to be honest. I bought cheap T-shirts, wore them a few times and threw them away. Then I watched a documentary about the factories where they're made, and about the amount of water that goes into a single pair of jeans. It genuinely shocked me. Now I haven't bought anything new in two years. It's not perfect, but it's something."
+      },
+      {
+        "speaker": "Speaker 3",
+        "voice": "en_GB-vctk-medium:p277",
+        "text": "With two kids under five, buying everything new would be crazy. They grow out of things in about three months. Almost everything they wear comes from second-hand sites or swap groups with other parents. I used to feel a bit awkward about it, as if people would think we couldn't afford new things, but now I tell everyone. Honestly, the children don't care, and neither do I."
+      },
+      {
+        "speaker": "Speaker 4",
+        "voice": "en_GB-vctk-medium:p334",
+        "text": "I bought a leather jacket from a second-hand website, and the photos made it look perfect. When it arrived, it had a huge tear on the back that had obviously been hidden in the pictures. The seller stopped answering my messages, and it took me six weeks to get my money back. I still buy second-hand, but only in person now, where I can see and touch what I'm buying."
+      },
+      {
+        "speaker": "Speaker 5",
+        "voice": "en_GB-vctk-medium:p276",
+        "text": "When I started buying second-hand fifteen years ago, it was a way of dressing well on a student budget. These days, vintage has become fashionable, and the prices have gone crazy. Last week I saw a denim jacket from the nineties for ninety pounds. That's more than it cost new! The little charity shops are still reasonable, but the trendy vintage shops in town have lost the point completely."
+      },
+      {
+        "speaker": "Speaker 6",
+        "voice": "en_GB-vctk-medium:p292",
+        "text": "I've got a small flat and I hate clutter, so I have a simple system. Whenever I buy something second-hand, something else has to go. I list it online that evening. Most months I actually make a bit more from selling than I spend on buying, which my partner thinks is hilarious."
+      }
+    ],
+    "audio": "content-audio/b2/b2-listening-matching-0005.opus",
+    "durationSeconds": 140.9,
+    "scriptHash": "5fdcac016fe448fce3c5afaf6ea737efe46336c925ad04ea69aa216f1257e276"
+  }
+}

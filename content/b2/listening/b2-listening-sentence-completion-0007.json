@@ -1,0 +1,165 @@
+{
+  "id": "b2-listening-sentence-completion-0007",
+  "level": "B2",
+  "activity": "listening",
+  "slot": "listening-3",
+  "topic": "minimalism",
+  "title": "Living with less",
+  "instructions": "You will hear a radio interview with a man who gave away most of his possessions. Complete the sentences (1-10) with ONE word from the recording. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "sentence-completion",
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Owen's decision began when a burst ___ caused water damage in his flat.",
+      "answers": ["pipe"],
+      "explanation": "\"A burst pipe, believe it or not. Our flat flooded while we were away\"."
+    },
+    {
+      "id": "2",
+      "prompt": "He found he owned four ___ for a sport he never plays.",
+      "answers": ["rackets"],
+      "explanation": "\"There were three kettles, four tennis rackets, and I don't play tennis.\""
+    },
+    {
+      "id": "3",
+      "prompt": "He got rid of anything he had not used for a ___, unless it had personal value.",
+      "answers": ["year"],
+      "explanation": "\"If I hadn't used something in the last year, and it didn't have real sentimental value, it went.\""
+    },
+    {
+      "id": "4",
+      "prompt": "The things he found hardest to give away were his ___.",
+      "answers": ["books"],
+      "explanation": "\"Clothes were easy. Books were the hardest.\""
+    },
+    {
+      "id": "5",
+      "prompt": "Selling his most valuable things online paid for a ___.",
+      "answers": ["holiday"],
+      "explanation": "\"I sold the valuable things online, which paid for a holiday, actually.\""
+    },
+    {
+      "id": "6",
+      "prompt": "Owen agreed that his partner's wardrobe and her ___ were her own business.",
+      "answers": ["desk"],
+      "explanation": "\"Her wardrobe and her desk were nothing to do with me.\""
+    },
+    {
+      "id": "7",
+      "prompt": "Before he buys anything now, Owen waits for a ___.",
+      "answers": ["month"],
+      "explanation": "\"Before I buy anything now, I wait thirty days. If I still want it after a month, I buy it.\""
+    },
+    {
+      "id": "8",
+      "prompt": "He agrees that keeping things makes sense for people who are short of ___.",
+      "answers": ["money"],
+      "explanation": "\"If you're struggling for money, keeping things in case you need them is completely sensible.\""
+    },
+    {
+      "id": "9",
+      "prompt": "His book is mostly made up of ___ told by the people he interviewed.",
+      "answers": ["stories"],
+      "explanation": "\"It's not a list of rules. It's more a collection of stories from people I interviewed\"."
+    },
+    {
+      "id": "10",
+      "prompt": "He wishes he had kept his grandfather's ___.",
+      "answers": ["watch"],
+      "explanation": "\"I gave away my grandfather's old watch ... Now I wish I had it.\""
+    }
+  ],
+  "properNouns": ["Hannah", "Owen", "Fraser", "Living", "Well", "Enough"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Hannah",
+        "voice": "en_GB-vctk-medium:p268",
+        "text": "This week on Living Well, we're talking about stuff: the things we own, and why so many of us feel we have too much of it. My guest, Owen Fraser, gave away about eighty percent of his belongings three years ago, and has written a book about the experience. Owen, what made you do it?"
+      },
+      {
+        "speaker": "Owen",
+        "voice": "en_GB-vctk-medium:p259",
+        "text": "A burst pipe, believe it or not. Our flat flooded while we were away, and when we got back I had to empty every cupboard and box to dry everything out. Going through it all, I realised I'd forgotten that most of it even existed. There were three kettles, four tennis rackets, and I don't play tennis. And I thought, if I've forgotten it, why am I keeping it?"
+      },
+      {
+        "speaker": "Hannah",
+        "voice": "en_GB-vctk-medium:p268",
+        "text": "How did you decide what to keep?"
+      },
+      {
+        "speaker": "Owen",
+        "voice": "en_GB-vctk-medium:p259",
+        "text": "I had one simple rule. If I hadn't used something in the last year, and it didn't have real sentimental value, it went. Clothes were easy. Books were the hardest. I'd always thought of my bookshelves as part of who I was, almost a way of showing people my personality. In the end I kept about thirty, the ones I genuinely read again and again."
+      },
+      {
+        "speaker": "Hannah",
+        "voice": "en_GB-vctk-medium:p268",
+        "text": "And where did it all go?"
+      },
+      {
+        "speaker": "Owen",
+        "voice": "en_GB-vctk-medium:p259",
+        "text": "Very little went in the bin. I sold the valuable things online, which paid for a holiday, actually. Most of the rest went to charity shops, and the furniture went to an organisation that helps refugee families set up homes."
+      },
+      {
+        "speaker": "Hannah",
+        "voice": "en_GB-vctk-medium:p268",
+        "text": "Did your partner agree with all this?"
+      },
+      {
+        "speaker": "Owen",
+        "voice": "en_GB-vctk-medium:p259",
+        "text": "Not at first, and that's an important point. Getting rid of things can become quite selfish if you force it on other people. Her things were her decision. We agreed that shared spaces like the kitchen would follow my rule, but her wardrobe and her desk were nothing to do with me. Interestingly, after about six months, she started clearing things out herself, without me saying a word."
+      },
+      {
+        "speaker": "Hannah",
+        "voice": "en_GB-vctk-medium:p268",
+        "text": "What's changed in your life since then?"
+      },
+      {
+        "speaker": "Owen",
+        "voice": "en_GB-vctk-medium:p259",
+        "text": "The most obvious thing is cleaning. It takes about a third of the time. But the bigger change is in how I shop. Before I buy anything now, I wait thirty days. If I still want it after a month, I buy it. Most of the time, I've forgotten all about it by then."
+      },
+      {
+        "speaker": "Hannah",
+        "voice": "en_GB-vctk-medium:p268",
+        "text": "Critics say this lifestyle is a luxury for people who can afford to replace things whenever they need them."
+      },
+      {
+        "speaker": "Owen",
+        "voice": "en_GB-vctk-medium:p259",
+        "text": "I think that's a fair criticism of the version you see online, those perfect white apartments with one chair in them. If you're struggling for money, keeping things in case you need them is completely sensible. My argument is a different one. It's about noticing what you buy, not about owning as little as possible."
+      },
+      {
+        "speaker": "Hannah",
+        "voice": "en_GB-vctk-medium:p268",
+        "text": "Tell us about the book."
+      },
+      {
+        "speaker": "Owen",
+        "voice": "en_GB-vctk-medium:p259",
+        "text": "It's called Enough. It's not a list of rules. It's more a collection of stories from people I interviewed, a retired teacher, a student, a family with five children, about what they decided to keep and why. The reasons people keep things turned out to be far more interesting than what they threw away."
+      },
+      {
+        "speaker": "Hannah",
+        "voice": "en_GB-vctk-medium:p268",
+        "text": "Any regrets?"
+      },
+      {
+        "speaker": "Owen",
+        "voice": "en_GB-vctk-medium:p259",
+        "text": "Just one. I gave away my grandfather's old watch. It didn't work, and I thought, I'll never wear it. Now I wish I had it. So my advice is: go slowly, especially with anything connected to people you've lost."
+      }
+    ],
+    "audio": "content-audio/b2/b2-listening-sentence-completion-0007.opus",
+    "durationSeconds": 207.8,
+    "scriptHash": "51c1613ea690cb2d9853bfd5ec3990e2901130c6b1b68b0a850ab7bcf1445b41"
+  }
+}

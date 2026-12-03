@@ -1,0 +1,125 @@
+{
+  "id": "b2-listening-matching-0004",
+  "level": "B2",
+  "activity": "listening",
+  "slot": "listening-1",
+  "topic": "career change",
+  "title": "Starting again",
+  "instructions": "You will hear six people talking about changing their career. Match each speaker (1-6) with the statement (A-H) that best describes their experience. There are two statements you do not need. Use each statement only once. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    {
+      "id": "A",
+      "text": "They now earn considerably less than before."
+    },
+    {
+      "id": "B",
+      "text": "A health scare made them question how they were living."
+    },
+    {
+      "id": "C",
+      "text": "They returned to their old job after a while."
+    },
+    {
+      "id": "D",
+      "text": "Their family was opposed to the change at first."
+    },
+    {
+      "id": "E",
+      "text": "They turned something they did in their free time into a job."
+    },
+    {
+      "id": "F",
+      "text": "They trained alongside people who were much younger."
+    },
+    {
+      "id": "G",
+      "text": "They feel the change was smaller than others imagine."
+    },
+    {
+      "id": "H",
+      "text": "They stayed in a job they disliked for a long time before acting."
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Speaker 1",
+      "answer": "H",
+      "explanation": "A lawyer for fifteen years, \"I'd been miserable for at least ten of them ... I kept telling myself, just one more year.\""
+    },
+    {
+      "id": "2",
+      "prompt": "Speaker 2",
+      "answer": "D",
+      "explanation": "\"My dad didn't speak to me for a week ... in their eyes I was throwing it away.\" Her parents accepted it later."
+    },
+    {
+      "id": "3",
+      "prompt": "Speaker 3",
+      "answer": "B",
+      "explanation": "\"At thirty-four I had a minor heart problem ... lying in a hospital bed, you start asking yourself questions.\" E is wrong: \"I'd never even been to a class.\""
+    },
+    {
+      "id": "4",
+      "prompt": "Speaker 4",
+      "answer": "F",
+      "explanation": "He became an apprentice at forty-six: \"my supervisor was twenty-three, and the other apprentices were all straight out of school.\""
+    },
+    {
+      "id": "5",
+      "prompt": "Speaker 5",
+      "answer": "A",
+      "explanation": "\"Now, as a museum guide, I earn less than half of that.\" C is wrong: her old boss offered her job back, \"I said no.\""
+    },
+    {
+      "id": "6",
+      "prompt": "Speaker 6",
+      "answer": "G",
+      "explanation": "\"People talk about my career change as if it was this huge leap into the unknown ... It was more of a side step than a leap.\""
+    }
+  ],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Speaker 1",
+        "voice": "en_GB-vctk-medium:p259",
+        "text": "I was a lawyer for fifteen years, and if I'm honest, I'd been miserable for at least ten of them. Every Sunday evening I'd get this heavy feeling in my stomach. But I had a mortgage and a good salary, and I kept telling myself, just one more year. In the end, it took my fortieth birthday to make me do something about it. I now teach maths in a secondary school. My only regret is that I waited so long."
+      },
+      {
+        "speaker": "Speaker 2",
+        "voice": "en_GB-vctk-medium:p282",
+        "text": "When I told my parents I was leaving the bank to become a chef, my dad didn't speak to me for a week. They'd given up a lot to pay for my education, and in their eyes I was throwing it away. My mum came round first, when she tasted my cooking at a family party. Dad took longer. Now he books a table at my restaurant every Friday and tells everyone that his daughter's the chef."
+      },
+      {
+        "speaker": "Speaker 3",
+        "voice": "en_GB-vctk-medium:p269",
+        "text": "I'd always been the person who worked late and answered emails on holiday, that kind of thing. Then at thirty-four I had a minor heart problem. Nothing serious, as it turned out, but lying in a hospital bed, you start asking yourself questions. What am I actually doing all this for? Within a year I'd left my marketing job and started training as a yoga teacher. People assume I'd been doing yoga for years, but I'd never even been to a class."
+      },
+      {
+        "speaker": "Speaker 4",
+        "voice": "en_GB-vctk-medium:p241",
+        "text": "At forty-six I became an apprentice electrician. On my first day, my supervisor was twenty-three, and the other apprentices were all straight out of school. They called me Grandad for the first month. But actually, being older helped. I was more patient, and I wasn't afraid to ask stupid questions. And they came to me for advice about everything else, from car insurance to girlfriends."
+      },
+      {
+        "speaker": "Speaker 5",
+        "voice": "en_GB-vctk-medium:p299",
+        "text": "I was earning really good money as a software developer, and now, as a museum guide, I earn less than half of that. We had to sell the car, and we don't go abroad on vacation anymore. Do I miss the money? Sometimes, of course. But my old boss called last month and offered me my job back with a pay rise, and I didn't even have to think about it. I said no."
+      },
+      {
+        "speaker": "Speaker 6",
+        "voice": "en_GB-vctk-medium:p347",
+        "text": "People talk about my career change as if it was this huge leap into the unknown. I was a police officer for twelve years, and now I'm a social worker. But honestly, the two jobs have a lot in common: dealing with people in crisis, writing reports, working with families, staying calm under pressure. I had to do a two-year course, but most of what I needed, I already had. It was more of a side step than a leap."
+      }
+    ],
+    "audio": "content-audio/b2/b2-listening-matching-0004.opus",
+    "durationSeconds": 157.4,
+    "scriptHash": "7a4959ac1a6ba9d62ebf77525719af2c15dd6b2d8a78e7133aeda72e4ff8c5c9"
+  }
+}

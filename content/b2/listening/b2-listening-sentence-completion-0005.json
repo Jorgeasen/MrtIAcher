@@ -1,0 +1,155 @@
+{
+  "id": "b2-listening-sentence-completion-0005",
+  "level": "B2",
+  "activity": "listening",
+  "slot": "listening-3",
+  "topic": "film sound effects",
+  "title": "The art of film sound",
+  "instructions": "You will hear a radio interview with a woman who creates sound effects for films. Complete the sentences (1-10) with ONE word from the recording. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "sentence-completion",
+  "items": [
+    {
+      "id": "1",
+      "prompt": "The microphones used during filming record ___ well, but very little else.",
+      "answers": ["dialogue"],
+      "explanation": "\"The microphones are pointed at the actors' faces, so they pick up the dialogue really well, but almost nothing else.\""
+    },
+    {
+      "id": "2",
+      "prompt": "Before working in sound, Rosa had a career as a ___.",
+      "answers": ["dancer"],
+      "explanation": "\"I trained as a dancer, actually. I performed for about eight years\"."
+    },
+    {
+      "id": "3",
+      "prompt": "She gave up her first career after hurting her ___.",
+      "answers": ["knee"],
+      "explanation": "She performed \"until I injured my knee.\""
+    },
+    {
+      "id": "4",
+      "prompt": "Her friend thought she would be good at the job because she had a sense of ___.",
+      "answers": ["rhythm"],
+      "explanation": "Her friend said \"you're a dancer, you understand rhythm. It turns out that's exactly what the job needs.\""
+    },
+    {
+      "id": "5",
+      "prompt": "To produce the sound of a punch, Rosa often hits a ___.",
+      "answers": ["chicken"],
+      "explanation": "\"For fight scenes, we usually hit a raw chicken with a leather glove.\""
+    },
+    {
+      "id": "6",
+      "prompt": "For footsteps in snow, she presses a bag of ___ near the microphone.",
+      "answers": ["flour"],
+      "explanation": "\"For walking in snow, we squeeze a small bag of flour close to the microphone.\""
+    },
+    {
+      "id": "7",
+      "prompt": "The sound of horses' hooves comes from the hard outer parts of a ___.",
+      "answers": ["coconut"],
+      "explanation": "\"We use coconut shells, which is a very old technique\"."
+    },
+    {
+      "id": "8",
+      "prompt": "A sound effect taken from a ___ never fits a particular scene exactly.",
+      "answers": ["library"],
+      "explanation": "\"A library sound is always slightly wrong. A footstep from a library wasn't made for that actor\"."
+    },
+    {
+      "id": "9",
+      "prompt": "In one quiet scene, she wanted the sound of a ___ to show that a character was unsure.",
+      "answers": ["pen"],
+      "explanation": "\"Just the pen on paper. The director wanted the audience to feel his hesitation. I must have recorded that pen fifty times\"."
+    },
+    {
+      "id": "10",
+      "prompt": "She tells beginners to keep a box of ___, because unwanted objects often make good sounds.",
+      "answers": ["junk"],
+      "explanation": "\"Keep a box of junk. Half of my best sounds come from things other people would have thrown away.\""
+    }
+  ],
+  "properNouns": ["Ben", "Rosa", "Delgado", "Behind", "Screen"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Ben",
+        "voice": "en_GB-vctk-medium:p311",
+        "text": "Welcome to Behind the Screen. When you watch a film, you probably assume that the sounds you hear were recorded at the same time as the pictures. In fact, many of them were added months later, by people like my guest, Rosa Delgado. Rosa, what exactly do you do?"
+      },
+      {
+        "speaker": "Rosa",
+        "voice": "en_GB-vctk-medium:p294",
+        "text": "I create the everyday sounds in a film: footsteps, doors closing, clothes moving, someone putting a cup down on a table. On set, the microphones are pointed at the actors' faces, so they pick up the dialogue really well, but almost nothing else. So we recreate all of that in a studio, while we watch the scene on a big screen."
+      },
+      {
+        "speaker": "Ben",
+        "voice": "en_GB-vctk-medium:p311",
+        "text": "How did you get into it?"
+      },
+      {
+        "speaker": "Rosa",
+        "voice": "en_GB-vctk-medium:p294",
+        "text": "I trained as a dancer, actually. I performed for about eight years, until I injured my knee. A friend who worked in sound needed someone to do footsteps for a low-budget film, and she said, you're a dancer, you understand rhythm. It turns out that's exactly what the job needs."
+      },
+      {
+        "speaker": "Ben",
+        "voice": "en_GB-vctk-medium:p311",
+        "text": "Do you use the real objects?"
+      },
+      {
+        "speaker": "Rosa",
+        "voice": "en_GB-vctk-medium:p294",
+        "text": "Sometimes, but often the real thing doesn't sound right. A real punch, for example, sounds very weak on film. For fight scenes, we usually hit a raw chicken with a leather glove. For walking in snow, we squeeze a small bag of flour close to the microphone. It's much more convincing than real snow, and it doesn't melt under the studio lights."
+      },
+      {
+        "speaker": "Ben",
+        "voice": "en_GB-vctk-medium:p311",
+        "text": "What's the hardest sound you've ever had to make?"
+      },
+      {
+        "speaker": "Rosa",
+        "voice": "en_GB-vctk-medium:p294",
+        "text": "Probably a horse. Horses have four legs, obviously, but the rhythm changes depending on whether they're walking or running, and on the kind of ground. We use coconut shells, which is a very old technique, but it took me months to get it right. Even now, I'd rather do anything else."
+      },
+      {
+        "speaker": "Ben",
+        "voice": "en_GB-vctk-medium:p311",
+        "text": "Has technology changed the job?"
+      },
+      {
+        "speaker": "Rosa",
+        "voice": "en_GB-vctk-medium:p294",
+        "text": "Less than you'd think. There are huge sound libraries now, with thousands of recorded effects, and some directors use those to save money. But a library sound is always slightly wrong. A footstep from a library wasn't made for that actor, in those shoes, walking at that speed. Audiences can't always say what's wrong, but they feel it."
+      },
+      {
+        "speaker": "Ben",
+        "voice": "en_GB-vctk-medium:p311",
+        "text": "Is there a sound you're particularly proud of?"
+      },
+      {
+        "speaker": "Rosa",
+        "voice": "en_GB-vctk-medium:p294",
+        "text": "In a film last year, there's a scene where an old man is writing a letter to his daughter. No music, no dialogue, just the pen on paper. The director wanted the audience to feel his hesitation. I must have recorded that pen fifty times, stopping and starting, until it sounded nervous. Nobody will ever notice it, which is exactly the point."
+      },
+      {
+        "speaker": "Ben",
+        "voice": "en_GB-vctk-medium:p311",
+        "text": "Finally, what advice would you give young people who'd like to do this?"
+      },
+      {
+        "speaker": "Rosa",
+        "voice": "en_GB-vctk-medium:p294",
+        "text": "Listen. Really listen to the world around you. Go to a café and close your eyes. And keep a box of junk. Half of my best sounds come from things other people would have thrown away."
+      }
+    ],
+    "audio": "content-audio/b2/b2-listening-sentence-completion-0005.opus",
+    "durationSeconds": 175.7,
+    "scriptHash": "a13f434f9fc48da5a92e9428b0589a9593ada0af7fa1dc0346d542367c8b7549"
+  }
+}

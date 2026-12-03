@@ -33,6 +33,22 @@ test('listening practice: free listens show the play counter', async ({ page }) 
   ).toBeVisible();
 });
 
+test('B2 listening multiple-choice practice: options and the play counter', async ({ page }) => {
+  await page.goto('#/listening/practice/b2-listening-multiple-choice-0001');
+  await expect(
+    page.getByRole('heading', { name: 'A garden on top of a car park' }).first(),
+  ).toBeVisible();
+  await expect(page.getByRole('radiogroup')).toHaveCount(10);
+
+  const player = page.getByRole('region', { name: 'Recording' });
+  await expect(player).toBeVisible();
+  await expect(player.getByText(/Played 0 times/)).toBeVisible();
+  await player.getByRole('button', { name: 'Play' }).click();
+  await expect(
+    player.getByRole('button', { name: 'Pause' }).or(player.getByRole('alert')),
+  ).toBeVisible();
+});
+
 test('practice review marks a wrongly answered item as Incorrect', async ({ page }) => {
   await page.goto('#/reading/practice/b1-reading-multiple-choice-0001');
   // Item 1's answer is C: choosing A is wrong.

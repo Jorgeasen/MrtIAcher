@@ -1,0 +1,125 @@
+{
+  "id": "b2-listening-matching-0003",
+  "level": "B2",
+  "activity": "listening",
+  "slot": "listening-1",
+  "topic": "rural life",
+  "title": "From the city to the country",
+  "instructions": "You will hear six people talking about moving from a city to the countryside. Match each speaker (1-6) with the statement (A-H) that best describes their experience. There are two statements you do not need. Use each statement only once. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    {
+      "id": "A",
+      "text": "They miss the range of entertainment that a city offers."
+    },
+    {
+      "id": "B",
+      "text": "Their decision was mainly about what they could afford."
+    },
+    {
+      "id": "C",
+      "text": "The move meant that they had to find a different kind of work."
+    },
+    {
+      "id": "D",
+      "text": "They are considering returning to the city."
+    },
+    {
+      "id": "E",
+      "text": "They were surprised by how long it took to feel part of the community."
+    },
+    {
+      "id": "F",
+      "text": "A poor internet connection has made their job harder."
+    },
+    {
+      "id": "G",
+      "text": "The move has been most positive for the younger members of the family."
+    },
+    {
+      "id": "H",
+      "text": "They have to drive far more than they would like."
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Speaker 1",
+      "answer": "B",
+      "explanation": "The rent kept rising and they could never buy in the city: \"if I'm honest, it was the numbers that made the decision for us.\" D is wrong: asked if they will go back, he says \"Not a chance.\""
+    },
+    {
+      "id": "2",
+      "prompt": "Speaker 2",
+      "answer": "G",
+      "explanation": "Her sons are more confident and active: \"My husband and I are still adjusting ... but for the boys it's been the best thing we ever did.\""
+    },
+    {
+      "id": "3",
+      "prompt": "Speaker 3",
+      "answer": "E",
+      "explanation": "\"For the first year, people were polite, but that was it ... It was only when I joined the volunteer fire service that people started to treat me as one of them. I didn't expect it to take so long.\""
+    },
+    {
+      "id": "4",
+      "prompt": "Speaker 4",
+      "answer": "A",
+      "explanation": "\"I do miss the theatre, the little cinemas showing foreign films\" and going out to eat on the spur of the moment. D is wrong: \"I don't regret moving\"; she only visits the city once a month."
+    },
+    {
+      "id": "5",
+      "prompt": "Speaker 5",
+      "answer": "C",
+      "explanation": "He was a bus driver, \"So I retrained. I now look after the paths and woodland\". F is wrong: \"we've got better broadband than we had in town.\""
+    },
+    {
+      "id": "6",
+      "prompt": "Speaker 6",
+      "answer": "H",
+      "explanation": "\"So I'm in the car constantly, which I hate. In the city I didn't even own one\"."
+    }
+  ],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Speaker 1",
+        "voice": "en_GB-vctk-medium:p360",
+        "text": "We'd been renting a tiny two-bedroom apartment in the city for nine years, and every time the contract came up, the rent went up again. We were never going to be able to buy anything there. Out here, for the same monthly payment, we've got a house with a garden that will actually be ours one day. Of course, there were other attractions, the clean air, the quiet, but if I'm honest, it was the numbers that made the decision for us. People keep asking if we'll go back. Not a chance."
+      },
+      {
+        "speaker": "Speaker 2",
+        "voice": "en_GB-vctk-medium:p276",
+        "text": "I was worried our two boys would hate it. They were thirteen and eleven, and they'd lost all their friends overnight. But I was wrong. They're outside all the time, they cycle to school, and they've joined the local football team. They're more confident, and much less glued to their screens. My husband and I are still adjusting, to be honest, but for the boys it's been the best thing we ever did."
+      },
+      {
+        "speaker": "Speaker 3",
+        "voice": "en_GB-vctk-medium:p245",
+        "text": "I'd imagined village life would be really friendly, everyone popping round for a cup of tea. The reality was different. For the first year, people were polite, but that was it. One neighbour told me later that they'd seen lots of city people buy holiday homes and disappear, so they waited to see if we'd stay. It was only when I joined the volunteer fire service that people started to treat me as one of them. I didn't expect it to take so long."
+      },
+      {
+        "speaker": "Speaker 4",
+        "voice": "en_GB-vctk-medium:p225",
+        "text": "I don't regret moving. The house is lovely and the views are amazing. But I do miss the theatre, the little cinemas showing foreign films, being able to decide at seven o'clock to go out for Vietnamese food at eight. Here, there's one pub and a Chinese takeaway that closes at nine. I've started going back to the city once a month, just to get my fill of culture."
+      },
+      {
+        "speaker": "Speaker 5",
+        "voice": "en_GB-vctk-medium:p237",
+        "text": "I was a bus driver in the city, and obviously there aren't many buses out here. So I retrained. I now look after the paths and woodland for the national park. It's less money, but I spend all day outside, and I wouldn't swap that for anything. Funnily enough, everyone warned us the internet would be terrible, but we've got better broadband than we had in town."
+      },
+      {
+        "speaker": "Speaker 6",
+        "voice": "en_GB-vctk-medium:p267",
+        "text": "The nearest supermarket is twenty minutes away, the doctor's is fifteen, and the bus comes twice a day, if you're lucky. So I'm in the car constantly, which I hate. In the city I didn't even own one. I walked or cycled everywhere. I feel quite guilty about it, from an environmental point of view. We're looking at getting an electric car, but they're still very expensive."
+      }
+    ],
+    "audio": "content-audio/b2/b2-listening-matching-0003.opus",
+    "durationSeconds": 162.5,
+    "scriptHash": "fcfa9f5fbe3dbbb320c1b370e914f5ef95abffa6dfa84be6fb5ea77be81d4102"
+  }
+}

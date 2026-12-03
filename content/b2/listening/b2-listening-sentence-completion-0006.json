@@ -1,0 +1,105 @@
+{
+  "id": "b2-listening-sentence-completion-0006",
+  "level": "B2",
+  "activity": "listening",
+  "slot": "listening-3",
+  "topic": "beekeeping",
+  "title": "Bees on the roof",
+  "instructions": "You will hear a talk by a woman who keeps bees on the roofs of city buildings. Complete the sentences (1-10) with ONE word from the recording. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "sentence-completion",
+  "items": [
+    {
+      "id": "1",
+      "prompt": "When she was a child, Thandi was ___ of her grandmother's bees.",
+      "answers": ["frightened"],
+      "explanation": "\"I was frightened of them as a child, and I was stung more often than I'd like to remember.\""
+    },
+    {
+      "id": "2",
+      "prompt": "She signed up for a course because she felt ___ after moving abroad.",
+      "answers": ["homesick"],
+      "explanation": "\"It was only when I moved here and felt homesick that I joined a beekeeping course\"."
+    },
+    {
+      "id": "3",
+      "prompt": "City bees do well mainly thanks to the wide ___ of flowers available.",
+      "answers": ["variety"],
+      "explanation": "Cities are warmer, \"but mostly because of the huge variety of flowers in parks, gardens and along railway lines.\""
+    },
+    {
+      "id": "4",
+      "prompt": "Many farms only grow a single ___, so food for bees runs out quickly.",
+      "answers": ["crop"],
+      "explanation": "\"Many farms grow just one crop, which gives the bees plenty to eat for two weeks and then nothing at all.\""
+    },
+    {
+      "id": "5",
+      "prompt": "Honeybees take food away from ___ bees, which are more important for nature.",
+      "answers": ["wild"],
+      "explanation": "\"Honeybees compete for food with wild bees, which are actually much more important for the environment\"."
+    },
+    {
+      "id": "6",
+      "prompt": "Rather than keeping hives, people who want to help bees should grow more ___.",
+      "answers": ["flowers"],
+      "explanation": "\"My advice is not to start keeping them yourself. Plant flowers instead\"."
+    },
+    {
+      "id": "7",
+      "prompt": "During the winter, most of her work involves fixing ___.",
+      "answers": ["equipment"],
+      "explanation": "\"Winter is quiet. The bees stay inside, and I mainly repair equipment.\""
+    },
+    {
+      "id": "8",
+      "prompt": "Bees may leave with the old queen if the colony does not have enough ___.",
+      "answers": ["space"],
+      "explanation": "\"If they run out of space, half the bees will leave with the old queen to find a new home.\""
+    },
+    {
+      "id": "9",
+      "prompt": "Bees often get in between her glove and her ___.",
+      "answers": ["sleeve"],
+      "explanation": "\"Bees are clever and find the gap between the glove and the sleeve.\""
+    },
+    {
+      "id": "10",
+      "prompt": "Everyone on the roof tour has to wear a ___, which the organisers lend them.",
+      "answers": ["suit"],
+      "explanation": "\"You'll need to wear a suit, which we provide, and sensible shoes.\""
+    }
+  ],
+  "properNouns": ["Thandi", "Cape", "Town"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Thandi",
+        "voice": "en_GB-vctk-medium:p314",
+        "text": "Hello, everyone, and thank you for coming. My name's Thandi, and for the last six years I've kept bees on the roofs of buildings across this city. Right now I look after forty hives, on top of hotels, offices and even a hospital. I didn't plan any of this. I grew up near Cape Town, where my grandmother kept bees in her garden, but I was frightened of them as a child, and I was stung more often than I'd like to remember. It was only when I moved here and felt homesick that I joined a beekeeping course, mostly because it reminded me of her."
+      },
+      {
+        "speaker": "Thandi",
+        "voice": "en_GB-vctk-medium:p314",
+        "text": "People are often surprised that bees do so well in cities. In fact, city bees often produce more honey than country bees. That's partly because cities are warmer, but mostly because of the huge variety of flowers in parks, gardens and along railway lines. In the countryside, many farms grow just one crop, which gives the bees plenty to eat for two weeks and then nothing at all. However, I want to be honest with you about one thing. There's a growing debate about whether we now have too many hives in some parts of the city. Honeybees compete for food with wild bees, which are actually much more important for the environment, and which are in serious decline. So if you want to help bees, my advice is not to start keeping them yourself. Plant flowers instead, ideally ones that bloom at different times of the year."
+      },
+      {
+        "speaker": "Thandi",
+        "voice": "en_GB-vctk-medium:p314",
+        "text": "So what does a beekeeper's year look like? Winter is quiet. The bees stay inside, and I mainly repair equipment. Spring is the busiest time, because colonies grow very quickly, and if they run out of space, half the bees will leave with the old queen to find a new home. It's called swarming, and it's the thing hotel managers fear most: a cloud of ten thousand bees outside the restaurant window. I collect honey twice a year, in early summer and in late summer, and the taste is completely different each time, depending on what's flowering. The hotels sell it in their shops and use it in their kitchens, and the hospital gives it to its staff as a thank-you."
+      },
+      {
+        "speaker": "Thandi",
+        "voice": "en_GB-vctk-medium:p314",
+        "text": "One question I'm always asked is: do I still get stung? Yes, maybe once a week. You get used to it. I always wear gloves, but bees are clever and find the gap between the glove and the sleeve. Finally, if you'd like to see the hives for yourselves, we run free tours on the hospital roof on the first Sunday of every month. You'll need to wear a suit, which we provide, and sensible shoes. Children over eight are very welcome."
+      }
+    ],
+    "audio": "content-audio/b2/b2-listening-sentence-completion-0006.opus",
+    "durationSeconds": 164.5,
+    "scriptHash": "1a86671965b33892cf8e7bbfe3c09e3719ec281db05f9522b4e56fce0d0de0c4"
+  }
+}
