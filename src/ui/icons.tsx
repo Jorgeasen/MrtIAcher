@@ -85,3 +85,12 @@ export function IconSettings(props: IconProps) {
     </Icon>
   );
 }
+
+/** Chevron pointing right: a row that opens another screen. */
+export function IconChevronRight(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="m9 5 7 7-7 7" />
+    </Icon>
+  );
+}

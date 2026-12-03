@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { Card } from '../../ui/Card';
 import { lastDays } from './progressHelpers';
 import type { ProgressView } from './useProgress';
 
@@ -9,8 +10,8 @@ export function StreakCalendar({ view }: { view: Ready }) {
   const { t, i18n } = useTranslation();
   const days = lastDays(view.now, 28);
   return (
-    <section className="space-y-2">
-      <h2 className="text-xl font-semibold">{t('progress.streak.title')}</h2>
+    <Card as="section" className="space-y-2">
+      <h2 className="text-lg leading-snug font-extrabold">{t('progress.streak.title')}</h2>
       <p>
         {view.streak > 0
           ? t('progress.streak.days', { count: view.streak })
@@ -28,8 +29,8 @@ export function StreakCalendar({ view }: { view: Ready }) {
             <li
               key={day}
               aria-label={`${label}: ${state}`}
-              className={`flex h-8 items-center justify-center rounded text-xs ${
-                practised ? 'bg-green-700 font-semibold text-white' : 'bg-slate-100 text-slate-600'
+              className={`flex h-8 items-center justify-center rounded-lg text-xs ${
+                practised ? 'bg-cobalt font-extrabold text-white' : 'bg-canvas text-ink/75'
               }`}
             >
               <span aria-hidden="true">{new Date(day).getDate()}</span>
@@ -37,6 +38,6 @@ export function StreakCalendar({ view }: { view: Ready }) {
           );
         })}
       </ul>
-    </section>
+    </Card>
   );
 }

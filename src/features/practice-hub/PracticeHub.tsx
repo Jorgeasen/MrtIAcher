@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import type { Activity } from '../../domain/types';
+import { IconChevronRight } from '../../ui/icons';
 import { PageHeader } from '../../ui/PageHeader';
 import { skillTheme } from '../../ui/skills';
 
@@ -22,9 +23,7 @@ export function PracticeHub() {
                 <span className="block font-narrow text-lg font-bold">{t(`nav.${activity}`)}</span>
                 <span className="block text-sm font-normal">{t(`practiceHub.${activity}`)}</span>
               </span>
-              <span aria-hidden="true" className="ml-auto text-xl font-extrabold opacity-60">
-                ›
-              </span>
+              <IconChevronRight className="ml-auto h-5 w-5 shrink-0 opacity-60" />
             </Link>
           </li>
         ))}

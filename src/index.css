@@ -22,6 +22,15 @@
   --color-skill-mediation: #e3d8fb;
   --color-skill-mediation-accent: #5b3fa8;
 
+  /* States (error, warning, correct): text tones with contrast >= 5.5:1 on white, on `canvas`
+     and on their own soft background; text on the soft backgrounds stays `ink`. */
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+  --color-warning: #7a4b00;
+  --color-warning-soft: #fdf1d6;
+  --color-success: #1e6b34;
+  --color-success-soft: #e6f4ea;
+
   --font-serif: 'Young Serif', ui-serif, Georgia, serif;
   --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
   --font-narrow: 'Archivo Narrow', 'Archivo', ui-sans-serif, system-ui, sans-serif;
@@ -40,7 +49,9 @@
  */
 :root {
   --page-pad: 1rem;
-  /* The bottom bar is 4rem tall; 1rem more of air under the last element. */
+  /* The bottom bar is at least 4rem tall (min-h-16 in AppLayout); 1rem more of air under the
+     last element. A label wrapped to two lines (large text) still fits in 4rem; a third line
+     grows the bar into that air, never past it. */
   --bottom-bar-clearance: 5rem;
 }
 

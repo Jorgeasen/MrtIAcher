@@ -22,13 +22,15 @@ export function AddWordsToggle({ on, onToggle }: { on: boolean; onToggle: () => 
         type="button"
         aria-pressed={on}
         onClick={onToggle}
-        className={`rounded border px-3 py-2 text-sm ${
-          on ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-300 bg-white'
+        className={`inline-flex min-h-9 items-center rounded-xl border px-3 py-1.5 text-sm font-semibold ${
+          on
+            ? 'border-cobalt bg-cobalt text-white'
+            : 'border-line bg-surface text-ink hover:border-cobalt'
         }`}
       >
         {t('vocabulary.addWords')}
       </button>
-      {on && <p className="text-sm text-slate-600">{t('vocabulary.addWordsHint')}</p>}
+      {on && <p className="text-sm text-ink/75">{t('vocabulary.addWordsHint')}</p>}
     </div>
   );
 }
@@ -56,7 +58,7 @@ export function PickableText({
               key={piece.start}
               type="button"
               lang="en"
-              className="rounded text-left underline decoration-indigo-400 decoration-dotted underline-offset-4 hover:bg-indigo-50 focus-visible:bg-indigo-50"
+              className="rounded text-left underline decoration-cobalt/60 decoration-dotted underline-offset-4 hover:bg-cobalt/10 focus-visible:bg-cobalt/10"
               onClick={(event: MouseEvent<HTMLButtonElement>) => {
                 const example = exampleFor(full, piece.start, piece.text.length);
                 onPick({
@@ -74,7 +76,7 @@ export function PickableText({
         )
       : segment.text;
     return segment.filled ? (
-      <span key={i} className="rounded bg-indigo-50 font-medium">
+      <span key={i} className="rounded bg-cobalt/10 font-semibold">
         {content}
       </span>
     ) : (

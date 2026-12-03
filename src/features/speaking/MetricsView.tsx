@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import type { SpeakingMetrics } from '../../domain/speakingMetrics';
+import { Card } from '../../ui/Card';
 
 /**
  * Speaking metrics. Words, speed and connectors come from the transcript, so they are shown only
@@ -19,8 +20,8 @@ export function MetricsView({
   const list = (items: string[]) =>
     items.length > 0 ? items.join(', ') : t('speaking.metrics.none');
   return (
-    <section aria-labelledby="speaking-metrics" className="space-y-1 text-sm">
-      <h2 id="speaking-metrics" className="text-lg font-semibold">
+    <Card as="section" aria-labelledby="speaking-metrics" className="space-y-1 text-sm">
+      <h2 id="speaking-metrics" className="text-lg font-extrabold">
         {t('speaking.metrics.title')}
       </h2>
       <ul className="space-y-1">
@@ -42,6 +43,6 @@ export function MetricsView({
           </>
         )}
       </ul>
-    </section>
+    </Card>
   );
 }

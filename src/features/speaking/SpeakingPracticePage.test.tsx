@@ -69,9 +69,10 @@ async function open(
     catalog,
     repos,
   });
-  await screen.findByRole('heading', { level: 1 });
+  // The header (with «Speaking» as its h1) is there while loading: wait for the task's notes.
+  await screen.findByRole('textbox', { name: 'Your notes' });
   // The practice clock is a fake setInterval started from an effect, which can run after the
-  // heading is on screen: wait for it, or a first `advance` would move time with no tick.
+  // task is on screen: wait for it, or a first `advance` would move time with no tick.
   await waitFor(() => expect(vi.getTimerCount()).toBeGreaterThan(0));
   return { ...view, speech };
 }

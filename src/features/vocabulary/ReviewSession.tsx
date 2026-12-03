@@ -1,6 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import type { Rating } from '../../domain/vocab/types';
+import { Button } from '../../ui/Button';
+import { Card } from '../../ui/Card';
+import { LINK_CLASS } from '../../ui/linkClass';
+import { SkillFrame } from '../../ui/SkillFrame';
 import { ProduceCard } from './ProduceCard';
 import { RecogniseCard } from './RecogniseCard';
 import { useVocabSession } from './useVocabSession';
@@ -11,7 +15,7 @@ const RATINGS: readonly Rating[] = [1, 2, 3, 4];
 function BackLink() {
   const { t } = useTranslation();
   return (
-    <Link to="/vocabulary" className="inline-block text-indigo-700 underline">
+    <Link to="/vocabulary" className={`inline-block ${LINK_CLASS}`}>
       {t('vocabulary.back')}
     </Link>
   );
@@ -41,17 +45,13 @@ export function ReviewSession() {
   } else if (status === 'error') {
     body = (
       <div className="space-y-3">
-        <p role="alert" className="text-red-700">
+        <p role="alert" className="font-semibold text-danger">
           {t('vocabulary.loadError')}
         </p>
         <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={retry}
-            className="rounded bg-indigo-600 px-3 py-2 text-sm text-white"
-          >
+          <Button variant="secondary" size="sm" onClick={retry}>
             {t('common.retry')}
-          </button>
+          </Button>
           <BackLink />
         </div>
       </div>
@@ -65,8 +65,8 @@ export function ReviewSession() {
     );
   } else if (done || !current) {
     body = (
-      <section aria-labelledby="session-done" className="space-y-3">
-        <h2 id="session-done" className="text-xl font-semibold">
+      <Card as="section" elevated aria-labelledby="session-done" className="space-y-3">
+        <h2 id="session-done" className="text-lg leading-snug font-extrabold">
           {t('vocabulary.doneTitle')}
         </h2>
         <p>{t('vocabulary.doneCount', { count: reviewedCards })}</p>
@@ -82,14 +82,14 @@ export function ReviewSession() {
           ))}
         </ul>
         <BackLink />
-      </section>
+      </Card>
     );
   } else {
     const onRate = (rating: Rating) => void rate(rating);
     const key = `${index}:${current.card.id}`;
     body = (
       <div className="space-y-4">
-        <p className="flex justify-between text-sm text-slate-600">
+        <p className="flex justify-between gap-2 text-sm font-semibold text-cobalt">
           <span>
             {current.card.kind === 'recognise'
               ? t('vocabulary.kindRecognise')
@@ -115,7 +115,7 @@ export function ReviewSession() {
           />
         )}
         {saveError && (
-          <p role="alert" className="text-sm text-red-700">
+          <p role="alert" className="text-sm font-semibold text-danger">
             {t('vocabulary.answerSaveError')}
           </p>
         )}
@@ -124,9 +124,8 @@ export function ReviewSession() {
   }
 
   return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-bold">{t('vocabulary.reviewTitle')}</h1>
+    <SkillFrame title={t('vocabulary.reviewTitle')} skill="vocabulary" crumb={t('nav.vocabulary')}>
       {body}
-    </div>
+    </SkillFrame>
   );
 }

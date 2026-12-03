@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Option } from '../../content/taskContent';
+import { FIELD_CLASS } from '../../ui/fieldClass';
 
 /** Native select over option ids. With `inline`, the label is only for assistive technology. */
 export function OptionSelect({
@@ -27,7 +28,7 @@ export function OptionSelect({
     <select
       id={id}
       aria-label={inline ? label : undefined}
-      className={`rounded border border-slate-300 bg-white px-2 py-1 ${describe ? 'w-24 max-w-full' : 'max-w-full'}`}
+      className={`${FIELD_CLASS} ${describe ? 'w-24 max-w-full' : 'min-h-11 max-w-full'}`}
       value={value ?? ''}
       disabled={disabled}
       onChange={(e) => onChange(e.target.value)}
@@ -43,7 +44,7 @@ export function OptionSelect({
   if (inline) return select;
   return (
     <div className="flex items-center gap-2">
-      <label htmlFor={id} className="text-sm font-medium">
+      <label htmlFor={id} className="text-sm font-semibold">
         {label}
       </label>
       {select}

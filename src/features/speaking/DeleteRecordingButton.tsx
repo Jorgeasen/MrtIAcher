@@ -34,7 +34,7 @@ export function DeleteRecordingButton({
         {t('speaking.deleteRecording')}
       </DiscardButton>
       {failed && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm font-semibold text-danger">
           {t('speaking.deleteRecordingError')}
         </p>
       )}

@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Rating } from '../../domain/vocab/types';
+import { Button } from '../../ui/Button';
+import { Card } from '../../ui/Card';
 import { RatingButtons } from './RatingButtons';
 import { fillGap, type VocabWord } from './vocabData';
 
@@ -34,41 +36,31 @@ export function RecogniseCard({
   }, [revealed]);
 
   return (
-    <div className="space-y-4">
+    <Card elevated className="space-y-4 border-t-4 border-cobalt">
       <div className="space-y-1">
-        <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-bold break-words">
+        <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-extrabold break-words">
           {word.word}
         </h2>
         {word.partOfSpeech && (
-          <p className="text-sm text-slate-600 italic">
-            {t(`vocabulary.pos.${word.partOfSpeech}`)}
-          </p>
+          <p className="text-sm text-ink/75 italic">{t(`vocabulary.pos.${word.partOfSpeech}`)}</p>
         )}
         {word.example && <p className="break-words">{fillGap(word.example, answer)}</p>}
       </div>
       {revealed ? (
         <div className="space-y-3">
-          <div
-            ref={meaningRef}
-            tabIndex={-1}
-            className="space-y-1 rounded border border-slate-200 bg-slate-50 p-3"
-          >
+          <div ref={meaningRef} tabIndex={-1} className="space-y-1 rounded-xl bg-canvas p-3">
             {word.definition && <p className="break-words">{word.definition}</p>}
-            <p className="font-medium break-words" lang="es">
+            <p className="font-semibold break-words" lang="es">
               {word.translation}
             </p>
           </div>
           <RatingButtons ratings={ALL_RATINGS} disabled={disabled} onRate={onRate} />
         </div>
       ) : (
-        <button
-          type="button"
-          className="w-full rounded bg-indigo-600 px-4 py-3 text-white"
-          onClick={() => setRevealed(true)}
-        >
+        <Button className="w-full" onClick={() => setRevealed(true)}>
           {t('vocabulary.showMeaning')}
-        </button>
+        </Button>
       )}
-    </div>
+    </Card>
   );
 }

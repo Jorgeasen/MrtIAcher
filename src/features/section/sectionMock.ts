@@ -10,6 +10,8 @@ import type { Level } from '../../domain/types';
 export interface MockSectionMode {
   mockExamId: string;
   level: Level;
+  /** The header's crumb: where the step sits in the mock exam («Mock exam · activity 1 of 4»). */
+  crumb?: string;
   /** Where "Back" goes (the mock exam screen). */
   backPath: string;
   /** The new section attempt was saved. */

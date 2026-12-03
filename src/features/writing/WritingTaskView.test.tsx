@@ -21,7 +21,8 @@ const coproduction = load('b1-writing-written-coproduction-mediation-0001');
 
 it('shows the instructions and the three points', () => {
   render(<WritingTaskView {...production} text="" medium="typed" onChange={() => {}} />);
-  expect(screen.getByRole('heading', { name: 'A new hobby' })).toBeInTheDocument();
+  // The title is the page header's, not the view's.
+  expect(screen.queryByRole('heading', { name: 'A new hobby' })).toBeNull();
   expect(screen.getByText(/Write a post for your school blog/)).toBeInTheDocument();
   expect(screen.getAllByRole('listitem').map((li) => li.textContent)).toEqual(
     production.task.points,

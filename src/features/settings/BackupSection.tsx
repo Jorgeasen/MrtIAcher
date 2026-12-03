@@ -11,12 +11,13 @@ import {
 } from '../../data/backup/format';
 import { useRepositories } from '../../data/RepositoryProvider';
 import { mergeBackup } from '../../domain/backup/merge';
+import { buttonClass } from '../../ui/buttonClass';
 
 /** Far above any real backup (a year of daily practice is a few MB); guards against a wrong file. */
 const MAX_FILE_BYTES = 50 * 1024 * 1024;
 
-const primary = 'rounded bg-indigo-600 px-4 py-2 text-white disabled:opacity-60';
-const secondary = 'rounded border border-slate-300 bg-white px-3 py-2';
+const primary = buttonClass('primary');
+const secondary = buttonClass('secondary');
 
 type View =
   | { step: 'idle' }
@@ -107,21 +108,22 @@ export function BackupSection() {
   const busy = view.step === 'reading' || (view.step === 'preview' && view.applying);
   return (
     <section aria-labelledby={headingId} className="min-w-0 space-y-3">
-      <h2 id={headingId} className="text-lg font-semibold">
+      <h2 id={headingId} className="text-lg leading-snug font-extrabold">
         {t('backup.title')}
       </h2>
-      <p className="text-sm text-slate-600">{t('backup.intro')}</p>
+      <p className="text-sm text-ink/75">{t('backup.intro')}</p>
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
-          className={primary}
+          // While the import asks for confirmation, that is the screen's main action.
+          className={view.step === 'preview' && !isEmpty(view.summary) ? secondary : primary}
           disabled={exporting}
           onClick={() => void exportProgress()}
         >
           {t('backup.export')}
         </button>
         <label
-          className={`${secondary} cursor-pointer focus-within:ring-2 focus-within:ring-indigo-500 ${busy ? 'pointer-events-none opacity-60' : ''}`}
+          className={`${secondary} cursor-pointer has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-cobalt ${busy ? 'pointer-events-none opacity-60' : ''}`}
         >
           {t('backup.import')}
           <input
@@ -134,23 +136,23 @@ export function BackupSection() {
         </label>
       </div>
       {exportFailed && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm font-semibold text-danger">
           {t('backup.exportError')}
         </p>
       )}
       {view.step === 'reading' && <p className="text-sm">{t('backup.reading')}</p>}
       {view.step === 'error' && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm font-semibold text-danger">
           {view.message}
         </p>
       )}
       {view.step === 'done' && (
-        <p role="status" className="text-sm text-green-800">
+        <p role="status" className="text-sm font-semibold text-success">
           {t('backup.done')}
         </p>
       )}
       {view.step === 'preview' && isEmpty(view.summary) && (
-        <div className="space-y-2 rounded border border-slate-300 p-3">
+        <div className="space-y-2 rounded-xl bg-canvas p-3">
           <p>{t('backup.nothing')}</p>
           <button type="button" className={secondary} onClick={() => setView({ step: 'idle' })}>
             {t('backup.close')}
@@ -158,9 +160,9 @@ export function BackupSection() {
         </div>
       )}
       {view.step === 'preview' && !isEmpty(view.summary) && (
-        <div className="space-y-3 rounded border border-slate-300 p-3">
+        <div className="space-y-3 rounded-xl bg-canvas p-3">
           <table className="w-full text-left text-sm">
-            <caption className="mb-2 text-left font-medium">{t('backup.summaryTitle')}</caption>
+            <caption className="mb-2 text-left font-extrabold">{t('backup.summaryTitle')}</caption>
             <thead>
               <tr>
                 <th scope="col" className="py-1 pr-2">
@@ -176,7 +178,7 @@ export function BackupSection() {
             </thead>
             <tbody>
               {BACKUP_TABLES.map((table) => (
-                <tr key={table} className="border-t border-slate-200">
+                <tr key={table} className="border-t border-line">
                   <th scope="row" className="py-1 pr-2 font-normal break-words">
                     {t(`backup.types.${table}`)}
                   </th>
@@ -186,10 +188,10 @@ export function BackupSection() {
               ))}
             </tbody>
           </table>
-          <p className="text-sm text-slate-600">{t('backup.keepsLocal')}</p>
-          <p className="text-sm text-amber-800">{t('backup.deletedNote')}</p>
+          <p className="text-sm text-ink/75">{t('backup.keepsLocal')}</p>
+          <p className="text-sm font-semibold text-warning">{t('backup.deletedNote')}</p>
           {view.summary.closedLocalMocks.length > 0 && (
-            <p className="text-sm font-medium text-amber-800">{t('backup.closesLocalMock')}</p>
+            <p className="text-sm font-extrabold text-warning">{t('backup.closesLocalMock')}</p>
           )}
           <div className="flex flex-wrap gap-2">
             <button

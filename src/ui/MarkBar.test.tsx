@@ -38,3 +38,9 @@ it('fills the bar to the mark, within 0 to 10, and places the pass mark', () => 
   rerender(<MarkBar mark="pending" min={5} />);
   expect(part('fill')).toBeNull();
 });
+
+it('can leave the pending word to the text next to it', () => {
+  render(<MarkBar mark="pending" min={5} hidePendingText />);
+  expect(screen.queryByText('pending')).not.toBeInTheDocument();
+  expect(screen.getByRole('img', { name: 'Mark pending, pass mark 5' })).toBeInTheDocument();
+});

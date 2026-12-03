@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Button } from '../../ui/Button';
+import { Card } from '../../ui/Card';
 import { fetchAudio } from './audioUrl';
 
 function clock(seconds: number): string {
@@ -70,10 +72,7 @@ export function PracticePlayer({
   }
 
   return (
-    <section
-      aria-label={t('player.audio')}
-      className="space-y-2 rounded border border-slate-200 bg-white p-3"
-    >
+    <Card as="section" aria-label={t('player.audio')} className="space-y-2">
       <audio
         ref={audioRef}
         src={src}
@@ -92,46 +91,38 @@ export function PracticePlayer({
       />
       {failed ? (
         <div role="alert" className="flex flex-wrap items-center gap-2">
-          <p className="text-sm text-red-700">{t('player.unavailable')}</p>
-          <button
-            type="button"
-            onClick={retry}
-            className="rounded border border-slate-300 px-3 py-1 text-sm"
-          >
+          <p className="text-sm font-semibold text-danger">{t('player.unavailable')}</p>
+          <Button variant="secondary" size="sm" onClick={retry}>
             {t('player.retry')}
-          </button>
+          </Button>
         </div>
       ) : (
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={toggle}
-            className="rounded bg-indigo-600 px-3 py-1 text-sm text-white"
-          >
+          <Button size="sm" className="min-w-20" onClick={toggle}>
             {playing ? t('player.pause') : t('player.play')}
-          </button>
+          </Button>
           <input
             type="range"
             aria-label={t('player.position')}
-            className="min-w-0 flex-1"
+            className="h-11 min-w-0 flex-1 accent-cobalt"
             min={0}
             max={duration}
             step={0.1}
             value={Math.min(position, duration)}
             onChange={(e) => seek(Number(e.target.value))}
           />
-          <span className="text-xs text-slate-600 tabular-nums">
+          <span className="text-xs text-ink/75 tabular-nums">
             {clock(position)} / {clock(duration)}
           </span>
         </div>
       )}
       {showCounter && (
-        <p className="text-sm text-slate-700">
+        <p className="text-sm text-ink/75">
           {examPlays === undefined
             ? t('player.playedNoExam', { count: plays })
             : t('player.played', { count: plays, exam: examPlays })}
         </p>
       )}
-    </section>
+    </Card>
   );
 }

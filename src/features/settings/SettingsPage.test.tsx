@@ -1,5 +1,6 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router';
 import { expect, it, vi } from 'vitest';
 import { createMemoryRepositories } from '../../data/memory/createMemoryRepositories';
 import { SettingsProvider, useSettings } from '../../app/settings/SettingsProvider';
@@ -9,11 +10,13 @@ import { SettingsPage } from './SettingsPage';
 function setup() {
   const repos = createMemoryRepositories();
   render(
-    <RepositoryProvider repos={repos}>
-      <SettingsProvider>
-        <SettingsPage />
-      </SettingsProvider>
-    </RepositoryProvider>,
+    <MemoryRouter>
+      <RepositoryProvider repos={repos}>
+        <SettingsProvider>
+          <SettingsPage />
+        </SettingsProvider>
+      </RepositoryProvider>
+    </MemoryRouter>,
   );
   return repos;
 }
@@ -36,7 +39,8 @@ it('shows the credits for the voices and the vocabulary data, with links', () =>
     'href',
     'https://www.openslr.org/141/',
   );
-  expect(screen.getAllByRole('link')).toHaveLength(4);
+  const credits = screen.getByRole('region', { name: 'Credits' });
+  expect(within(credits).getAllByRole('link')).toHaveLength(4);
 });
 
 it('persists the target level', async () => {
@@ -67,11 +71,13 @@ it('shows the new value immediately, before the write resolves', async () => {
     return update(patch);
   };
   render(
-    <RepositoryProvider repos={repos}>
-      <SettingsProvider>
-        <SettingsPage />
-      </SettingsProvider>
-    </RepositoryProvider>,
+    <MemoryRouter>
+      <RepositoryProvider repos={repos}>
+        <SettingsProvider>
+          <SettingsPage />
+        </SettingsProvider>
+      </RepositoryProvider>
+    </MemoryRouter>,
   );
   await user.selectOptions(screen.getByLabelText('Target level'), 'B2');
   expect(screen.getByLabelText('Target level')).toHaveValue('B2');
@@ -85,11 +91,13 @@ it('rolls back the select and keeps the UI language when the write fails', async
   const repos = createMemoryRepositories();
   repos.settings.update = () => Promise.reject(new Error('quota'));
   render(
-    <RepositoryProvider repos={repos}>
-      <SettingsProvider>
-        <SettingsPage />
-      </SettingsProvider>
-    </RepositoryProvider>,
+    <MemoryRouter>
+      <RepositoryProvider repos={repos}>
+        <SettingsProvider>
+          <SettingsPage />
+        </SettingsProvider>
+      </RepositoryProvider>
+    </MemoryRouter>,
   );
   await user.selectOptions(screen.getByLabelText('Language'), 'Español');
   await vi.waitFor(() => expect(error).toHaveBeenCalled());
@@ -167,11 +175,13 @@ it('saves the name typed without leaving the field when the page goes away', asy
   const user = userEvent.setup();
   const repos = createMemoryRepositories();
   const view = render(
-    <RepositoryProvider repos={repos}>
-      <SettingsProvider>
-        <SettingsPage />
-      </SettingsProvider>
-    </RepositoryProvider>,
+    <MemoryRouter>
+      <RepositoryProvider repos={repos}>
+        <SettingsProvider>
+          <SettingsPage />
+        </SettingsProvider>
+      </RepositoryProvider>
+    </MemoryRouter>,
   );
   await user.type(screen.getByLabelText('Your name'), 'Ana María');
   expect(screen.getByLabelText('Your name')).toHaveValue('Ana María');
@@ -186,12 +196,14 @@ it('shows a name changed from outside (like a backup import) in the field', asyn
     return <button onClick={() => void reload()}>reload</button>;
   };
   render(
-    <RepositoryProvider repos={repos}>
-      <SettingsProvider>
-        <SettingsPage />
-        <Reloader />
-      </SettingsProvider>
-    </RepositoryProvider>,
+    <MemoryRouter>
+      <RepositoryProvider repos={repos}>
+        <SettingsProvider>
+          <SettingsPage />
+          <Reloader />
+        </SettingsProvider>
+      </RepositoryProvider>
+    </MemoryRouter>,
   );
   await repos.settings.update({ displayName: 'Imported' });
   await userEvent.setup().click(screen.getByRole('button', { name: 'reload' }));
@@ -202,11 +214,13 @@ it('keeps a saved exam date while an incomplete date is being typed, then saves 
   const repos = createMemoryRepositories();
   await repos.settings.update({ examDate: '2026-12-15' });
   render(
-    <RepositoryProvider repos={repos}>
-      <SettingsProvider>
-        <SettingsPage />
-      </SettingsProvider>
-    </RepositoryProvider>,
+    <MemoryRouter>
+      <RepositoryProvider repos={repos}>
+        <SettingsProvider>
+          <SettingsPage />
+        </SettingsProvider>
+      </RepositoryProvider>
+    </MemoryRouter>,
   );
   const date = screen.getByLabelText('Exam date');
   await vi.waitFor(() => expect(date).toHaveValue('2026-12-15'));
@@ -230,12 +244,14 @@ it('shows an exam date changed from outside (like a backup import) in the field'
     return <button onClick={() => void reload()}>reload</button>;
   };
   render(
-    <RepositoryProvider repos={repos}>
-      <SettingsProvider>
-        <SettingsPage />
-        <Reloader />
-      </SettingsProvider>
-    </RepositoryProvider>,
+    <MemoryRouter>
+      <RepositoryProvider repos={repos}>
+        <SettingsProvider>
+          <SettingsPage />
+          <Reloader />
+        </SettingsProvider>
+      </RepositoryProvider>
+    </MemoryRouter>,
   );
   await repos.settings.update({ examDate: '2027-03-01' });
   await userEvent.setup().click(screen.getByRole('button', { name: 'reload' }));

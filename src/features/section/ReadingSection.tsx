@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Attempt } from '../../data/attempts';
+import { Button } from '../../ui/Button';
+import type { HeaderSkill } from '../../ui/PageHeader';
+import { SkillFrame } from '../../ui/SkillFrame';
+import { taskChips } from '../tasks/taskHeader';
 import { TaskView } from '../tasks/TaskView';
 import { AnswerSaveWarning, ClockBadge, SubmitProblem } from './SectionChrome';
 import type { SectionTask } from './sectionHelpers';
@@ -11,10 +15,16 @@ import { useSectionClock } from './useSectionClock';
 export function ReadingSection({
   initial,
   tasks,
+  skill,
+  crumb,
   onFinished,
 }: {
   initial: Attempt;
   tasks: SectionTask[];
+  /** The header's strip: the skill's colour, or cobalt in a mock exam. */
+  skill: HeaderSkill;
+  /** In a mock exam: where the step sits («Mock exam · activity 1 of 4»), instead of «Reading». */
+  crumb?: string;
   onFinished: (attempt: Attempt) => void;
 }) {
   const { t } = useTranslation();
@@ -39,17 +49,19 @@ export function ReadingSection({
   const current = tasks[index];
   const entry = attempt.tasks[index];
   if (!current || !entry) return null;
-  const button = 'rounded border border-slate-300 bg-white px-3 py-2 text-sm disabled:opacity-60';
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-xl font-bold">
-          {t('section.taskOf', { n: index + 1, total: tasks.length })}
-        </h1>
-        <ClockBadge clock={clock} />
-      </div>
-      <h2 className="text-lg font-semibold">{current.task.title}</h2>
+    <SkillFrame
+      skill={skill}
+      crumb={t('section.crumb', {
+        activity: crumb ?? t('nav.reading'),
+        n: index + 1,
+        total: tasks.length,
+      })}
+      title={current.task.title}
+      subtitle={<ClockBadge clock={clock} />}
+      chips={taskChips(current.task, t)}
+    >
       <p>{current.task.instructions}</p>
       <TaskView
         key={current.task.id}
@@ -66,53 +78,44 @@ export function ReadingSection({
         onRetry={() => void submit(clock.expired)}
       />
       <div className="flex flex-wrap gap-2">
-        <button
-          type="button"
-          className={button}
-          disabled={index === 0}
-          onClick={() => setIndex(index - 1)}
-        >
+        <Button variant="secondary" disabled={index === 0} onClick={() => setIndex(index - 1)}>
           {t('section.previous')}
-        </button>
-        <button
-          type="button"
-          className={button}
+        </Button>
+        <Button
+          variant="secondary"
           disabled={index === tasks.length - 1}
           onClick={() => setIndex(index + 1)}
         >
           {t('section.next')}
-        </button>
+        </Button>
       </div>
       {confirming ? (
-        <div className="space-y-2 rounded border border-amber-300 bg-amber-50 p-3">
-          <p>{t('section.confirm')}</p>
+        <div className="space-y-3 rounded-xl border border-warning/30 bg-warning-soft p-4">
+          <p className="font-semibold">{t('section.confirm')}</p>
           <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
+            <Button
               disabled={submitting}
-              className="rounded bg-indigo-600 px-3 py-2 text-sm text-white disabled:opacity-60"
               onClick={() => {
                 setConfirming(false);
                 void submit(clock.expired);
               }}
             >
               {t('section.confirmYes')}
-            </button>
-            <button type="button" className={button} onClick={() => setConfirming(false)}>
+            </Button>
+            <Button variant="secondary" onClick={() => setConfirming(false)}>
               {t('section.confirmNo')}
-            </button>
+            </Button>
           </div>
         </div>
       ) : (
-        <button
-          type="button"
+        <Button
           disabled={submitting}
-          className="rounded bg-indigo-600 px-4 py-2 text-white disabled:opacity-60"
+          className="w-full sm:w-auto"
           onClick={() => setConfirming(true)}
         >
           {t('section.submit')}
-        </button>
+        </Button>
       )}
-    </div>
+    </SkillFrame>
   );
 }

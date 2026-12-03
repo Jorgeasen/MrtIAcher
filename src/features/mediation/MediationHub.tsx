@@ -5,6 +5,9 @@ import { useSettings } from '../../app/settings/SettingsProvider';
 import { useContent } from '../../content/ContentProvider';
 import { useRepositories } from '../../data/RepositoryProvider';
 import { latestMediation } from '../../domain/progress/marks';
+import { IconChevronRight } from '../../ui/icons';
+import { SkillFrame } from '../../ui/SkillFrame';
+import { skillTheme } from '../../ui/skills';
 import { buildMarkContext } from '../progress/markContext';
 import { MediationMark } from './MediationMark';
 
@@ -51,26 +54,33 @@ export function MediationHub() {
     };
   }, [attempts, content, settings.targetLevel]);
 
-  const card = 'block space-y-1 rounded border border-slate-300 bg-white p-3 hover:bg-slate-100';
+  const row = (bg: string) =>
+    `flex min-h-14 items-center gap-3 rounded-2xl px-4 py-3 text-ink ${bg}`;
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-1">
-        <h1 className="text-2xl font-bold">{t('nav.mediation')}</h1>
-        <p className="text-sm text-slate-600">{t('mediation.intro')}</p>
-      </div>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <Link to="/writing" className={card}>
-          <span className="block font-semibold text-indigo-700">{t('mediation.written')}</span>
-          <span className="block text-sm text-slate-600">{t('mediation.writtenHint')}</span>
+    <SkillFrame title={t('nav.mediation')} subtitle={t('mediation.intro')}>
+      <div className="grid gap-2 sm:grid-cols-2">
+        <Link to="/writing" className={row(skillTheme('writing').bg)}>
+          <span className="min-w-0">
+            <span className="block font-narrow text-lg font-bold">{t('mediation.written')}</span>
+            <span className="block text-sm">{t('mediation.writtenHint')}</span>
+          </span>
+          <IconChevronRight className="ml-auto h-5 w-5 shrink-0 opacity-60" />
         </Link>
-        <Link to="/speaking" className={card}>
-          <span className="block font-semibold text-indigo-700">{t('mediation.oral')}</span>
-          <span className="block text-sm text-slate-600">{t('mediation.oralHint')}</span>
+        <Link to="/speaking" className={row(skillTheme('speaking').bg)}>
+          <span className="min-w-0">
+            <span className="block font-narrow text-lg font-bold">{t('mediation.oral')}</span>
+            <span className="block text-sm">{t('mediation.oralHint')}</span>
+          </span>
+          <IconChevronRight className="ml-auto h-5 w-5 shrink-0 opacity-60" />
         </Link>
       </div>
       {latest.phase === 'loading' && <p>{t('practice.loading')}</p>}
-      {latest.phase === 'error' && <p role="alert">{t('practice.loadError')}</p>}
+      {latest.phase === 'error' && (
+        <p role="alert" className="font-semibold text-danger">
+          {t('practice.loadError')}
+        </p>
+      )}
       {latest.phase === 'ready' && (
         <MediationMark
           level={settings.targetLevel}
@@ -79,6 +89,6 @@ export function MediationHub() {
           showOral
         />
       )}
-    </div>
+    </SkillFrame>
   );
 }

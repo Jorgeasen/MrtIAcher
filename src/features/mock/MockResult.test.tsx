@@ -72,9 +72,9 @@ it('shows a pending outcome while marks are missing and no activity failed', asy
   await screen.findByRole('heading', { name: 'Result' });
   expect(screen.getByText('Pending')).toBeInTheDocument();
   // a pending activity is neutral, not drawn like a failed one
-  expect(within(row('Writing')).getByLabelText('Pending')).toHaveClass('text-slate-500');
-  expect(within(row('Writing')).getByLabelText('Pending')).not.toHaveClass('text-red-700');
-  expect(within(row('Reading')).getByLabelText('Passed')).toHaveClass('text-green-700');
+  expect(within(row('Writing')).getByLabelText('Pending')).toHaveClass('text-ink/75');
+  expect(within(row('Writing')).getByLabelText('Pending')).not.toHaveClass('text-danger');
+  expect(within(row('Reading')).getByLabelText('Passed')).toHaveClass('text-success');
 });
 
 it('shows an activity that was not taken, with a failing outcome', async () => {
@@ -93,7 +93,7 @@ it('shows an activity that was not taken, with a failing outcome', async () => {
   await screen.findByRole('heading', { name: 'Result' });
   expect(within(row('Speaking')).getByText('Not taken')).toBeInTheDocument();
   expect(within(row('Mediation')).getByText('Not taken')).toBeInTheDocument();
-  expect(within(row('Speaking')).getByLabelText('Not taken')).toHaveClass('text-red-700');
+  expect(within(row('Speaking')).getByLabelText('Not taken')).toHaveClass('text-danger');
   expect(screen.getByText('Fail')).toBeInTheDocument();
 });
 

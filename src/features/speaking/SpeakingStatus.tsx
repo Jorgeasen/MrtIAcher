@@ -14,11 +14,11 @@ export function RecordingIndicator({
       <p
         role="status"
         aria-label={t('speaking.recording')}
-        className="flex items-center gap-2 font-medium text-red-700"
+        className="flex items-center gap-2 font-semibold text-danger"
       >
         <span
           aria-hidden="true"
-          className="inline-block h-3 w-3 animate-pulse rounded-full bg-red-600"
+          className="inline-block h-3 w-3 rounded-full bg-danger motion-safe:animate-pulse"
         />
         {t('speaking.recording')}
       </p>
@@ -30,17 +30,17 @@ export function RecordingIndicator({
       <p
         role="status"
         aria-label={t('speaking.transcribing')}
-        className="flex items-center gap-2 font-medium text-amber-800"
+        className="flex items-center gap-2 font-semibold text-warning"
       >
         <span
           aria-hidden="true"
-          className="inline-block h-3 w-3 animate-pulse rounded-full bg-amber-600"
+          className="inline-block h-3 w-3 rounded-full bg-warning motion-safe:animate-pulse"
         />
         {t('speaking.transcribing')}
       </p>
     );
   }
-  return <p className="text-sm text-slate-600">{t('speaking.notRecording')}</p>;
+  return <p className="text-sm text-ink/75">{t('speaking.notRecording')}</p>;
 }
 
 /** Why the practice is not being recorded or transcribed. */
@@ -66,7 +66,7 @@ export function SpeakingProblems({
   }
   if (messages.length === 0) return null;
   return (
-    <div role="alert" className="space-y-1 text-sm text-amber-800">
+    <div role="alert" className="space-y-1 text-sm font-semibold text-warning">
       {messages.map((m) => (
         <p key={m}>{m}</p>
       ))}
@@ -79,7 +79,7 @@ export function TranscriptionNotice({ problem }: { problem: 'clash' | 'failed' |
   const { t } = useTranslation();
   if (problem === undefined) return null;
   return (
-    <p role="alert" className="text-sm text-amber-800">
+    <p role="alert" className="text-sm font-semibold text-warning">
       {problem === 'clash' ? t('speaking.transcriptClash') : t('speaking.transcriptFailed')}
     </p>
   );

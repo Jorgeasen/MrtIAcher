@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 import type { TaskLookup } from '../../content/contentCatalog';
@@ -7,6 +7,9 @@ import { getExamSpec } from '../../content/examSpecs';
 import { getRubric } from '../../content/rubrics';
 import type { Attempt } from '../../data/attempts';
 import { useRepositories } from '../../data/RepositoryProvider';
+import { Button } from '../../ui/Button';
+import { LINK_CLASS } from '../../ui/linkClass';
+import { SkillFrame } from '../../ui/SkillFrame';
 import { WithTasks } from '../../ui/WithTasks';
 import { buildWritingPackage } from '../../prompts/writingPackage';
 import { resumePath } from '../practice/attemptHelpers';
@@ -26,18 +29,32 @@ type Load =
 function BackLink() {
   const { t } = useTranslation();
   return (
-    <Link to="/writing" className="text-indigo-700 underline">
+    <Link to="/writing" className={LINK_CLASS}>
       {t('writing.grading.back')}
     </Link>
   );
 }
 
+/** The screen's frame: writing's strip and, by default, «Writing» as the title. */
+function Frame({ title, children }: { title?: string; children: ReactNode }) {
+  const { t } = useTranslation();
+  return (
+    <SkillFrame
+      title={title ?? t('nav.writing')}
+      skill="writing"
+      {...(title ? { crumb: t('nav.writing') } : {})}
+    >
+      {children}
+    </SkillFrame>
+  );
+}
+
 function Message({ text }: { text: string }) {
   return (
-    <div className="space-y-3">
+    <Frame>
       <p>{text}</p>
       <BackLink />
-    </div>
+    </Frame>
   );
 }
 
@@ -65,7 +82,13 @@ export function WritingAttemptPage() {
     };
   }, [attempts, attemptId]);
 
-  if (load.phase === 'loading') return <p>{t('practice.loading')}</p>;
+  if (load.phase === 'loading') {
+    return (
+      <Frame>
+        <p>{t('practice.loading')}</p>
+      </Frame>
+    );
+  }
   if (load.phase === 'error') return <Message text={t('practice.loadError')} />;
   if (load.phase === 'missing' || load.attempt.activity !== 'writing') {
     return <Message text={t('writing.grading.notFound')} />;
@@ -73,17 +96,20 @@ export function WritingAttemptPage() {
   const { attempt } = load;
   if (attempt.status === 'in-progress') {
     return (
-      <div className="space-y-3">
+      <Frame>
         <p>{t('writing.grading.notHandedIn')}</p>
-        <Link to={resumePath(attempt)} className="text-indigo-700 underline">
+        <Link to={resumePath(attempt)} className={LINK_CLASS}>
           {t('activity.continue')}
         </Link>
-      </div>
+      </Frame>
     );
   }
   if (attempt.status !== 'completed') return <Message text={t('writing.grading.notFound')} />;
   return (
-    <WithTasks ids={attempt.tasks.map((task) => task.taskId)}>
+    <WithTasks
+      ids={attempt.tasks.map((task) => task.taskId)}
+      frame={(node) => <Frame>{node}</Frame>}
+    >
       {(tasks) => <AttemptGrading key={attempt.id} initial={attempt} content={tasks} />}
     </WithTasks>
   );
@@ -150,31 +176,23 @@ function AttemptGrading({ initial, content }: { initial: Attempt; content: TaskL
 
   if (!grading) {
     return (
-      <div className="space-y-4">
-        <h1 className="text-2xl font-bold">{t('writing.grading.results')}</h1>
+      <Frame title={t('writing.grading.results')}>
         <WritingResults attempt={attempt} tasks={tasks} />
         <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            className="rounded border border-slate-300 bg-white px-3 py-2 text-sm"
-            onClick={startRegrade}
-          >
+          <Button variant="secondary" onClick={startRegrade}>
             {t('writing.grading.regrade')}
-          </button>
+          </Button>
           <BackLink />
         </div>
-      </div>
+      </Frame>
     );
   }
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-2">
-        <h1 className="text-2xl font-bold">{t('nav.writing')}</h1>
-        <p className="text-sm text-slate-600">{t('writing.grading.intro')}</p>
-      </div>
+    <Frame>
+      <p>{t('writing.grading.intro')}</p>
       {attempt.tasks.some((entry) => entry.medium === 'paper') && (
-        <p className="text-sm text-slate-600">{t('writing.grading.paperPhotoHint')}</p>
+        <p className="text-sm text-ink/75">{t('writing.grading.paperPhotoHint')}</p>
       )}
       <PackageButton attempt={attempt} resolved={resolved} />
       <PasteMarks
@@ -186,14 +204,13 @@ function AttemptGrading({ initial, content }: { initial: Attempt; content: TaskL
         onSave={save}
       />
       <section className="space-y-3">
-        <button
-          type="button"
+        <Button
+          variant="secondary"
           aria-expanded={manualOpen}
-          className="rounded border border-slate-300 bg-white px-3 py-2 text-sm"
           onClick={() => setManualOpen((open) => !open)}
         >
           {t('writing.grading.manual')}
-        </button>
+        </Button>
         {manualOpen &&
           tasks.map((task) => {
             const grading = attempt.tasks.find((e) => e.taskId === task.taskId)?.grading;
@@ -214,23 +231,23 @@ function AttemptGrading({ initial, content }: { initial: Attempt; content: TaskL
           })}
       </section>
       {regrading ? (
-        <button
-          type="button"
-          className="rounded border border-slate-300 bg-white px-3 py-2 text-sm"
-          onClick={() => setRegrading(false)}
-        >
-          {t('writing.grading.cancelRegrade')}
-        </button>
+        <div>
+          <Button variant="secondary" onClick={() => setRegrading(false)}>
+            {t('writing.grading.cancelRegrade')}
+          </Button>
+        </div>
       ) : (
         anyGraded && (
-          <section className="space-y-2">
-            <h2 className="text-lg font-semibold">{t('writing.grading.results')}</h2>
+          <section className="space-y-3">
+            <h2 className="text-lg font-extrabold">{t('writing.grading.results')}</h2>
             <WritingResults attempt={attempt} tasks={tasks} />
           </section>
         )
       )}
-      <BackLink />
-    </div>
+      <div>
+        <BackLink />
+      </div>
+    </Frame>
   );
 }
 
@@ -245,7 +262,9 @@ function PackageButton({
   const rubric = getRubric(attempt.level);
   if (!rubric) {
     return (
-      <p className="text-amber-800">{t('writing.grading.noRubric', { level: attempt.level })}</p>
+      <p className="font-semibold text-warning">
+        {t('writing.grading.noRubric', { level: attempt.level })}
+      </p>
     );
   }
   const exam = getExamSpec(attempt.level);
@@ -263,5 +282,5 @@ function PackageButton({
       };
     }),
   });
-  return <CopyPackage text={text} />;
+  return <CopyPackage text={text} variant="secondary" />;
 }

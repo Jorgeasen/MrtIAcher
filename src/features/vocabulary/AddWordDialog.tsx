@@ -9,6 +9,8 @@ import { useRepositories } from '../../data/RepositoryProvider';
 import { newOwnWordId, type OwnWord } from '../../data/vocab';
 import { newFsrsState } from '../../domain/vocab/fsrs';
 import type { VocabCard } from '../../domain/vocab/types';
+import { Button } from '../../ui/Button';
+import { FIELD_BASE_CLASS } from '../../ui/fieldClass';
 import type { PickedWord } from './WordPicker';
 
 type Status = 'loading' | 'ready' | 'already' | 'added' | 'loadError';
@@ -215,7 +217,7 @@ export function AddWordDialog({
           close();
         }
       }}
-      className="fixed inset-x-0 top-auto bottom-0 m-0 max-h-[85vh] w-full max-w-none overflow-y-auto border-t border-slate-300 bg-white p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pl-[calc(1rem+env(safe-area-inset-left))] pr-[calc(1rem+env(safe-area-inset-right))] shadow-lg backdrop:bg-slate-900/40"
+      className="fixed inset-x-0 top-auto bottom-0 m-0 max-h-[85vh] w-full max-w-none overflow-y-auto rounded-t-2xl border-t-4 border-cobalt bg-surface p-4 text-ink pb-[calc(1rem+env(safe-area-inset-bottom))] pl-[calc(1rem+env(safe-area-inset-left))] pr-[calc(1rem+env(safe-area-inset-right))] shadow-raised backdrop:bg-ink/40"
     >
       <div className="mx-auto max-w-xl min-w-0 space-y-3 break-words">
         <h2
@@ -223,14 +225,16 @@ export function AddWordDialog({
           ref={headingRef}
           tabIndex={-1}
           lang="en"
-          className="text-lg font-semibold"
+          className="text-xl font-extrabold"
         >
           {deckWord ? deckWord.word : pick.surface}
         </h2>
 
         {deckWord && (
           <div className="space-y-1">
-            <p className="text-sm text-slate-600">{t(`vocabulary.pos.${deckWord.partOfSpeech}`)}</p>
+            <p className="text-sm text-ink/75 italic">
+              {t(`vocabulary.pos.${deckWord.partOfSpeech}`)}
+            </p>
             <p lang="en">{deckWord.definition}</p>
             <p lang="es">{deckWord.translation}</p>
           </div>
@@ -238,37 +242,28 @@ export function AddWordDialog({
 
         {message && <p role="status">{message}</p>}
         {decksFailed && (
-          <button
-            type="button"
-            onClick={decks.retry}
-            className="rounded bg-indigo-600 px-3 py-2 text-sm text-white"
-          >
+          <Button variant="secondary" size="sm" onClick={decks.retry}>
             {t('common.retry')}
-          </button>
+          </Button>
         )}
 
         {status === 'ready' && deckWord && (
-          <button
-            type="button"
-            disabled={saving}
-            onClick={() => void addDeckWord()}
-            className="rounded bg-indigo-600 px-3 py-2 text-sm text-white disabled:opacity-50"
-          >
+          <Button disabled={saving} onClick={() => void addDeckWord()}>
             {t('vocabulary.addToReviews')}
-          </button>
+          </Button>
         )}
 
         {status === 'ready' && !deckWord && (
           <form className="space-y-2" noValidate onSubmit={(e) => void saveOwnWord(e)}>
-            <p className="text-sm text-slate-600">{t('vocabulary.notInDecks')}</p>
+            <p className="text-sm text-ink/75">{t('vocabulary.notInDecks')}</p>
             {pick.example !== undefined && (
               <div>
-                <p className="text-sm font-medium">{t('vocabulary.sentence')}</p>
+                <p className="text-sm font-semibold">{t('vocabulary.sentence')}</p>
                 <p lang="en">{pick.example}</p>
               </div>
             )}
             <div className="flex flex-col gap-1">
-              <label htmlFor={`${id}-word`} className="text-sm font-medium">
+              <label htmlFor={`${id}-word`} className="text-sm font-semibold">
                 {t('vocabulary.baseForm')}
               </label>
               <input
@@ -277,11 +272,11 @@ export function AddWordDialog({
                 lang="en"
                 value={word}
                 onChange={(e) => setWord(e.target.value)}
-                className="rounded border border-slate-300 px-2 py-2"
+                className={`${FIELD_BASE_CLASS} px-3 py-2`}
               />
             </div>
             <div className="flex flex-col gap-1">
-              <label htmlFor={`${id}-translation`} className="text-sm font-medium">
+              <label htmlFor={`${id}-translation`} className="text-sm font-semibold">
                 {t('vocabulary.translation')}
               </label>
               <input
@@ -290,11 +285,11 @@ export function AddWordDialog({
                 lang="es"
                 value={translation}
                 onChange={(e) => setTranslation(e.target.value)}
-                className="rounded border border-slate-300 px-2 py-2"
+                className={`${FIELD_BASE_CLASS} px-3 py-2`}
               />
             </div>
             <div className="flex flex-col gap-1">
-              <label htmlFor={`${id}-definition`} className="text-sm font-medium">
+              <label htmlFor={`${id}-definition`} className="text-sm font-semibold">
                 {t('vocabulary.definition')}
               </label>
               <input
@@ -303,32 +298,24 @@ export function AddWordDialog({
                 lang="en"
                 value={definition}
                 onChange={(e) => setDefinition(e.target.value)}
-                className="rounded border border-slate-300 px-2 py-2"
+                className={`${FIELD_BASE_CLASS} px-3 py-2`}
               />
             </div>
-            <button
-              type="submit"
-              disabled={saving}
-              className="rounded bg-indigo-600 px-3 py-2 text-sm text-white disabled:opacity-50"
-            >
+            <Button type="submit" disabled={saving}>
               {t('vocabulary.save')}
-            </button>
+            </Button>
           </form>
         )}
 
         {problem && (
-          <p role="alert" className="text-sm text-red-700">
+          <p role="alert" className="text-sm font-semibold text-danger">
             {t(PROBLEM_KEYS[problem])}
           </p>
         )}
 
-        <button
-          type="button"
-          onClick={close}
-          className="rounded border border-slate-300 bg-white px-3 py-2 text-sm"
-        >
+        <Button variant="secondary" size="sm" onClick={close}>
           {t('vocabulary.close')}
-        </button>
+        </Button>
       </div>
     </dialog>
   );

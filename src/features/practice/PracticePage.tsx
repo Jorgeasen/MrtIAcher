@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router';
@@ -11,9 +12,14 @@ import { requestPersistentStorage } from '../../data/requestPersistentStorage';
 import { useRepositories } from '../../data/RepositoryProvider';
 import { scoreTask } from '../../domain/taskScoring';
 import type { ObjectiveActivity } from '../../domain/types';
+import { Button } from '../../ui/Button';
+import { buttonClass } from '../../ui/buttonClass';
 import { LoadError } from '../../ui/LoadError';
+import { LINK_CLASS } from '../../ui/linkClass';
+import { SkillFrame } from '../../ui/SkillFrame';
 import { audioUrl } from '../listening/audioUrl';
 import { PracticePlayer } from '../listening/PracticePlayer';
+import { taskChips, taskCrumb } from '../tasks/taskHeader';
 import { TaskReview } from '../tasks/TaskReview';
 import { TaskView } from '../tasks/TaskView';
 import { abandoned, newTaskAttempt, resumePath, reviewPath } from './attemptHelpers';
@@ -26,34 +32,52 @@ function findTaskSpec(task: TaskContent): TaskSpec | undefined {
   return getExamSpec(task.level).activities[task.activity].tasks.find((s) => s.id === task.slot);
 }
 
-function Message({ text, activity }: { text: string; activity?: string }) {
+/** The header of a screen without a task to show (loading, conflict, not found). */
+function skillHeader(t: TFunction, activity: string | undefined) {
+  return isObjectiveActivity(activity)
+    ? { title: t(`nav.${activity}`), skill: activity }
+    : { title: t('nav.practice') };
+}
+
+function Message({ text, activity }: { text: string; activity?: ObjectiveActivity }) {
   const { t } = useTranslation();
   return (
-    <div className="space-y-3">
+    <SkillFrame {...skillHeader(t, activity)}>
       <p>{text}</p>
       {activity && (
-        <Link to={`/${activity}`} className="text-indigo-700 underline">
+        <Link to={`/${activity}`} className={LINK_CLASS}>
           {t('practice.back')}
         </Link>
       )}
-    </div>
+    </SkillFrame>
   );
+}
+
+function known(activity: string | undefined): { activity?: ObjectiveActivity } {
+  return isObjectiveActivity(activity) ? { activity } : {};
 }
 
 export function PracticePage() {
   const { t } = useTranslation();
   const { activity, taskId } = useParams();
   const loaded = useTaskContent(taskId ? [taskId] : []);
-  if (loaded.status === 'loading') return <p>{t('common.loading')}</p>;
-  if (loaded.status === 'error') return <LoadError onRetry={loaded.retry} />;
+  if (loaded.status === 'loading') {
+    return (
+      <SkillFrame {...skillHeader(t, activity)}>
+        <p>{t('common.loading')}</p>
+      </SkillFrame>
+    );
+  }
+  if (loaded.status === 'error') {
+    return (
+      <SkillFrame {...skillHeader(t, activity)}>
+        <LoadError onRetry={loaded.retry} />
+      </SkillFrame>
+    );
+  }
   const task = taskId ? loaded.tasks.get(taskId) : undefined;
   if (!isObjectiveActivity(activity) || !task || task.activity !== activity) {
-    return (
-      <Message
-        text={t('practice.notFound')}
-        activity={isObjectiveActivity(activity) ? activity : undefined}
-      />
-    );
+    return <Message text={t('practice.notFound')} {...known(activity)} />;
   }
   const taskSpec = findTaskSpec(task);
   if (!taskSpec) return <Message text={t('practice.notFound')} activity={activity} />;
@@ -116,30 +140,29 @@ function PracticeRunner({ task, taskSpec }: { task: TaskContent; taskSpec: TaskS
     }
   }
 
-  if (!start) return <p>{t('practice.loading')}</p>;
+  if (!start) {
+    return (
+      <SkillFrame {...skillHeader(t, task.activity)}>
+        <p>{t('practice.loading')}</p>
+      </SkillFrame>
+    );
+  }
   if (start.phase === 'error')
     return <Message text={t('practice.loadError')} activity={task.activity} />;
   if (start.phase === 'conflict') {
     const { existing } = start;
     return (
-      <div className="space-y-3">
+      <SkillFrame {...skillHeader(t, task.activity)}>
         <p>{t('practice.conflict')}</p>
         <div className="flex flex-wrap gap-2">
-          <Link
-            to={resumePath(existing)}
-            className="rounded border border-slate-300 bg-white px-3 py-2 text-sm"
-          >
+          <Link to={resumePath(existing)} className={buttonClass('secondary')}>
             {t('practice.continueCurrent')}
           </Link>
-          <button
-            type="button"
-            className="rounded bg-indigo-600 px-3 py-2 text-sm text-white"
-            onClick={() => void discardAndStart(existing)}
-          >
+          <Button onClick={() => void discardAndStart(existing)}>
             {t('practice.discardAndStart')}
-          </button>
+          </Button>
         </div>
-      </div>
+      </SkillFrame>
     );
   }
   return (
@@ -218,8 +241,12 @@ function PracticeBody({
 
   const stimulus = task.stimulus;
   return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-bold">{task.title}</h1>
+    <SkillFrame
+      skill={task.activity}
+      crumb={taskCrumb(task, t)}
+      title={task.title}
+      chips={taskChips(task, t)}
+    >
       <p>{task.instructions}</p>
       {stimulus?.kind === 'audio' && (
         <PracticePlayer
@@ -238,19 +265,14 @@ function PracticeBody({
         disabled={checking}
       />
       {saveFailed && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm font-semibold text-danger">
           {t('practice.saveError')}
         </p>
       )}
-      <button
-        type="button"
-        disabled={checking}
-        onClick={() => void check()}
-        className="rounded bg-indigo-600 px-4 py-2 text-white disabled:opacity-60"
-      >
+      <Button disabled={checking} onClick={() => void check()} className="w-full sm:w-auto">
         {t('practice.checkAnswers')}
-      </button>
-    </div>
+      </Button>
+    </SkillFrame>
   );
 }
 
@@ -277,38 +299,39 @@ export function PracticeReviewPage() {
     };
   }, [attempts, attemptId]);
 
-  if (attempt === undefined || loaded.status === 'loading') return <p>{t('practice.loading')}</p>;
-  if (loaded.status === 'error') return <LoadError onRetry={loaded.retry} />;
-  const task = taskId ? loaded.tasks.get(taskId) : undefined;
-  if (attempt === 'error') {
+  if (attempt === undefined || loaded.status === 'loading') {
     return (
-      <Message
-        text={t('practice.loadError')}
-        activity={isObjectiveActivity(activity) ? activity : undefined}
-      />
+      <SkillFrame {...skillHeader(t, activity)}>
+        <p>{t('practice.loading')}</p>
+      </SkillFrame>
     );
   }
+  if (loaded.status === 'error') {
+    return (
+      <SkillFrame {...skillHeader(t, activity)}>
+        <LoadError onRetry={loaded.retry} />
+      </SkillFrame>
+    );
+  }
+  const task = taskId ? loaded.tasks.get(taskId) : undefined;
+  if (attempt === 'error') return <Message text={t('practice.loadError')} {...known(activity)} />;
   const score = attempt?.tasks.find((a) => a.taskId === taskId)?.score;
   if (!attempt || !task || !score || !isObjectiveActivity(activity)) {
-    return (
-      <Message
-        text={t('practice.notFound')}
-        activity={isObjectiveActivity(activity) ? activity : undefined}
-      />
-    );
+    return <Message text={t('practice.notFound')} {...known(activity)} />;
   }
   return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-bold">
-        {t('practice.reviewTitle')}: {task.title}
-      </h1>
+    <SkillFrame
+      skill={activity}
+      crumb={taskCrumb(task, t)}
+      title={`${t('practice.reviewTitle')}: ${task.title}`}
+      chips={taskChips(task, t)}
+    >
       <TaskReview task={task} score={score} attempt={attempt} />
-      <Link
-        to={`/${activity}`}
-        className="inline-block rounded border border-slate-300 bg-white px-3 py-2 text-sm"
-      >
-        {t('practice.another')}
-      </Link>
-    </div>
+      <div>
+        <Link to={`/${activity}`} className={buttonClass('secondary')}>
+          {t('practice.another')}
+        </Link>
+      </div>
+    </SkillFrame>
   );
 }

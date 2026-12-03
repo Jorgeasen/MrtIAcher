@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 import type { TaskLookup } from '../../content/contentCatalog';
@@ -6,6 +6,9 @@ import { getRubric } from '../../content/rubrics';
 import type { Attempt } from '../../data/attempts';
 import { useRepositories } from '../../data/RepositoryProvider';
 import type { Band } from '../../domain/grading';
+import { Button } from '../../ui/Button';
+import { LINK_CLASS } from '../../ui/linkClass';
+import { SkillFrame } from '../../ui/SkillFrame';
 import { WithTasks } from '../../ui/WithTasks';
 import { CopyPackage } from '../grading/CopyPackage';
 import { ManualMarks } from '../grading/ManualMarks';
@@ -35,18 +38,32 @@ type Load =
 function BackLink() {
   const { t } = useTranslation();
   return (
-    <Link to="/speaking" className="text-indigo-700 underline">
+    <Link to="/speaking" className={LINK_CLASS}>
       {t('speaking.grading.back')}
     </Link>
   );
 }
 
+/** The screen's frame: speaking's strip and, by default, «Speaking» as the title. */
+function Frame({ title, children }: { title?: string; children: ReactNode }) {
+  const { t } = useTranslation();
+  return (
+    <SkillFrame
+      title={title ?? t('nav.speaking')}
+      skill="speaking"
+      {...(title ? { crumb: t('nav.speaking') } : {})}
+    >
+      {children}
+    </SkillFrame>
+  );
+}
+
 function Message({ text }: { text: string }) {
   return (
-    <div className="space-y-3">
+    <Frame>
       <p>{text}</p>
       <BackLink />
-    </div>
+    </Frame>
   );
 }
 
@@ -77,7 +94,13 @@ export function SpeakingAttemptPage() {
     };
   }, [attempts, attemptId]);
 
-  if (load.phase === 'loading') return <p>{t('practice.loading')}</p>;
+  if (load.phase === 'loading') {
+    return (
+      <Frame>
+        <p>{t('practice.loading')}</p>
+      </Frame>
+    );
+  }
   if (load.phase === 'error') return <Message text={t('practice.loadError')} />;
   if (load.phase === 'missing' || load.attempt.activity !== 'speaking') {
     return <Message text={t('speaking.grading.notFound')} />;
@@ -85,17 +108,20 @@ export function SpeakingAttemptPage() {
   const { attempt } = load;
   if (attempt.status === 'in-progress') {
     return (
-      <div className="space-y-3">
+      <Frame>
         <p>{t('speaking.grading.notFinished')}</p>
-        <Link to={resumePath(attempt)} className="text-indigo-700 underline">
+        <Link to={resumePath(attempt)} className={LINK_CLASS}>
           {t('activity.continue')}
         </Link>
-      </div>
+      </Frame>
     );
   }
   if (attempt.status !== 'completed') return <Message text={t('speaking.grading.notFound')} />;
   return (
-    <WithTasks ids={attempt.tasks.map((task) => task.taskId)}>
+    <WithTasks
+      ids={attempt.tasks.map((task) => task.taskId)}
+      frame={(node) => <Frame>{node}</Frame>}
+    >
       {(tasks) => <AttemptGrading key={attempt.id} initial={attempt} content={tasks} />}
     </WithTasks>
   );
@@ -178,29 +204,21 @@ function AttemptGrading({ initial, content }: { initial: Attempt; content: TaskL
 
   if (!grading) {
     return (
-      <div className="space-y-4">
-        <h1 className="text-2xl font-bold">{t('writing.grading.results')}</h1>
+      <Frame title={t('writing.grading.results')}>
         <SpeakingResults attempt={attempt} tasks={tasks} />
         <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            className="rounded border border-slate-300 bg-white px-3 py-2 text-sm"
-            onClick={startRegrade}
-          >
+          <Button variant="secondary" onClick={startRegrade}>
             {t('writing.grading.regrade')}
-          </button>
+          </Button>
           <BackLink />
         </div>
-      </div>
+      </Frame>
     );
   }
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-2">
-        <h1 className="text-2xl font-bold">{t('nav.speaking')}</h1>
-        <p className="text-sm text-slate-600">{t('speaking.grading.intro')}</p>
-      </div>
+    <Frame>
+      <p>{t('speaking.grading.intro')}</p>
       <PassButtons attempt={attempt} content={content} />
       <PasteMarks
         tasks={tasks.map((task) => ({
@@ -212,14 +230,13 @@ function AttemptGrading({ initial, content }: { initial: Attempt; content: TaskL
         onSave={save}
       />
       <section className="space-y-3">
-        <button
-          type="button"
+        <Button
+          variant="secondary"
           aria-expanded={manualOpen}
-          className="rounded border border-slate-300 bg-white px-3 py-2 text-sm"
           onClick={() => setManualOpen((open) => !open)}
         >
           {t('writing.grading.manual')}
-        </button>
+        </Button>
         {manualOpen &&
           tasks.map((task) => {
             const stored = attempt.tasks.find((e) => e.taskId === task.taskId)?.grading;
@@ -261,23 +278,23 @@ function AttemptGrading({ initial, content }: { initial: Attempt; content: TaskL
           );
         })}
       {regrading ? (
-        <button
-          type="button"
-          className="rounded border border-slate-300 bg-white px-3 py-2 text-sm"
-          onClick={() => setRegrading(false)}
-        >
-          {t('writing.grading.cancelRegrade')}
-        </button>
+        <div>
+          <Button variant="secondary" onClick={() => setRegrading(false)}>
+            {t('writing.grading.cancelRegrade')}
+          </Button>
+        </div>
       ) : (
         anyMarked && (
-          <section className="space-y-2">
-            <h2 className="text-lg font-semibold">{t('writing.grading.results')}</h2>
+          <section className="space-y-3">
+            <h2 className="text-lg font-extrabold">{t('writing.grading.results')}</h2>
             <SpeakingResults attempt={attempt} tasks={tasks} />
           </section>
         )
       )}
-      <BackLink />
-    </div>
+      <div>
+        <BackLink />
+      </div>
+    </Frame>
   );
 }
 
@@ -292,7 +309,7 @@ function PassButtons({ attempt, content }: { attempt: Attempt; content: TaskLook
   const voicePass = speakingVoicePass(attempt.level, resolved, rubric);
   if (voicePass === undefined) {
     return (
-      <p className="text-sm text-slate-600">
+      <p className="text-sm text-warning">
         {t('speaking.rubricMissing', { level: attempt.level })}
       </p>
     );
@@ -314,16 +331,17 @@ function PassButtons({ attempt, content }: { attempt: Attempt; content: TaskLook
     <div className="space-y-3">
       {transcriptPackage !== undefined && (
         <div className="space-y-1">
-          <p className="text-sm text-slate-600">{t('speaking.packageHint')}</p>
-          <CopyPackage text={transcriptPackage} />
+          <p className="text-sm text-ink/75">{t('speaking.packageHint')}</p>
+          <CopyPackage text={transcriptPackage} variant="secondary" />
         </div>
       )}
       <div className="space-y-1">
-        <p className="text-sm text-slate-600">{t('speaking.passHint')}</p>
+        <p className="text-sm text-ink/75">{t('speaking.passHint')}</p>
         <CopyPackage
           text={voicePass}
           label={t('speaking.copyPass')}
           boxLabel={t('speaking.passLabel')}
+          variant="secondary"
         />
       </div>
     </div>

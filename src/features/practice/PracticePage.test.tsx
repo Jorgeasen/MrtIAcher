@@ -29,6 +29,19 @@ it('scores a matching task and shows the review; the attempt is completed', asyn
   expect(await repos.attempts.getInProgress('reading')).toBeUndefined();
 });
 
+it('shows the task in a skill header: crumb, the only h1 and the chips', async () => {
+  window.location.hash = '#/reading/practice/b1-reading-matching-0001';
+  renderApp({ catalog });
+  await screen.findByLabelText('Item 1');
+  const [h1] = screen.getAllByRole('heading', { level: 1 });
+  expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+  const header = h1!.closest('header')!;
+  expect(within(header).getByText(/^Reading · Part \d$/)).toBeInTheDocument();
+  expect(within(header).getByText('Matching')).toBeInTheDocument();
+  expect(within(header).getByText('6 questions')).toBeInTheDocument();
+  expect(within(header).getByText('B1')).toBeInTheDocument();
+});
+
 it('warns about an option used twice and reflects the penalty in the review', async () => {
   window.location.hash = '#/reading/practice/b1-reading-matching-0001';
   renderApp({ catalog });

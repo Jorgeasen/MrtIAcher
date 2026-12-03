@@ -9,6 +9,11 @@ import { pointsFor } from '../../domain/grading';
 import { selectPracticeTask } from '../../domain/taskSelection';
 import { ORAL_TASK_TYPES, type OralTaskType } from '../../domain/types';
 import { useSpeech } from '../../speech/SpeechProvider';
+import { Button } from '../../ui/Button';
+import { buttonClass } from '../../ui/buttonClass';
+import { Card } from '../../ui/Card';
+import { LINK_CLASS } from '../../ui/linkClass';
+import { SkillFrame } from '../../ui/SkillFrame';
 import { abandoned, resumePath } from '../practice/attemptHelpers';
 import { DiscardButton } from '../writing/WritingChrome';
 import {
@@ -110,17 +115,13 @@ export function SpeakingHome() {
     });
   }
 
-  const button = 'rounded border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-100';
+  // «Continue» is the main action while something is in progress.
+  const sectionVariant = inProgress ? 'secondary' : 'primary';
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-1">
-        <h1 className="text-2xl font-bold">{t('nav.speaking')}</h1>
-        <p className="text-sm text-slate-600">{t('speaking.level', { level })}</p>
-      </div>
-
+    <SkillFrame title={t('nav.speaking')} subtitle={t('speaking.level', { level })}>
       {!recordingSupported && (
-        <p className="rounded border border-amber-300 bg-amber-50 p-3 text-sm">
+        <p className="rounded-xl border border-warning/30 bg-warning-soft p-4 text-sm">
           {t('speaking.recordingUnsupported')}
         </p>
       )}
@@ -128,17 +129,17 @@ export function SpeakingHome() {
       {inProgress && (
         <section
           aria-label={t('activity.inProgress')}
-          className="space-y-2 rounded border border-amber-300 bg-amber-50 p-3"
+          className="space-y-3 rounded-xl border border-warning/30 bg-warning-soft p-4"
         >
-          <p className="font-medium">{t('activity.inProgress')}</p>
-          <div className="flex flex-wrap gap-2">
-            <Link to={resumePath(inProgress)} className={button}>
+          <p className="font-semibold">{t('activity.inProgress')}</p>
+          <div className="flex flex-wrap items-start gap-2">
+            <Link to={resumePath(inProgress)} className={buttonClass('primary', 'sm')}>
               {t('activity.continue')}
             </Link>
             <DiscardButton onConfirm={() => void discard()}>{t('activity.discard')}</DiscardButton>
           </div>
           {discardFailed && (
-            <p role="alert" className="text-sm text-red-700">
+            <p role="alert" className="text-sm font-semibold text-danger">
               {t('activity.discardError')}
             </p>
           )}
@@ -146,66 +147,69 @@ export function SpeakingHome() {
       )}
 
       {refs.length === 0 ? (
-        <p className="text-slate-600">{t('placeholder.comingSoon')}</p>
+        <Card>
+          <p>{t('placeholder.comingSoon')}</p>
+        </Card>
       ) : (
         <>
-          <section className="space-y-2">
-            <h2 className="text-lg font-semibold">{t('activity.practiseOne')}</h2>
+          <Card as="section" className="space-y-3">
+            <h2 className="text-lg font-extrabold">{t('activity.practiseOne')}</h2>
             <div className="flex flex-wrap gap-2">
               {types.map((type) => (
-                <button key={type} type="button" className={button} onClick={() => start(type)}>
+                <Button key={type} variant="secondary" size="sm" onClick={() => start(type)}>
                   {t(`taskType.${type}`)}
-                </button>
+                </Button>
               ))}
-              <button type="button" className={button} onClick={() => start()}>
+              <Button variant="secondary" size="sm" onClick={() => start()}>
                 {t('activity.surprise')}
-              </button>
+              </Button>
             </div>
-          </section>
+          </Card>
 
-          <section className="space-y-2">
+          <Card as="section" className="space-y-2">
             {sectionPossible ? (
-              <Link to="/speaking/section" className={`${button} inline-block`}>
+              <Link to="/speaking/section" className={buttonClass(sectionVariant)}>
                 {sectionLabel}
               </Link>
             ) : (
               <>
-                <button
-                  type="button"
+                <Button
+                  variant={sectionVariant}
                   disabled
                   aria-describedby="speaking-section-reason"
-                  className={`${button} cursor-not-allowed opacity-60`}
                 >
                   {sectionLabel}
-                </button>
-                <p id="speaking-section-reason" className="text-sm text-slate-600">
+                </Button>
+                <p id="speaking-section-reason" className="text-sm text-ink/75">
                   {t('activity.fullSectionBlocked', { slots: missingSlots.join(', ') })}
                 </p>
               </>
             )}
-          </section>
+          </Card>
         </>
       )}
 
-      <section className="space-y-2">
-        <h2 id="speaking-recent" className="text-lg font-semibold">
+      <Card as="section" className="space-y-2">
+        <h2 id="speaking-recent" className="text-lg font-extrabold">
           {t('activity.recent')}
         </h2>
         {recent.length === 0 ? (
-          <p className="text-sm text-slate-600">{t('activity.noRecent')}</p>
+          <p className="text-sm text-ink/75">{t('activity.noRecent')}</p>
         ) : (
-          <ul aria-labelledby="speaking-recent" className="space-y-1 text-sm">
+          <ul aria-labelledby="speaking-recent" className="text-sm">
             {recent.map((a) => (
-              <li key={a.id}>
-                <Link to={speakingAttemptPath(a.id)} className="text-indigo-700 underline">
+              <li key={a.id} className="border-t border-line py-2 first:border-t-0">
+                <Link to={speakingAttemptPath(a.id)} className={LINK_CLASS}>
                   {label(a)}
                 </Link>{' '}
-                · {new Date(a.finishedAt ?? a.startedAt).toLocaleDateString(i18n.language)}
+                <span className="text-ink/75">
+                  · {new Date(a.finishedAt ?? a.startedAt).toLocaleDateString(i18n.language)}
+                </span>
               </li>
             ))}
           </ul>
         )}
-      </section>
-    </div>
+      </Card>
+    </SkillFrame>
   );
 }

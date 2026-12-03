@@ -46,3 +46,9 @@ it('applies hover styles only when the button is not disabled', () => {
     for (const c of hovers) expect(c.startsWith('not-disabled:hover:')).toBe(true);
   }
 });
+
+it('styles the danger button with white text on the danger tone', () => {
+  expect(buttonClass('danger').split(' ')).toEqual(
+    expect.arrayContaining(['bg-danger', 'text-white']),
+  );
+});

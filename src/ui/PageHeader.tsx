@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { useSettings } from '../app/settings/SettingsProvider';
 import type { Activity } from '../domain/types';
 import { Chip } from './Chip';
 import { IconSettings } from './icons';
 import { skillTheme } from './skills';
 
-type HeaderSkill = Activity | 'vocabulary' | 'mock';
+export type HeaderSkill = Activity | 'vocabulary' | 'mock';
 
 interface PageHeaderProps {
   /** hero: cobalt with the azulejo (Home and Practice only); compact: white, every other screen. */
@@ -30,6 +30,9 @@ function colours(skill: HeaderSkill): { strip: string; accent: string } {
 
 function SettingsLink({ className }: { className: string }) {
   const { t } = useTranslation();
+  // On Settings itself the gear would only link to the page that is open.
+  const { pathname } = useLocation();
+  if (pathname === '/settings') return null;
   return (
     <Link
       to="/settings"
@@ -84,7 +87,7 @@ export function PageHeader({ variant, title, subtitle, skill, crumb, chips }: Pa
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0 pt-1">
             {crumb && (
-              <p className={`text-xs font-bold ${theme?.accent ?? 'text-cobalt'}`}>{crumb}</p>
+              <p className={`text-xs font-extrabold ${theme?.accent ?? 'text-cobalt'}`}>{crumb}</p>
             )}
             <h1 className="font-serif text-2xl leading-tight font-normal break-words">{title}</h1>
           </div>

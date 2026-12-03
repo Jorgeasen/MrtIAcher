@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Button } from './Button';
 import { markRetry, retryRecently } from './loadErrorState';
 
 /**
@@ -21,14 +22,10 @@ export function LoadError({ onRetry }: { onRetry: () => void }) {
   };
   return (
     <div role="alert" className="space-y-3">
-      <p>{t('common.loadError')}</p>
-      <button
-        type="button"
-        onClick={onClick}
-        className="rounded bg-indigo-600 px-3 py-2 text-sm text-white"
-      >
+      <p className="font-semibold text-danger">{t('common.loadError')}</p>
+      <Button variant="secondary" size="sm" onClick={onClick}>
         {reload ? t('common.reload') : t('common.retry')}
-      </button>
+      </Button>
     </div>
   );
 }

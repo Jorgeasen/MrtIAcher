@@ -213,7 +213,10 @@
     "options": "Options",
     "candidates": "Phrases",
     "overused_one": "Option {{option}} is used more than once — in the exam this costs {{count}} point",
-    "overused_other": "Option {{option}} is used more than once — in the exam this costs {{count}} points"
+    "overused_other": "Option {{option}} is used more than once — in the exam this costs {{count}} points",
+    "crumb": "{{activity}} · Part {{n}}",
+    "questions_one": "{{count}} question",
+    "questions_other": "{{count}} questions"
   },
   "review": {
     "summary": "{{correct}} of {{max}} correct",
@@ -283,7 +286,8 @@
       "failed": "Below {{min}}",
       "back": "Back to the activity"
     },
-    "submitError": "Your answers could not be handed in"
+    "submitError": "Your answers could not be handed in",
+    "crumb": "{{activity}} · Task {{n}} of {{total}}"
   },
   "criteria": {
     "task-fulfilment": "Task fulfilment",
@@ -310,6 +314,7 @@
     "infographicSource": "Source: {{source}}",
     "answer": "Your answer",
     "paperNotice": "Write your answer by hand on paper. When you hand it in, the correction package will ask you to attach a photo of it.",
+    "wordsChip": "{{min}}–{{max}} words",
     "paperTarget": "Target: {{min}}–{{max}} words",
     "paper": "I'll write on paper",
     "paperHint": "In a full section this applies to both tasks.",

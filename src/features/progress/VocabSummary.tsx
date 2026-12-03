@@ -1,5 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
+import { Card } from '../../ui/Card';
+import { LINK_CLASS } from '../../ui/linkClass';
 import { LoadError } from '../../ui/LoadError';
 import type { ProgressView } from './useProgress';
 
@@ -10,14 +12,14 @@ export function VocabSummary({ view }: { view: Ready }) {
   const { t } = useTranslation();
   const { vocab } = view;
   return (
-    <section className="space-y-2">
-      <h2 className="text-xl font-semibold">{t('progress.vocab.title')}</h2>
+    <Card as="section" className="space-y-2">
+      <h2 className="text-lg leading-snug font-extrabold">{t('progress.vocab.title')}</h2>
       {vocab.status === 'loading' ? (
         <p>{t('common.loading')}</p>
       ) : vocab.status === 'error' ? (
         <LoadError onRetry={vocab.retry} />
       ) : !vocab.started ? (
-        <p className="text-slate-600">{t('progress.vocab.empty')}</p>
+        <p className="text-ink/75">{t('progress.vocab.empty')}</p>
       ) : (
         <ul className="space-y-1">
           {vocab.dueCount !== undefined && (
@@ -27,9 +29,9 @@ export function VocabSummary({ view }: { view: Ready }) {
           <li>{t('progress.vocab.learning', { count: vocab.learning })}</li>
         </ul>
       )}
-      <Link to="/vocabulary" className="text-indigo-700 underline">
+      <Link to="/vocabulary" className={LINK_CLASS}>
         {t('progress.vocab.open')}
       </Link>
-    </section>
+    </Card>
   );
 }

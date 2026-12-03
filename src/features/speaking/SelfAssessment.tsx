@@ -6,6 +6,9 @@ import type { Recording } from '../../data/recordings';
 import { useRepositories } from '../../data/RepositoryProvider';
 import { BANDS, isBand, type Band } from '../../domain/grading';
 import type { Level, OralTaskType } from '../../domain/types';
+import { Button } from '../../ui/Button';
+import { Card } from '../../ui/Card';
+import { FIELD_CLASS } from '../../ui/fieldClass';
 import { formatMark } from '../../ui/formatMark';
 import { DeleteRecordingButton } from './DeleteRecordingButton';
 import { RecordingPlayer } from './RecordingPlayer';
@@ -83,14 +86,11 @@ export function SelfAssessment({
 
   const headingId = `${id}-heading`;
   return (
-    <section
-      aria-labelledby={headingId}
-      className="min-w-0 space-y-3 rounded border border-slate-300 p-3"
-    >
-      <h2 id={headingId} className="text-lg font-semibold break-words">
+    <Card as="section" aria-labelledby={headingId} className="min-w-0 space-y-3">
+      <h2 id={headingId} className="text-lg leading-snug font-extrabold break-words">
         {t('speaking.self.title', { title })}
       </h2>
-      <p className="text-sm text-slate-600">{t('speaking.self.intro')}</p>
+      <p className="text-sm text-ink/75">{t('speaking.self.intro')}</p>
 
       {audio.state === 'ready' && (
         <>
@@ -102,19 +102,17 @@ export function SelfAssessment({
         </>
       )}
       {audio.state === 'loading' && <p className="text-sm">{t('practice.loading')}</p>}
-      {audio.state === 'none' && (
-        <p className="text-sm text-slate-700">{t('speaking.self.noRecording')}</p>
-      )}
+      {audio.state === 'none' && <p className="text-sm">{t('speaking.self.noRecording')}</p>}
       {audio.state === 'missing' && (
-        <p className="text-sm text-amber-800">{t('speaking.self.missing')}</p>
+        <p className="text-sm font-semibold text-warning">{t('speaking.self.missing')}</p>
       )}
       {audio.state === 'error' && (
-        <p className="text-sm text-amber-800">{t('speaking.self.loadError')}</p>
+        <p className="text-sm font-semibold text-warning">{t('speaking.self.loadError')}</p>
       )}
 
       {guide ? (
-        <details className="rounded border border-slate-200 p-2" open>
-          <summary className="cursor-pointer font-medium">{t('speaking.self.guide')}</summary>
+        <details className="rounded-lg bg-canvas p-3" open>
+          <summary className="cursor-pointer font-semibold">{t('speaking.self.guide')}</summary>
           <dl className="mt-2 space-y-1 text-sm">
             {ANCHOR_KEYS.map((key) => (
               <div key={key} className="flex gap-2">
@@ -127,7 +125,7 @@ export function SelfAssessment({
           </dl>
         </details>
       ) : (
-        <p className="text-sm text-slate-600">{t('speaking.self.noGuide')}</p>
+        <p className="text-sm text-ink/75">{t('speaking.self.noGuide')}</p>
       )}
 
       {suggested !== undefined && (
@@ -136,7 +134,7 @@ export function SelfAssessment({
         </p>
       )}
       <div className="flex flex-wrap items-center gap-2">
-        <label htmlFor={`${id}-band`} className="text-sm font-medium">
+        <label htmlFor={`${id}-band`} className="text-sm font-semibold">
           {t('speaking.self.band')}
         </label>
         <select
@@ -146,7 +144,7 @@ export function SelfAssessment({
             const value = Number(e.target.value);
             setBand(e.target.value !== '' && isBand(value) ? value : undefined);
           }}
-          className="rounded border border-slate-300 bg-white px-2 py-1"
+          className={`${FIELD_CLASS} min-h-11`}
         >
           <option value="" disabled>
             {t('writing.grading.chooseBand')}
@@ -159,18 +157,15 @@ export function SelfAssessment({
         </select>
       </div>
       {problem && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm font-semibold text-danger">
           {t(problem === 'incomplete' ? 'speaking.self.incomplete' : 'speaking.self.saveError')}
         </p>
       )}
-      <button
-        type="button"
-        disabled={saving}
-        className="rounded bg-indigo-600 px-4 py-2 text-white disabled:opacity-60"
-        onClick={() => void save()}
-      >
-        {saving ? t('speaking.self.saving') : t('speaking.self.save')}
-      </button>
-    </section>
+      <div>
+        <Button disabled={saving} onClick={() => void save()}>
+          {saving ? t('speaking.self.saving') : t('speaking.self.save')}
+        </Button>
+      </div>
+    </Card>
   );
 }
