@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSettings } from '../../app/settings/SettingsProvider';
 import {
+  DISPLAY_NAME_MAX_LENGTH,
   UI_LANGUAGES,
   VOCAB_NEW_PER_DAY_MAX,
   VOCAB_NEW_PER_DAY_MIN,
@@ -25,6 +27,24 @@ const CREDIT_LINKS = [
   { key: 'settings.creditsLibritts', href: 'https://www.openslr.org/141/' },
   { key: 'settings.creditsCefrj', href: 'https://github.com/openlanguageprofiles/olp-en-cefrj' },
 ] as const;
+
+/** Saved on blur so spaces typed mid-name survive; keyed by the saved value to resync it. */
+function DisplayNameInput() {
+  const { settings, update: persist } = useSettings();
+  const [name, setName] = useState(settings.displayName ?? '');
+  return (
+    <input
+      id="display-name"
+      type="text"
+      maxLength={DISPLAY_NAME_MAX_LENGTH}
+      aria-describedby="personal-hint"
+      className="rounded border border-slate-300 bg-white px-2 py-2"
+      value={name}
+      onChange={(e) => setName(e.target.value)}
+      onBlur={() => void persist({ displayName: name })}
+    />
+  );
+}
 
 export function SettingsPage() {
   const { t } = useTranslation();
@@ -51,6 +71,28 @@ export function SettingsPage() {
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">{t('nav.settings')}</h1>
+      <div className="flex flex-col gap-1">
+        <label htmlFor="display-name" className="text-sm font-medium">
+          {t('settings.displayName')}
+        </label>
+        <DisplayNameInput key={settings.displayName ?? ''} />
+      </div>
+      <div className="flex flex-col gap-1">
+        <label htmlFor="exam-date" className="text-sm font-medium">
+          {t('settings.examDate')}
+        </label>
+        <input
+          id="exam-date"
+          type="date"
+          aria-describedby="personal-hint"
+          className="rounded border border-slate-300 bg-white px-2 py-2"
+          value={settings.examDate ?? ''}
+          onChange={(e) => void persist({ examDate: e.target.value })}
+        />
+        <p id="personal-hint" className="text-sm text-slate-600">
+          {t('settings.personalHint')}
+        </p>
+      </div>
       <div className="flex flex-col gap-1">
         <label htmlFor="ui-language" className="text-sm font-medium">
           {t('settings.language')}

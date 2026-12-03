@@ -1,7 +1,7 @@
 import type { Attempt, AttemptStatus } from '../../data/attempts';
 import type { BackupData, BackupTable, MergeSummary } from '../../data/backup/format';
 import type { MockExam, MockStatus } from '../../data/mockExams';
-import type { Settings } from '../../data/settings';
+import { sanitizeSettings, type Settings } from '../../data/settings';
 import type { OwnWord } from '../../data/vocab';
 import { LEVELS, type Level } from '../types';
 import type { ReviewLog, VocabCard } from '../vocab/types';
@@ -103,7 +103,14 @@ function mergeSettings(local: Settings, incoming: Settings): Settings {
     if (mine === undefined && theirs === undefined) continue;
     activeTopics[level] = [...new Set([...(mine ?? []), ...(theirs ?? [])])];
   }
-  return { ...local, vocab: { ...local.vocab, activeTopics } };
+  // Personal fields only fill what is empty here; invalid values in the file are dropped.
+  const theirs = sanitizeSettings(incoming);
+  const personal: Pick<Settings, 'displayName' | 'examDate'> = {};
+  const displayName = local.displayName ?? theirs.displayName;
+  const examDate = local.examDate ?? theirs.examDate;
+  if (displayName !== undefined) personal.displayName = displayName;
+  if (examDate !== undefined) personal.examDate = examDate;
+  return { ...local, ...personal, vocab: { ...local.vocab, activeTopics } };
 }
 
 const isOpen = (mock: MockExam) => mock.status !== 'completed' && mock.status !== 'abandoned';

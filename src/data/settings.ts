@@ -31,7 +31,13 @@ export interface Settings {
   /** Last capture choice on this device; missing means the platform default. */
   speakingCapture?: SpeakingCapture;
   vocab: VocabSettings;
+  /** Optional name for the greeting: trimmed, 1 to DISPLAY_NAME_MAX_LENGTH characters. */
+  displayName?: string;
+  /** Optional exam day as a valid calendar date `YYYY-MM-DD`. */
+  examDate?: string;
 }
+
+export const DISPLAY_NAME_MAX_LENGTH = 40;
 
 /** Deep-frozen: copy it (sanitizeSettings) before keeping it as mutable state. */
 export const DEFAULT_SETTINGS: Readonly<Settings> = Object.freeze({
@@ -50,6 +56,24 @@ function isUiLanguage(value: unknown): value is UiLanguage {
 
 function isSpeakingCapture(value: unknown): value is SpeakingCapture {
   return SPEAKING_CAPTURES.some((choice) => choice === value);
+}
+
+function sanitizeDisplayName(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined;
+  const name = value.trim();
+  return name.length >= 1 && name.length <= DISPLAY_NAME_MAX_LENGTH ? name : undefined;
+}
+
+/** Accepts only a real calendar date written as YYYY-MM-DD (so not 2027-02-30). */
+function sanitizeExamDate(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined;
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return undefined;
+  const [year, month, day] = [Number(match[1]), Number(match[2]), Number(match[3])];
+  const date = new Date(Date.UTC(year, month - 1, day));
+  const valid =
+    date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+  return valid ? value : undefined;
 }
 
 function isNewPerDay(value: unknown): value is number {
@@ -85,6 +109,8 @@ function sanitizeVocabSettings(raw: unknown): VocabSettings {
 export function sanitizeSettings(raw: unknown): Settings {
   const source: Record<string, unknown> =
     typeof raw === 'object' && raw !== null ? (raw as Record<string, unknown>) : {};
+  const displayName = sanitizeDisplayName(source.displayName);
+  const examDate = sanitizeExamDate(source.examDate);
   return {
     uiLanguage: isUiLanguage(source.uiLanguage) ? source.uiLanguage : DEFAULT_SETTINGS.uiLanguage,
     targetLevel: isLevel(source.targetLevel) ? source.targetLevel : DEFAULT_SETTINGS.targetLevel,
@@ -96,6 +122,8 @@ export function sanitizeSettings(raw: unknown): Settings {
       ? { speakingCapture: source.speakingCapture }
       : {}),
     vocab: sanitizeVocabSettings(source.vocab),
+    ...(displayName !== undefined ? { displayName } : {}),
+    ...(examDate !== undefined ? { examDate } : {}),
   };
 }
 

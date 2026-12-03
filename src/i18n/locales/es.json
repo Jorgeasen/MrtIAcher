@@ -121,7 +121,10 @@
     "transcriptionNotice": "Desactivado por defecto. Si lo activas, lo que dices al practicar se envía a los servidores de Google o de Apple para transcribirlo (con el reconocimiento de voz del navegador). Necesita conexión a internet y no funciona en todos los navegadores (no en Firefox; limitado en Safari en iOS).",
     "transcriptionUnsupported": "Este navegador no puede transcribir la voz: tu práctica se graba sin transcripción.",
     "newPerDay": "Palabras nuevas al día",
-    "newPerDayHint": "Cuántas tarjetas nuevas añade cada día tu repaso de vocabulario."
+    "newPerDayHint": "Cuántas tarjetas nuevas añade cada día tu repaso de vocabulario.",
+    "displayName": "Tu nombre",
+    "examDate": "Fecha del examen",
+    "personalHint": "Los dos son opcionales y no salen de este dispositivo."
   },
   "backup": {
     "title": "Copia de seguridad",

@@ -121,7 +121,10 @@
     "transcriptionNotice": "Off by default. When it is on, what you say while practising is sent to Google's or Apple's servers to be transcribed (by your browser's speech recognition). It needs an internet connection and does not work in every browser (not in Firefox; limited in Safari on iOS).",
     "transcriptionUnsupported": "This browser cannot transcribe speech: your practice is recorded without a transcript.",
     "newPerDay": "New words per day",
-    "newPerDayHint": "How many new cards your daily vocabulary review adds."
+    "newPerDayHint": "How many new cards your daily vocabulary review adds.",
+    "displayName": "Your name",
+    "examDate": "Exam date",
+    "personalHint": "Both are optional and never leave this device."
   },
   "backup": {
     "title": "Backup",

@@ -293,6 +293,34 @@ describe('mergeBackup: settings', () => {
   });
 });
 
+describe('mergeBackup: name and exam date', () => {
+  const personal = { displayName: 'Jorge', examDate: '2027-02-10' };
+
+  it('fills an empty device from the file and counts one updated setting', () => {
+    const { merged, summary } = mergeBackup(data(), data({ settings: settings(personal) }));
+    expect(merged.settings).toMatchObject(personal);
+    expect(summary.updated).toEqual(counts({ settings: 1 }));
+  });
+
+  it('keeps the local values', () => {
+    const local = settings({ displayName: 'Ana', examDate: '2027-06-01' });
+    const { merged, summary } = mergeBackup(
+      data({ settings: local }),
+      data({ settings: settings(personal) }),
+    );
+    expect(merged.settings).toMatchObject({ displayName: 'Ana', examDate: '2027-06-01' });
+    expect(summary.updated).toEqual(counts());
+  });
+
+  it('ignores invalid values in the file', () => {
+    const bad = settings({ displayName: 'x'.repeat(41), examDate: '2027-02-30' });
+    const { merged, summary } = mergeBackup(data(), data({ settings: bad }));
+    expect(merged.settings.displayName).toBeUndefined();
+    expect(merged.settings.examDate).toBeUndefined();
+    expect(summary.updated).toEqual(counts());
+  });
+});
+
 describe('mergeBackup: idempotent', () => {
   it('merging the result again with the same file changes nothing and counts 0/0', () => {
     const local = data({

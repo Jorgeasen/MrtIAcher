@@ -133,3 +133,29 @@ it('includes the Backup section', () => {
   expect(screen.getByRole('heading', { level: 2, name: 'Backup' })).toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'Export my progress' })).toBeInTheDocument();
 });
+
+it('saves and clears the display name and the exam date, and says they are private', async () => {
+  const user = userEvent.setup();
+  const repos = setup();
+  expect(screen.getByText('Both are optional and never leave this device.')).toBeInTheDocument();
+  await user.type(screen.getByLabelText('Your name'), '  Jorge ');
+  await user.tab();
+  expect((await repos.settings.get()).displayName).toBe('Jorge');
+  const date = screen.getByLabelText('Exam date');
+  expect(date).toHaveAttribute('type', 'date');
+  await user.type(date, '2027-02-10');
+  await vi.waitFor(async () => expect((await repos.settings.get()).examDate).toBe('2027-02-10'));
+  await user.clear(screen.getByLabelText('Your name'));
+  await user.tab();
+  await vi.waitFor(async () => expect((await repos.settings.get()).displayName).toBeUndefined());
+  await user.clear(date);
+  await vi.waitFor(async () => expect((await repos.settings.get()).examDate).toBeUndefined());
+});
+
+it('shows the personal fields in Spanish', async () => {
+  const user = userEvent.setup();
+  setup();
+  await user.selectOptions(screen.getByLabelText('Language'), 'Español');
+  expect(await screen.findByLabelText('Tu nombre')).toBeInTheDocument();
+  expect(screen.getByLabelText('Fecha del examen')).toBeInTheDocument();
+});
