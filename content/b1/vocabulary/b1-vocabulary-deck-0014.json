@@ -1,0 +1,246 @@
+{
+  "id": "b1-vocabulary-deck-0014",
+  "level": "B1",
+  "topic": "communication",
+  "title": "Communication and language",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "words": [
+    {
+      "id": "b1-word-mention-verb",
+      "word": "mention",
+      "partOfSpeech": "verb",
+      "definition": "to talk or write about something quickly, without giving details",
+      "translation": "mencionar",
+      "example": "She ___ that she was moving to Madrid, but didn't say why.",
+      "answer": "mentioned"
+    },
+    {
+      "id": "b1-word-persuade-verb",
+      "word": "persuade",
+      "partOfSpeech": "verb",
+      "definition": "to make someone agree to do something by giving them good reasons",
+      "translation": "convencer, persuadir",
+      "example": "I tried to ___ my dad to let me go to the festival, but he said no.",
+      "answer": "persuade",
+      "accepted": ["convince"]
+    },
+    {
+      "id": "b1-word-suggest-verb",
+      "word": "suggest",
+      "partOfSpeech": "verb",
+      "definition": "to give an idea or a plan for other people to think about",
+      "translation": "sugerir, proponer",
+      "example": "My teacher ___ reading English books to improve my vocabulary.",
+      "answer": "suggested",
+      "accepted": ["recommended"]
+    },
+    {
+      "id": "b1-word-advise-verb",
+      "word": "advise",
+      "partOfSpeech": "verb",
+      "definition": "to tell someone what you think they should do",
+      "translation": "aconsejar",
+      "example": "The doctor ___ me to rest for a few days.",
+      "answer": "advised"
+    },
+    {
+      "id": "b1-word-accent-noun",
+      "word": "accent",
+      "partOfSpeech": "noun",
+      "definition": "the way people from a particular place pronounce words",
+      "translation": "acento",
+      "example": "He speaks English with a strong Scottish ___.",
+      "answer": "accent"
+    },
+    {
+      "id": "b1-word-fluent-adj",
+      "word": "fluent",
+      "partOfSpeech": "adjective",
+      "definition": "able to speak a language easily and well",
+      "translation": "que habla con fluidez",
+      "example": "After a year in Dublin, she was ___ in English.",
+      "answer": "fluent"
+    },
+    {
+      "id": "b1-word-translate-verb",
+      "word": "translate",
+      "partOfSpeech": "verb",
+      "definition": "to change spoken or written words from one language into another",
+      "translation": "traducir",
+      "example": "Could you ___ this letter from Spanish into English for me?",
+      "answer": "translate"
+    },
+    {
+      "id": "b1-word-pronounce-verb",
+      "word": "pronounce",
+      "partOfSpeech": "verb",
+      "definition": "to make the sound of a word or a letter",
+      "translation": "pronunciar",
+      "example": "How do you ___ this word? I'm not sure how to say it.",
+      "answer": "pronounce"
+    },
+    {
+      "id": "b1-word-bilingual-adj",
+      "word": "bilingual",
+      "partOfSpeech": "adjective",
+      "definition": "able to speak two languages equally well",
+      "translation": "bilingüe",
+      "example": "Their mother is English and their father is Spanish, so the children are ___.",
+      "answer": "bilingual"
+    },
+    {
+      "id": "b1-word-mother-tongue-noun",
+      "word": "mother tongue",
+      "partOfSpeech": "noun",
+      "definition": "the first language that you learn as a child",
+      "translation": "lengua materna",
+      "example": "My ___ is Spanish, but I also speak English and French.",
+      "answer": "mother tongue",
+      "accepted": ["first language", "native language"]
+    },
+    {
+      "id": "b1-word-reply-verb",
+      "word": "reply",
+      "partOfSpeech": "verb",
+      "definition": "to answer, especially a letter, an email or a message",
+      "translation": "responder, contestar",
+      "example": "I sent her an email last week, but she hasn't ___ yet.",
+      "answer": "replied",
+      "accepted": ["answered", "responded"]
+    },
+    {
+      "id": "b1-word-call-back-phrase",
+      "word": "call back",
+      "partOfSpeech": "phrase",
+      "definition": "to phone someone again, or to phone someone who phoned you before",
+      "translation": "devolver la llamada, volver a llamar",
+      "example": "Sorry, she's in a meeting. Could you ___ in half an hour?",
+      "answer": "call back",
+      "accepted": ["ring back", "phone back"]
+    },
+    {
+      "id": "b1-word-hang-up-phrase",
+      "word": "hang up",
+      "partOfSpeech": "phrase",
+      "definition": "to end a phone call",
+      "translation": "colgar (el teléfono)",
+      "example": "He was so angry that he ___ before I could say goodbye.",
+      "answer": "hung up"
+    },
+    {
+      "id": "b1-word-get-through-phrase",
+      "word": "get through",
+      "partOfSpeech": "phrase",
+      "definition": "to manage to speak to someone on the phone",
+      "translation": "conseguir hablar (por teléfono)",
+      "example": "I've been calling the bank all morning, but I can't ___.",
+      "answer": "get through"
+    },
+    {
+      "id": "b1-word-gossip-noun",
+      "word": "gossip",
+      "partOfSpeech": "noun",
+      "definition": "talk about other people's private lives, which is often unkind or not true",
+      "translation": "cotilleo, chismes",
+      "example": "Don't believe everything you hear about her; it's just ___.",
+      "answer": "gossip"
+    },
+    {
+      "id": "b1-word-announce-verb",
+      "word": "announce",
+      "partOfSpeech": "verb",
+      "definition": "to tell people something officially and publicly",
+      "translation": "anunciar",
+      "example": "The company ___ that it would open a new office in Málaga.",
+      "answer": "announced"
+    },
+    {
+      "id": "b1-word-express-verb",
+      "word": "express",
+      "partOfSpeech": "verb",
+      "definition": "to show what you think or feel, with words or actions",
+      "translation": "expresar",
+      "example": "It's sometimes hard to ___ your feelings in a foreign language.",
+      "answer": "express"
+    },
+    {
+      "id": "b1-word-point-of-view-noun",
+      "word": "point of view",
+      "partOfSpeech": "noun",
+      "definition": "a particular way of thinking about a situation",
+      "translation": "punto de vista",
+      "example": "I understand your ___, but I don't agree with it.",
+      "answer": "point of view",
+      "accepted": ["opinion", "view"]
+    },
+    {
+      "id": "b1-word-body-language-noun",
+      "word": "body language",
+      "partOfSpeech": "noun",
+      "definition": "the movements and positions of your body that show what you are feeling",
+      "translation": "lenguaje corporal",
+      "example": "Her ___ (arms crossed and no smile) showed that she wasn't happy.",
+      "answer": "body language"
+    },
+    {
+      "id": "b1-word-comment-noun",
+      "word": "comment",
+      "partOfSpeech": "noun",
+      "definition": "something you say or write to give an opinion",
+      "translation": "comentario",
+      "example": "Thanks for all your nice ___ on my photos!",
+      "answer": "comments"
+    },
+    {
+      "id": "b1-word-chat-verb",
+      "word": "chat",
+      "partOfSpeech": "verb",
+      "definition": "to talk in a friendly, informal way",
+      "translation": "charlar",
+      "example": "We ___ for hours over coffee and forgot about the time.",
+      "answer": "chatted",
+      "accepted": ["talked"]
+    },
+    {
+      "id": "b1-word-discuss-verb",
+      "word": "discuss",
+      "partOfSpeech": "verb",
+      "definition": "to share ideas and opinions about something with other people",
+      "translation": "hablar de, debatir",
+      "example": "We need to ___ the plans for the trip before we book anything.",
+      "answer": "discuss",
+      "accepted": ["talk about"]
+    },
+    {
+      "id": "b1-word-make-yourself-understood-phrase",
+      "word": "make yourself understood",
+      "partOfSpeech": "phrase",
+      "definition": "to make other people understand what you say, especially in a foreign language",
+      "translation": "hacerse entender",
+      "example": "My Italian isn't very good, but I can ___ in shops and restaurants.",
+      "answer": "make myself understood"
+    },
+    {
+      "id": "b1-word-speak-up-phrase",
+      "word": "speak up",
+      "partOfSpeech": "phrase",
+      "definition": "to speak more loudly",
+      "translation": "hablar más alto",
+      "example": "Could you ___, please? We can't hear you at the back.",
+      "answer": "speak up"
+    },
+    {
+      "id": "b1-word-text-verb",
+      "word": "text",
+      "partOfSpeech": "verb",
+      "definition": "to send a written message from a mobile phone",
+      "translation": "mandar un mensaje (de móvil)",
+      "example": "I'll ___ you when I arrive at the station.",
+      "answer": "text",
+      "accepted": ["message"]
+    }
+  ]
+}

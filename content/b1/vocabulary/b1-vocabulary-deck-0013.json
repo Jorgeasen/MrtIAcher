@@ -1,0 +1,253 @@
+{
+  "id": "b1-vocabulary-deck-0013",
+  "level": "B1",
+  "topic": "transport",
+  "title": "Transport and driving",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "words": [
+    {
+      "id": "b1-word-passenger-noun",
+      "word": "passenger",
+      "partOfSpeech": "noun",
+      "definition": "a person who travels in a vehicle but is not driving it",
+      "translation": "pasajero/a",
+      "example": "The bus was full, and some ___ had to stand.",
+      "answer": "passengers"
+    },
+    {
+      "id": "b1-word-vehicle-noun",
+      "word": "vehicle",
+      "partOfSpeech": "noun",
+      "definition": "a machine such as a car, bus or lorry that carries people or things",
+      "translation": "vehículo",
+      "example": "No ___ are allowed in this street; it is only for people on foot.",
+      "answer": "vehicles"
+    },
+    {
+      "id": "b1-word-motorway-noun",
+      "word": "motorway",
+      "partOfSpeech": "noun",
+      "definition": "a wide road for fast traffic between cities",
+      "translation": "autopista, autovía",
+      "example": "It takes about three hours to drive from Seville to Granada on the ___.",
+      "answer": "motorway",
+      "accepted": ["highway", "freeway"]
+    },
+    {
+      "id": "b1-word-roundabout-noun",
+      "word": "roundabout",
+      "partOfSpeech": "noun",
+      "definition": "a round place where several roads meet and cars drive round in a circle",
+      "translation": "rotonda",
+      "example": "Go straight on at the ___ and take the second street on the left.",
+      "answer": "roundabout",
+      "accepted": ["traffic circle"]
+    },
+    {
+      "id": "b1-word-petrol-noun",
+      "word": "petrol",
+      "partOfSpeech": "noun",
+      "definition": "the liquid fuel that most cars use",
+      "translation": "gasolina",
+      "example": "We need to stop for ___; the tank is almost empty.",
+      "answer": "petrol",
+      "accepted": ["gas", "gasoline", "fuel"]
+    },
+    {
+      "id": "b1-word-park-verb",
+      "word": "park",
+      "partOfSpeech": "verb",
+      "definition": "to leave a car somewhere for a period of time",
+      "translation": "aparcar",
+      "example": "It's impossible to ___ near the hospital, so take the bus.",
+      "answer": "park"
+    },
+    {
+      "id": "b1-word-fine-noun",
+      "word": "fine",
+      "partOfSpeech": "noun",
+      "definition": "money you must pay because you have broken a rule or a law",
+      "translation": "multa",
+      "example": "He got a 200-euro ___ for driving too fast.",
+      "answer": "fine",
+      "accepted": ["ticket"]
+    },
+    {
+      "id": "b1-word-speed-limit-noun",
+      "word": "speed limit",
+      "partOfSpeech": "noun",
+      "definition": "the fastest speed you are allowed to drive on a road",
+      "translation": "límite de velocidad",
+      "example": "The ___ in town is 50 kilometres per hour.",
+      "answer": "speed limit"
+    },
+    {
+      "id": "b1-word-miss-verb",
+      "word": "miss",
+      "partOfSpeech": "verb",
+      "definition": "to arrive too late to get on a bus, train or plane",
+      "translation": "perder (el autobús, el tren...)",
+      "example": "Hurry up or we'll ___ the last train home!",
+      "answer": "miss"
+    },
+    {
+      "id": "b1-word-catch-verb",
+      "word": "catch",
+      "partOfSpeech": "verb",
+      "definition": "to get on a bus, train or plane to travel somewhere",
+      "translation": "coger (el autobús, el tren...)",
+      "example": "I usually ___ the 8.15 bus to work.",
+      "answer": "catch",
+      "accepted": ["take", "get"]
+    },
+    {
+      "id": "b1-word-get-off-phrase",
+      "word": "get off",
+      "partOfSpeech": "phrase",
+      "definition": "to leave a bus, train or plane",
+      "translation": "bajarse (de)",
+      "example": "You need to ___ the bus at the third stop, next to the market.",
+      "answer": "get off"
+    },
+    {
+      "id": "b1-word-lift-noun-2",
+      "word": "lift",
+      "partOfSpeech": "noun",
+      "definition": "a free journey in someone else's car",
+      "translation": "viaje en el coche de otra persona (give someone a lift: llevar a alguien en coche)",
+      "example": "It's raining. Do you want a ___ to the station? My car is outside.",
+      "answer": "lift",
+      "accepted": ["ride"]
+    },
+    {
+      "id": "b1-word-break-down-phrase",
+      "word": "break down",
+      "partOfSpeech": "phrase",
+      "definition": "(of a car or a machine) to stop working",
+      "translation": "averiarse, estropearse",
+      "example": "Our car ___ on the motorway and we had to call for help.",
+      "answer": "broke down"
+    },
+    {
+      "id": "b1-word-driving-licence-noun",
+      "word": "driving licence",
+      "partOfSpeech": "noun",
+      "definition": "an official document that shows you are allowed to drive",
+      "translation": "carné de conducir",
+      "example": "You can't rent a car without a ___.",
+      "answer": "driving licence",
+      "accepted": ["driving license", "driver's license", "driver's licence", "licence", "license"]
+    },
+    {
+      "id": "b1-word-seat-belt-noun",
+      "word": "seat belt",
+      "partOfSpeech": "noun",
+      "definition": "a belt in a car or plane that holds you in your seat if there is an accident",
+      "translation": "cinturón de seguridad",
+      "example": "Put on your ___ before we start driving.",
+      "answer": "seat belt",
+      "accepted": ["seatbelt", "safety belt"]
+    },
+    {
+      "id": "b1-word-timetable-noun",
+      "word": "timetable",
+      "partOfSpeech": "noun",
+      "definition": "a list that shows the times when buses or trains leave and arrive",
+      "translation": "horario",
+      "example": "According to the ___, the next train leaves at 10.40.",
+      "answer": "timetable",
+      "accepted": ["schedule"]
+    },
+    {
+      "id": "b1-word-public-transport-noun",
+      "word": "public transport",
+      "partOfSpeech": "noun",
+      "definition": "buses, trains, trams, etc. that everyone can use",
+      "translation": "transporte público",
+      "example": "I don't have a car, so I use ___ to get everywhere.",
+      "answer": "public transport",
+      "accepted": ["public transportation"]
+    },
+    {
+      "id": "b1-word-traffic-lights-noun",
+      "word": "traffic lights",
+      "partOfSpeech": "noun",
+      "definition": "red, yellow and green lights that tell cars when to stop and when to go",
+      "translation": "semáforo",
+      "example": "Turn left at the ___ and the station is on your right.",
+      "answer": "traffic lights",
+      "accepted": ["traffic light", "lights"]
+    },
+    {
+      "id": "b1-word-crash-noun",
+      "word": "crash",
+      "partOfSpeech": "noun",
+      "definition": "an accident in which a vehicle hits something",
+      "translation": "choque, accidente (de tráfico)",
+      "example": "Nobody was hurt in the ___, but both cars were badly damaged.",
+      "answer": "crash",
+      "accepted": ["accident", "collision"]
+    },
+    {
+      "id": "b1-word-on-foot-phrase",
+      "word": "on foot",
+      "partOfSpeech": "phrase",
+      "definition": "by walking, not by car, bus, etc.",
+      "translation": "a pie, andando",
+      "example": "The school is only ten minutes away ___, so we never take the car.",
+      "answer": "on foot"
+    },
+    {
+      "id": "b1-word-tram-noun",
+      "word": "tram",
+      "partOfSpeech": "noun",
+      "definition": "an electric vehicle for passengers that runs on rails in the streets of a town",
+      "translation": "tranvía",
+      "example": "The ___ runs along the main street every ten minutes.",
+      "answer": "tram",
+      "accepted": ["streetcar"]
+    },
+    {
+      "id": "b1-word-return-ticket-noun",
+      "word": "return ticket",
+      "partOfSpeech": "noun",
+      "definition": "a ticket for a journey to a place and back again",
+      "translation": "billete de ida y vuelta",
+      "example": "A ___ to Cádiz is cheaper than two single tickets.",
+      "answer": "return ticket",
+      "accepted": ["return", "round-trip ticket", "round trip ticket"]
+    },
+    {
+      "id": "b1-word-lane-noun",
+      "word": "lane",
+      "partOfSpeech": "noun",
+      "definition": "one part of a wide road, marked by lines, for one line of traffic or for buses or bikes",
+      "translation": "carril",
+      "example": "Taxis can use the bus ___ to avoid the traffic.",
+      "answer": "lane"
+    },
+    {
+      "id": "b1-word-pick-up-phrase",
+      "word": "pick up",
+      "partOfSpeech": "phrase",
+      "definition": "to go somewhere, usually by car, to collect someone",
+      "translation": "recoger (a alguien)",
+      "example": "Can you ___ the children from school today? I'm working late.",
+      "answer": "pick up",
+      "accepted": ["collect"]
+    },
+    {
+      "id": "b1-word-journey-noun",
+      "word": "journey",
+      "partOfSpeech": "noun",
+      "definition": "the act of travelling from one place to another, especially regularly",
+      "translation": "trayecto, viaje",
+      "example": "The ___ to work takes 40 minutes by bus.",
+      "answer": "journey",
+      "accepted": ["trip", "commute"]
+    }
+  ]
+}

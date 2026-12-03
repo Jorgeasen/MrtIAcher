@@ -1,0 +1,245 @@
+{
+  "id": "b1-vocabulary-deck-0015",
+  "level": "B1",
+  "topic": "clothes",
+  "title": "Clothes and appearance",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "words": [
+    {
+      "id": "b1-word-try-on-phrase",
+      "word": "try on",
+      "partOfSpeech": "phrase",
+      "definition": "to put on clothes to see if they fit you or look good",
+      "translation": "probarse (ropa)",
+      "example": "Can I ___ these jeans before I buy them?",
+      "answer": "try on"
+    },
+    {
+      "id": "b1-word-fit-verb",
+      "word": "fit",
+      "partOfSpeech": "verb",
+      "definition": "(of clothes) to be the right size for someone",
+      "translation": "quedar bien (de talla)",
+      "example": "These shoes don't ___ me; they're too small.",
+      "answer": "fit"
+    },
+    {
+      "id": "b1-word-suit-verb",
+      "word": "suit",
+      "partOfSpeech": "verb",
+      "definition": "(of clothes, colours, etc.) to make someone look attractive",
+      "translation": "favorecer, quedar bien",
+      "example": "That colour really ___ you. You should wear it more often.",
+      "answer": "suits"
+    },
+    {
+      "id": "b1-word-match-verb",
+      "word": "match",
+      "partOfSpeech": "verb",
+      "definition": "to have the same colour or style as something else, so that they look good together",
+      "translation": "combinar con, hacer juego con",
+      "example": "Her bag ___ her shoes perfectly: they're both red.",
+      "answer": "matches",
+      "accepted": ["goes with"]
+    },
+    {
+      "id": "b1-word-loose-adj",
+      "word": "loose",
+      "partOfSpeech": "adjective",
+      "definition": "(of clothes) not tight; bigger than your body",
+      "translation": "holgado/a, suelto/a",
+      "example": "These trousers are too ___. I need a belt.",
+      "answer": "loose"
+    },
+    {
+      "id": "b1-word-tight-adj",
+      "word": "tight",
+      "partOfSpeech": "adjective",
+      "definition": "(of clothes) fitting your body very closely, sometimes too closely",
+      "translation": "ajustado/a, apretado/a",
+      "example": "I can't breathe in this shirt. It's too ___.",
+      "answer": "tight"
+    },
+    {
+      "id": "b1-word-fashionable-adj",
+      "word": "fashionable",
+      "partOfSpeech": "adjective",
+      "definition": "(of clothes, hair, etc.) in the style that people like at the moment",
+      "translation": "de moda",
+      "example": "She always wears ___ clothes and reads all the style magazines.",
+      "answer": "fashionable",
+      "accepted": ["trendy"]
+    },
+    {
+      "id": "b1-word-old-fashioned-adj",
+      "word": "old-fashioned",
+      "partOfSpeech": "adjective",
+      "definition": "not modern; popular in the past but not now",
+      "translation": "anticuado/a, pasado/a de moda",
+      "example": "My grandfather still wears ___ hats like the ones in old films.",
+      "answer": "old-fashioned",
+      "accepted": ["old fashioned"]
+    },
+    {
+      "id": "b1-word-casual-adj",
+      "word": "casual",
+      "partOfSpeech": "adjective",
+      "definition": "(of clothes) comfortable and not formal",
+      "translation": "informal, de sport",
+      "example": "On Fridays we can wear ___ clothes to the office, like jeans and T-shirts.",
+      "answer": "casual"
+    },
+    {
+      "id": "b1-word-smart-adj",
+      "word": "smart",
+      "partOfSpeech": "adjective",
+      "definition": "(of clothes or people) clean, tidy and quite formal",
+      "translation": "elegante, arreglado/a",
+      "example": "You need to look ___ for the job interview, so wear a suit.",
+      "answer": "smart",
+      "accepted": ["elegant"]
+    },
+    {
+      "id": "b1-word-sleeve-noun",
+      "word": "sleeve",
+      "partOfSpeech": "noun",
+      "definition": "the part of a shirt, jacket, etc. that covers your arm",
+      "translation": "manga",
+      "example": "It's hot today, so I'm wearing a shirt with short ___.",
+      "answer": "sleeves"
+    },
+    {
+      "id": "b1-word-striped-adj",
+      "word": "striped",
+      "partOfSpeech": "adjective",
+      "definition": "having lines of different colours",
+      "translation": "de rayas",
+      "example": "He was wearing a blue and white ___ shirt, like a sailor.",
+      "answer": "striped",
+      "accepted": ["stripy", "stripey"]
+    },
+    {
+      "id": "b1-word-plain-adj",
+      "word": "plain",
+      "partOfSpeech": "adjective",
+      "definition": "of one colour, without a pattern or pictures",
+      "translation": "liso/a (sin estampado)",
+      "example": "I prefer ___ T-shirts: no logos, no pictures.",
+      "answer": "plain"
+    },
+    {
+      "id": "b1-word-cotton-noun",
+      "word": "cotton",
+      "partOfSpeech": "noun",
+      "definition": "light cloth made from a plant, often used for summer clothes",
+      "translation": "algodón",
+      "example": "This shirt is 100% ___, so it's cool in summer.",
+      "answer": "cotton"
+    },
+    {
+      "id": "b1-word-leather-noun",
+      "word": "leather",
+      "partOfSpeech": "noun",
+      "definition": "animal skin used to make shoes, bags and jackets",
+      "translation": "cuero, piel",
+      "example": "He bought a black ___ jacket for his motorbike.",
+      "answer": "leather"
+    },
+    {
+      "id": "b1-word-jewellery-noun",
+      "word": "jewellery",
+      "partOfSpeech": "noun",
+      "definition": "things like rings, necklaces and earrings that people wear",
+      "translation": "joyas",
+      "example": "She doesn't wear much ___, just a small ring.",
+      "answer": "jewellery",
+      "accepted": ["jewelry"]
+    },
+    {
+      "id": "b1-word-curly-adj",
+      "word": "curly",
+      "partOfSpeech": "adjective",
+      "definition": "(of hair) having a lot of curves",
+      "translation": "rizado/a",
+      "example": "She has long ___ hair, a bit like a lion.",
+      "answer": "curly"
+    },
+    {
+      "id": "b1-word-bald-adj",
+      "word": "bald",
+      "partOfSpeech": "adjective",
+      "definition": "having little or no hair on your head",
+      "translation": "calvo/a",
+      "example": "My dad started going ___ when he was thirty.",
+      "answer": "bald"
+    },
+    {
+      "id": "b1-word-beard-noun",
+      "word": "beard",
+      "partOfSpeech": "noun",
+      "definition": "hair that grows on a man's chin and face",
+      "translation": "barba",
+      "example": "He's grown a ___, so I almost didn't recognise him.",
+      "answer": "beard"
+    },
+    {
+      "id": "b1-word-slim-adj",
+      "word": "slim",
+      "partOfSpeech": "adjective",
+      "definition": "thin in an attractive way",
+      "translation": "delgado/a",
+      "example": "She's tall and ___, with dark hair.",
+      "answer": "slim"
+    },
+    {
+      "id": "b1-word-good-looking-adj",
+      "word": "good-looking",
+      "partOfSpeech": "adjective",
+      "definition": "having a face or body that is nice to look at",
+      "translation": "guapo/a",
+      "example": "He's very ___. He could be a model.",
+      "answer": "good-looking",
+      "accepted": ["good looking", "handsome", "attractive"]
+    },
+    {
+      "id": "b1-word-get-dressed-phrase",
+      "word": "get dressed",
+      "partOfSpeech": "phrase",
+      "definition": "to put your clothes on",
+      "translation": "vestirse",
+      "example": "I ___ quickly and ran out of the house.",
+      "answer": "got dressed"
+    },
+    {
+      "id": "b1-word-dress-up-phrase",
+      "word": "dress up",
+      "partOfSpeech": "phrase",
+      "definition": "to wear special or formal clothes, or a costume",
+      "translation": "arreglarse; disfrazarse",
+      "example": "Everyone ___ as pirates for the carnival party.",
+      "answer": "dressed up"
+    },
+    {
+      "id": "b1-word-take-off-phrase",
+      "word": "take off",
+      "partOfSpeech": "phrase",
+      "definition": "to remove clothes or shoes from your body",
+      "translation": "quitarse (ropa, zapatos)",
+      "example": "Please ___ your shoes before you come in.",
+      "answer": "take off"
+    },
+    {
+      "id": "b1-word-changing-room-noun",
+      "word": "changing room",
+      "partOfSpeech": "noun",
+      "definition": "a small room in a shop where you can try on clothes",
+      "translation": "probador",
+      "example": "Excuse me, where are the ___? I'd like to try on this dress.",
+      "answer": "changing rooms",
+      "accepted": ["changing room", "fitting rooms", "fitting room"]
+    }
+  ]
+}

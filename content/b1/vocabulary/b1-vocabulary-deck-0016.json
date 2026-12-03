@@ -1,0 +1,243 @@
+{
+  "id": "b1-vocabulary-deck-0016",
+  "level": "B1",
+  "topic": "personality",
+  "title": "Personality and feelings",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "words": [
+    {
+      "id": "b1-word-generous-adj",
+      "word": "generous",
+      "partOfSpeech": "adjective",
+      "definition": "happy to give money, time or help to other people",
+      "translation": "generoso/a",
+      "example": "It was very ___ of you to pay for everyone's dinner.",
+      "answer": "generous",
+      "accepted": ["kind"]
+    },
+    {
+      "id": "b1-word-selfish-adj",
+      "word": "selfish",
+      "partOfSpeech": "adjective",
+      "definition": "thinking only about yourself and not about other people",
+      "translation": "egoísta",
+      "example": "Don't be so ___. Share your sweets with your sister.",
+      "answer": "selfish"
+    },
+    {
+      "id": "b1-word-honest-adj",
+      "word": "honest",
+      "partOfSpeech": "adjective",
+      "definition": "always telling the truth",
+      "translation": "honrado/a, sincero/a",
+      "example": "He's very ___: he never lies, even when the truth hurts.",
+      "answer": "honest"
+    },
+    {
+      "id": "b1-word-patient-adj",
+      "word": "patient",
+      "partOfSpeech": "adjective",
+      "definition": "able to wait or to deal with problems calmly, without getting angry",
+      "translation": "paciente",
+      "example": "Teachers need to be ___ with children who learn slowly.",
+      "answer": "patient"
+    },
+    {
+      "id": "b1-word-shy-adj",
+      "word": "shy",
+      "partOfSpeech": "adjective",
+      "definition": "nervous and uncomfortable with people you do not know",
+      "translation": "tímido/a",
+      "example": "He's very ___ and never speaks in class.",
+      "answer": "shy"
+    },
+    {
+      "id": "b1-word-confident-adj",
+      "word": "confident",
+      "partOfSpeech": "adjective",
+      "definition": "sure about yourself and what you can do",
+      "translation": "seguro/a de sí mismo/a",
+      "example": "After months of practice, she felt ___ about her speaking exam.",
+      "answer": "confident"
+    },
+    {
+      "id": "b1-word-polite-adj",
+      "word": "polite",
+      "partOfSpeech": "adjective",
+      "definition": "having good manners and showing respect for other people",
+      "translation": "educado/a, cortés",
+      "example": "It's ___ to say \"please\" and \"thank you\".",
+      "answer": "polite"
+    },
+    {
+      "id": "b1-word-rude-adj",
+      "word": "rude",
+      "partOfSpeech": "adjective",
+      "definition": "not polite",
+      "translation": "maleducado/a, grosero/a",
+      "example": "It's ___ to look at your phone while someone is talking to you.",
+      "answer": "rude"
+    },
+    {
+      "id": "b1-word-lazy-adj",
+      "word": "lazy",
+      "partOfSpeech": "adjective",
+      "definition": "not wanting to work or make an effort",
+      "translation": "vago/a, perezoso/a",
+      "example": "He's so ___ that he never helps with the housework.",
+      "answer": "lazy"
+    },
+    {
+      "id": "b1-word-hard-working-adj",
+      "word": "hard-working",
+      "partOfSpeech": "adjective",
+      "definition": "working a lot and with a lot of effort",
+      "translation": "trabajador/a",
+      "example": "She's very ___: she's always the first to arrive and the last to leave.",
+      "answer": "hard-working",
+      "accepted": ["hardworking", "hard working"]
+    },
+    {
+      "id": "b1-word-cheerful-adj",
+      "word": "cheerful",
+      "partOfSpeech": "adjective",
+      "definition": "in a good mood and making other people feel good",
+      "translation": "alegre",
+      "example": "Even when things go wrong, she's always ___ and smiling.",
+      "answer": "cheerful"
+    },
+    {
+      "id": "b1-word-mean-adj",
+      "word": "mean",
+      "partOfSpeech": "adjective",
+      "definition": "not wanting to spend or share money",
+      "translation": "tacaño/a",
+      "example": "He's so ___ that he never buys anyone a drink.",
+      "answer": "mean",
+      "accepted": ["stingy"]
+    },
+    {
+      "id": "b1-word-proud-adj",
+      "word": "proud",
+      "partOfSpeech": "adjective",
+      "definition": "pleased about something that you or someone close to you has done",
+      "translation": "orgulloso/a",
+      "example": "My parents were very ___ of me when I passed my exams.",
+      "answer": "proud"
+    },
+    {
+      "id": "b1-word-jealous-adj",
+      "word": "jealous",
+      "partOfSpeech": "adjective",
+      "definition": "unhappy because someone has something you want, or worried that you could lose someone's love",
+      "translation": "celoso/a, envidioso/a",
+      "example": "He gets ___ when his girlfriend talks to other boys.",
+      "answer": "jealous"
+    },
+    {
+      "id": "b1-word-embarrassed-adj",
+      "word": "embarrassed",
+      "partOfSpeech": "adjective",
+      "definition": "feeling silly or uncomfortable in front of other people",
+      "translation": "avergonzado/a (no \"embarazada\")",
+      "example": "I was so ___ when I fell over in front of the whole class.",
+      "answer": "embarrassed"
+    },
+    {
+      "id": "b1-word-disappointed-adj",
+      "word": "disappointed",
+      "partOfSpeech": "adjective",
+      "definition": "sad because something was not as good as you hoped",
+      "translation": "decepcionado/a",
+      "example": "We were ___ with the hotel; it looked much better in the photos.",
+      "answer": "disappointed"
+    },
+    {
+      "id": "b1-word-upset-adj",
+      "word": "upset",
+      "partOfSpeech": "adjective",
+      "definition": "unhappy or worried because something bad has happened",
+      "translation": "disgustado/a, afectado/a",
+      "example": "She was very ___ when her cat died.",
+      "answer": "upset"
+    },
+    {
+      "id": "b1-word-grateful-adj",
+      "word": "grateful",
+      "partOfSpeech": "adjective",
+      "definition": "feeling or showing thanks",
+      "translation": "agradecido/a",
+      "example": "I'm really ___ for all your help with the move.",
+      "answer": "grateful",
+      "accepted": ["thankful"]
+    },
+    {
+      "id": "b1-word-lonely-adj",
+      "word": "lonely",
+      "partOfSpeech": "adjective",
+      "definition": "unhappy because you are alone or have no friends",
+      "translation": "solo/a (que se siente solo)",
+      "example": "When I first moved to London, I felt very ___ because I didn't know anyone.",
+      "answer": "lonely"
+    },
+    {
+      "id": "b1-word-annoyed-adj",
+      "word": "annoyed",
+      "partOfSpeech": "adjective",
+      "definition": "a little angry",
+      "translation": "molesto/a, irritado/a",
+      "example": "I was ___ because the bus was late again.",
+      "answer": "annoyed",
+      "accepted": ["irritated"]
+    },
+    {
+      "id": "b1-word-anxious-adj",
+      "word": "anxious",
+      "partOfSpeech": "adjective",
+      "definition": "feeling afraid that something bad might happen, so that you cannot relax",
+      "translation": "preocupado/a, inquieto/a",
+      "example": "She always feels ___ before exams and can't sleep.",
+      "answer": "anxious",
+      "accepted": ["nervous", "worried"]
+    },
+    {
+      "id": "b1-word-calm-adj",
+      "word": "calm",
+      "partOfSpeech": "adjective",
+      "definition": "relaxed and not worried, angry or excited",
+      "translation": "tranquilo/a",
+      "example": "Stay ___ and walk slowly to the exit.",
+      "answer": "calm"
+    },
+    {
+      "id": "b1-word-ambitious-adj",
+      "word": "ambitious",
+      "partOfSpeech": "adjective",
+      "definition": "wanting very much to be successful",
+      "translation": "ambicioso/a",
+      "example": "She's very ___: she wants to run her own company before she's 30.",
+      "answer": "ambitious"
+    },
+    {
+      "id": "b1-word-curious-adj",
+      "word": "curious",
+      "partOfSpeech": "adjective",
+      "definition": "wanting to know or learn about something",
+      "translation": "curioso/a",
+      "example": "Children are naturally ___ and ask lots of questions.",
+      "answer": "curious"
+    },
+    {
+      "id": "b1-word-stubborn-adj",
+      "word": "stubborn",
+      "partOfSpeech": "adjective",
+      "definition": "not willing to change your opinions or plans",
+      "translation": "testarudo/a, cabezota",
+      "example": "He's so ___: once he decides something, nobody can change his mind.",
+      "answer": "stubborn"
+    }
+  ]
+}
