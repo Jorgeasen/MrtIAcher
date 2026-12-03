@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { getExamSpec } from '../content/examSpecs';
 import { composeSection, selectPracticeTask } from './taskSelection';
 import type { TaskRef } from './taskSelection';
 
@@ -158,4 +159,19 @@ describe('composeSection over full rounds', () => {
     }
     expect(ninth).toHaveLength(3);
   });
+});
+
+describe('composeSection with B2 slots', () => {
+  for (const activity of ['reading', 'listening'] as const) {
+    it(`composeSection builds a B2 ${activity} section from the B2 slots`, () => {
+      const slots = getExamSpec('B2').activities[activity].tasks.map((t) => t.id);
+      expect(slots).toHaveLength(3);
+      const pool = slots.flatMap((slot, s) =>
+        [0, 1].map((n) => ref(`b2-${slot}-${n}`, slot, `topic${s + n}`)),
+      );
+      const section = composeSection(slots, pool, [], mulberry32(7));
+      expect(section?.map((t) => t.slot)).toEqual(slots);
+      expect(new Set(section?.map((t) => t.topic)).size).toBe(3);
+    });
+  }
 });
