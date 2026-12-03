@@ -208,10 +208,11 @@
       "id": "b1-word-discuss-verb",
       "word": "discuss",
       "partOfSpeech": "verb",
-      "definition": "to talk about a subject with other people",
+      "definition": "to share ideas and opinions about something with other people",
       "translation": "hablar de, debatir",
       "example": "We need to ___ the plans for the trip before we book anything.",
-      "answer": "discuss"
+      "answer": "discuss",
+      "accepted": ["talk about"]
     },
     {
       "id": "b1-word-make-yourself-understood-phrase",

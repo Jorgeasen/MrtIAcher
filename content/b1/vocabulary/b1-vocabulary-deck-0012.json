@@ -152,7 +152,7 @@
       "partOfSpeech": "noun",
       "definition": "a ceremony at which two people get married, and the party after it",
       "translation": "boda",
-      "example": "We had the ___ in a church and the party in a hotel.",
+      "example": "Two hundred guests came to their ___ in a church in Ronda.",
       "answer": "wedding"
     },
     {
@@ -180,8 +180,7 @@
       "definition": "a polite word for old (used about people)",
       "translation": "mayor, anciano/a",
       "example": "My grandmother is ___ and needs help with the shopping.",
-      "answer": "elderly",
-      "accepted": ["old"]
+      "answer": "elderly"
     },
     {
       "id": "b1-word-generation-noun",

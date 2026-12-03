@@ -232,9 +232,9 @@
       "answer": "credit card"
     },
     {
-      "id": "b1-word-cost-of-living-phrase",
+      "id": "b1-word-cost-of-living-noun",
       "word": "cost of living",
-      "partOfSpeech": "phrase",
+      "partOfSpeech": "noun",
       "definition": "the amount of money that people need to pay for basic things like food and housing",
       "translation": "coste de la vida",
       "example": "The ___ in big cities like Madrid is much higher than in small towns.",

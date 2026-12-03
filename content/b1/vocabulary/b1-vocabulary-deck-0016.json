@@ -104,7 +104,7 @@
       "id": "b1-word-cheerful-adj",
       "word": "cheerful",
       "partOfSpeech": "adjective",
-      "definition": "happy and positive",
+      "definition": "in a good mood and making other people feel good",
       "translation": "alegre",
       "example": "Even when things go wrong, she's always ___ and smiling.",
       "answer": "cheerful"
@@ -197,7 +197,7 @@
       "id": "b1-word-anxious-adj",
       "word": "anxious",
       "partOfSpeech": "adjective",
-      "definition": "worried and nervous about something that might happen",
+      "definition": "feeling afraid that something bad might happen, so that you cannot relax",
       "translation": "preocupado/a, inquieto/a",
       "example": "She always feels ___ before exams and can't sleep.",
       "answer": "anxious",

@@ -16,13 +16,14 @@
       "definition": "one of the periods of time that the school or university year is divided into",
       "translation": "trimestre (del curso escolar)",
       "example": "The autumn ___ starts in September and finishes just before Christmas.",
-      "answer": "term"
+      "answer": "term",
+      "accepted": ["semester"]
     },
     {
       "id": "b1-word-lecture-noun",
       "word": "lecture",
       "partOfSpeech": "noun",
-      "definition": "a talk on a subject that a teacher gives to a large group of students, especially at university",
+      "definition": "a long formal speech given to students about a subject, especially at university",
       "translation": "clase magistral, conferencia",
       "example": "More than two hundred students went to the professor's ___ on modern history.",
       "answer": "lecture"
@@ -33,14 +34,15 @@
       "partOfSpeech": "noun",
       "definition": "a piece of work that a teacher gives a student to do",
       "translation": "tarea, trabajo (de clase)",
-      "example": "The teacher gave us an ___ on climate change, and we have two weeks to finish it.",
-      "answer": "assignment"
+      "example": "I have to finish my history ___ by Friday; the teacher won't accept it late.",
+      "answer": "assignment",
+      "accepted": ["essay", "project", "homework"]
     },
     {
       "id": "b1-word-revise-verb",
       "word": "revise",
       "partOfSpeech": "verb",
-      "definition": "to study again things you have learned, to prepare for an exam",
+      "definition": "to look again at what you have learned before an exam",
       "translation": "repasar (para un examen)",
       "example": "I need to ___ for my maths exam tomorrow, so I can't go out tonight.",
       "answer": "revise",

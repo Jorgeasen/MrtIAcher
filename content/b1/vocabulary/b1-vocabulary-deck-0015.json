@@ -67,11 +67,11 @@
       "id": "b1-word-fashionable-adj",
       "word": "fashionable",
       "partOfSpeech": "adjective",
-      "definition": "popular at a particular time",
+      "definition": "(of clothes, hair, etc.) in the style that people like at the moment",
       "translation": "de moda",
-      "example": "Wide jeans are very ___ this year; everyone is wearing them.",
+      "example": "She always wears ___ clothes and reads all the style magazines.",
       "answer": "fashionable",
-      "accepted": ["trendy", "in fashion"]
+      "accepted": ["trendy"]
     },
     {
       "id": "b1-word-old-fashioned-adj",
@@ -192,14 +192,13 @@
       "definition": "thin in an attractive way",
       "translation": "delgado/a",
       "example": "She's tall and ___, with dark hair.",
-      "answer": "slim",
-      "accepted": ["thin"]
+      "answer": "slim"
     },
     {
       "id": "b1-word-good-looking-adj",
       "word": "good-looking",
       "partOfSpeech": "adjective",
-      "definition": "attractive",
+      "definition": "having a face or body that is nice to look at",
       "translation": "guapo/a",
       "example": "He's very ___. He could be a model.",
       "answer": "good-looking",
