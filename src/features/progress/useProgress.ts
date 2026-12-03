@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSettings } from '../../app/settings/SettingsProvider';
 import { useContent } from '../../content/ContentProvider';
 import type { Attempt } from '../../data/attempts';
@@ -18,7 +18,7 @@ const ACTIVITY_LIST = ['reading', 'listening', 'writing', 'speaking'] as const;
 
 export type ProgressView =
   | { phase: 'loading' }
-  | { phase: 'error' }
+  | { phase: 'error'; retry: () => void }
   | {
       phase: 'ready';
       level: Level;
@@ -55,6 +55,8 @@ export function useProgress(): ProgressView {
   const [raw, setRaw] = useState<
     { attempts: Attempt[]; logs: { reviewedAt: number }[]; at: number } | 'error' | undefined
   >();
+  const [version, setVersion] = useState(0);
+  const { reload: reloadVocab } = overview;
 
   useEffect(() => {
     let active = true;
@@ -76,12 +78,18 @@ export function useProgress(): ProgressView {
     return () => {
       active = false;
     };
-  }, [repos]);
+  }, [repos, version]);
+
+  const retry = useCallback(() => {
+    setRaw(undefined);
+    setVersion((v) => v + 1);
+    reloadVocab();
+  }, [reloadVocab]);
 
   const ctx = useMemo(() => buildMarkContext(level, content), [level, content]);
 
   return useMemo<ProgressView>(() => {
-    if (raw === 'error' || overview.error) return { phase: 'error' };
+    if (raw === 'error' || overview.error) return { phase: 'error', retry };
     if (!raw || !loaded || !overview.data) return { phase: 'loading' };
     const { attempts, logs, at } = raw;
     const ofLevel = attempts.filter((a) => a.level === level);
@@ -115,5 +123,15 @@ export function useProgress(): ProgressView {
       streak: streak(days, at),
       vocab,
     };
-  }, [raw, overview.data, overview.error, overview.dueCount, overview.decks, loaded, level, ctx]);
+  }, [
+    raw,
+    overview.data,
+    overview.error,
+    overview.dueCount,
+    overview.decks,
+    loaded,
+    level,
+    ctx,
+    retry,
+  ]);
 }

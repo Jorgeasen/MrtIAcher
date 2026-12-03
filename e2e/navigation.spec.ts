@@ -1,8 +1,10 @@
 import { expect, test } from '@playwright/test';
 
-test('home loads with title', async ({ page }) => {
+test('home loads with its greeting', async ({ page }) => {
   await page.goto('./');
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { level: 1, name: /^Good (morning|afternoon|evening)$/ }),
+  ).toBeVisible();
   // Without viewport-fit=cover iOS reports every env(safe-area-inset-*) as 0.
   await expect(page.locator('meta[name="viewport"]')).toHaveAttribute(
     'content',
@@ -17,7 +19,7 @@ test('deep link opens the page', async ({ page }) => {
     'page',
   );
   await expect(page.getByRole('heading', { level: 1, name: 'Progress' })).toBeVisible();
-  await expect(page.getByRole('heading', { level: 1, name: 'MrtIAcher' })).toBeHidden();
+  await expect(page.getByRole('heading', { level: 1, name: /^Good / })).toBeHidden();
 });
 
 test('a skill route marks Practice', async ({ page }) => {

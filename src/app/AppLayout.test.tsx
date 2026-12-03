@@ -140,7 +140,9 @@ describe('AppLayout', () => {
   it('redirects unknown routes to home', () => {
     window.location.hash = '#/nope';
     renderApp();
-    expect(screen.getByRole('heading', { level: 1, name: 'MrtIAcher' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: /^Good (morning|afternoon|evening)$/ }),
+    ).toBeInTheDocument();
   });
 
   it('sets the html lang attribute and follows language changes', async () => {

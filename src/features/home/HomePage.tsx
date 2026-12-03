@@ -1,22 +1,60 @@
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
+import { useSettings } from '../../app/settings/SettingsProvider';
+import { daysUntil, greetingKey } from '../../domain/calendar';
+import { LoadError } from '../../ui/LoadError';
 import { PageHeader } from '../../ui/PageHeader';
-import { useDueCount } from '../vocabulary/useVocabOverview';
+import { SkillGrid } from './SkillGrid';
+import { TodayCard } from './TodayCard';
+import { useHomeView } from './useHomeView';
 
-// Temporary until the Home redesign: the hero header keeps Settings reachable on phones.
+// The card rides up over the bottom of the hero: the hero's bottom margin (1rem) plus 1.5rem.
+const OVERLAP = 'relative -mt-10';
+
 export function HomePage() {
   const { t } = useTranslation();
-  const dueCount = useDueCount();
+  const view = useHomeView();
+  // The header reads the settings directly, so the name shows as soon as they load, before the
+  // progress data.
+  const { settings, loaded } = useSettings();
+  const name = view.phase === 'ready' ? view.name : loaded ? settings.displayName : undefined;
+  const daysLeft =
+    view.phase === 'ready'
+      ? view.daysLeft
+      : loaded && settings.examDate
+        ? daysUntil(settings.examDate, new Date())
+        : null;
+
+  const greeting = t(`home.greeting.${greetingKey(new Date().getHours())}`);
+  const title = name ? t('home.greetingName', { greeting, name }) : greeting;
+  const subtitle =
+    daysLeft === null
+      ? undefined
+      : daysLeft === 0
+        ? t('home.examToday')
+        : t('home.daysLeft', { count: daysLeft });
+
   return (
     <div>
-      <PageHeader variant="hero" title="MrtIAcher" />
-      {dueCount !== undefined && (
-        <Link
-          to="/vocabulary"
-          className="block rounded-2xl border border-line bg-surface p-4 font-semibold text-cobalt underline"
-        >
-          {t('vocabulary.dueCount', { count: dueCount })}
-        </Link>
+      <PageHeader variant="hero" title={title} subtitle={subtitle} />
+      {view.phase === 'error' ? (
+        <LoadError onRetry={view.retry} />
+      ) : (
+        <div className="space-y-6">
+          <div className={OVERLAP}>
+            <TodayCard
+              data={
+                view.phase === 'ready'
+                  ? { dueCount: view.dueCount, focus: view.focus, lastMock: view.lastMock }
+                  : undefined
+              }
+            />
+          </div>
+          <SkillGrid
+            {...(view.phase === 'ready'
+              ? { marks: view.marks, minPerActivity: view.minPerActivity }
+              : {})}
+          />
+        </div>
       )}
     </div>
   );

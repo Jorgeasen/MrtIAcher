@@ -641,5 +641,38 @@
     "writing": "Written production and mediation",
     "speaking": "Monologue and dialogue",
     "mediation": "Spoken mediation from an infographic"
+  },
+  "home": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
+    "greetingName": "{{greeting}}, {{name}}",
+    "daysLeft_one": "1 day until your exam",
+    "daysLeft_other": "{{count}} days until your exam",
+    "examToday": "Your exam is today",
+    "today": {
+      "title": "For today",
+      "due_one": "1 card to review",
+      "due_other": "{{count}} cards to review",
+      "review": "Review",
+      "nothingDue": "Nothing to review today",
+      "weakest": "Weakest skill",
+      "waitingFor": "Waiting for marks",
+      "noData": "Do a first task to see how you are doing",
+      "firstTask": "Start practising",
+      "allGood": "You are above the pass mark in every skill",
+      "lastMock": "Last mock exam",
+      "mockInProgress": "In progress",
+      "continueMock": "Continue",
+      "mockPending": "Marks pending",
+      "startMock": "Start a mock exam"
+    },
+    "skills": {
+      "title": "Your skills",
+      "mark": "{{mark}} / 10",
+      "noData": "No data yet"
+    }
   }
 }

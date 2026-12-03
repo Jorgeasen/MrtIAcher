@@ -641,5 +641,38 @@
     "writing": "Producción y mediación escrita",
     "speaking": "Monólogo y diálogo",
     "mediation": "Mediación oral a partir de una infografía"
+  },
+  "home": {
+    "greeting": {
+      "morning": "Buenos días",
+      "afternoon": "Buenas tardes",
+      "evening": "Buenas noches"
+    },
+    "greetingName": "{{greeting}}, {{name}}",
+    "daysLeft_one": "Te queda 1 día para el examen",
+    "daysLeft_other": "Te quedan {{count}} días para el examen",
+    "examToday": "El examen es hoy",
+    "today": {
+      "title": "Para hoy",
+      "due_one": "1 tarjeta para repasar",
+      "due_other": "{{count}} tarjetas para repasar",
+      "review": "Repasar",
+      "nothingDue": "Hoy no tienes nada que repasar",
+      "weakest": "Lo que más flojea",
+      "waitingFor": "Pendiente de nota",
+      "noData": "Haz una primera tarea para ver cómo vas",
+      "firstTask": "Empezar a practicar",
+      "allGood": "Vas por encima del aprobado en todo",
+      "lastMock": "Último simulacro",
+      "mockInProgress": "En curso",
+      "continueMock": "Continuar",
+      "mockPending": "Faltan notas",
+      "startMock": "Empezar un simulacro"
+    },
+    "skills": {
+      "title": "Tus destrezas",
+      "mark": "{{mark}} / 10",
+      "noData": "Sin datos todavía"
+    }
   }
 }
