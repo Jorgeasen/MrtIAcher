@@ -20,7 +20,7 @@
       {
         "heading": "Friday 15",
         "facts": [
-          "Flower market in the main square, all day.",
+          "Flower market in the main square, from 10:00 am to 9:00 pm.",
           "Free concert of traditional music in the main square, 10:00 pm."
         ]
       },
@@ -51,7 +51,7 @@
     ]
   },
   "mediationFocus": "Tell James which festival events he can go to with the time he has, and how he can get to the centre and back. Choose only the information he needs.",
-  "mediationKey": "Expected selection: on Friday evening he can see the flower market (if he gets there early enough) and the free concert of traditional music at 10 pm in the main square; on Saturday he has to choose between the horse show (5 to 7 pm, 12 euros, tickets online or at the Tourist Office) and the free dance class at 6 pm, because they are at the same time; the fireworks over the river are at midnight on Saturday; buses from all hotels run all night on Friday and Saturday, which is better than a taxi (hard to find after 10 pm) and he has no car anyway; comfortable shoes are a good tip. A good message organises the events by day, notices the time clash on Saturday and gives a personal recommendation. Not needed: the Thursday parade (his meetings finish late), the Sunday events (he flies at noon, and the children's games are not for him), the town centre closed to cars (he has no car). A short mention of the Sunday lunch as something he will miss is acceptable.",
+  "mediationKey": "Expected selection: on Friday evening he can see the flower market (open until 9 pm, so he has time after 6 pm) and the free concert of traditional music at 10 pm in the main square; on Saturday he has to choose between the horse show (5 to 7 pm, 12 euros, tickets online or at the Tourist Office) and the free dance class at 6 pm, because they are at the same time; the fireworks over the river are at midnight on Saturday; buses from all hotels run all night on Friday and Saturday, which is better than a taxi (hard to find after 10 pm) and he has no car anyway; comfortable shoes are a good tip. A good message organises the events by day, notices the time clash on Saturday and gives a personal recommendation. Not needed: the Thursday parade (his meetings finish late), the Sunday events (he flies at noon, and the children's games are not for him), the town centre closed to cars (he has no car). A short mention of the Sunday lunch as something he will miss is acceptable.",
   "properNouns": ["James", "Linton", "Tourist Office"],
   "source": {
     "origin": "original",
