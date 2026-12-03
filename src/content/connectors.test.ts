@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { connectorsSchema, createConnectors, getConnectors } from './connectors';
+import { connectorsSchema, createConnectors, getConnectors, getOwnConnectors } from './connectors';
 
 function messages(input: unknown): string[] {
   const result = connectorsSchema.safeParse(input);
@@ -60,7 +60,16 @@ describe('getConnectors', () => {
     expect(b1).toEqual(expect.arrayContaining(['and', 'but', 'because', 'however']));
   });
 
-  it('returns an empty list for a level without connectors', () => {
-    expect(Array.isArray(getConnectors('B2'))).toBe(true);
+  it('keeps the B2 file to connectors that are not already in the B1 file', () => {
+    const b1 = getOwnConnectors('B1');
+    const b2 = getOwnConnectors('B2');
+    expect(b2.length).toBeGreaterThanOrEqual(20);
+    expect(b2).toEqual(expect.arrayContaining(['nevertheless', 'whereas', 'furthermore']));
+    expect(b2.filter((c) => b1.includes(c))).toEqual([]);
+  });
+
+  it('counts B1 connectors too at B2 (B1 list first, then the B2 one)', () => {
+    expect(getConnectors('B2')).toEqual([...getOwnConnectors('B1'), ...getOwnConnectors('B2')]);
+    expect(getConnectors('B1')).toEqual(getOwnConnectors('B1'));
   });
 });
