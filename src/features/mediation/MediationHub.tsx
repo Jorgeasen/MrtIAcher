@@ -4,7 +4,8 @@ import { Link } from 'react-router';
 import { useSettings } from '../../app/settings/SettingsProvider';
 import { useContent } from '../../content/ContentProvider';
 import { useRepositories } from '../../data/RepositoryProvider';
-import { latestOralMediation, latestWrittenMediation } from '../speaking/speakingGrading';
+import { latestMediation } from '../../domain/progress/marks';
+import { buildMarkContext } from '../progress/markContext';
 import { MediationMark } from './MediationMark';
 
 /** Completed attempts read to find the latest graded mediation of each kind. */
@@ -34,11 +35,11 @@ export function MediationHub() {
     ]).then(
       ([speaking, writing]) => {
         if (!active) return;
-        setLatest({
-          phase: 'ready',
-          oral: latestOralMediation(speaking, content),
-          written: latestWrittenMediation(writing, content),
-        });
+        const { oral, written } = latestMediation(
+          [...speaking, ...writing],
+          buildMarkContext(settings.targetLevel, content),
+        );
+        setLatest({ phase: 'ready', oral, written });
       },
       (error: unknown) => {
         console.error('Could not load the mediation marks', error);
@@ -48,7 +49,7 @@ export function MediationHub() {
     return () => {
       active = false;
     };
-  }, [attempts, content]);
+  }, [attempts, content, settings.targetLevel]);
 
   const card = 'block space-y-1 rounded border border-slate-300 bg-white p-3 hover:bg-slate-100';
 

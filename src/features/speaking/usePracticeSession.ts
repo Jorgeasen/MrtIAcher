@@ -92,7 +92,7 @@ export interface PracticeSessionOptions {
 export function usePracticeSession(attempt: Attempt, options: PracticeSessionOptions = {}) {
   const section = options.section ?? false;
   const content = useContent();
-  const { attempts, recordings } = useRepositories();
+  const { attempts, recordings, mockExams } = useRepositories();
   const { settings } = useSettings();
   const speech = useSpeech();
 
@@ -173,10 +173,15 @@ export function usePracticeSession(attempt: Attempt, options: PracticeSessionOpt
           // Not fatal: the recording is still saved and the completed attempt links it.
           console.error('Could not link the recording to the attempt', error);
         });
-        const [recent, current] = await Promise.all([
+        // In progress: the loose speaking attempt and the open mock exam's speaking step.
+        const [recent, current, inMock] = await Promise.all([
           attempts.listRecent('speaking', PROTECTED_LOOKBACK),
           attempts.getInProgress('speaking'),
+          mockExams
+            .getOpen()
+            .then((open) => open && attempts.getInProgressForMock(open.id, 'speaking')),
         ]);
+        const open = [current, inMock].filter((a): a is Attempt => a !== undefined);
         await recordings.save(
           {
             id,
@@ -186,7 +191,7 @@ export function usePracticeSession(attempt: Attempt, options: PracticeSessionOpt
             durationMs: result.durationMs,
             data: result.data,
           },
-          protectedRecordingIds(current ? [...recent, current] : recent, content),
+          protectedRecordingIds([...recent, ...open], content),
         );
         setRecordingState('saved');
         return id;
@@ -204,7 +209,7 @@ export function usePracticeSession(attempt: Attempt, options: PracticeSessionOpt
         return undefined;
       }
     },
-    [attempts, recordings, attempt, content, entry],
+    [attempts, recordings, mockExams, attempt, content, entry],
   );
 
   const stopSpeaking = useCallback(async (): Promise<void> => {

@@ -8,8 +8,6 @@ import { IncompleteMarksError } from '../grading/gradingHelpers';
 import {
   applySelfAssessment,
   applySpeakingMarks,
-  latestOralMediation,
-  latestWrittenMediation,
   selfAssessedCriteria,
   speakingCriteria,
 } from './speakingGrading';
@@ -17,8 +15,6 @@ import {
 const catalog = createContentCatalog({ ...speakingFixtureFiles, ...writingFixtureFiles });
 const MONOLOGUE = 'b1-speaking-oral-monologue-0001';
 const MEDIATION = 'b1-mediation-oral-mediation-0001';
-const COPRODUCTION = 'b1-writing-written-coproduction-mediation-0001';
-const PRODUCTION = 'b1-writing-written-production-0001';
 const MONO_CRITERIA: CriterionId[] = [
   'task-fulfilment',
   'organisation',
@@ -174,46 +170,5 @@ describe('applySelfAssessment', () => {
       selfAssessed: ['phonological-control'],
       gradedAt: 20,
     });
-  });
-});
-
-describe('latest mediation marks', () => {
-  const graded = (marks: Record<string, number>) => ({ status: 'graded' as const, marks });
-
-  it('finds the newest graded written mediation /20', () => {
-    const writing = (id: string, taskIds: string[], marks: Record<string, number>): Attempt => ({
-      ...attempt(taskIds, graded(marks)),
-      id,
-      activity: 'writing',
-    });
-    const all = { 'task-fulfilment': 5, organisation: 5, range: 5, accuracy: 5 };
-    expect(
-      latestWrittenMediation(
-        [
-          writing('w0', [PRODUCTION], all),
-          writing('w1', [COPRODUCTION], {
-            ...all,
-            'mediation-task': 8,
-            'mediation-strategies': 6.5,
-          }),
-          writing('w2', [COPRODUCTION], { ...all, 'mediation-task': 1, 'mediation-strategies': 1 }),
-        ],
-        catalog,
-      ),
-    ).toBe(14.5);
-    expect(latestWrittenMediation([writing('w3', [COPRODUCTION], all)], catalog)).toBeUndefined();
-  });
-
-  it('finds the newest graded oral mediation /20', () => {
-    expect(
-      latestOralMediation(
-        [
-          attempt([MEDIATION], { status: 'pending', marks: {} }),
-          attempt([MEDIATION], graded({ 'mediation-task': 9, 'mediation-strategies': 8 })),
-        ],
-        catalog,
-      ),
-    ).toBe(17);
-    expect(latestOralMediation([attempt([MONOLOGUE])], catalog)).toBeUndefined();
   });
 });

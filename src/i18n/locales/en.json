@@ -15,6 +15,78 @@
   "placeholder": {
     "comingSoon": "Coming soon"
   },
+  "mock": {
+    "title": "Mock exam",
+    "intro": "A full exam with the official order and times.",
+    "writtenPart": "Written part: reading, listening and writing, one after another. You can take a break between activities: closing the app loses nothing.",
+    "oralPart": "Oral part: speaking (monologue, dialogue and oral mediation), right after the written part or another day.",
+    "start": "Start",
+    "starting": "Starting…",
+    "noContent": "There isn't enough content for a full mock exam at this level yet.",
+    "inProgress": "You have a mock exam in progress, started on {{date}}.",
+    "continue": "Continue",
+    "abandon": "Abandon the mock exam",
+    "abandonConfirm": "Abandon this mock exam? An activity in progress is discarded too. This can't be undone.",
+    "abandonYes": "Yes, abandon",
+    "abandonNo": "Keep it",
+    "saveError": "The change could not be saved. Try again.",
+    "notFound": "This mock exam was not found",
+    "stepsLabel": "Activities",
+    "status": {
+      "done": "Done",
+      "absent": "Not taken",
+      "inProgress": "In progress",
+      "interrupted": "Not handed in",
+      "next": "Next",
+      "pending": "Pending"
+    },
+    "next": "Next activity: {{activity}}",
+    "stepInProgress": "{{activity}} is in progress.",
+    "interrupted": "{{activity}} was not handed in. Repeat it with a new section or count it as not taken (the mock exam is then a fail, as at the EOI).",
+    "repeat": "Repeat this activity",
+    "countAbsent": "Count it as not taken",
+    "countAbsentConfirm": "Count this activity as not taken? The mock exam will then be a fail, as at the EOI.",
+    "countAbsentYes": "Yes, count it as not taken",
+    "countAbsentNo": "Keep it",
+    "writtenDone": "The written part is finished. Do the oral part now or another day.",
+    "oralNow": "Do the oral part now",
+    "oralLater": "Leave it for another day",
+    "completed": "Mock exam finished.",
+    "abandoned": "This mock exam was abandoned.",
+    "backToMock": "Back to the mock exam",
+    "stepBanner": "Mock exam · activity {{n}} of {{total}}",
+    "toHome": "Mock exams",
+    "listTitle": "Recent mock exams",
+    "listEmpty": "No mock exams yet.",
+    "listStatus": {
+      "written": "Written part",
+      "oral-pending": "Oral part pending",
+      "oral": "Oral part",
+      "completed": "Finished",
+      "abandoned": "Abandoned"
+    },
+    "result": {
+      "title": "Result",
+      "activity": "Activity",
+      "mark": "Mark",
+      "passMark": "Reached the pass mark",
+      "absent": "Not taken",
+      "pending": "Pending",
+      "grade": "Register marks",
+      "mean": "Mean",
+      "outcome": {
+        "apto": "Pass",
+        "no-apto": "Fail",
+        "pending": "Pending"
+      },
+      "activityOutcome": {
+        "passed": "Passed",
+        "failed": "Failed",
+        "absent": "Not taken",
+        "pending": "Pending"
+      }
+    }
+  },
   "storage": {
     "warning": "Your browser is not saving data on this device. Your progress will be lost when you close the app."
   },
@@ -40,6 +112,44 @@
     "transcriptionUnsupported": "This browser cannot transcribe speech: your practice is recorded without a transcript.",
     "newPerDay": "New words per day",
     "newPerDayHint": "How many new cards your daily vocabulary review adds."
+  },
+  "backup": {
+    "title": "Backup",
+    "intro": "Save all your progress to a file, or bring in the progress from your other device. Recordings are not included.",
+    "export": "Export my progress",
+    "exportError": "Could not export your progress. Try again.",
+    "import": "Import",
+    "reading": "Reading the file…",
+    "summaryTitle": "What this file adds to this device",
+    "colType": "Type",
+    "colAdded": "New",
+    "colUpdated": "Updated",
+    "types": {
+      "settings": "Settings (vocabulary topics)",
+      "attempts": "Attempts",
+      "mockExams": "Mock exams",
+      "vocabCards": "Vocabulary cards",
+      "ownWords": "Own words",
+      "reviewLogs": "Review history"
+    },
+    "keepsLocal": "Your language, target level and other settings on this device are kept; only the vocabulary topics are joined.",
+    "deletedNote": "Own words you deleted on this device will come back if the file still has them.",
+    "closesLocalMock": "Your mock exam in progress on this device will be abandoned.",
+    "confirm": "Import these changes",
+    "cancel": "Cancel",
+    "applying": "Importing…",
+    "nothing": "This file has nothing new for this device.",
+    "close": "Close",
+    "done": "Progress imported.",
+    "applyError": "The import failed. Nothing has been changed.",
+    "readError": "Could not read the file.",
+    "tooLarge": "This file is too large to be a MrtIAcher backup.",
+    "errors": {
+      "invalid-json": "This file is not a valid backup: it is not JSON.",
+      "not-mrtiacher": "This file is not a MrtIAcher backup.",
+      "unknown-format": "This backup comes from a newer version of MrtIAcher. Update the app and try again.",
+      "invalid-data": "This backup is damaged. Nothing has been imported."
+    }
   },
   "taskType": {
     "matching": "Matching",
@@ -464,5 +574,43 @@
     "baseForm": "Word (base form)",
     "wordRequired": "Write the word.",
     "close": "Close"
+  },
+  "progress": {
+    "estimate": {
+      "title": "Estimated result ({{level}})",
+      "empty": "Do a section or a mock exam to see your estimated result.",
+      "today": "Today you'd be: {{outcome}}",
+      "holdingBack": "Holding you back: {{activity}}",
+      "waitingFor": "Waiting for marks: {{activity}}",
+      "newerPending": "There is a newer section waiting for its marks",
+      "pending": "Pending",
+      "reached": "Reached",
+      "toValue": "To {{value}}"
+    },
+    "chart": {
+      "title": "Marks in the last {{weeks}} weeks",
+      "empty": "No marks in the last weeks yet.",
+      "legend": "Legend",
+      "table": "Show the data as a table",
+      "date": "Date"
+    },
+    "streak": {
+      "title": "Streak",
+      "days_one": "{{count}} day in a row",
+      "days_other": "{{count}} days in a row",
+      "none": "No streak yet. Practise today to start one.",
+      "calendar": "Last 4 weeks",
+      "practised": "practised",
+      "notPractised": "no practice"
+    },
+    "vocab": {
+      "title": "Vocabulary",
+      "empty": "You have not started learning words yet.",
+      "learned_one": "{{count}} word learned",
+      "learned_other": "{{count}} words learned",
+      "learning_one": "{{count}} word in learning",
+      "learning_other": "{{count}} words in learning",
+      "open": "Go to vocabulary"
+    }
   }
 }

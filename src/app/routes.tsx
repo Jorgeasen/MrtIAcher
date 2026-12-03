@@ -11,7 +11,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { path: '/speaking', labelKey: 'nav.speaking' },
   { path: '/mediation', labelKey: 'nav.mediation' },
   { path: '/vocabulary', labelKey: 'nav.vocabulary' },
-  { path: '/mock-exam', labelKey: 'nav.mockExam' },
+  { path: '/mock', labelKey: 'nav.mockExam' },
   { path: '/progress', labelKey: 'nav.progress' },
   { path: '/settings', labelKey: 'nav.settings' },
 ];

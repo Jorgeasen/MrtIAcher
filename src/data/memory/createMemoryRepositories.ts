@@ -1,20 +1,27 @@
 import { newestCompleted, taskIdsNewestFirst, type Attempt } from '../attempts';
 import type { Repositories } from '../repositories';
 import { createMemoryRecordingRepository } from './recordingRepository';
-import { mergeSettings, sanitizeSettings, type Settings } from '../settings';
+import { mergeSettings, sanitizeSettings } from '../settings';
+import { createMemoryBackupRepository, type MemoryState } from './backupRepository';
+import { createMemoryMockExamRepository } from './mockExamRepository';
 import { createMemoryVocabRepository } from './vocabRepository';
 
 export function createMemoryRepositories(): Repositories {
-  let current: Settings = sanitizeSettings(undefined);
-  const attempts = new Map<string, Attempt>();
+  const state: MemoryState = {
+    settings: sanitizeSettings(undefined),
+    attempts: new Map<string, Attempt>(),
+    mockExams: new Map(),
+    vocab: { cards: new Map(), words: new Map(), logs: new Map() },
+  };
+  const { attempts } = state;
   const ofActivity = (activity: string) =>
     [...attempts.values()].filter((a) => a.activity === activity);
   return {
     settings: {
-      get: () => Promise.resolve(structuredClone(current)),
+      get: () => Promise.resolve(structuredClone(state.settings)),
       update: (patch) => {
-        current = mergeSettings(current, patch);
-        return Promise.resolve(structuredClone(current));
+        state.settings = mergeSettings(state.settings, patch);
+        return Promise.resolve(structuredClone(state.settings));
       },
     },
     attempts: {
@@ -27,7 +34,15 @@ export function createMemoryRepositories(): Repositories {
         return Promise.resolve(found ? structuredClone(found) : undefined);
       },
       getInProgress: (activity) => {
-        const found = ofActivity(activity).find((a) => a.status === 'in-progress');
+        const found = ofActivity(activity).find(
+          (a) => a.status === 'in-progress' && a.mockExamId === undefined,
+        );
+        return Promise.resolve(found ? structuredClone(found) : undefined);
+      },
+      getInProgressForMock: (mockExamId, activity) => {
+        const found = ofActivity(activity).find(
+          (a) => a.status === 'in-progress' && a.mockExamId === mockExamId,
+        );
         return Promise.resolve(found ? structuredClone(found) : undefined);
       },
       listRecent: (activity, limit) =>
@@ -41,6 +56,8 @@ export function createMemoryRepositories(): Repositories {
         ),
     },
     recordings: createMemoryRecordingRepository(),
-    vocab: createMemoryVocabRepository(),
+    vocab: createMemoryVocabRepository(state.vocab),
+    mockExams: createMemoryMockExamRepository(state.mockExams),
+    backup: createMemoryBackupRepository(state),
   };
 }

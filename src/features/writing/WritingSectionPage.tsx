@@ -6,8 +6,10 @@ import { useContent } from '../../content/ContentProvider';
 import { getExamSpec } from '../../content/examSpecs';
 import type { Attempt } from '../../data/attempts';
 import { useRepositories } from '../../data/RepositoryProvider';
+import type { Level } from '../../domain/types';
 import { abandoned, resumePath } from '../practice/attemptHelpers';
 import { ClockBadge, SubmitProblem } from '../section/SectionChrome';
+import { forMock, sectionInProgress, type MockSectionMode } from '../section/sectionMock';
 import { useSectionClock } from '../section/useSectionClock';
 import { useSectionStart } from '../section/useSectionStart';
 import { useWritingAttempt } from './useWritingAttempt';
@@ -29,20 +31,23 @@ type View =
   | { phase: 'resume'; existing: Attempt }
   | { phase: 'run'; attempt: Attempt };
 
-function Message({ text }: { text: string }) {
+function Message({ text, backPath }: { text: string; backPath: string }) {
   const { t } = useTranslation();
   return (
     <div className="space-y-3">
       <p>{text}</p>
-      <Link to="/writing" className="text-indigo-700 underline">
+      <Link to={backPath} className="text-indigo-700 underline">
         {t('practice.back')}
       </Link>
     </div>
   );
 }
 
-/** Full writing section: start, resume or discard, then both tasks under the official clock. */
-export function WritingSectionPage() {
+/**
+ * Full writing section: start, resume or discard, then both tasks under the official clock.
+ * With `mock`, the section is a step of a mock exam (see `MockSectionMode`).
+ */
+export function WritingSectionPage({ mock }: { mock?: MockSectionMode } = {}) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const content = useContent();
@@ -52,13 +57,20 @@ export function WritingSectionPage() {
     search.get('medium') === 'paper' ? 'paper' : 'typed',
   );
   const [view, setView] = useState<View>({ phase: 'loading' });
-  const { start, starting, problem } = useSectionStart('writing', (attempt) =>
-    setView({ phase: 'run', attempt }),
+  const { start, starting, problem } = useSectionStart(
+    'writing',
+    (attempt) => {
+      setView({ phase: 'run', attempt });
+      mock?.onStarted(attempt);
+    },
+    mock?.level,
   );
+  const backPath = mock?.backPath ?? '/writing';
+  const mockExamId = mock?.mockExamId;
 
   useEffect(() => {
     let active = true;
-    attempts.getInProgress('writing').then(
+    sectionInProgress(attempts, 'writing', mockExamId).then(
       (existing) => {
         if (!active) return;
         if (!existing) setView({ phase: 'idle' });
@@ -76,12 +88,13 @@ export function WritingSectionPage() {
     return () => {
       active = false;
     };
-  }, [attempts]);
+  }, [attempts, mockExamId]);
 
   async function discard(existing: Attempt) {
     try {
       await attempts.save(abandoned(existing));
-      setView({ phase: 'idle' });
+      if (mock) mock.onLeave();
+      else setView({ phase: 'idle' });
     } catch (error) {
       console.error('Could not discard the attempt', error);
       setView({ phase: 'error' });
@@ -95,7 +108,7 @@ export function WritingSectionPage() {
     case 'loading':
       return <p>{t('practice.loading')}</p>;
     case 'error':
-      return <Message text={t('practice.loadError')} />;
+      return <Message text={t('practice.loadError')} backPath={backPath} />;
     case 'conflict':
       return (
         <div className="space-y-3">
@@ -134,13 +147,17 @@ export function WritingSectionPage() {
     }
     case 'run': {
       const tasks = resolveWritingTasks(view.attempt, content);
-      if (!tasks) return <Message text={t('section.unavailableTasks')} />;
+      if (!tasks) return <Message text={t('section.unavailableTasks')} backPath={backPath} />;
       return (
         <WritingSection
           key={view.attempt.id}
           initial={view.attempt}
           tasks={tasks}
-          onSubmitted={(done) => void navigate(writingAttemptPath(done.id), { replace: true })}
+          onSubmitted={(done) =>
+            mock
+              ? mock.onFinished(done)
+              : void navigate(writingAttemptPath(done.id), { replace: true })
+          }
         />
       );
     }
@@ -148,8 +165,9 @@ export function WritingSectionPage() {
       return (
         <IdleScreen
           medium={medium}
+          level={mock?.level}
           onMedium={setMedium}
-          onStart={() => void start((attempt) => withMedium(attempt, medium))}
+          onStart={() => void start((attempt) => forMock(withMedium(attempt, medium), mock))}
           starting={starting}
           problem={problem}
         />
@@ -159,12 +177,14 @@ export function WritingSectionPage() {
 
 function IdleScreen({
   medium,
+  level,
   onMedium,
   onStart,
   starting,
   problem,
 }: {
   medium: WritingMedium;
+  level?: Level;
   onMedium: (medium: WritingMedium) => void;
   onStart: () => void;
   starting: boolean;
@@ -172,7 +192,8 @@ function IdleScreen({
 }) {
   const { t } = useTranslation();
   const { settings } = useSettings();
-  const minutes = getExamSpec(settings.targetLevel).activities.writing.durationMinutes ?? 0;
+  const minutes =
+    getExamSpec(level ?? settings.targetLevel).activities.writing.durationMinutes ?? 0;
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">{t('nav.writing')}</h1>

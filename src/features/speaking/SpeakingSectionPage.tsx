@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
 import { useSettings } from '../../app/settings/SettingsProvider';
@@ -10,6 +10,7 @@ import { useRepositories } from '../../data/RepositoryProvider';
 import { useSpeech } from '../../speech/SpeechProvider';
 import { CopyPackage } from '../grading/CopyPackage';
 import { abandoned, resumePath } from '../practice/attemptHelpers';
+import { forMock, sectionInProgress, type MockSectionMode } from '../section/sectionMock';
 import { formatClock } from '../section/useSectionClock';
 import { DiscardButton } from '../writing/WritingChrome';
 import { SpeakingCard } from './SpeakingCard';
@@ -45,13 +46,13 @@ function Title() {
   return <h1 className="text-2xl font-bold">{t('speaking.section.title')}</h1>;
 }
 
-function Message({ text }: { text: string }) {
+function Message({ text, backPath }: { text: string; backPath: string }) {
   const { t } = useTranslation();
   return (
     <div className="space-y-3">
       <Title />
       <p>{text}</p>
-      <Link to="/speaking" className="text-indigo-700 underline">
+      <Link to={backPath} className="text-indigo-700 underline">
         {t('practice.back')}
       </Link>
     </div>
@@ -61,8 +62,9 @@ function Message({ text }: { text: string }) {
 /**
  * Full oral section (simulacro de la parte oral): the three cards with a shared preparation, then
  * one conversation in claude.ai voice mode with a guide clock per task, and the marks afterwards.
+ * With `mock`, the section is the oral part of a mock exam (see `MockSectionMode`).
  */
-export function SpeakingSectionPage() {
+export function SpeakingSectionPage({ mock }: { mock?: MockSectionMode } = {}) {
   const { t } = useTranslation();
   const content = useContent();
   const { attempts } = useRepositories();
@@ -70,11 +72,13 @@ export function SpeakingSectionPage() {
   const [view, setView] = useState<View>({ phase: 'loading' });
   const [starting, setStarting] = useState(false);
   const [problem, setProblem] = useState<'noContent' | 'error' | undefined>();
-  const level = settings.targetLevel;
+  const level = mock?.level ?? settings.targetLevel;
+  const backPath = mock?.backPath ?? '/speaking';
+  const mockExamId = mock?.mockExamId;
 
   useEffect(() => {
     let active = true;
-    attempts.getInProgress('speaking').then(
+    sectionInProgress(attempts, 'speaking', mockExamId).then(
       (existing) => {
         if (!active) return;
         if (!existing) setView({ phase: 'idle' });
@@ -89,7 +93,7 @@ export function SpeakingSectionPage() {
     return () => {
       active = false;
     };
-  }, [attempts]);
+  }, [attempts, mockExamId]);
 
   async function start() {
     if (starting) return;
@@ -102,14 +106,18 @@ export function SpeakingSectionPage() {
         setProblem('noContent');
         return;
       }
-      const attempt = newSpeakingSectionAttempt(
-        level,
-        picked.map((ref) => ref.id),
-        Date.now(),
+      const attempt = forMock(
+        newSpeakingSectionAttempt(
+          level,
+          picked.map((ref) => ref.id),
+          Date.now(),
+        ),
+        mock,
       );
       await attempts.save(attempt);
       void requestPersistentStorage();
       setView({ phase: 'run', attempt });
+      mock?.onStarted(attempt);
     } catch (error) {
       console.error('Could not start the speaking section', error);
       setProblem('error');
@@ -121,7 +129,8 @@ export function SpeakingSectionPage() {
   async function discard(existing: Attempt) {
     try {
       await attempts.save(abandoned(existing));
-      setView({ phase: 'idle' });
+      if (mock) mock.onLeave();
+      else setView({ phase: 'idle' });
     } catch (error) {
       console.error('Could not discard the attempt', error);
       setView({ phase: 'error' });
@@ -132,7 +141,7 @@ export function SpeakingSectionPage() {
     case 'loading':
       return <p>{t('practice.loading')}</p>;
     case 'error':
-      return <Message text={t('practice.loadError')} />;
+      return <Message text={t('practice.loadError')} backPath={backPath} />;
     case 'conflict':
       return (
         <div className="space-y-3">
@@ -173,8 +182,15 @@ export function SpeakingSectionPage() {
     }
     case 'run': {
       const tasks = resolveSpeakingTasks(view.attempt, content);
-      if (!tasks) return <Message text={t('section.unavailableTasks')} />;
-      return <SectionRunner key={view.attempt.id} attempt={view.attempt} tasks={tasks} />;
+      if (!tasks) return <Message text={t('section.unavailableTasks')} backPath={backPath} />;
+      return (
+        <SectionRunner
+          key={view.attempt.id}
+          attempt={view.attempt}
+          tasks={tasks}
+          onFinished={mock?.onFinished}
+        />
+      );
     }
     case 'idle':
       return (
@@ -199,9 +215,23 @@ export function SpeakingSectionPage() {
   }
 }
 
-function SectionRunner({ attempt, tasks }: { attempt: Attempt; tasks: ResolvedSpeakingTask[] }) {
+function SectionRunner({
+  attempt,
+  tasks,
+  onFinished,
+}: {
+  attempt: Attempt;
+  tasks: ResolvedSpeakingTask[];
+  /** Mock mode: called once instead of going to the marks. */
+  onFinished?: (attempt: Attempt) => void;
+}) {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const reported = useRef(false);
+  const onFinishedRef = useRef(onFinished);
+  useEffect(() => {
+    onFinishedRef.current = onFinished;
+  }, [onFinished]);
   const { recordingSupported } = useSpeech();
   const session = usePracticeSession(attempt, { section: true });
   const [record, setRecord] = useState(false);
@@ -211,12 +241,24 @@ function SectionRunner({ attempt, tasks }: { attempt: Attempt; tasks: ResolvedSp
   const { phase, finished, recordingState } = session;
   const keepScreen = recordingState === 'save-failed';
 
-  // Straight to the marks, unless the recording could not be saved and must be downloaded first.
+  const leave = useCallback(
+    (done: Attempt) => {
+      const report = onFinishedRef.current;
+      if (!report) {
+        void navigate(speakingAttemptPath(done.id), { replace: true });
+      } else if (!reported.current) {
+        reported.current = true;
+        report(done);
+      }
+    },
+    [navigate],
+  );
+
+  // Straight to the marks (or back to the mock exam), unless the recording could not be saved and
+  // must be downloaded first.
   useEffect(() => {
-    if (finished && !keepScreen) {
-      void navigate(speakingAttemptPath(finished.id), { replace: true });
-    }
-  }, [finished, keepScreen, navigate]);
+    if (finished && !keepScreen) leave(finished);
+  }, [finished, keepScreen, leave]);
 
   function startConversation() {
     setCurrent(0);
@@ -400,12 +442,8 @@ function SectionRunner({ attempt, tasks }: { attempt: Attempt; tasks: ResolvedSp
         </div>
       )}
       {finished && (
-        <button
-          type="button"
-          className={primary}
-          onClick={() => void navigate(speakingAttemptPath(finished.id), { replace: true })}
-        >
-          {t('speaking.toMarks')}
+        <button type="button" className={primary} onClick={() => leave(finished)}>
+          {t(onFinished ? 'mock.backToMock' : 'speaking.toMarks')}
         </button>
       )}
     </div>

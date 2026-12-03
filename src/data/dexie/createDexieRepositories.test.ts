@@ -1,7 +1,9 @@
 import 'fake-indexeddb/auto';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Attempt } from '../attempts';
+import { runBackupRepositoryContract } from '../backupRepository.contract';
 import { makeAttempt, runAttemptRepositoryContract } from '../attemptRepository.contract';
+import { runMockExamRepositoryContract } from '../mockExamRepository.contract';
 import { makeRecording, runRecordingRepositoryContract } from '../recordingRepository.contract';
 import type { Recording } from '../recordings';
 import { DEFAULT_SETTINGS } from '../settings';
@@ -53,6 +55,14 @@ runRecordingRepositoryContract('dexie', () =>
 
 runVocabRepositoryContract('dexie', () =>
   Promise.resolve(createDexieRepositories(openDb(uniqueName())).vocab),
+);
+
+runMockExamRepositoryContract('dexie', () =>
+  Promise.resolve(createDexieRepositories(openDb(uniqueName())).mockExams),
+);
+
+runBackupRepositoryContract('dexie', () =>
+  Promise.resolve(createDexieRepositories(openDb(uniqueName()))),
 );
 
 describe('Dexie specifics', () => {
@@ -123,5 +133,37 @@ describe('Dexie specifics', () => {
     await createDexieRepositories(openDb(name)).settings.update({ uiLanguage: 'es' });
     const second = createDexieRepositories(openDb(name));
     expect((await second.settings.get()).uiLanguage).toBe('es');
+  });
+
+  it('import: a table that fails to write rolls back the tables written before it', async () => {
+    const db = openDb(uniqueName());
+    const repos = createDexieRepositories(db);
+    await repos.attempts.save(makeAttempt({ id: 'mine' }));
+    const before = await repos.backup.exportData();
+    const failing = vi.spyOn(db.reviewLogs, 'bulkPut').mockRejectedValue(new Error('disk full'));
+    await expect(
+      repos.backup.importData({
+        ...before,
+        attempts: [...before.attempts, makeAttempt({ id: 'theirs' })],
+        settings: { ...before.settings, vocab: { newPerDay: 10, activeTopics: { B2: ['art'] } } },
+        reviewLogs: [makeLog({ id: 'l-new' })],
+      }),
+    ).rejects.toThrow('disk full');
+    expect(failing).toHaveBeenCalled();
+    failing.mockRestore();
+    expect(await repos.backup.exportData()).toEqual(before);
+    expect(await db.attempts.get('theirs')).toBeUndefined();
+  });
+
+  it('import: corrupt stored rows are skipped on export and left untouched', async () => {
+    const db = openDb(uniqueName());
+    const repos = createDexieRepositories(db);
+    await db.attempts.put({ id: 'corrupt', tasks: 'x' } as unknown as Attempt);
+    expect((await repos.backup.exportData()).attempts).toEqual([]);
+    await repos.backup.importData({
+      ...(await repos.backup.exportData()),
+      attempts: [makeAttempt({ id: 'a' })],
+    });
+    expect(await db.attempts.get('corrupt')).toEqual({ id: 'corrupt', tasks: 'x' });
   });
 });

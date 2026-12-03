@@ -15,6 +15,78 @@
   "placeholder": {
     "comingSoon": "Próximamente"
   },
+  "mock": {
+    "title": "Simulacro",
+    "intro": "Un examen completo con el orden y los tiempos oficiales.",
+    "writtenPart": "Parte escrita: lectura, comprensión oral y escritura, una tras otra. Puedes descansar entre actividades: cerrar la aplicación no pierde nada.",
+    "oralPart": "Parte oral: expresión oral (monólogo, diálogo y mediación oral), justo después de la escrita u otro día.",
+    "start": "Empezar",
+    "starting": "Empezando…",
+    "noContent": "Todavía no hay contenido suficiente para un simulacro completo de este nivel.",
+    "inProgress": "Tienes un simulacro en curso, empezado el {{date}}.",
+    "continue": "Continuar",
+    "abandon": "Abandonar el simulacro",
+    "abandonConfirm": "¿Abandonar este simulacro? También se descarta la actividad en curso. No se puede deshacer.",
+    "abandonYes": "Sí, abandonar",
+    "abandonNo": "Mantenerlo",
+    "saveError": "No se pudo guardar el cambio. Inténtalo de nuevo.",
+    "notFound": "No se encontró este simulacro",
+    "stepsLabel": "Actividades",
+    "status": {
+      "done": "Hecha",
+      "absent": "No presentada",
+      "inProgress": "En curso",
+      "interrupted": "Sin entregar",
+      "next": "Siguiente",
+      "pending": "Pendiente"
+    },
+    "next": "Siguiente actividad: {{activity}}",
+    "stepInProgress": "{{activity}}: en curso.",
+    "interrupted": "{{activity}} quedó sin entregar. Repítela con una sección nueva o cuéntala como no presentada (entonces el simulacro sale no apto, como en la EOI).",
+    "repeat": "Repetir esta actividad",
+    "countAbsent": "Contarla como no presentada",
+    "countAbsentConfirm": "¿Contar esta actividad como no presentada? El simulacro saldrá no apto, como en la EOI.",
+    "countAbsentYes": "Sí, contarla como no presentada",
+    "countAbsentNo": "Mantenerla",
+    "writtenDone": "Has terminado la parte escrita. Haz la parte oral ahora u otro día.",
+    "oralNow": "Hacer ahora la parte oral",
+    "oralLater": "Dejarla para otro día",
+    "completed": "Simulacro terminado.",
+    "abandoned": "Este simulacro se abandonó.",
+    "backToMock": "Volver al simulacro",
+    "stepBanner": "Simulacro · actividad {{n}} de {{total}}",
+    "toHome": "Simulacros",
+    "listTitle": "Simulacros recientes",
+    "listEmpty": "Todavía no hay simulacros.",
+    "listStatus": {
+      "written": "Parte escrita",
+      "oral-pending": "Parte oral pendiente",
+      "oral": "Parte oral",
+      "completed": "Terminado",
+      "abandoned": "Abandonado"
+    },
+    "result": {
+      "title": "Resultado",
+      "activity": "Actividad",
+      "mark": "Nota",
+      "passMark": "Alcanza el mínimo",
+      "absent": "No presentada",
+      "pending": "Pendiente",
+      "grade": "Registrar notas",
+      "mean": "Media",
+      "outcome": {
+        "apto": "Apto",
+        "no-apto": "No apto",
+        "pending": "Pendiente"
+      },
+      "activityOutcome": {
+        "passed": "Superada",
+        "failed": "No superada",
+        "absent": "No presentada",
+        "pending": "Pendiente"
+      }
+    }
+  },
   "storage": {
     "warning": "Tu navegador no está guardando datos en este dispositivo. Perderás tu progreso al cerrar la aplicación."
   },
@@ -40,6 +112,44 @@
     "transcriptionUnsupported": "Este navegador no puede transcribir la voz: tu práctica se graba sin transcripción.",
     "newPerDay": "Palabras nuevas al día",
     "newPerDayHint": "Cuántas tarjetas nuevas añade cada día tu repaso de vocabulario."
+  },
+  "backup": {
+    "title": "Copia de seguridad",
+    "intro": "Guarda todo tu progreso en un archivo o trae el progreso de tu otro dispositivo. No incluye las grabaciones.",
+    "export": "Exportar mi progreso",
+    "exportError": "No se ha podido exportar tu progreso. Inténtalo de nuevo.",
+    "import": "Importar",
+    "reading": "Leyendo el archivo…",
+    "summaryTitle": "Lo que este archivo añade a este dispositivo",
+    "colType": "Tipo",
+    "colAdded": "Nuevos",
+    "colUpdated": "Actualizados",
+    "types": {
+      "settings": "Ajustes (temas de vocabulario)",
+      "attempts": "Intentos",
+      "mockExams": "Simulacros",
+      "vocabCards": "Tarjetas de vocabulario",
+      "ownWords": "Palabras propias",
+      "reviewLogs": "Historial de repasos"
+    },
+    "keepsLocal": "Se conservan el idioma, el nivel objetivo y los demás ajustes de este dispositivo; solo se unen los temas de vocabulario.",
+    "deletedNote": "Las palabras propias que borraste en este dispositivo volverán si el archivo aún las tiene.",
+    "closesLocalMock": "Tu simulacro en curso en este dispositivo quedará abandonado.",
+    "confirm": "Importar estos cambios",
+    "cancel": "Cancelar",
+    "applying": "Importando…",
+    "nothing": "Este archivo no trae nada nuevo para este dispositivo.",
+    "close": "Cerrar",
+    "done": "Progreso importado.",
+    "applyError": "La importación ha fallado. No se ha cambiado nada.",
+    "readError": "No se ha podido leer el archivo.",
+    "tooLarge": "Este archivo es demasiado grande para ser una copia de MrtIAcher.",
+    "errors": {
+      "invalid-json": "Este archivo no es una copia válida: no es JSON.",
+      "not-mrtiacher": "Este archivo no es una copia de seguridad de MrtIAcher.",
+      "unknown-format": "Esta copia viene de una versión más nueva de MrtIAcher. Actualiza la aplicación y vuelve a intentarlo.",
+      "invalid-data": "Esta copia está dañada. No se ha importado nada."
+    }
   },
   "taskType": {
     "matching": "Emparejar",
@@ -464,5 +574,43 @@
     "baseForm": "Palabra (forma base)",
     "wordRequired": "Escribe la palabra.",
     "close": "Cerrar"
+  },
+  "progress": {
+    "estimate": {
+      "title": "Resultado estimado ({{level}})",
+      "empty": "Haz una sección o un simulacro para ver tu resultado estimado.",
+      "today": "Hoy serías: {{outcome}}",
+      "holdingBack": "Te frena: {{activity}}",
+      "waitingFor": "Esperando notas: {{activity}}",
+      "newerPending": "Hay una sección más reciente esperando sus notas",
+      "pending": "Pendiente",
+      "reached": "Alcanzado",
+      "toValue": "Hasta {{value}}"
+    },
+    "chart": {
+      "title": "Notas de las últimas {{weeks}} semanas",
+      "empty": "Aún no hay notas en las últimas semanas.",
+      "legend": "Leyenda",
+      "table": "Ver los datos en una tabla",
+      "date": "Fecha"
+    },
+    "streak": {
+      "title": "Racha",
+      "days_one": "{{count}} día seguido",
+      "days_other": "{{count}} días seguidos",
+      "none": "Aún no hay racha. Practica hoy para empezar una.",
+      "calendar": "Últimas 4 semanas",
+      "practised": "con práctica",
+      "notPractised": "sin práctica"
+    },
+    "vocab": {
+      "title": "Vocabulario",
+      "empty": "Todavía no has empezado a aprender palabras.",
+      "learned_one": "{{count}} palabra aprendida",
+      "learned_other": "{{count}} palabras aprendidas",
+      "learning_one": "{{count}} palabra en aprendizaje",
+      "learning_other": "{{count}} palabras en aprendizaje",
+      "open": "Ir a vocabulario"
+    }
   }
 }

@@ -127,3 +127,9 @@ it('persists the number of new words per day', async () => {
   await user.selectOptions(select, '20');
   expect((await repos.settings.get()).vocab.newPerDay).toBe(20);
 });
+
+it('includes the Backup section', () => {
+  setup();
+  expect(screen.getByRole('heading', { level: 2, name: 'Backup' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Export my progress' })).toBeInTheDocument();
+});

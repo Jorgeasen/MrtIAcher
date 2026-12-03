@@ -36,13 +36,18 @@ export interface Attempt {
   tasks: TaskAttempt[];
   sectionMark?: number;
   timedOut?: boolean;
+  /** Set when the attempt is a step of a mock exam (MockExamRepository id). */
+  mockExamId?: string;
 }
 
 export interface AttemptRepository {
   /** Upsert. */
   save(attempt: Attempt): Promise<void>;
   get(id: string): Promise<Attempt | undefined>;
+  /** In-progress attempt of the activity that is not part of a mock exam. */
   getInProgress(activity: AttemptActivity): Promise<Attempt | undefined>;
+  /** In-progress attempt of the activity that belongs to the given mock exam. */
+  getInProgressForMock(mockExamId: string, activity: AttemptActivity): Promise<Attempt | undefined>;
   /** Completed attempts, newest first (by finishedAt). */
   listRecent(activity: AttemptActivity, limit: number): Promise<Attempt[]>;
   /** Task ids of completed attempts, newest first (index 0 = most recent), without duplicates. */
@@ -149,6 +154,7 @@ export function sanitizeAttempt(raw: unknown): Attempt | undefined {
     if (!isOptional(raw[key], isFiniteNumber)) return undefined;
   }
   if (raw.timedOut !== undefined && typeof raw.timedOut !== 'boolean') return undefined;
+  if (!isOptional(raw.mockExamId, isString)) return undefined;
   return raw as unknown as Attempt;
 }
 

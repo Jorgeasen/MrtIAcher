@@ -10,14 +10,12 @@ import { RepositoryProvider } from '../data/RepositoryProvider';
 import { ActivityHome } from '../features/activity/ActivityHome';
 import { HomePage } from '../features/home/HomePage';
 import { MediationHub } from '../features/mediation/MediationHub';
-import { ComingSoon } from '../features/placeholder/ComingSoon';
 import { SettingsPage } from '../features/settings/SettingsPage';
 import { SpeakingHome } from '../features/speaking/SpeakingHome';
 import { WritingHome } from '../features/writing/WritingHome';
 import { StorageWarning } from '../ui/StorageWarning';
 import { UpdatePrompt } from '../ui/UpdatePrompt';
 import { AppLayout } from './AppLayout';
-import { NAV_ITEMS } from './routes';
 import { SettingsProvider } from './settings/SettingsProvider';
 
 // Heavy routes load on demand to keep the first load small.
@@ -66,6 +64,18 @@ const VocabularyHome = lazy(() =>
 const ReviewSession = lazy(() =>
   import('../features/vocabulary/ReviewSession').then((m) => ({ default: m.ReviewSession })),
 );
+const ProgressPage = lazy(() =>
+  import('../features/progress/ProgressPage').then((m) => ({ default: m.ProgressPage })),
+);
+const MockHome = lazy(() =>
+  import('../features/mock/MockHome').then((m) => ({ default: m.MockHome })),
+);
+const MockStepScreen = lazy(() =>
+  import('../features/mock/MockStepScreen').then((m) => ({ default: m.MockStepScreen })),
+);
+const MockStepPage = lazy(() =>
+  import('../features/mock/MockStepPage').then((m) => ({ default: m.MockStepPage })),
+);
 const SectionResultsPage = lazy(() =>
   import('../features/section/SectionResults').then((m) => ({ default: m.SectionResultsPage })),
 );
@@ -74,20 +84,6 @@ function RouteFallback() {
   const { t } = useTranslation();
   return <p>{t('practice.loading')}</p>;
 }
-
-const COMING_SOON_ITEMS = NAV_ITEMS.filter(
-  (i) =>
-    ![
-      '/',
-      '/settings',
-      '/reading',
-      '/listening',
-      '/writing',
-      '/speaking',
-      '/mediation',
-      '/vocabulary',
-    ].includes(i.path),
-);
 
 export function App({
   repos,
@@ -126,6 +122,10 @@ export function App({
                     <Route path="mediation" element={<MediationHub />} />
                     <Route path="vocabulary" element={<VocabularyHome />} />
                     <Route path="vocabulary/review" element={<ReviewSession />} />
+                    <Route path="mock" element={<MockHome />} />
+                    <Route path="progress" element={<ProgressPage />} />
+                    <Route path="mock/:mockId" element={<MockStepScreen />} />
+                    <Route path="mock/:mockId/step/:index" element={<MockStepPage />} />
                     <Route path=":activity/practice/:taskId" element={<PracticePage />} />
                     <Route
                       path=":activity/practice/:taskId/review/:attemptId"
@@ -136,9 +136,6 @@ export function App({
                       path=":activity/section/results/:attemptId"
                       element={<SectionResultsPage />}
                     />
-                    {COMING_SOON_ITEMS.map((item) => (
-                      <Route key={item.path} path={item.path.slice(1)} element={<ComingSoon />} />
-                    ))}
                     <Route path="*" element={<Navigate to="/" replace />} />
                   </Route>
                 </Routes>

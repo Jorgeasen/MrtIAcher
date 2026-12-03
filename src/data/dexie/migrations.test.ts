@@ -16,7 +16,7 @@ it('upgrades a version(1) database to the latest keeping settings and adding emp
   const db = new MrtIAcherDB(name);
   try {
     await db.open();
-    expect(db.verno).toBe(4);
+    expect(db.verno).toBe(5);
     expect(await db.settings.get('singleton')).toEqual({
       id: 'singleton',
       uiLanguage: 'es',
@@ -113,7 +113,7 @@ it('opens a version(2) database with attempts and settings in the latest with ev
   const db = new MrtIAcherDB(name);
   try {
     await db.open();
-    expect(db.verno).toBe(4);
+    expect(db.verno).toBe(5);
     expect(await db.settings.get('singleton')).toEqual(settings);
     expect(await db.attempts.toArray()).toEqual([writing]);
     expect(await db.recordings.count()).toBe(0);
@@ -131,7 +131,7 @@ it('opens a version(2) database with attempts and settings in the latest with ev
   }
 });
 
-it('opens a version(3) database in v4 keeping attempts, settings and recordings', async () => {
+it('opens a version(3) database in the latest keeping attempts, settings and recordings', async () => {
   const name = `mrtiacher-migration-${Math.random().toString(36).slice(2)}`;
   const v3 = new Dexie(name);
   v3.version(1).stores({ settings: 'id' });
@@ -178,7 +178,7 @@ it('opens a version(3) database in v4 keeping attempts, settings and recordings'
   const db = new MrtIAcherDB(name);
   try {
     await db.open();
-    expect(db.verno).toBe(4);
+    expect(db.verno).toBe(5);
     expect(await db.settings.get('singleton')).toEqual(settings);
     expect(await db.attempts.toArray()).toEqual([attempt]);
     const stored = await db.recordings.get('rec1');
@@ -196,6 +196,117 @@ it('opens a version(3) database in v4 keeping attempts, settings and recordings'
       vocab: { newPerDay: 10, activeTopics: {} },
     });
     expect(await repos.vocab.listCards()).toEqual([]);
+  } finally {
+    db.close();
+    await Dexie.delete(name);
+  }
+});
+
+it('opens a version(4) database in v5 keeping everything and adding an empty mockExams table', async () => {
+  const name = `mrtiacher-migration-${Math.random().toString(36).slice(2)}`;
+  const v4 = new Dexie(name);
+  v4.version(1).stores({ settings: 'id' });
+  v4.version(2).stores({
+    settings: 'id',
+    attempts: '&id, activity, status, startedAt, [activity+status]',
+  });
+  v4.version(3).stores({
+    settings: 'id',
+    attempts: '&id, activity, status, startedAt, [activity+status]',
+    recordings: '&id, attemptId, createdAt',
+  });
+  v4.version(4).stores({
+    settings: 'id',
+    attempts: '&id, activity, status, startedAt, [activity+status]',
+    recordings: '&id, attemptId, createdAt',
+    vocabCards: '&id, wordId, fsrs.due',
+    ownWords: '&id',
+    reviewLogs: '&id, cardId, wordId, reviewedAt',
+  });
+  const settings = {
+    id: 'singleton',
+    uiLanguage: 'es',
+    targetLevel: 'B2',
+    transcription: true,
+    speakingCapture: 'both',
+    vocab: { newPerDay: 7, activeTopics: {} },
+  };
+  const attempt = {
+    id: 'a1',
+    mode: 'task',
+    level: 'B1',
+    activity: 'reading',
+    status: 'in-progress',
+    startedAt: 1,
+    tasks: [{ taskId: 'b1-reading-matching-0001', answers: {}, plays: 0 }],
+  };
+  const recording = {
+    id: 'rec1',
+    attemptId: 'a1',
+    createdAt: 3,
+    mimeType: 'audio/webm',
+    durationMs: 1500,
+    data: new Uint8Array([1, 2]).buffer,
+  };
+  const card = {
+    id: 'c1',
+    wordId: 'b1-word-0001',
+    kind: 'recognise',
+    source: 'deck',
+    addedByUser: false,
+    createdAt: 5,
+    fsrs: {
+      due: 10,
+      stability: 0,
+      difficulty: 0,
+      elapsedDays: 0,
+      scheduledDays: 0,
+      learningSteps: 0,
+      reps: 0,
+      lapses: 0,
+      state: 0,
+    },
+  };
+  const word = {
+    id: 'own-w1',
+    level: 'B1',
+    word: 'cosy',
+    translation: 'acogedor',
+    createdFrom: { activity: 'reading', taskId: 'b1-reading-matching-0001' },
+    createdAt: 6,
+  };
+  const log = {
+    id: 'l1',
+    cardId: 'c1',
+    wordId: 'b1-word-0001',
+    kind: 'recognise',
+    rating: 3,
+    reviewedAt: 7,
+  };
+  await v4.open();
+  await v4.table('settings').put(settings);
+  await v4.table('attempts').put(attempt);
+  await v4.table('recordings').put(recording);
+  await v4.table('vocabCards').put(card);
+  await v4.table('ownWords').put(word);
+  await v4.table('reviewLogs').put(log);
+  v4.close();
+
+  const db = new MrtIAcherDB(name);
+  try {
+    await db.open();
+    expect(db.verno).toBe(5);
+    expect(await db.settings.get('singleton')).toEqual(settings);
+    expect(await db.attempts.toArray()).toEqual([attempt]);
+    const stored = await db.recordings.get('rec1');
+    expect([...new Uint8Array(stored!.data)]).toEqual([1, 2]);
+    expect(await db.vocabCards.toArray()).toEqual([card]);
+    expect(await db.ownWords.toArray()).toEqual([word]);
+    expect(await db.reviewLogs.toArray()).toEqual([log]);
+    expect(await db.mockExams.count()).toBe(0);
+    const repos = createDexieRepositories(db);
+    expect(await repos.mockExams.getOpen()).toBeUndefined();
+    expect((await repos.attempts.getInProgress('reading'))?.id).toBe('a1');
   } finally {
     db.close();
     await Dexie.delete(name);

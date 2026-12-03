@@ -194,33 +194,3 @@ export function gradedPoints(
 ): number | undefined {
   return grading?.status === 'graded' ? pointsFor(grading, criteria) : undefined;
 }
-
-/** Newest graded written mediation /20 (`attempts`: writing attempts, newest first). */
-export function latestWrittenMediation(
-  attempts: readonly Attempt[],
-  content: Pick<ContentCatalog, 'getWriting'>,
-): number | undefined {
-  for (const attempt of attempts) {
-    for (const entry of attempt.tasks) {
-      if (content.getWriting(entry.taskId)?.type !== 'written-coproduction-mediation') continue;
-      const points = gradedPoints(entry.grading, MEDIATION_CRITERIA);
-      if (points !== undefined) return points;
-    }
-  }
-  return undefined;
-}
-
-/** Newest graded oral mediation /20 (`attempts`: speaking attempts, newest first). */
-export function latestOralMediation(
-  attempts: readonly Attempt[],
-  content: Pick<ContentCatalog, 'getSpeaking'>,
-): number | undefined {
-  for (const attempt of attempts) {
-    for (const entry of attempt.tasks) {
-      if (content.getSpeaking(entry.taskId)?.type !== 'oral-mediation') continue;
-      const points = gradedPoints(entry.grading, MEDIATION_CRITERIA);
-      if (points !== undefined) return points;
-    }
-  }
-  return undefined;
-}

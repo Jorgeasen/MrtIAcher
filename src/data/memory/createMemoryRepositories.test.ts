@@ -1,4 +1,6 @@
+import { runBackupRepositoryContract } from '../backupRepository.contract';
 import { runAttemptRepositoryContract } from '../attemptRepository.contract';
+import { runMockExamRepositoryContract } from '../mockExamRepository.contract';
 import { runRecordingRepositoryContract } from '../recordingRepository.contract';
 import { runSettingsRepositoryContract } from '../settingsRepository.contract';
 import { runVocabRepositoryContract } from '../vocabRepository.contract';
@@ -10,3 +12,7 @@ runRecordingRepositoryContract('memory', () =>
   Promise.resolve(createMemoryRepositories().recordings),
 );
 runVocabRepositoryContract('memory', () => Promise.resolve(createMemoryRepositories().vocab));
+runMockExamRepositoryContract('memory', () =>
+  Promise.resolve(createMemoryRepositories().mockExams),
+);
+runBackupRepositoryContract('memory', () => Promise.resolve(createMemoryRepositories()));
