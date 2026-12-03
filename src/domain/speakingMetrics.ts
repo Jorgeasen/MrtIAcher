@@ -27,22 +27,32 @@ function usesConnector(transcript: string, connector: string): boolean {
   return pattern.test(transcript);
 }
 
+/** Lower case, trimmed, without blanks or duplicates. */
+function normalise(list: readonly string[]): string[] {
+  return [...new Set(list.map((c) => c.trim().toLowerCase()))].filter(Boolean);
+}
+
 export function computeSpeakingMetrics(input: {
   transcript?: string;
   durationMs: number;
   /** The recording's silences; without a recording, long pauses are not measured. */
   silences?: readonly Silence[];
   connectors: readonly string[];
+  /**
+   * Connectors to suggest as missing; defaults to `connectors`. At B2 every connector up to the
+   * level is credited as used, but only the level's own ones are suggested.
+   */
+  suggest?: readonly string[];
 }): SpeakingMetrics {
   const transcript = input.transcript ?? '';
   const words = countWords(transcript);
   const wordsPerMinute = input.durationMs > 0 ? Math.round((words * 60_000) / input.durationMs) : 0;
   const longPauses = input.silences?.filter((s) => s.endMs - s.startMs >= LONG_PAUSE_MS).length;
-  const connectors = [...new Set(input.connectors.map((c) => c.trim().toLowerCase()))].filter(
-    Boolean,
-  );
+  const connectors = normalise(input.connectors);
   const connectorsUsed = connectors.filter((c) => usesConnector(transcript, c));
-  const connectorsMissing = connectors.filter((c) => !connectorsUsed.includes(c));
+  const connectorsMissing = normalise(input.suggest ?? input.connectors).filter(
+    (c) => !usesConnector(transcript, c),
+  );
   return {
     words,
     durationMs: input.durationMs,

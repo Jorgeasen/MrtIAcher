@@ -68,6 +68,12 @@ describe('getConnectors', () => {
     expect(b2.filter((c) => b1.includes(c))).toEqual([]);
   });
 
+  it('has no B2 connector that starts with a whole B1 connector (no double credit)', () => {
+    const b1 = getOwnConnectors('B1');
+    const overlaps = getOwnConnectors('B2').filter((c) => b1.some((b) => c.startsWith(`${b} `)));
+    expect(overlaps).toEqual([]);
+  });
+
   it('counts B1 connectors too at B2 (B1 list first, then the B2 one)', () => {
     expect(getConnectors('B2')).toEqual([...getOwnConnectors('B1'), ...getOwnConnectors('B2')]);
     expect(getConnectors('B1')).toEqual(getOwnConnectors('B1'));

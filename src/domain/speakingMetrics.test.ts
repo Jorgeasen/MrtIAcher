@@ -29,6 +29,29 @@ describe('computeSpeakingMetrics', () => {
     });
   });
 
+  it('credits every connector but only suggests the ones in the suggest list as missing', () => {
+    const metrics = computeSpeakingMetrics({
+      transcript: 'Because it rains, nevertheless we go',
+      durationMs: 60_000,
+      connectors: ['because', 'and', 'Nevertheless', 'whereas'],
+      suggest: ['nevertheless', 'Whereas', 'whereas'],
+    });
+    expect(metrics.connectorsUsed).toEqual(['because', 'nevertheless']);
+    expect(metrics.connectorsMissing).toEqual(['whereas']);
+  });
+
+  it('without a suggest list suggests every connector not used (B1 behaviour)', () => {
+    const input = { transcript: 'because', durationMs: 60_000, connectors: CONNECTORS };
+    expect(computeSpeakingMetrics(input).connectorsMissing).toEqual([
+      'first of all',
+      'however',
+      'in conclusion',
+    ]);
+    expect(computeSpeakingMetrics({ ...input, suggest: CONNECTORS }).connectorsMissing).toEqual(
+      computeSpeakingMetrics(input).connectorsMissing,
+    );
+  });
+
   it('does not match a connector inside another word', () => {
     const metrics = computeSpeakingMetrics({
       transcript: 'The becauseway is closed',
