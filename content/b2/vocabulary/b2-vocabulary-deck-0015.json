@@ -160,7 +160,7 @@
       "translation": "portavoz",
       "example": "A government ___ said that the minister was ill and would not attend.",
       "answer": "spokesman",
-      "accepted": ["spokesperson"]
+      "accepted": ["spokesperson", "spokeswoman"]
     },
     {
       "id": "b2-word-treaty-noun",
