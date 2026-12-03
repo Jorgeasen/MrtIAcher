@@ -10,20 +10,23 @@ export interface Estimate {
   /** Activities whose mark comes from an older section while a newer one waits for marks. */
   newerPending: Partial<Record<Activity, boolean>>;
   /**
-   * Activities never practised at the level: no section attempt (for mediation, no completed
-   * attempt with a mediation task). Their mark is `'pending'`, as before, so the outcome does not
+   * Activities never practised at the level: no section attempt (for mediation, a half without a
+   * mark and without any completed attempt that has its task). Their mark is `'pending'`, as before, so the outcome does not
    * change; this only tells them apart from marks waiting to be entered.
    */
   untried: Partial<Record<Activity, true>>;
 }
 
-/** True when a completed attempt has a written or oral mediation task. */
-function hasMediationTask(attempt: Attempt, ctx: MarkContext): boolean {
-  if (attempt.status !== 'completed') return false;
-  return attempt.tasks.some((entry) => {
-    const part = ctx.criteriaOf(entry.taskId)?.part;
-    return part === 'coproduction' || part === 'oral-mediation';
-  });
+/** True when a completed attempt has a task of the given mediation half. */
+function hasMediationTask(
+  attempt: Attempt,
+  ctx: MarkContext,
+  part: 'coproduction' | 'oral-mediation',
+): boolean {
+  return (
+    attempt.status === 'completed' &&
+    attempt.tasks.some((entry) => ctx.criteriaOf(entry.taskId)?.part === part)
+  );
 }
 
 /**
@@ -62,7 +65,17 @@ export function estimatedResult(
     }
     if (!tried) untried[activity] = true;
   }
-  marks.mediation = latestMediation(ofLevel, ctx).mark;
-  if (!ofLevel.some((a) => hasMediationTask(a, ctx))) untried.mediation = true;
+  const mediation = latestMediation(ofLevel, ctx);
+  marks.mediation = mediation.mark;
+  // Mediation needs both halves: it is untried while a missing half was never practised.
+  const neverDone = (part: 'coproduction' | 'oral-mediation') =>
+    !ofLevel.some((a) => hasMediationTask(a, ctx, part));
+  if (
+    mediation.mark === 'pending' &&
+    ((mediation.written === undefined && neverDone('coproduction')) ||
+      (mediation.oral === undefined && neverDone('oral-mediation')))
+  ) {
+    untried.mediation = true;
+  }
   return { result: computeExamResult(marks, ctx.spec.passRule), newerPending, untried };
 }

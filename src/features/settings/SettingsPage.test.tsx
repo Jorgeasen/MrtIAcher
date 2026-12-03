@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 import { createMemoryRepositories } from '../../data/memory/createMemoryRepositories';
@@ -196,4 +196,48 @@ it('shows a name changed from outside (like a backup import) in the field', asyn
   await repos.settings.update({ displayName: 'Imported' });
   await userEvent.setup().click(screen.getByRole('button', { name: 'reload' }));
   await vi.waitFor(() => expect(screen.getByLabelText('Your name')).toHaveValue('Imported'));
+});
+
+it('keeps a saved exam date while an incomplete date is being typed, then saves the final one', async () => {
+  const repos = createMemoryRepositories();
+  await repos.settings.update({ examDate: '2026-12-15' });
+  render(
+    <RepositoryProvider repos={repos}>
+      <SettingsProvider>
+        <SettingsPage />
+      </SettingsProvider>
+    </RepositoryProvider>,
+  );
+  const date = screen.getByLabelText('Exam date');
+  await vi.waitFor(() => expect(date).toHaveValue('2026-12-15'));
+  // Chrome reports the year as it is typed: 0002, 0020, 0202, 2027.
+  for (const year of ['0002', '0020', '0202']) {
+    fireEvent.change(date, { target: { value: `${year}-12-15` } });
+    expect(date).toHaveValue(`${year}-12-15`);
+  }
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  expect((await repos.settings.get()).examDate).toBe('2026-12-15');
+  expect(date).toHaveValue('0202-12-15');
+  fireEvent.change(date, { target: { value: '2027-12-15' } });
+  await vi.waitFor(async () => expect((await repos.settings.get()).examDate).toBe('2027-12-15'));
+  expect(date).toHaveValue('2027-12-15');
+});
+
+it('shows an exam date changed from outside (like a backup import) in the field', async () => {
+  const repos = createMemoryRepositories();
+  const Reloader = () => {
+    const { reload } = useSettings();
+    return <button onClick={() => void reload()}>reload</button>;
+  };
+  render(
+    <RepositoryProvider repos={repos}>
+      <SettingsProvider>
+        <SettingsPage />
+        <Reloader />
+      </SettingsProvider>
+    </RepositoryProvider>,
+  );
+  await repos.settings.update({ examDate: '2027-03-01' });
+  await userEvent.setup().click(screen.getByRole('button', { name: 'reload' }));
+  await vi.waitFor(() => expect(screen.getByLabelText('Exam date')).toHaveValue('2027-03-01'));
 });

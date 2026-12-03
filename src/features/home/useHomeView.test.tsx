@@ -1,6 +1,6 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import { afterEach, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SettingsProvider } from '../../app/settings/SettingsProvider';
 import { ContentProvider } from '../../content/ContentProvider';
 import { createContentCatalog, type ContentCatalog } from '../../content/contentCatalog';
@@ -16,7 +16,7 @@ import { vocabularyOf } from '../../test/fixtures/vocabulary/vocabulary';
 import { writingFixtureFiles } from '../../test/fixtures/writing';
 import { attempt } from '../../test/progressFixtures';
 import { newMockExam } from '../mock/mockHelpers';
-import { useHomeView, type HomeView } from './useHomeView';
+import { headerFromSettings, useHomeView, type HomeView } from './useHomeView';
 
 afterEach(() => {
   vi.useRealTimers();
@@ -58,24 +58,35 @@ async function ready(
 it('an empty profile: no data, no mock exam, no marks, nothing due', async () => {
   const view = await ready(createMemoryRepositories());
   expect(view).toMatchObject({
-    daysLeft: null,
     dueCount: 0,
     focus: 'no-data',
     lastMock: null,
     minPerActivity: 5,
     marks: { reading: null, listening: null, writing: null, speaking: null, mediation: null },
   });
-  expect(view.name).toBeUndefined();
 });
 
-it('reads the name and the days left from the settings', async () => {
-  vi.useFakeTimers({ toFake: ['Date'] });
-  vi.setSystemTime(new Date(2026, 11, 3, 15));
-  const repos = createMemoryRepositories();
-  await repos.settings.update({ displayName: 'Jorge', examDate: '2026-12-15' });
-  const view = await ready(repos);
-  expect(view.name).toBe('Jorge');
-  expect(view.daysLeft).toBe(12);
+describe('headerFromSettings', () => {
+  const now = new Date(2026, 11, 3, 15);
+  it('the name and the days left to the exam', () => {
+    expect(headerFromSettings({ displayName: 'Jorge', examDate: '2026-12-15' }, now)).toEqual({
+      name: 'Jorge',
+      daysLeft: 12,
+    });
+  });
+  it('without a name or a date: no name and no days', () => {
+    expect(headerFromSettings({}, now)).toEqual({ daysLeft: null });
+  });
+  it('a past date gives no days', () => {
+    expect(headerFromSettings({ examDate: '2026-12-02' }, now).daysLeft).toBeNull();
+  });
+  it('the view does not carry them', async () => {
+    const repos = createMemoryRepositories();
+    await repos.settings.update({ displayName: 'Jorge', examDate: '2026-12-15' });
+    const view = await ready(repos);
+    expect(view).not.toHaveProperty('name');
+    expect(view).not.toHaveProperty('daysLeft');
+  });
 });
 
 it('the weakest skill below the pass mark, and the marks of the target level', async () => {

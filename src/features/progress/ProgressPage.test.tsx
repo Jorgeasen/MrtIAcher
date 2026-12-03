@@ -229,3 +229,14 @@ it('a deck load failure keeps the marks visible and offers a retry in the vocabu
   expect(await within(summary).findByText('1 word learned')).toBeInTheDocument();
   expect(calls).toBe(2);
 });
+
+it('in Spanish, a skill waiting for its marks says «Pendiente de nota», as on Home', async () => {
+  await initI18n('es');
+  const now = Date.now();
+  await show([
+    attempt({ id: 'r1', activity: 'reading', sectionMark: 8, finishedAt: now }),
+    attempt({ id: 'l1', activity: 'listening', sectionMark: 8, finishedAt: now }),
+    attempt({ id: 'w1', activity: 'writing', tasks: [], finishedAt: now }),
+  ]);
+  expect(await screen.findByText('Pendiente de nota: Escritura')).toBeInTheDocument();
+});

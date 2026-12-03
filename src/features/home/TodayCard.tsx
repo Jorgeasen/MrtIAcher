@@ -73,11 +73,13 @@ function FocusRow({ focus }: { focus: HomeFocus }) {
   }
   return (
     <Row>
-      <span>{t(FOCUS_LABEL[focus.kind])}</span>
+      {/* The label is also inside the link (for screen readers), so its name says what it is. */}
+      <span aria-hidden="true">{t(FOCUS_LABEL[focus.kind])}</span>
       <Link
         to={`/${focus.activity}`}
         className={`rounded-full px-3 py-1 text-sm font-extrabold text-ink underline-offset-2 hover:underline ${skillTheme(focus.activity).bg}`}
       >
+        <span className="sr-only">{`${t(FOCUS_LABEL[focus.kind])}:`}</span>{' '}
         {t(`nav.${focus.activity}`)}
       </Link>
     </Row>
@@ -142,7 +144,9 @@ export function TodayCard({ data }: { data?: TodayCardProps }) {
           <MockRow lastMock={data.lastMock} />
         </ul>
       ) : (
-        <p className="pb-2">{t('common.loading')}</p>
+        <p role="status" className="pb-2">
+          {t('common.loading')}
+        </p>
       )}
     </Card>
   );

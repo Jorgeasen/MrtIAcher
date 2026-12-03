@@ -676,7 +676,7 @@
     "skills": {
       "title": "Your skills",
       "mark": "{{mark}} / 10",
-      "noData": "No data yet"
+      "untried": "Not practised yet"
     }
   }
 }

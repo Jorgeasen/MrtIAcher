@@ -155,10 +155,12 @@ describe('AppLayout', () => {
   });
 
   it('shows the storage warning only when storage is not persistent', () => {
+    // Home has its own status line while it loads: look for the warning by its text.
+    const warning = /not saving data on this device/;
     const { unmount } = renderApp({ persistent: true });
-    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.queryByText(warning)).not.toBeInTheDocument();
     unmount();
     renderApp({ persistent: false });
-    expect(screen.getByRole('status')).toBeInTheDocument();
+    expect(screen.getByText(warning)).toHaveAttribute('role', 'status');
   });
 });

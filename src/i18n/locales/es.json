@@ -595,7 +595,7 @@
       "empty": "Haz una sección o un simulacro para ver tu resultado estimado.",
       "today": "Hoy serías: {{outcome}}",
       "holdingBack": "Te frena: {{activity}}",
-      "waitingFor": "Esperando notas: {{activity}}",
+      "waitingFor": "Pendiente de nota: {{activity}}",
       "notPractised": "Aún sin practicar: {{activity}}",
       "newerPending": "Hay una sección más reciente esperando sus notas",
       "pending": "Pendiente",
@@ -676,7 +676,7 @@
     "skills": {
       "title": "Tus destrezas",
       "mark": "{{mark}} / 10",
-      "noData": "Sin datos todavía"
+      "untried": "Aún sin practicar"
     }
   }
 }

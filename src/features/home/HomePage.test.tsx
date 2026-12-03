@@ -105,7 +105,7 @@ describe('the page', () => {
     renderRoute({ path: '/', routes: { '/': <HomePage /> }, repos });
     const today = await screen.findByRole('region', { name: 'For today' });
     expect(await within(today).findByText('Weakest skill')).toBeInTheDocument();
-    expect(within(today).getByRole('link', { name: 'Listening' })).toHaveAttribute(
+    expect(within(today).getByRole('link', { name: 'Weakest skill: Listening' })).toHaveAttribute(
       'href',
       '/listening',
     );
@@ -115,12 +115,13 @@ describe('the page', () => {
     const repos = createMemoryRepositories();
     await repos.attempts.save(attempt({ id: 'r', activity: 'reading', sectionMark: 8 }));
     renderRoute({ path: '/', routes: { '/': <HomePage /> }, repos });
-    expect(await screen.findByText('Not practised yet')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Listening' })).toHaveAttribute('href', '/listening');
+    const link = await screen.findByRole('link', { name: 'Not practised yet: Listening' });
+    expect(link).toHaveAttribute('href', '/listening');
     expect(screen.queryByText('Waiting for marks')).not.toBeInTheDocument();
     const skills = screen.getByRole('list', { name: 'Your skills' });
     expect(within(skills).queryByText('pending')).not.toBeInTheDocument();
-    expect(within(skills).getAllByText('No data yet')).toHaveLength(4);
+    // the tiles of the skills never practised say so, in the same words as the focus row
+    expect(within(skills).getAllByText('Not practised yet')).toHaveLength(4);
   });
 
   it('a writing section without marks is waiting for them', async () => {
@@ -131,7 +132,7 @@ describe('the page', () => {
     renderRoute({ path: '/', routes: { '/': <HomePage /> }, repos });
     expect(await screen.findByText('Waiting for marks')).toBeInTheDocument();
     const today = screen.getByRole('region', { name: 'For today' });
-    expect(within(today).getByRole('link', { name: 'Writing' })).toHaveAttribute(
+    expect(within(today).getByRole('link', { name: 'Waiting for marks: Writing' })).toHaveAttribute(
       'href',
       '/writing',
     );
@@ -159,6 +160,15 @@ describe('TodayCard', () => {
     );
   }
 
+  it('while loading: a status line in the same card', () => {
+    render(
+      <MemoryRouter>
+        <TodayCard />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('status')).toHaveTextContent('Loading…');
+  });
+
   it('14 cards due: a Review link to Vocabulary', () => {
     renderCard({ dueCount: 14 });
     expect(screen.getByText('14 cards to review')).toBeInTheDocument();
@@ -183,19 +193,28 @@ describe('TodayCard', () => {
   it('focus low: the weakest skill, linked to its screen', () => {
     renderCard({ focus: { kind: 'low', activity: 'listening' } });
     expect(screen.getByText('Weakest skill')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Listening' })).toHaveAttribute('href', '/listening');
+    expect(screen.getByRole('link', { name: 'Weakest skill: Listening' })).toHaveAttribute(
+      'href',
+      '/listening',
+    );
   });
 
   it('focus pending: the skill waiting for its marks, linked to its screen', () => {
     renderCard({ focus: { kind: 'pending', activity: 'writing' } });
     expect(screen.getByText('Waiting for marks')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Writing' })).toHaveAttribute('href', '/writing');
+    expect(screen.getByRole('link', { name: 'Waiting for marks: Writing' })).toHaveAttribute(
+      'href',
+      '/writing',
+    );
   });
 
   it('focus untried: the skill not practised yet, linked to its screen', () => {
     renderCard({ focus: { kind: 'untried', activity: 'speaking' } });
     expect(screen.getByText('Not practised yet')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Speaking' })).toHaveAttribute('href', '/speaking');
+    expect(screen.getByRole('link', { name: 'Not practised yet: Speaking' })).toHaveAttribute(
+      'href',
+      '/speaking',
+    );
   });
 
   it('focus no-data: an invitation to do a first task', () => {

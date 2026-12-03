@@ -87,6 +87,46 @@ function DisplayNameInput() {
   );
 }
 
+/**
+ * The raw value stays local: while the year is typed Chrome reports partial dates (0002-02-10),
+ * which the settings would drop, erasing the saved date and resetting the field mid-typing. Only a
+ * cleared field or a valid date is saved; a change made elsewhere (a backup import) shows up.
+ */
+function ExamDateInput() {
+  const { settings, update } = useSettings();
+  const saved = settings.examDate;
+  const [value, setValue] = useState(saved ?? '');
+  const [sent, setSent] = useState(saved);
+  const [seen, setSeen] = useState(saved);
+  if (saved !== seen) {
+    setSeen(saved);
+    if (saved !== sent) {
+      setSent(saved);
+      setValue(saved ?? '');
+    }
+  }
+
+  return (
+    <input
+      id="exam-date"
+      type="date"
+      min={`${EXAM_YEAR_MIN}-01-01`}
+      max={`${EXAM_YEAR_MAX}-12-31`}
+      aria-describedby="personal-hint"
+      className="rounded border border-slate-300 bg-white px-2 py-2"
+      value={value}
+      onChange={(e) => {
+        const next = e.target.value;
+        setValue(next);
+        const valid = sanitizeSettings({ examDate: next }).examDate;
+        if (next !== '' && valid === undefined) return;
+        setSent(valid);
+        void update({ examDate: next });
+      }}
+    />
+  );
+}
+
 export function SettingsPage() {
   const { t } = useTranslation();
   const { settings, update: persist } = useSettings();
@@ -122,16 +162,7 @@ export function SettingsPage() {
         <label htmlFor="exam-date" className="text-sm font-medium">
           {t('settings.examDate')}
         </label>
-        <input
-          id="exam-date"
-          type="date"
-          min={`${EXAM_YEAR_MIN}-01-01`}
-          max={`${EXAM_YEAR_MAX}-12-31`}
-          aria-describedby="personal-hint"
-          className="rounded border border-slate-300 bg-white px-2 py-2"
-          value={settings.examDate ?? ''}
-          onChange={(e) => void persist({ examDate: e.target.value })}
-        />
+        <ExamDateInput />
         <p id="personal-hint" className="text-sm text-slate-600">
           {t('settings.personalHint')}
         </p>

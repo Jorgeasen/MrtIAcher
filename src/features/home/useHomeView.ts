@@ -44,7 +44,7 @@ export function headerFromSettings(
 export type HomeView =
   | { phase: 'loading' }
   | { phase: 'error'; retry: () => void }
-  | (HomeHeader & {
+  | {
       phase: 'ready';
       /**
        * Cards for today's vocabulary session; undefined while the decks load, 'error' when they
@@ -56,7 +56,7 @@ export type HomeView =
       lastMock: LastMock;
       marks: Record<Activity, HomeMark>;
       minPerActivity: number;
-    });
+    };
 
 type MockState = { level: Level; mock: LastMock } | 'error' | undefined;
 
@@ -130,7 +130,6 @@ export function useHomeView(): HomeView {
     const { vocab } = progress;
     return {
       phase: 'ready',
-      ...headerFromSettings(settings, new Date()),
       ...(vocab.status === 'error'
         ? { dueCount: 'error', dueRetry: vocab.retry }
         : { dueCount: vocab.status === 'ready' ? vocab.dueCount : undefined }),
@@ -139,5 +138,5 @@ export function useHomeView(): HomeView {
       marks,
       minPerActivity: rule.minPerActivity,
     };
-  }, [progress, mockState, mockFailed, level, retry, settings]);
+  }, [progress, mockState, mockFailed, level, retry]);
 }

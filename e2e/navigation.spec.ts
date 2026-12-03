@@ -107,3 +107,31 @@ test.describe('no horizontal scroll at 360px', () => {
     });
   }
 });
+
+test.describe('Progress in Spanish at 360px', () => {
+  test.use({ viewport: { width: 360, height: 740 } });
+
+  test('a skill not practised yet fits without horizontal scroll', async ({ page }) => {
+    // One reading section, so the estimate table shows the other skills as not practised yet.
+    await page.goto('#/reading/section');
+    await page.getByRole('button', { name: 'Start section' }).click();
+    await expect(page.getByText(/Task 1 of 3/)).toBeVisible();
+    await page.getByRole('combobox').first().selectOption({ index: 1 });
+    await page.getByRole('button', { name: 'Next' }).click();
+    await page.getByRole('button', { name: 'Next' }).click();
+    await page.getByRole('button', { name: 'Submit section' }).click();
+    await page.getByRole('button', { name: 'Yes, submit' }).click();
+    await expect(page.getByRole('heading', { name: 'Section result' })).toBeVisible();
+
+    await page.goto('#/settings');
+    await page.getByLabel('Language').selectOption({ label: 'Español' });
+    await expect(page.getByRole('heading', { level: 1, name: 'Ajustes' })).toBeVisible();
+    await page.goto('#/progress');
+    const row = page.getByRole('row', { name: /^Comprensión oral/ });
+    await expect(row.getByText('Aún sin practicar')).toBeVisible();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+});

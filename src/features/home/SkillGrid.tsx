@@ -40,7 +40,7 @@ export function SkillGrid({ marks, minPerActivity }: SkillGridProps) {
                     <span aria-hidden="true" className="text-xs font-semibold">
                       {typeof mark === 'number'
                         ? t('home.skills.mark', { mark: formatMark(i18n.language, mark) })
-                        : t('home.skills.noData')}
+                        : t('home.skills.untried')}
                     </span>
                   )}
                 </Link>
