@@ -1,0 +1,63 @@
+{
+  "id": "b2-mediation-oral-mediation-0006",
+  "level": "B2",
+  "activity": "mediation",
+  "type": "oral-mediation",
+  "slot": "mediation-oral",
+  "topic": "giving blood",
+  "title": "Giving blood for the first time",
+  "instructions": "Look at the information about giving blood. Leave a voice message for Sam of two to two and a half minutes. Start by saying who you are and why you are calling, give him the information he needs and end the message in a suitable way.",
+  "recipient": "Sam, an American friend who lives in your city.",
+  "situation": "Sam is 24 and weighs 72 kg. He would like to give blood for the first time, and he has also asked whether he could give blood every month. He had a tattoo done in mid-October. He works from 8 am to 7:30 pm on weekdays in an office on the other side of the city, and he goes running with a club every Saturday afternoon. It is now early December, and you have found this information for him.",
+  "infographic": {
+    "title": "Give blood, save lives",
+    "source": "Regional Blood Transfusion Centre",
+    "sections": [
+      {
+        "heading": "Can I give blood?",
+        "facts": [
+          "You must be between 18 and 65 years old (first-time donors: up to 60).",
+          "You must weigh at least 50 kg and feel well on the day.",
+          "Wait 4 months after getting a tattoo or a piercing.",
+          "Wait 2 weeks after finishing a course of antibiotics."
+        ]
+      },
+      {
+        "heading": "How often?",
+        "facts": [
+          "Men: up to 4 times a year, with at least 2 months between donations.",
+          "Women: up to 3 times a year, with at least 3 months between donations."
+        ]
+      },
+      {
+        "heading": "Where and when",
+        "facts": [
+          "City Donation Centre: Monday to Friday, 9 am to 8 pm.",
+          "Mobile unit: the first Saturday of every month, 10 am to 2 pm, at the university campus.",
+          "Book online or just turn up."
+        ]
+      },
+      {
+        "heading": "On the day",
+        "facts": [
+          "Eat normally and drink plenty of water. Do not come with an empty stomach.",
+          "Bring your ID card or passport.",
+          "The whole visit takes about 45 minutes; the donation itself takes about 10 minutes.",
+          "Avoid hard exercise for the rest of the day."
+        ]
+      },
+      {
+        "heading": "Did you know?",
+        "facts": ["One donation can help up to three patients."]
+      }
+    ]
+  },
+  "mediationFocus": "Explain to Sam whether and when he can give blood, where it would be easiest for him to go, and how to get ready for the day.",
+  "mediationKey": "Expected selection: he meets the basic conditions (24, so between 18 and 60 for a first donation, and over 50 kg), but because of the tattoo in mid-October he has to wait four months, so he cannot give blood before mid-February. He cannot give blood every month: men can give up to four times a year, with at least two months between donations. The City Donation Centre is open on weekdays until 8 pm, which is difficult with his working hours (until 7:30 pm, far away), so the mobile unit at the university campus on the first Saturday of the month (10 am to 2 pm) suits him better, which means the first Saturday of March is the first possible date; he can book online or just turn up. On the day he should eat normally, drink plenty of water and bring his ID or passport; the visit takes about 45 minutes. He should avoid hard exercise for the rest of the day, so he should skip his Saturday afternoon run that day. Not needed: the rules for women, the antibiotics rule (nothing suggests he has taken any; a brief check is acceptable). Optional: one donation can help up to three patients, as a friendly encouragement. A good message works out the dates for him (mid-February, first Saturday of March) instead of reading the rules.",
+  "allowedWords": ["antibiotics", "transfusion"],
+  "properNouns": ["Sam"],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "b2-speaking-oral-dialogue-0003",
+  "level": "B2",
+  "activity": "speaking",
+  "type": "oral-dialogue",
+  "slot": "speaking-2",
+  "topic": "car-free streets",
+  "title": "Should Main Street close to cars?",
+  "instructions": "Talk with your partner about a plan to close the main shopping street to cars. Explain and defend your point of view, respond to your partner's arguments and try to reach an agreement on every point below.",
+  "situation": "You and your partner are members of your neighbourhood's residents' association. The town council plans to close Main Street, the main shopping street, to cars for a trial period of six months, and it has asked the association for its opinion before the vote next week. The two of you have to prepare a joint answer.",
+  "roles": {
+    "candidateA": "You are in favour of the plan. The street is noisy, polluted and dangerous for children, and you have seen how streets closed to traffic in other towns have become more attractive, with more people walking, sitting outside cafés and shopping. You would also like the council to plant trees and add benches and a bike lane.",
+    "candidateB": "Is worried about the shops and the residents: many customers come by car, older people and people with disabilities need to be able to reach the street, and the traffic may simply move to the narrow streets nearby. Accepts closing the street only if delivery vans can enter early in the morning, taxis and residents can still get through, and the council measures the effects on traffic and on the shops before making it permanent; otherwise suggests closing it only at weekends."
+  },
+  "goals": [
+    "Decide whether the association supports the plan.",
+    "Agree on the conditions you will ask the council for.",
+    "Decide how the results of the trial should be judged."
+  ],
+  "properNouns": ["Main Street"],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "b2-mediation-oral-mediation-0003",
+  "level": "B2",
+  "activity": "mediation",
+  "type": "oral-mediation",
+  "slot": "mediation-oral",
+  "topic": "rail passes",
+  "title": "Lucy's trip along the coast",
+  "instructions": "Look at the information about the coastal rail pass. Leave a voice message for Lucy of two to two and a half minutes. Start by saying who you are and why you are calling, give her the information she needs and end the message in a suitable way.",
+  "recipient": "Lucy, an Australian friend who is coming to visit you.",
+  "situation": "Lucy, who is 29, arrives at Port Ellis airport on 3 May and stays with you for three nights. On 6 May she takes the train to Saltmarsh for two nights, and on 7 May she wants to visit Mill Bay and come back to Saltmarsh the same evening. On 8 May she travels to Grey Harbour for three nights, and on 11 May she takes the train back to Port Ellis to catch an evening flight home. She has asked you whether she should buy a rail pass, and you have found this information.",
+  "infographic": {
+    "title": "Explore the coast by train: the Coastal Rail Pass",
+    "source": "Coastal Rail",
+    "sections": [
+      {
+        "heading": "Choose your pass",
+        "facts": [
+          "3 travel days within one month: 89 euros.",
+          "5 travel days within one month: 129 euros.",
+          "8 travel days within two months: 179 euros.",
+          "Under 28? 25% off every pass."
+        ]
+      },
+      {
+        "heading": "What's included",
+        "facts": [
+          "As many journeys as you like on each travel day, on all regional and intercity trains. All towns on the coast are served by these trains.",
+          "High-speed trains: a seat reservation is needed, 10 euros per journey.",
+          "Night trains are not included."
+        ]
+      },
+      {
+        "heading": "Single tickets (standard class)",
+        "facts": [
+          "Port Ellis to Saltmarsh: 34 euros.",
+          "Saltmarsh to Mill Bay: 9 euros each way.",
+          "Saltmarsh to Grey Harbour: 22 euros.",
+          "Grey Harbour to Port Ellis: 41 euros."
+        ]
+      },
+      {
+        "heading": "How to use your pass",
+        "facts": [
+          "Buy it online and download it to your phone, or buy it at any station.",
+          "Write the date on your pass, or activate it in the app, before you get on the first train of each travel day.",
+          "Bikes travel free on regional trains, except from 7 to 9 am on weekdays."
+        ]
+      }
+    ]
+  },
+  "mediationFocus": "Help Lucy decide whether a rail pass is worth buying for her trip, and tell her how it works. Choose only the information she needs.",
+  "mediationKey": "Expected selection: Lucy travels on four days (6, 7, 8 and 11 May), all within one month; the Mill Bay trip there and back on 7 May counts as one travel day. With single tickets the trip costs 115 euros: 34 (Port Ellis to Saltmarsh) + 9 + 9 (Mill Bay and back) + 22 (Saltmarsh to Grey Harbour) + 41 (Grey Harbour to Port Ellis). The 5-day pass (129 euros) costs more than single tickets, so it is not worth it. The cheapest option is the 3-day pass (89 euros) for the three long journeys (which would cost 97 euros as single tickets) plus single tickets to Mill Bay and back (18 euros): 107 euros, about 8 euros less than single tickets; a message that simply concludes that a pass saves her little and the 5-day pass is too expensive is also good. She is 29, so the under-28 discount does not apply. She can buy the pass online and keep it on her phone, and must write the date or activate it in the app before the first train of each travel day. All her destinations are on the coast, so regional and intercity trains, included in the pass, take her everywhere. Not needed: the 8-day pass, high-speed reservations, night trains, bikes. Accept small arithmetic slips if the reasoning and the conclusion are clear; a good message compares the options for her instead of reading out the price list.",
+  "properNouns": ["Lucy", "Port Ellis", "Saltmarsh", "Mill Bay", "Grey Harbour", "Coastal Rail"],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

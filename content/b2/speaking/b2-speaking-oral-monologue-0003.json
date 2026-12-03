@@ -1,0 +1,19 @@
+{
+  "id": "b2-speaking-oral-monologue-0003",
+  "level": "B2",
+  "activity": "speaking",
+  "type": "oral-monologue",
+  "slot": "speaking-1",
+  "topic": "mass tourism",
+  "title": "Too many tourists?",
+  "instructions": "Talk about tourism and its effects on the places people visit. Use the three questions below to help you: answer all of them and develop your ideas with reasons, examples and your own opinion.",
+  "questions": [
+    "Describe a place you know, in your region or abroad, that receives a large number of tourists. How does tourism affect the people who live there?",
+    "What are the main benefits and drawbacks of tourism for a city or a region? Do you think the benefits outweigh the problems? Why?",
+    "Some cities have introduced a tourist tax or a limit on the number of visitors. Do you think these measures are fair and effective? What other solutions would you suggest?"
+  ],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

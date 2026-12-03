@@ -1,0 +1,50 @@
+{
+  "id": "b2-mediation-oral-mediation-0005",
+  "level": "B2",
+  "activity": "mediation",
+  "type": "oral-mediation",
+  "slot": "mediation-oral",
+  "topic": "adult education",
+  "title": "Courses for Ruth",
+  "instructions": "Look at the information about the courses at the adult learning centre. Leave a voice message for Ruth of two to two and a half minutes. Start by saying who you are and why you are calling, give her the information she needs and end the message in a suitable way.",
+  "recipient": "Ruth, a retired British neighbour.",
+  "situation": "Ruth is 66 and moved to your town two years ago. She can manage in shops, but she would like to speak Spanish more fluently and meet new people, and she loves taking photos. She does not drive, and the last bus from the town centre to your street leaves at 9 pm. She has asked you to find out what the adult learning centre offers in the spring, and you have this information.",
+  "infographic": {
+    "title": "Hillside Adult Learning Centre: spring term",
+    "source": "Hillside Town Council",
+    "sections": [
+      {
+        "heading": "Courses (12 January to 27 March)",
+        "facts": [
+          "Spanish for beginners: Monday and Wednesday, 6 to 7:30 pm. 120 euros.",
+          "Spanish conversation (intermediate): Tuesday, 10 to 11:30 am. 75 euros.",
+          "Digital photography: Thursday, 7:30 to 9:30 pm. Bring your own camera or phone. 95 euros.",
+          "Photo walks around town: every other Saturday, 10 am to 12 noon. 40 euros.",
+          "Creative writing in English: Friday, 11 am to 1 pm. 60 euros."
+        ]
+      },
+      {
+        "heading": "Prices and discounts",
+        "facts": [
+          "People over 65 and unemployed people: 50% off every course.",
+          "Two or more courses: a further 10% off the total, after any other discount."
+        ]
+      },
+      {
+        "heading": "How to join",
+        "facts": [
+          "Sign up online or at the centre from 1 December.",
+          "Intermediate Spanish: a short level test is required. Free, on 8 January at 10 am.",
+          "A course runs only if at least 8 people sign up; if it is cancelled, you get your money back."
+        ]
+      }
+    ]
+  },
+  "mediationFocus": "Suggest the courses that best suit Ruth and her timetable, tell her what they would cost her and explain what she has to do to join.",
+  "mediationKey": "Expected selection: the intermediate Spanish conversation course (Tuesday morning, 10 to 11:30) suits her level and her wish to speak more fluently and meet people, but she must do the free level test on 8 January at 10 am; the beginners course is below her level. For photography, the Thursday course ends at 9:30 pm, after the last bus (9 pm), so the Saturday morning photo walks (every other week) are the better choice. As she is over 65 she pays half: 37.50 euros for Spanish and 20 euros for the walks; with two courses she gets a further 10% off the total, so 57.50 becomes about 52 euros (51.75) for the whole term. She can sign up online or at the centre from 1 December; the term runs from 12 January to 27 March. Optional: a course runs only with at least 8 people, otherwise the money is returned; the creative writing course as an extra way to meet people (it is in English, her own language, so it does not help her Spanish). Not needed: the discount for unemployed people, the full price list read out. Accept approximate figures; a good message explains why the Thursday course does not suit her instead of just leaving it out, and works out the cost for her.",
+  "properNouns": ["Ruth", "Hillside"],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

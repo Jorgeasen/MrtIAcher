@@ -1,0 +1,58 @@
+{
+  "id": "b2-mediation-oral-mediation-0002",
+  "level": "B2",
+  "activity": "mediation",
+  "type": "oral-mediation",
+  "slot": "mediation-oral",
+  "topic": "teenagers and sleep",
+  "title": "Oliver's sleep",
+  "instructions": "Look at the information about teenagers and sleep. Leave a voice message for Kate of two to two and a half minutes. Start by saying who you are and why you are calling, give her the information she needs and end the message in a suitable way.",
+  "recipient": "Kate, a British colleague from your office.",
+  "situation": "Kate's son Oliver is 15. He goes to bed at about midnight, usually with his phone, and gets up at 7 am for school, so he sleeps about seven hours. His marks have gone down this year, he often has an energy drink in the afternoon to stay awake, and he trains with his football team from 8:30 to 10 pm three evenings a week. At weekends he sleeps until about 1 pm. Kate thinks he is just lazy. She has asked you if you know anything about teenagers and sleep, and you have found this information.",
+  "infographic": {
+    "title": "Teenagers and sleep: what the research says",
+    "source": "Brightwell University, Sleep Research Unit",
+    "sections": [
+      {
+        "heading": "How much sleep?",
+        "facts": [
+          "Teenagers aged 13 to 18 need 8 to 10 hours a night.",
+          "Adults need 7 to 9 hours.",
+          "In our survey of 2,000 teenagers, 6 out of 10 slept less than 8 hours on school nights."
+        ]
+      },
+      {
+        "heading": "Why teenagers go to bed late",
+        "facts": [
+          "During the teenage years the body clock changes: most teenagers do not feel sleepy until about 11 pm.",
+          "Using a screen in bed delays sleep by around 30 minutes on average."
+        ]
+      },
+      {
+        "heading": "What lack of sleep does",
+        "facts": [
+          "Poorer concentration and lower marks at school.",
+          "More colds and other minor illnesses.",
+          "Mood changes and a greater risk of anxiety.",
+          "Teenagers who sleep less than 7 hours are twice as likely to get injured playing sport."
+        ]
+      },
+      {
+        "heading": "Tips for families",
+        "facts": [
+          "Keep phones and tablets out of the bedroom at night.",
+          "Avoid caffeine (coffee, cola, energy drinks) after 4 pm.",
+          "Exercise is good, but finish hard training at least two hours before going to bed.",
+          "Keep the same wake-up time at weekends, within about two hours of school days."
+        ]
+      }
+    ]
+  },
+  "mediationFocus": "Help Kate understand why Oliver is so tired and suggest what the family could change. Choose only the information that applies to Oliver.",
+  "mediationKey": "Expected selection: teenagers of his age need 8 to 10 hours and Oliver gets about 7, which is less than he needs (and many teenagers are in the same situation: 6 out of 10 sleep less than 8 hours on school nights); he is not simply lazy: the teenage body clock changes, so most teenagers do not feel sleepy until about 11 pm; his phone in bed delays sleep by around 30 minutes, so phones should stay out of the bedroom at night; lack of sleep can explain his lower marks and poor concentration, and can also affect mood; the afternoon energy drinks are a problem if he has them after 4 pm, and in any case keep him awake at night; sleeping until 1 pm at weekends is about six hours later than on school days, while the advice is to keep the wake-up time within about two hours. Judgement: football ends at 10 pm, two hours before his usual bedtime, so it is fine now, but if he goes to bed earlier (for example at 11 pm) the training would be less than two hours before bed; a good message may point this out or suggest he keeps going to bed at a time that leaves two hours. Optional: more colds and minor illnesses; the higher risk of sports injuries (strictly for under 7 hours, so he is on the limit). Not needed: the hours adults need. A good message reassures Kate as well as advising her, and links each point to what Oliver does.",
+  "properNouns": ["Kate", "Oliver", "Brightwell"],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

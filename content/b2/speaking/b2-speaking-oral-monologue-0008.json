@@ -1,0 +1,19 @@
+{
+  "id": "b2-speaking-oral-monologue-0008",
+  "level": "B2",
+  "activity": "speaking",
+  "type": "oral-monologue",
+  "slot": "speaking-1",
+  "topic": "fast fashion",
+  "title": "Clothes that do not last",
+  "instructions": "Talk about clothes and the fashion industry. Use the three questions below to help you: answer all of them and develop your ideas with reasons, examples and your own opinion.",
+  "questions": [
+    "How do you usually decide what clothes to buy, and how often do you buy them? Has the way you shop for clothes changed in recent years?",
+    "Cheap clothes that are worn a few times and then thrown away have become very common. What effects does this have on the environment and on the people who make them?",
+    "Who should be responsible for making the fashion industry more sustainable: governments, companies or consumers? Explain your opinion and suggest some practical measures."
+  ],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

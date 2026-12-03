@@ -1,0 +1,59 @@
+{
+  "id": "b2-mediation-oral-mediation-0001",
+  "level": "B2",
+  "activity": "mediation",
+  "type": "oral-mediation",
+  "slot": "mediation-oral",
+  "topic": "saving energy",
+  "title": "Lower bills for Daniel",
+  "instructions": "Look at the information about saving energy at home. Leave a voice message for Daniel of two to two and a half minutes. Start by saying who you are and why you are calling, give him the information he needs and end the message in a suitable way.",
+  "recipient": "Daniel, an Irish friend who has just rented a flat in your city.",
+  "situation": "Daniel moved into an old two-bedroom flat in October. His first electricity bill, for October and November, was 186 euros, almost twice what he expected, and he is worried about the winter. He works from home three days a week, heats the living room with an electric heater, and the fridge that came with the flat is about 20 years old. He has asked you for advice, and you have found this leaflet.",
+  "infographic": {
+    "title": "Cut your bills this winter",
+    "source": "Westbrook Energy Advice Centre",
+    "sections": [
+      {
+        "heading": "Where the money goes in an average flat",
+        "facts": [
+          "Heating: 45% of the electricity bill.",
+          "Hot water: 20%.",
+          "Fridge and freezer: 10%. A fridge more than 15 years old can use up to three times more electricity than a new one.",
+          "Lighting, cooking and other devices: 25%."
+        ]
+      },
+      {
+        "heading": "Quick wins",
+        "facts": [
+          "Turning the heating down by 1 °C saves about 7% on heating costs.",
+          "Heat only the room you are using and keep the doors closed.",
+          "Draught strips for doors and windows cost about 15 euros and can save up to 10% on heating.",
+          "Switching devices off at the wall instead of leaving them on standby saves around 30 euros a year."
+        ]
+      },
+      {
+        "heading": "Help with costs",
+        "facts": [
+          "Free home energy visit: an adviser checks your home and gives you a personal plan. Book by phone or online, Monday to Saturday.",
+          "Fridge swap scheme: 150 euros towards a new energy-saving fridge if yours is more than 15 years old. Tenants need written permission from the owner of the flat.",
+          "Winter payment of 100 euros for people over 65 or on low incomes."
+        ]
+      },
+      {
+        "heading": "Check your contract",
+        "facts": [
+          "With a time-of-use tariff, electricity is 40% cheaper from 10 pm to 8 am.",
+          "You can change your electricity company for free once a year."
+        ]
+      }
+    ]
+  },
+  "mediationFocus": "Advise Daniel on what he can do to bring his bills down this winter and what help he could ask for. Choose only what is useful in his situation.",
+  "mediationKey": "Expected selection: heating is the largest part of an average bill (45%), and he heats with an electric heater, so this is where to act first; turning the heating down by 1 °C saves about 7% on heating; heating only the room he is using (the living room, where he works three days a week) and keeping the doors closed; draught strips (about 15 euros, up to 10% less on heating), which suit an old flat; the free home energy visit, booked by phone or online, Monday to Saturday; his fridge is about 20 years old, so it may use up to three times more than a new one and he qualifies for the fridge swap (150 euros towards a new one), but as a tenant he needs written permission from the owner, so he should ask the owner first. Optional: switching devices off at the wall (about 30 euros a year); changing electricity company for free once a year. Judgement: the time-of-use tariff (40% cheaper from 10 pm to 8 am) helps only with what he can use at night (for example the washing machine), not with heating while he works during the day; a good message says so or leaves it out. Not needed: the full breakdown read out as a list (hot water 20%, lighting and devices 25%); the winter payment (nothing suggests he is over 65 or on a low income; mentioning it as something to check is acceptable). A good message links the advice to his facts (old flat, old fridge, electric heater, working from home) instead of reading the leaflet.",
+  "allowedWords": ["tariff"],
+  "properNouns": ["Daniel", "Westbrook"],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}
