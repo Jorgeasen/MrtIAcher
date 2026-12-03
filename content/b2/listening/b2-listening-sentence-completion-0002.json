@@ -1,0 +1,174 @@
+{
+  "id": "b2-listening-sentence-completion-0002",
+  "level": "B2",
+  "activity": "listening",
+  "slot": "listening-3",
+  "topic": "volcanoes",
+  "title": "Life on the edge of a crater",
+  "instructions": "You will hear a radio interview with a scientist who studies volcanoes. Complete the sentences (1-10) with ONE word from the recording. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "sentence-completion",
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Kirsty chose her career during a school trip organised by her ___ teacher.",
+      "answers": ["geography"],
+      "explanation": "\"Our geography teacher took us up to an old crater\". Chemistry is what she had planned to study before the trip."
+    },
+    {
+      "id": "2",
+      "prompt": "Scientists watch for small changes in the shape of the ___ before an eruption.",
+      "answers": ["ground"],
+      "explanation": "\"The most useful information often comes from tiny changes in the shape of the ground.\""
+    },
+    {
+      "id": "3",
+      "prompt": "Scientists can rarely say on which ___ a volcano will erupt.",
+      "answers": ["day"],
+      "explanation": "\"Predicting the exact day is still very difficult.\""
+    },
+    {
+      "id": "4",
+      "prompt": "After a false alarm, people are less likely to ___ the scientists.",
+      "answers": ["trust"],
+      "explanation": "\"If we tell thousands of people to leave their homes and nothing happens, they're less likely to trust us the next time.\""
+    },
+    {
+      "id": "5",
+      "prompt": "In Indonesia, the team was in danger because the ___ changed direction.",
+      "answers": ["wind"],
+      "explanation": "\"We were collecting gas samples in Indonesia when the wind changed direction suddenly.\""
+    },
+    {
+      "id": "6",
+      "prompt": "The team knew the gas had reached them because their ___ began to make a noise.",
+      "answers": ["detectors", "detector"],
+      "explanation": "\"The gas is invisible ... Our detectors started beeping, and we had to run downhill\"."
+    },
+    {
+      "id": "7",
+      "prompt": "Older farmers noticed that ___ behaved strangely before the last eruption.",
+      "answers": ["animals"],
+      "explanation": "\"The older farmers told us that animals had become restless before the last eruption\"."
+    },
+    {
+      "id": "8",
+      "prompt": "Over time, volcanic ___ turns into excellent land for farming.",
+      "answers": ["ash"],
+      "explanation": "\"Volcanic ash breaks down into some of the best farmland in the world.\""
+    },
+    {
+      "id": "9",
+      "prompt": "Kirsty gives ___ as an example of a crop that grows well on volcanoes.",
+      "answers": ["coffee"],
+      "explanation": "\"Coffee, for example, grows brilliantly on volcanic slopes.\""
+    },
+    {
+      "id": "10",
+      "prompt": "In her next project, ___ will collect information from places that are too dangerous for people.",
+      "answers": ["drones"],
+      "explanation": "\"I'm starting a project using drones to fly into craters where it's too dangerous for people to go.\""
+    }
+  ],
+  "properNouns": [
+    "Simon",
+    "Kirsty",
+    "MacLeod",
+    "Canary",
+    "Islands",
+    "Indonesia",
+    "Central",
+    "America"
+  ],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Simon",
+        "voice": "en_GB-vctk-medium:p286",
+        "text": "My guest today has spent fifteen years studying some of the most active volcanoes in the world. Doctor Kirsty MacLeod, welcome."
+      },
+      {
+        "speaker": "Kirsty",
+        "voice": "en_GB-vctk-medium:p234",
+        "text": "Thank you, Simon. It's good to be here."
+      },
+      {
+        "speaker": "Simon",
+        "voice": "en_GB-vctk-medium:p286",
+        "text": "What first got you interested in volcanoes?"
+      },
+      {
+        "speaker": "Kirsty",
+        "voice": "en_GB-vctk-medium:p234",
+        "text": "A school trip, believe it or not. We went to the Canary Islands when I was sixteen, and our geography teacher took us up to an old crater. Standing there, on rock that had been liquid not that long ago, I just thought, I want to understand this. I'd been planning to study chemistry, but I changed my mind on the plane home."
+      },
+      {
+        "speaker": "Simon",
+        "voice": "en_GB-vctk-medium:p286",
+        "text": "What does a typical working day look like?"
+      },
+      {
+        "speaker": "Kirsty",
+        "voice": "en_GB-vctk-medium:p234",
+        "text": "There isn't really a typical day, which is one of the things I love about it. A lot of people imagine us standing next to rivers of hot rock in silver suits, but that's very rare. Most of my time is spent in an office, analysing data. The most useful information often comes from tiny changes in the shape of the ground. Before an eruption, the sides of a volcano can rise by a few centimetres as the hot material moves up underneath."
+      },
+      {
+        "speaker": "Simon",
+        "voice": "en_GB-vctk-medium:p286",
+        "text": "So can you predict eruptions accurately?"
+      },
+      {
+        "speaker": "Kirsty",
+        "voice": "en_GB-vctk-medium:p234",
+        "text": "We're much better at it than we used to be. We can usually say that an eruption is likely in the coming weeks, but predicting the exact day is still very difficult. The tricky part is that volcanoes sometimes show all the warning signs and then simply go quiet again. If we tell thousands of people to leave their homes and nothing happens, they're less likely to trust us the next time."
+      },
+      {
+        "speaker": "Simon",
+        "voice": "en_GB-vctk-medium:p286",
+        "text": "Have you ever been in danger yourself?"
+      },
+      {
+        "speaker": "Kirsty",
+        "voice": "en_GB-vctk-medium:p234",
+        "text": "Once, seriously. We were collecting gas samples in Indonesia when the wind changed direction suddenly. The gas is invisible, and you can't always smell it. Our detectors started beeping, and we had to run downhill with our masks on. Nobody was hurt, but I still think about it. Now I never go near a crater without checking the weather forecast at least twice."
+      },
+      {
+        "speaker": "Simon",
+        "voice": "en_GB-vctk-medium:p286",
+        "text": "Do you work with the communities who live near volcanoes?"
+      },
+      {
+        "speaker": "Kirsty",
+        "voice": "en_GB-vctk-medium:p234",
+        "text": "All the time, and honestly, it's the most important part of the job. People who live near volcanoes often know things we don't. In one village in Central America, the older farmers told us that animals had become restless before the last eruption, and that some springs had dried up. We now include observations like theirs in our reports. Scientists used to ignore that kind of knowledge, which was a mistake."
+      },
+      {
+        "speaker": "Simon",
+        "voice": "en_GB-vctk-medium:p286",
+        "text": "Why do people go on living near volcanoes, given the risk?"
+      },
+      {
+        "speaker": "Kirsty",
+        "voice": "en_GB-vctk-medium:p234",
+        "text": "Mainly because the soil is incredibly rich. Volcanic ash breaks down into some of the best farmland in the world. Coffee, for example, grows brilliantly on volcanic slopes. And for many families, it's simply home. Their grandparents lived there. You can't expect people to abandon that because of a risk that might not come for a hundred years."
+      },
+      {
+        "speaker": "Simon",
+        "voice": "en_GB-vctk-medium:p286",
+        "text": "Finally, what's next for you?"
+      },
+      {
+        "speaker": "Kirsty",
+        "voice": "en_GB-vctk-medium:p234",
+        "text": "I'm starting a project using drones to fly into craters where it's too dangerous for people to go. They can measure the gases and take photographs at the same time. It's very exciting. Although it does mean I'll be spending even more time in the office, unfortunately."
+      }
+    ],
+    "audio": "content-audio/b2/b2-listening-sentence-completion-0002.opus",
+    "durationSeconds": 191.3,
+    "scriptHash": "00b37e18c20dd26a2451189d04da6abd7db51589e3bbc5e89c25dc27629b2c33"
+  }
+}

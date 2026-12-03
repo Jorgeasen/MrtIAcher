@@ -1,0 +1,325 @@
+{
+  "id": "b2-listening-multiple-choice-0007",
+  "level": "B2",
+  "activity": "listening",
+  "slot": "listening-2",
+  "topic": "co-living",
+  "title": "Your own room, everything else shared",
+  "instructions": "You will hear a radio programme about co-living, with a young woman who lives in a co-living building and a housing researcher. For questions 1-10, choose the correct answer (A, B or C). You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "multiple-choice",
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Why did Zoe choose co-living?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It was the cheapest option she could find."
+        },
+        {
+          "id": "B",
+          "text": "It gave her an immediate social life in a new city."
+        },
+        {
+          "id": "C",
+          "text": "Her new employer recommended it and helped her pay the first month's rent."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"The building organises events ... and I knew I'd meet people straight away. For someone arriving alone, that was worth paying extra for.\" A is wrong: \"I could have found a cheaper room\"."
+    },
+    {
+      "id": "2",
+      "prompt": "What does Ruth say about the cost of co-living?",
+      "options": [
+        {
+          "id": "A",
+          "text": "For the amount of space, it can cost more than an ordinary flat."
+        },
+        {
+          "id": "B",
+          "text": "It is the most affordable choice for young people."
+        },
+        {
+          "id": "C",
+          "text": "Prices have fallen in recent years."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"Per square metre, these rooms can actually cost more than a normal flat.\""
+    },
+    {
+      "id": "3",
+      "prompt": "What does Zoe miss most?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A kitchen of her own."
+        },
+        {
+          "id": "B",
+          "text": "A larger bedroom."
+        },
+        {
+          "id": "C",
+          "text": "A private bathroom."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"The only thing I really miss is having my own kitchen.\" B is wrong: the small room \"doesn't bother me\"; C is wrong: she has \"a tiny bathroom\"."
+    },
+    {
+      "id": "4",
+      "prompt": "What is Ruth's main concern about co-living?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The rooms are far too small for anyone to live in comfortably for long."
+        },
+        {
+          "id": "B",
+          "text": "Residents rarely get to know each other."
+        },
+        {
+          "id": "C",
+          "text": "Residents may have weaker legal protection than ordinary tenants."
+        }
+      ],
+      "answer": "C",
+      "explanation": "Contracts are often \"service agreements, like a hotel ... That means residents often have fewer legal rights.\""
+    },
+    {
+      "id": "5",
+      "prompt": "How did Zoe learn about the problem with her contract?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The building manager explained it to her."
+        },
+        {
+          "id": "B",
+          "text": "Someone with legal training looked at it for her."
+        },
+        {
+          "id": "C",
+          "text": "Her rent was suddenly increased."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"Not at all, until a friend who's a lawyer read my contract.\" C is wrong: \"It hasn't been a problem for me\"."
+    },
+    {
+      "id": "6",
+      "prompt": "What danger does Ruth describe?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Young people will stop wanting to have homes of their own in the future."
+        },
+        {
+          "id": "B",
+          "text": "Co-living buildings will be badly built."
+        },
+        {
+          "id": "C",
+          "text": "People may live there only because they have no alternative."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"People end up in it at forty because there's nothing else. That's not community, that's just a lack of alternatives.\""
+    },
+    {
+      "id": "7",
+      "prompt": "What does Zoe find hardest about the social side of co-living?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Friends often move out."
+        },
+        {
+          "id": "B",
+          "text": "There are too many organised events."
+        },
+        {
+          "id": "C",
+          "text": "It is difficult to make close friends."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"People come and go all the time, which is the hard part. I've had three close friends move out in the last year.\" C is wrong: she has \"a group of about eight I'm close to\"."
+    },
+    {
+      "id": "8",
+      "prompt": "What is Ruth's view of the future of co-living?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It should not be allowed to grow."
+        },
+        {
+          "id": "B",
+          "text": "It will only ever suit young people."
+        },
+        {
+          "id": "C",
+          "text": "It has real possibilities once the legal problems are dealt with."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"If the legal problems are sorted out, there's real potential.\" B is wrong: she mentions \"interesting work on co-living for older people\"."
+    },
+    {
+      "id": "9",
+      "prompt": "What is Zoe planning to do next?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Stay in co-living for as long as possible."
+        },
+        {
+          "id": "B",
+          "text": "Move into a flat with friends she made in the building."
+        },
+        {
+          "id": "C",
+          "text": "Go back to the city she came from."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"I'm actually starting to look for a flat with two of the friends I met here\"."
+    },
+    {
+      "id": "10",
+      "prompt": "What is Ruth's final point?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Co-living has already gone a long way towards solving the shortage of homes."
+        },
+        {
+          "id": "B",
+          "text": "The advertising for co-living is dishonest."
+        },
+        {
+          "id": "C",
+          "text": "The real issue is that there are not enough homes people can afford."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"The basic problem ... is that there simply aren't enough affordable homes. Co-living is a response to that, not a solution.\""
+    }
+  ],
+  "properNouns": ["Callum", "Zoe", "Marshall", "Ruth", "Ellis", "Glasgow"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Callum",
+        "voice": "en_GB-vctk-medium:p263",
+        "text": "House prices and rents have risen so fast that many people in their twenties and thirties have given up on the idea of living alone. One answer that's growing quickly is co-living: large buildings where residents have a small private room but share kitchens, living rooms and sometimes even workspaces. I'm joined by Zoe Marshall, who has lived in a co-living building for two years, and Doctor Ruth Ellis, who researches housing at Glasgow University. Zoe, what made you choose it?"
+      },
+      {
+        "speaker": "Zoe",
+        "voice": "en_GB-vctk-medium:p269",
+        "text": "Mainly that I'd just moved to the city for a new job and didn't know a single person. I could have found a cheaper room in an ordinary shared flat, actually. Co-living isn't cheap. But the building organises events, dinners, film nights, and I knew I'd meet people straight away. For someone arriving alone, that was worth paying extra for."
+      },
+      {
+        "speaker": "Callum",
+        "voice": "en_GB-vctk-medium:p263",
+        "text": "Ruth, is that typical?"
+      },
+      {
+        "speaker": "Ruth",
+        "voice": "en_GB-vctk-medium:p264",
+        "text": "Very. The research shows that the people who choose co-living are mostly young professionals who've recently moved, exactly like Zoe. Despite the image, it's rarely the cheapest option. Per square metre, these rooms can actually cost more than a normal flat. What people are paying for is convenience and community."
+      },
+      {
+        "speaker": "Callum",
+        "voice": "en_GB-vctk-medium:p263",
+        "text": "Zoe, how big is your room?"
+      },
+      {
+        "speaker": "Zoe",
+        "voice": "en_GB-vctk-medium:p269",
+        "text": "About fourteen square metres. It's got a bed, a desk, a tiny bathroom and a little fridge. Honestly, I was worried it would feel like a prison cell, but I spend so little time in it that it doesn't bother me. The only thing I really miss is having my own kitchen. When you want to cook something at ten at night and there are six people in there already, it's frustrating."
+      },
+      {
+        "speaker": "Callum",
+        "voice": "en_GB-vctk-medium:p263",
+        "text": "Ruth, what concerns do you have?"
+      },
+      {
+        "speaker": "Ruth",
+        "voice": "en_GB-vctk-medium:p264",
+        "text": "My main worry is how secure people's homes are. Many co-living contracts are written as service agreements, like a hotel, rather than normal rental contracts. That means residents often have fewer legal rights. They can be asked to leave at short notice, and it's harder to challenge rent increases."
+      },
+      {
+        "speaker": "Callum",
+        "voice": "en_GB-vctk-medium:p263",
+        "text": "Zoe, were you aware of that?"
+      },
+      {
+        "speaker": "Zoe",
+        "voice": "en_GB-vctk-medium:p269",
+        "text": "Not at all, until a friend who's a lawyer read my contract. I'd just signed it without really looking. It hasn't been a problem for me, but it did make me think twice about staying long-term."
+      },
+      {
+        "speaker": "Callum",
+        "voice": "en_GB-vctk-medium:p263",
+        "text": "Ruth, is there a risk that co-living becomes the only option for young people, rather than a choice?"
+      },
+      {
+        "speaker": "Ruth",
+        "voice": "en_GB-vctk-medium:p264",
+        "text": "That's exactly the risk. When it's a choice, for a year or two after moving to a new city, it can work very well. The danger is that developers build co-living instead of ordinary flats because it makes them more money, and people end up in it at forty because there's nothing else. That's not community, that's just a lack of alternatives."
+      },
+      {
+        "speaker": "Callum",
+        "voice": "en_GB-vctk-medium:p263",
+        "text": "Zoe, what's the social side really like? Is it as friendly as the adverts suggest?"
+      },
+      {
+        "speaker": "Zoe",
+        "voice": "en_GB-vctk-medium:p269",
+        "text": "It's friendly, but it's not one big happy family. There are about two hundred people in my building. I've got a group of about eight I'm close to, and lots of others I just say hello to. And people come and go all the time, which is the hard part. I've had three close friends move out in the last year."
+      },
+      {
+        "speaker": "Callum",
+        "voice": "en_GB-vctk-medium:p263",
+        "text": "Ruth, do you see anything positive in the model?"
+      },
+      {
+        "speaker": "Ruth",
+        "voice": "en_GB-vctk-medium:p264",
+        "text": "I do, actually. Shared spaces use resources more efficiently: one big kitchen instead of fifty small ones. And there's some interesting work on co-living for older people, who experience loneliness in a different way. If the legal problems are sorted out, there's real potential."
+      },
+      {
+        "speaker": "Callum",
+        "voice": "en_GB-vctk-medium:p263",
+        "text": "Zoe, would you recommend it?"
+      },
+      {
+        "speaker": "Zoe",
+        "voice": "en_GB-vctk-medium:p269",
+        "text": "For a first year in a new city, definitely. But read the contract, and think of it as a stepping stone, not a final destination. I'm actually starting to look for a flat with two of the friends I met here, so in a way, it's done exactly what I needed."
+      },
+      {
+        "speaker": "Callum",
+        "voice": "en_GB-vctk-medium:p263",
+        "text": "Ruth, a final thought?"
+      },
+      {
+        "speaker": "Ruth",
+        "voice": "en_GB-vctk-medium:p264",
+        "text": "Only that we shouldn't let the attractive marketing distract us from the basic problem, which is that there simply aren't enough affordable homes. Co-living is a response to that, not a solution."
+      }
+    ],
+    "audio": "content-audio/b2/b2-listening-multiple-choice-0007.opus",
+    "durationSeconds": 240.5,
+    "scriptHash": "1223bc9d13f443cdae4753acbf8c1db959636b40478ad492a574c10763ff110d"
+  }
+}

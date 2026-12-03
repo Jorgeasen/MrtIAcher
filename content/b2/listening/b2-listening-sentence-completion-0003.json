@@ -1,0 +1,100 @@
+{
+  "id": "b2-listening-sentence-completion-0003",
+  "level": "B2",
+  "activity": "listening",
+  "slot": "listening-3",
+  "topic": "ship restoration",
+  "title": "Bringing an old ship back to life",
+  "instructions": "You will hear a conservator talking to a group of visitors about the restoration of an old sailing ship. Complete the sentences (1-10) with ONE word from the recording. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "sentence-completion",
+  "items": [
+    {
+      "id": "1",
+      "prompt": "The Mary Ellen was first used to bring ___ to Britain.",
+      "answers": ["tea"],
+      "explanation": "She was built \"to carry tea from China to Britain as quickly as possible.\" Wool came later, from Australia."
+    },
+    {
+      "id": "2",
+      "prompt": "Arriving first was important because it meant getting a better ___.",
+      "answers": ["price"],
+      "explanation": "\"The first tea of the season to arrive sold for the highest price.\""
+    },
+    {
+      "id": "3",
+      "prompt": "For three decades, the ship carried ___ from Australia.",
+      "answers": ["wool"],
+      "explanation": "\"She was sold and spent thirty years carrying wool from Australia.\""
+    },
+    {
+      "id": "4",
+      "prompt": "For nearly fifty years the ship lay abandoned in a ___.",
+      "answers": ["river"],
+      "explanation": "\"She was left to rot in a river for almost half a century.\""
+    },
+    {
+      "id": "5",
+      "prompt": "Every piece of wood that is taken off is numbered and ___.",
+      "answers": ["photographed"],
+      "explanation": "\"Every piece of wood we remove is photographed, numbered and, where possible, repaired and put back.\""
+    },
+    {
+      "id": "6",
+      "prompt": "Original wood is only replaced if it is completely ___.",
+      "answers": ["rotten"],
+      "explanation": "\"Only when something is completely rotten do we replace it\"."
+    },
+    {
+      "id": "7",
+      "prompt": "The greatest danger for a wooden ship is air that is too ___.",
+      "answers": ["dry"],
+      "explanation": "\"The biggest enemy of a wooden ship isn't water, surprisingly, it's air that's too dry.\""
+    },
+    {
+      "id": "8",
+      "prompt": "Under one of the decks, a volunteer found a child's ___.",
+      "answers": ["shoe"],
+      "explanation": "\"One of our volunteers found a small leather shoe, the kind a child would wear.\""
+    },
+    {
+      "id": "9",
+      "prompt": "Most of the volunteers are ___, and many of them have practical skills.",
+      "answers": ["retired"],
+      "explanation": "\"Most of them are retired, and a surprising number used to work as engineers or carpenters\"."
+    },
+    {
+      "id": "10",
+      "prompt": "When the ship opens, visitors will be able to look round the ___.",
+      "answers": ["cabins"],
+      "explanation": "\"Visitors will be able to go on board and see the cabins, though the lower deck will remain closed\"."
+    }
+  ],
+  "properNouns": ["Alan", "Mary", "Ellen", "China", "Britain", "Australia"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Alan",
+        "voice": "en_GB-vctk-medium:p241",
+        "text": "Good morning, everyone, and welcome to the dry dock. My name's Alan, and I'm the senior conservator on this project. Before we start, I'd ask you all to stay behind the yellow line, because the floor can be slippery. The ship behind me is the Mary Ellen. She was built in eighteen sixty-eight, not as a passenger ship, as many people assume, but to carry tea from China to Britain as quickly as possible. In her day, speed was everything, because the first tea of the season to arrive sold for the highest price. She had a long and varied life. After steam ships took over the tea trade, she was sold and spent thirty years carrying wool from Australia. Later still, she was used as a training ship for young sailors, and then, sadly, she was left to rot in a river for almost half a century. When the museum bought her in the nineteen nineties, she had a large hole in her side and was full of mud."
+      },
+      {
+        "speaker": "Alan",
+        "voice": "en_GB-vctk-medium:p241",
+        "text": "People often ask why the restoration is taking so long. The main reason is that we're not simply rebuilding her. Our aim is to keep as much of the original material as we possibly can. Every piece of wood we remove is photographed, numbered and, where possible, repaired and put back. Only when something is completely rotten do we replace it, and even then we use the same type of wood as the original builders did. The biggest enemy of a wooden ship isn't water, surprisingly, it's air that's too dry. If the wood dries out, it shrinks and cracks. That's why you'll notice it feels rather damp in here. We keep the air at a carefully controlled level all year round."
+      },
+      {
+        "speaker": "Alan",
+        "voice": "en_GB-vctk-medium:p241",
+        "text": "One of the most exciting moments came two years ago. While we were taking up part of the lower deck, one of our volunteers found a small leather shoe, the kind a child would wear. We think it belonged to the captain's son, because we know from letters that his family sometimes travelled with him. It's now on display upstairs. We rely enormously on volunteers, in fact. Most of them are retired, and a surprising number used to work as engineers or carpenters, so they bring real skills with them. But we also run a scheme for young people who want to learn traditional boat-building, which is a dying craft. Finally, a practical point. The ship should be open to the public by next summer. When it is, visitors will be able to go on board and see the cabins, though the lower deck will remain closed for safety reasons. Right, are there any questions before we go down the steps?"
+      }
+    ],
+    "audio": "content-audio/b2/b2-listening-sentence-completion-0003.opus",
+    "durationSeconds": 149.8,
+    "scriptHash": "09e0832311e049e578cd6c77bb6562fe321d39297cdc76254c5a1d3224b5957a"
+  }
+}

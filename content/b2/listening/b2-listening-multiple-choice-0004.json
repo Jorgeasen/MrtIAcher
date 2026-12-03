@@ -1,0 +1,325 @@
+{
+  "id": "b2-listening-multiple-choice-0004",
+  "level": "B2",
+  "activity": "listening",
+  "slot": "listening-2",
+  "topic": "food waste",
+  "title": "The restaurant that throws almost nothing away",
+  "instructions": "You will hear a radio interview with the owner of a restaurant that tries to waste as little food as possible. For questions 1-10, choose the correct answer (A, B or C). You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "multiple-choice",
+  "items": [
+    {
+      "id": "1",
+      "prompt": "What does Grace say about her restaurant's claim?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The restaurant has now completely stopped throwing away any food at all."
+        },
+        {
+          "id": "B",
+          "text": "She is careful not to exaggerate what it has achieved."
+        },
+        {
+          "id": "C",
+          "text": "Other restaurants have started copying the idea."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"Almost nothing, yes. Not absolutely nothing. I'm always careful about that, because some places make claims that just aren't true.\""
+    },
+    {
+      "id": "2",
+      "prompt": "Why did Grace first decide to cut down on waste?",
+      "options": [
+        {
+          "id": "A",
+          "text": "She had read about the damage it does to the environment."
+        },
+        {
+          "id": "B",
+          "text": "Customers had complained about the amount of food left over."
+        },
+        {
+          "id": "C",
+          "text": "She discovered how much money it was costing her."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"It was money rather than the environment, at first ... we were spending about a fifth of our food budget on things that went straight in the bin.\" A is wrong: \"The environmental side came later\"."
+    },
+    {
+      "id": "3",
+      "prompt": "According to Grace, where does most of the waste in a kitchen come from?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The way chefs prepare and order food."
+        },
+        {
+          "id": "B",
+          "text": "The food customers leave on their plates."
+        },
+        {
+          "id": "C",
+          "text": "Food that goes bad because it is stored badly."
+        }
+      ],
+      "answer": "A",
+      "explanation": "Plate waste is \"the smaller part. The bigger problem is preparation ... And overbuying.\""
+    },
+    {
+      "id": "4",
+      "prompt": "What was the key change that Grace made?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Offering fewer dishes and changing them every day."
+        },
+        {
+          "id": "B",
+          "text": "Buying cheaper ingredients from different suppliers."
+        },
+        {
+          "id": "C",
+          "text": "Employing chefs with more imagination."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"The menu was the key. We used to have twenty-five dishes, and now we have eight, which change every day depending on what we have.\""
+    },
+    {
+      "id": "5",
+      "prompt": "Why did two chefs leave the restaurant?",
+      "options": [
+        {
+          "id": "A",
+          "text": "They were offered better pay elsewhere."
+        },
+        {
+          "id": "B",
+          "text": "They disagreed with Grace about prices."
+        },
+        {
+          "id": "C",
+          "text": "They felt the new way of working held them back."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"They'd trained in very traditional kitchens, and they felt it limited what they could do.\""
+    },
+    {
+      "id": "6",
+      "prompt": "What happened after the restaurant made its portions smaller?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It lost a large number of regular customers."
+        },
+        {
+          "id": "B",
+          "text": "Very few people asked for extra food."
+        },
+        {
+          "id": "C",
+          "text": "It had to lower its prices."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"Now we offer free extra vegetables or bread to anyone who asks. Hardly anyone does\"."
+    },
+    {
+      "id": "7",
+      "prompt": "What arrangement does the restaurant have with a farm?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The farm gives the restaurant compost for its garden."
+        },
+        {
+          "id": "B",
+          "text": "The farm takes its scraps and sells it vegetables at a fair price."
+        },
+        {
+          "id": "C",
+          "text": "The farm uses the restaurant's leftover meals to feed homeless people in the city."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"Peelings and coffee grounds go to a farm ... and in return they sell us vegetables at a good price.\" C is wrong: it is a charity, not the farm, that cooks for homeless people."
+    },
+    {
+      "id": "8",
+      "prompt": "What does Grace think the government should do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Force all restaurants to cut their waste."
+        },
+        {
+          "id": "B",
+          "text": "Give small businesses financial help with the cost of all their paperwork."
+        },
+        {
+          "id": "C",
+          "text": "Make supermarkets reveal how much food they throw away."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"What I'd like to see is supermarkets made to report how much they throw away.\" A is wrong: \"I'm wary of more rules for small businesses\"."
+    },
+    {
+      "id": "9",
+      "prompt": "What does Grace say about 'best before' dates?",
+      "options": [
+        {
+          "id": "A",
+          "text": "They tell you about quality rather than safety."
+        },
+        {
+          "id": "B",
+          "text": "People should always follow them carefully."
+        },
+        {
+          "id": "C",
+          "text": "They are usually printed too late."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"Don't trust the 'best before' date too much. It's about quality, not safety.\""
+    },
+    {
+      "id": "10",
+      "prompt": "What would Grace need before opening a second restaurant?",
+      "options": [
+        {
+          "id": "A",
+          "text": "More money from investors."
+        },
+        {
+          "id": "B",
+          "text": "A larger kitchen than the one she has now."
+        },
+        {
+          "id": "C",
+          "text": "A head chef who shares her commitment."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"Only if I could find a head chef who really believes in this. The system only works if the person in charge of the kitchen cares.\""
+    }
+  ],
+  "properNouns": ["Martin", "Grace", "Turner", "Bristol"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Martin",
+        "voice": "en_GB-vctk-medium:p287",
+        "text": "Every year in this country, millions of tonnes of food are thrown away, and restaurants are among the worst offenders. My guest, Grace Turner, runs a restaurant in Bristol that claims to throw away almost nothing. Grace, is that really possible?"
+      },
+      {
+        "speaker": "Grace",
+        "voice": "en_GB-vctk-medium:p267",
+        "text": "Almost nothing, yes. Not absolutely nothing. I'm always careful about that, because some places make claims that just aren't true. Last month our total waste, including what customers left on their plates, fitted into one small bin. Five years ago, before we changed the way we worked, we were filling three large bins every single night."
+      },
+      {
+        "speaker": "Martin",
+        "voice": "en_GB-vctk-medium:p287",
+        "text": "What made you change?"
+      },
+      {
+        "speaker": "Grace",
+        "voice": "en_GB-vctk-medium:p267",
+        "text": "Honestly, it was money rather than the environment, at first. My accountant sat me down and showed me that we were spending about a fifth of our food budget on things that went straight in the bin. When you run a small business, that's the difference between surviving and closing. The environmental side came later, once I started reading about it."
+      },
+      {
+        "speaker": "Martin",
+        "voice": "en_GB-vctk-medium:p287",
+        "text": "So where does most restaurant waste actually come from?"
+      },
+      {
+        "speaker": "Grace",
+        "voice": "en_GB-vctk-medium:p267",
+        "text": "People assume it's leftovers on plates, but in most kitchens that's the smaller part. The bigger problem is preparation: peeling, trimming, cutting off the parts that don't look perfect. And overbuying. Chefs are terrified of running out, so they order far too much."
+      },
+      {
+        "speaker": "Martin",
+        "voice": "en_GB-vctk-medium:p287",
+        "text": "How did you tackle that?"
+      },
+      {
+        "speaker": "Grace",
+        "voice": "en_GB-vctk-medium:p267",
+        "text": "The menu was the key. We used to have twenty-five dishes, and now we have eight, which change every day depending on what we have. If we've got a lot of carrot tops, they become a sauce. Old bread becomes a pudding. It forces the chefs to be creative, and actually, most of them love it."
+      },
+      {
+        "speaker": "Martin",
+        "voice": "en_GB-vctk-medium:p287",
+        "text": "Most of them?"
+      },
+      {
+        "speaker": "Grace",
+        "voice": "en_GB-vctk-medium:p267",
+        "text": "Well, I lost two of my best chefs in the first year. They'd trained in very traditional kitchens, and they felt it limited what they could do. I understood. It's not for everyone. The ones who stayed, though, say they've learnt more here than anywhere else."
+      },
+      {
+        "speaker": "Martin",
+        "voice": "en_GB-vctk-medium:p287",
+        "text": "What about portion sizes? Some customers must feel they're not getting enough."
+      },
+      {
+        "speaker": "Grace",
+        "voice": "en_GB-vctk-medium:p267",
+        "text": "We did reduce portions, and yes, we had complaints at first. So now we offer free extra vegetables or bread to anyone who asks. Hardly anyone does, which tells you the original portions were too big. And plate waste has dropped by more than half."
+      },
+      {
+        "speaker": "Martin",
+        "voice": "en_GB-vctk-medium:p287",
+        "text": "And the food you genuinely can't use?"
+      },
+      {
+        "speaker": "Grace",
+        "voice": "en_GB-vctk-medium:p267",
+        "text": "Anything that's still safe goes to a local charity that cooks for homeless people. Peelings and coffee grounds go to a farm just outside the city, which uses them as compost, and in return they sell us vegetables at a good price. It's a nice circle."
+      },
+      {
+        "speaker": "Martin",
+        "voice": "en_GB-vctk-medium:p287",
+        "text": "Should the government make all restaurants do this?"
+      },
+      {
+        "speaker": "Grace",
+        "voice": "en_GB-vctk-medium:p267",
+        "text": "I'm wary of more rules for small businesses. We already have plenty of paperwork. What I'd like to see is supermarkets made to report how much they throw away. They waste far more than restaurants, and at the moment, nobody really knows the true figures."
+      },
+      {
+        "speaker": "Martin",
+        "voice": "en_GB-vctk-medium:p287",
+        "text": "What advice would you give people at home?"
+      },
+      {
+        "speaker": "Grace",
+        "voice": "en_GB-vctk-medium:p267",
+        "text": "Look in your fridge before you go shopping. It sounds obvious, but most people don't. And don't trust the 'best before' date too much. It's about quality, not safety. Use your eyes and your nose."
+      },
+      {
+        "speaker": "Martin",
+        "voice": "en_GB-vctk-medium:p287",
+        "text": "Finally, would you ever open a second restaurant?"
+      },
+      {
+        "speaker": "Grace",
+        "voice": "en_GB-vctk-medium:p267",
+        "text": "People keep asking. Maybe, but only if I could find a head chef who really believes in this. The system only works if the person in charge of the kitchen cares. Without that, it would fall apart within a month."
+      }
+    ],
+    "audio": "content-audio/b2/b2-listening-multiple-choice-0004.opus",
+    "durationSeconds": 216.5,
+    "scriptHash": "5849681706bd824c46a08ef65f5c4d17230b82273ebacc3982e83ecd94794fc8"
+  }
+}

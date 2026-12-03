@@ -1,0 +1,125 @@
+{
+  "id": "b2-listening-matching-0006",
+  "level": "B2",
+  "activity": "listening",
+  "slot": "listening-1",
+  "topic": "music festivals",
+  "title": "A weekend in a field",
+  "instructions": "You will hear six people talking about a music festival they went to. Match each speaker (1-6) with the statement (A-H) that best describes their experience. There are two statements you do not need. Use each statement only once. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    {
+      "id": "A",
+      "text": "They went because a friend had a spare ticket."
+    },
+    {
+      "id": "B",
+      "text": "Bad weather ruined part of the weekend."
+    },
+    {
+      "id": "C",
+      "text": "A performer they had been looking forward to was a disappointment."
+    },
+    {
+      "id": "D",
+      "text": "They worked at the festival so that they did not have to pay."
+    },
+    {
+      "id": "E",
+      "text": "Their worries before the festival turned out to be unnecessary."
+    },
+    {
+      "id": "F",
+      "text": "Their best moments came from little-known musicians."
+    },
+    {
+      "id": "G",
+      "text": "They think festivals now cost too much."
+    },
+    {
+      "id": "H",
+      "text": "They met someone who became important to them."
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Speaker 1",
+      "answer": "E",
+      "explanation": "She doesn't like crowds and had heard \"horror stories\", but \"In the end, it was nothing like I'd feared.\""
+    },
+    {
+      "id": "2",
+      "prompt": "Speaker 2",
+      "answer": "B",
+      "explanation": "\"Then on Saturday afternoon the rain arrived and didn't stop ... at the time I was miserable.\""
+    },
+    {
+      "id": "3",
+      "prompt": "Speaker 3",
+      "answer": "F",
+      "explanation": "\"My favourite moments were in the smallest tent ... I'd never heard of them before\"."
+    },
+    {
+      "id": "4",
+      "prompt": "Speaker 4",
+      "answer": "C",
+      "explanation": "The singer he went to see \"came on forty minutes late, played for half an hour ... I felt really let down.\""
+    },
+    {
+      "id": "5",
+      "prompt": "Speaker 5",
+      "answer": "H",
+      "explanation": "She met the woman in the next tent: \"she's now one of my closest friends.\" A is wrong: her friend \"dropped out at the last minute\", so she went alone."
+    },
+    {
+      "id": "6",
+      "prompt": "Speaker 6",
+      "answer": "D",
+      "explanation": "\"I haven't paid for a ticket in five years. I volunteer as a steward.\" G is wrong: about prices he says \"I honestly wouldn't know\"."
+    }
+  ],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Speaker 1",
+        "voice": "en_GB-vctk-medium:p268",
+        "text": "I'd never been to a festival before, and to be honest, I nearly didn't go. I don't like crowds, and I'd heard horror stories about the toilets. I spent the whole week before reading every guide I could find online. In the end, it was nothing like I'd feared. Everyone was relaxed and friendly, and the toilets, well, let's just say they weren't as bad as I'd imagined."
+      },
+      {
+        "speaker": "Speaker 2",
+        "voice": "en_GB-vctk-medium:p263",
+        "text": "We'd been looking forward to it all year. The first two days were perfect: sunshine, great music. Then on Saturday afternoon the rain arrived and didn't stop. By the evening, the main field was a sea of mud, half the tents had flooded, and we watched the main act standing under a sheet of plastic. It's a funny story now, but at the time I was miserable."
+      },
+      {
+        "speaker": "Speaker 3",
+        "voice": "en_GB-vctk-medium:p318",
+        "text": "Everybody goes for the big names on the main stage, but honestly, my favourite moments were in the smallest tent, right at the far end of the site. I saw a band from Mali at eleven in the morning, with maybe forty people watching, and they were incredible. I'd never heard of them before, and now I listen to them every day."
+      },
+      {
+        "speaker": "Speaker 4",
+        "voice": "en_GB-vctk-medium:p255",
+        "text": "The only reason I bought a ticket was to see a singer I've loved since I was fifteen. I'd never seen her live. She came on forty minutes late, played for half an hour, barely spoke to the audience, and left. I'm sure she had her reasons, but I felt really let down. The rest of the festival was great, but that's what I remember most."
+      },
+      {
+        "speaker": "Speaker 5",
+        "voice": "en_GB-vctk-medium:p351",
+        "text": "I went on my own, because the friend I'd planned to go with dropped out at the last minute. I was a bit worried I'd be lonely, but on the first night, the woman in the tent next to mine lent me a torch, and we got chatting. We spent the whole weekend together. That was six years ago, and she's now one of my closest friends. We've been back to the same festival every summer since."
+      },
+      {
+        "speaker": "Speaker 6",
+        "voice": "en_GB-vctk-medium:p316",
+        "text": "Lots of people say festivals are getting too expensive. I honestly wouldn't know, because I haven't paid for a ticket in five years. I volunteer as a steward. You work three eight-hour shifts over the weekend, directing people and checking wristbands, and the rest of the time you're free to enjoy the music. Some shifts are boring, especially the night ones, but it's a great deal."
+      }
+    ],
+    "audio": "content-audio/b2/b2-listening-matching-0006.opus",
+    "durationSeconds": 140.2,
+    "scriptHash": "0e264c7609ac80c060956e1f8c61332503882e4540ec8b939e367f32197d02a7"
+  }
+}

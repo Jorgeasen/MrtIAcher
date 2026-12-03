@@ -19,14 +19,14 @@ export function parseVoice(voice: string): VoiceRef {
 /**
  * Speech rate per level and Piper model, passed as `--length_scale` (higher = slower). The
  * models' own defaults (VCTK 1.4, LibriTTS-R 1.0) give about 175-210 words per minute, too fast
- * for B1; the B1 values aim at roughly 140-165 wpm and the B2 ones (initial, to be calibrated) at
- * 160-180 wpm. A model without an entry keeps its own default.
+ * for B1; the B1 values aim at roughly 140-165 wpm and the B2 ones at 160-180 wpm (calibrated
+ * on the B2 listening tasks). A model without an entry keeps its own default.
  * The value is part of the task's scriptHash (see audioScriptHash), so changing it here makes
  * `pnpm generate:audio` regenerate every task of that level that uses the model, without --force.
  */
 export const LENGTH_SCALE: Readonly<Record<Level, Readonly<Record<string, number>>>> = {
   B1: { 'en_GB-vctk-medium': 1.9, 'en_US-libritts_r-medium': 1.6 },
-  B2: { 'en_GB-vctk-medium': 1.6, 'en_US-libritts_r-medium': 1.35 },
+  B2: { 'en_GB-vctk-medium': 1.6, 'en_US-libritts_r-medium': 1.3 },
 };
 
 /** Command-line arguments for one Piper run (the text goes on stdin). */

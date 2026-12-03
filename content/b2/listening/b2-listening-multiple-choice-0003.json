@@ -1,0 +1,315 @@
+{
+  "id": "b2-listening-multiple-choice-0003",
+  "level": "B2",
+  "activity": "listening",
+  "slot": "listening-2",
+  "topic": "mass tourism",
+  "title": "Too many visitors?",
+  "instructions": "You will hear a radio discussion about the effects of tourism on a small fishing village, with a café owner and a council officer. For questions 1-10, choose the correct answer (A, B or C). You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "multiple-choice",
+  "items": [
+    {
+      "id": "1",
+      "prompt": "How does Jenny feel about the rise in visitor numbers?",
+      "options": [
+        {
+          "id": "A",
+          "text": "She accepts that it has helped her business, despite the problems."
+        },
+        {
+          "id": "B",
+          "text": "She believes it has harmed her business."
+        },
+        {
+          "id": "C",
+          "text": "She thinks it mostly affects people who have moved to the village recently."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"My café has never been busier, and I'm not going to pretend I'm not grateful for that. But in summer, the village stops working for the people who actually live here.\""
+    },
+    {
+      "id": "2",
+      "prompt": "What does Chris admit about the council?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It ignored warnings from residents."
+        },
+        {
+          "id": "B",
+          "text": "It has done nothing to deal with the situation."
+        },
+        {
+          "id": "C",
+          "text": "It had not expected the situation to arise."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"We didn't see it coming, to be honest. Nobody expected a TV programme to have this effect.\" B is wrong: he calls that accusation \"unfair\" and describes what they have done."
+    },
+    {
+      "id": "3",
+      "prompt": "What does Chris say about this year's changes?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Residents have complained about them."
+        },
+        {
+          "id": "B",
+          "text": "The first results look positive."
+        },
+        {
+          "id": "C",
+          "text": "They will be extended next summer."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"Early figures suggest traffic is down by about a third.\""
+    },
+    {
+      "id": "4",
+      "prompt": "For Jenny, what is the most serious problem?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The cars in the main street."
+        },
+        {
+          "id": "B",
+          "text": "Local people can no longer afford to live in the village."
+        },
+        {
+          "id": "C",
+          "text": "Day visitors leave the beaches and streets covered in rubbish every weekend."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"The bigger issue isn't cars, it's housing ... young people who grew up here simply can't afford to stay.\""
+    },
+    {
+      "id": "5",
+      "prompt": "What does Chris say about a tourist tax?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It has already been approved."
+        },
+        {
+          "id": "B",
+          "text": "It would raise very little money."
+        },
+        {
+          "id": "C",
+          "text": "Some businesses are firmly opposed to it."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"The hotels are strongly against it.\" A is wrong: \"It's being discussed\"; B is wrong: it \"could raise a significant amount\"."
+    },
+    {
+      "id": "6",
+      "prompt": "On what condition would Jenny support a tourist tax?",
+      "options": [
+        {
+          "id": "A",
+          "text": "That the money is spent in the village itself."
+        },
+        {
+          "id": "B",
+          "text": "That it is only charged in the summer."
+        },
+        {
+          "id": "C",
+          "text": "That only hotel guests have to pay it."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"I would, as long as the money's spent here and not in the council offices thirty miles away.\""
+    },
+    {
+      "id": "7",
+      "prompt": "How does Jenny reply to the listener's message?",
+      "options": [
+        {
+          "id": "A",
+          "text": "She says the listener clearly does not understand what life in the village is really like."
+        },
+        {
+          "id": "B",
+          "text": "She claims the village was more successful in the past."
+        },
+        {
+          "id": "C",
+          "text": "She partly agrees, but says the village is still not healthy."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"There's some truth in that, I'll admit it ... But a village full of empty holiday homes in winter isn't alive either.\""
+    },
+    {
+      "id": "8",
+      "prompt": "What is the council's long-term aim?",
+      "options": [
+        {
+          "id": "A",
+          "text": "To make tourism less concentrated in a single season."
+        },
+        {
+          "id": "B",
+          "text": "To stop all new holiday lets immediately."
+        },
+        {
+          "id": "C",
+          "text": "To attract more visitors in August."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"We want to spread visitors across the year rather than having them all arrive in August.\" B is wrong: limiting holiday lets \"needs national legislation, which is slow\"."
+    },
+    {
+      "id": "9",
+      "prompt": "What does Jenny ask people who want to visit to do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Stay away from the village for a few years."
+        },
+        {
+          "id": "B",
+          "text": "Avoid the busiest time of the year."
+        },
+        {
+          "id": "C",
+          "text": "Photograph the house from the series early in the morning."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"Just come in October instead of August\". A is wrong: \"Come! Honestly, we want you.\""
+    },
+    {
+      "id": "10",
+      "prompt": "What is Chris's main point at the end?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Most visitors do not respect the village."
+        },
+        {
+          "id": "B",
+          "text": "The problem can be solved if people accept some hard choices."
+        },
+        {
+          "id": "C",
+          "text": "Residents will simply have to accept that the village now belongs to visitors as well."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"Numbers can be managed if we're willing to make some difficult decisions.\" A is wrong: \"Most people who come here are respectful.\""
+    }
+  ],
+  "properNouns": ["Porthallow", "Paul", "Jenny", "Trewin", "Chris", "Dawson"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Paul",
+        "voice": "en_GB-vctk-medium:p226",
+        "text": "This morning we're in Porthallow, a fishing village of just eight hundred people which, last August, had more than ten thousand visitors on a single day, largely thanks to a television series that was filmed here two years ago. Many residents say enough is enough. With me are Jenny Trewin, who runs a café on the harbour, and Chris Dawson from the county council. Jenny, you were born here. What's changed?"
+      },
+      {
+        "speaker": "Jenny",
+        "voice": "en_GB-vctk-medium:p282",
+        "text": "Everything, really. Don't get me wrong, my café has never been busier, and I'm not going to pretend I'm not grateful for that. But in summer, the village stops working for the people who actually live here. The bus is so full that old people can't get on it to go to the doctor's. My neighbour's had cars parked across her gate three times this year."
+      },
+      {
+        "speaker": "Paul",
+        "voice": "en_GB-vctk-medium:p226",
+        "text": "Chris, the council has been accused of doing nothing."
+      },
+      {
+        "speaker": "Chris",
+        "voice": "en_GB-vctk-medium:p270",
+        "text": "I'd say that's unfair. Although, to be honest, we didn't see it coming. Nobody expected a TV programme to have this kind of effect. But this year we've introduced a park-and-ride from a field two miles outside the village, and we've closed the main street to cars in the afternoons. Early figures suggest traffic is down by about a third."
+      },
+      {
+        "speaker": "Paul",
+        "voice": "en_GB-vctk-medium:p226",
+        "text": "Jenny, has that helped?"
+      },
+      {
+        "speaker": "Jenny",
+        "voice": "en_GB-vctk-medium:p282",
+        "text": "With the traffic, yes, a bit. But the bigger issue isn't cars, it's housing. Almost one house in three in the village is now a holiday let. Owners can earn in two summer weeks what a local family would pay in rent for three months. So young people who grew up here simply can't afford to stay. My own son works in the boatyard, and he's still living with us at twenty-eight."
+      },
+      {
+        "speaker": "Paul",
+        "voice": "en_GB-vctk-medium:p226",
+        "text": "Some places have introduced a tourist tax. Is that an option, Chris?"
+      },
+      {
+        "speaker": "Chris",
+        "voice": "en_GB-vctk-medium:p270",
+        "text": "It's being discussed. A small charge per night, say two pounds, could raise a significant amount, and the money would go directly to things like public toilets and cleaning the beach. But I'll be honest with you, the hotels are strongly against it. They argue that visitors will simply go somewhere else."
+      },
+      {
+        "speaker": "Paul",
+        "voice": "en_GB-vctk-medium:p226",
+        "text": "Jenny, would you support it?"
+      },
+      {
+        "speaker": "Jenny",
+        "voice": "en_GB-vctk-medium:p282",
+        "text": "I would, as long as the money's spent here and not in the council offices thirty miles away. People don't mind paying for something if they can see the result. What makes people angry is paying and then still finding the beach covered in rubbish."
+      },
+      {
+        "speaker": "Paul",
+        "voice": "en_GB-vctk-medium:p226",
+        "text": "We've had a message from a listener who says: Porthallow was dying before the TV series. Shops were closing. Now people are complaining because it's too successful. Jenny?"
+      },
+      {
+        "speaker": "Jenny",
+        "voice": "en_GB-vctk-medium:p282",
+        "text": "There's some truth in that, I'll admit it. Ten years ago, the village shop nearly closed and the school was down to twenty pupils. But a village full of empty holiday homes in winter isn't alive either. In January, half the windows on my street are dark. That's not what I'd call a living community."
+      },
+      {
+        "speaker": "Paul",
+        "voice": "en_GB-vctk-medium:p226",
+        "text": "Chris, what's the long-term plan?"
+      },
+      {
+        "speaker": "Chris",
+        "voice": "en_GB-vctk-medium:p270",
+        "text": "We want to spread visitors across the year rather than having them all arrive in August. So we're promoting the coastal walking routes and the autumn food festival. And we're looking at limiting the number of new holiday lets, although that needs national legislation, which is slow."
+      },
+      {
+        "speaker": "Paul",
+        "voice": "en_GB-vctk-medium:p226",
+        "text": "Jenny, what would you say to people who are thinking of visiting Porthallow?"
+      },
+      {
+        "speaker": "Jenny",
+        "voice": "en_GB-vctk-medium:p282",
+        "text": "Come! Honestly, we want you. Just come in October instead of August, leave the car at home, and spend your money in local shops rather than bringing everything from the supermarket. And please, don't stand in people's gardens to take photos of the house from the TV series. That happens every single day."
+      },
+      {
+        "speaker": "Paul",
+        "voice": "en_GB-vctk-medium:p226",
+        "text": "Chris, a final word?"
+      },
+      {
+        "speaker": "Chris",
+        "voice": "en_GB-vctk-medium:p270",
+        "text": "Just that this isn't a battle between residents and visitors. Most people who come here are respectful. The problem is numbers, and numbers can be managed, if we're willing to make some difficult decisions."
+      }
+    ],
+    "audio": "content-audio/b2/b2-listening-multiple-choice-0003.opus",
+    "durationSeconds": 243,
+    "scriptHash": "e26435d9cf689376589e25bb6342f9eaccbd619536ccca0aa550b53a4bffffc9"
+  }
+}

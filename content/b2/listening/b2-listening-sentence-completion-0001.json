@@ -1,0 +1,169 @@
+{
+  "id": "b2-listening-sentence-completion-0001",
+  "level": "B2",
+  "activity": "listening",
+  "slot": "listening-3",
+  "topic": "wildlife photography",
+  "title": "The fox on the library steps",
+  "instructions": "You will hear a podcast interview with a wildlife photographer who has just won an award. Complete the sentences (1-10) with ONE word from the recording. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "sentence-completion",
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Laura's first camera came from her ___, who no longer wanted it.",
+      "answers": ["uncle"],
+      "explanation": "\"My uncle was clearing out his garage and he handed me an old film camera he didn't want anymore.\""
+    },
+    {
+      "id": "2",
+      "prompt": "Before becoming a full-time photographer, she spent nearly a decade working as a ___.",
+      "answers": ["nurse"],
+      "explanation": "\"I studied biology and then spent almost ten years working as a nurse.\""
+    },
+    {
+      "id": "3",
+      "prompt": "She says her previous job helped her develop the ___ needed to wait for hours.",
+      "answers": ["patience"],
+      "explanation": "\"Nursing teaches you patience ... you might wait twelve hours for something that lasts three seconds.\""
+    },
+    {
+      "id": "4",
+      "prompt": "She heard about the fox from a security ___.",
+      "answers": ["guard"],
+      "explanation": "\"I'd heard from a security guard that a fox had been seen near the public library\"."
+    },
+    {
+      "id": "5",
+      "prompt": "In the winning picture, the fox is sitting outside a ___.",
+      "answers": ["library"],
+      "explanation": "\"There she was, sitting on the library steps, as if she was waiting for it to open.\""
+    },
+    {
+      "id": "6",
+      "prompt": "The fox ran away when a garbage ___ appeared.",
+      "answers": ["truck"],
+      "explanation": "\"I had maybe forty seconds before a garbage truck came round the corner and she ran off.\""
+    },
+    {
+      "id": "7",
+      "prompt": "Feeding wild animals is dangerous for them because they learn to connect people with ___.",
+      "answers": ["food"],
+      "explanation": "\"They start to connect humans with food, and in a city that can get them killed.\""
+    },
+    {
+      "id": "8",
+      "prompt": "To show the picture was genuine, she sent the judges her original ___.",
+      "answers": ["files"],
+      "explanation": "\"I've shared all the original files with the competition judges, so they could check the time and the conditions.\""
+    },
+    {
+      "id": "9",
+      "prompt": "She earns most of her money from running ___, not from selling her pictures.",
+      "answers": ["workshops"],
+      "explanation": "\"Most of my income actually comes from teaching workshops, not from selling pictures.\""
+    },
+    {
+      "id": "10",
+      "prompt": "Her advice to beginners is to get to know the habits of a single ___ very well.",
+      "answers": ["species"],
+      "explanation": "\"Learn the habits of one species really well.\""
+    }
+  ],
+  "properNouns": [
+    "Laura",
+    "Hayes",
+    "Dan",
+    "Price",
+    "Wild",
+    "Lens",
+    "Chicago",
+    "National",
+    "Wildlife",
+    "Photo",
+    "Award",
+    "Africa",
+    "Arctic"
+  ],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Dan",
+        "voice": "en_US-libritts_r-medium:329",
+        "text": "Welcome back to Wild Lens, the podcast about photography and the natural world. I'm Dan Price, and today I'm joined by Laura Hayes, whose picture of a red fox in downtown Chicago has just won this year's National Wildlife Photo Award. Laura, congratulations."
+      },
+      {
+        "speaker": "Laura",
+        "voice": "en_US-libritts_r-medium:278",
+        "text": "Thank you, Dan. I'm still a little shocked, to be honest."
+      },
+      {
+        "speaker": "Dan",
+        "voice": "en_US-libritts_r-medium:329",
+        "text": "Let's go back to the beginning. How did you get into photography?"
+      },
+      {
+        "speaker": "Laura",
+        "voice": "en_US-libritts_r-medium:278",
+        "text": "Kind of by accident. When I was fourteen, my uncle was clearing out his garage and he handed me an old film camera he didn't want anymore. I took it everywhere. But I never thought of photography as a career. I studied biology and then spent almost ten years working as a nurse. I only went full-time with the camera five years ago."
+      },
+      {
+        "speaker": "Dan",
+        "voice": "en_US-libritts_r-medium:329",
+        "text": "That's quite a change. Does your medical background ever help?"
+      },
+      {
+        "speaker": "Laura",
+        "voice": "en_US-libritts_r-medium:278",
+        "text": "More than you'd think. Nursing teaches you patience, and it teaches you to stay calm when things go wrong. In wildlife photography, you might wait twelve hours for something that lasts three seconds. If you panic in those three seconds, you've lost it."
+      },
+      {
+        "speaker": "Dan",
+        "voice": "en_US-libritts_r-medium:329",
+        "text": "So tell us about the fox."
+      },
+      {
+        "speaker": "Laura",
+        "voice": "en_US-libritts_r-medium:278",
+        "text": "OK, so I'd heard from a security guard that a fox had been seen near the public library downtown, very early in the morning. I went there for eleven days in a row, arriving before sunrise. Nothing. On the twelfth day, it was snowing lightly, and there she was, sitting on the library steps, as if she was waiting for it to open. I had maybe forty seconds before a garbage truck came round the corner and she ran off."
+      },
+      {
+        "speaker": "Dan",
+        "voice": "en_US-libritts_r-medium:329",
+        "text": "Some people online have said the photo must have been set up, that you used food to attract her."
+      },
+      {
+        "speaker": "Laura",
+        "voice": "en_US-libritts_r-medium:278",
+        "text": "Yes, and I understand why people are suspicious, because that kind of thing does happen. But I never feed wildlife. It's bad for the animals, because they start to connect humans with food, and in a city that can get them killed. I've shared all the original files with the competition judges, so they could check the time and the conditions."
+      },
+      {
+        "speaker": "Dan",
+        "voice": "en_US-libritts_r-medium:329",
+        "text": "What's the hardest part of the job now?"
+      },
+      {
+        "speaker": "Laura",
+        "voice": "en_US-libritts_r-medium:278",
+        "text": "Honestly? The money. Prize money is great, but it doesn't last. Most of my income actually comes from teaching workshops, not from selling pictures. And the travel is exhausting. I spend about half the year away from home, which is hard on my family."
+      },
+      {
+        "speaker": "Dan",
+        "voice": "en_US-libritts_r-medium:329",
+        "text": "Finally, what advice would you give to someone who's just starting out?"
+      },
+      {
+        "speaker": "Laura",
+        "voice": "en_US-libritts_r-medium:278",
+        "text": "Start where you live. People think they need to fly to Africa or the Arctic, but there's amazing wildlife in every city park if you look properly. Learn the habits of one species really well. And leave your phone in your pocket. Too many people miss the best moment because they're checking their screens."
+      }
+    ],
+    "audio": "content-audio/b2/b2-listening-sentence-completion-0001.opus",
+    "durationSeconds": 167.1,
+    "scriptHash": "2b847e3e7b534598f26a6d89b7e11c08366dc8d31930e15dca5fbb504329205e"
+  }
+}

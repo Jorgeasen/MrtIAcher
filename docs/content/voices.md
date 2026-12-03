@@ -64,9 +64,40 @@ La atribución aparece en: este documento, la sección «Credits» del `README.m
 
 Acentos de VCTK en el segundo lote (según la ficha de hablantes del corpus): australiano (p326, p374), neozelandés (p335), sudafricano (p314, p347), irlandés (p245, p266, p298), indio (p248, p376) y estadounidense (p294, p297, p345, p360), además del inglés de Inglaterra.
 
+### Hablantes usados en las tareas B2
+
+| Tarea                                   | Hablantes (`modelo:hablante`)                                                                                                                              |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `b2-listening-matching-0001`            | `en_GB-vctk-medium:p240`, `en_GB-vctk-medium:p259`, `en_GB-vctk-medium:p276`, `en_GB-vctk-medium:p311`, `en_GB-vctk-medium:p313`, `en_GB-vctk-medium:p326` |
+| `b2-listening-matching-0002`            | `en_GB-vctk-medium:p240`, `en_GB-vctk-medium:p253`, `en_GB-vctk-medium:p256`, `en_GB-vctk-medium:p297`, `en_GB-vctk-medium:p364`, `en_GB-vctk-medium:p374` |
+| `b2-listening-matching-0003`            | `en_GB-vctk-medium:p225`, `en_GB-vctk-medium:p237`, `en_GB-vctk-medium:p245`, `en_GB-vctk-medium:p267`, `en_GB-vctk-medium:p276`, `en_GB-vctk-medium:p360` |
+| `b2-listening-matching-0004`            | `en_GB-vctk-medium:p241`, `en_GB-vctk-medium:p259`, `en_GB-vctk-medium:p269`, `en_GB-vctk-medium:p282`, `en_GB-vctk-medium:p299`, `en_GB-vctk-medium:p347` |
+| `b2-listening-matching-0005`            | `en_GB-vctk-medium:p226`, `en_GB-vctk-medium:p264`, `en_GB-vctk-medium:p276`, `en_GB-vctk-medium:p277`, `en_GB-vctk-medium:p292`, `en_GB-vctk-medium:p334` |
+| `b2-listening-matching-0006`            | `en_GB-vctk-medium:p255`, `en_GB-vctk-medium:p263`, `en_GB-vctk-medium:p268`, `en_GB-vctk-medium:p316`, `en_GB-vctk-medium:p318`, `en_GB-vctk-medium:p351` |
+| `b2-listening-matching-0007`            | `en_GB-vctk-medium:p249`, `en_GB-vctk-medium:p252`, `en_GB-vctk-medium:p270`, `en_GB-vctk-medium:p279`, `en_GB-vctk-medium:p311`, `en_GB-vctk-medium:p313` |
+| `b2-listening-matching-0008`            | `en_GB-vctk-medium:p243`, `en_GB-vctk-medium:p246`, `en_GB-vctk-medium:p261`, `en_GB-vctk-medium:p287`, `en_GB-vctk-medium:p295`, `en_GB-vctk-medium:p311` |
+| `b2-listening-multiple-choice-0001`     | `en_GB-vctk-medium:p256`, `en_GB-vctk-medium:p283`                                                                                                         |
+| `b2-listening-multiple-choice-0002`     | `en_GB-vctk-medium:p230`, `en_GB-vctk-medium:p236`, `en_GB-vctk-medium:p376`                                                                               |
+| `b2-listening-multiple-choice-0003`     | `en_GB-vctk-medium:p226`, `en_GB-vctk-medium:p270`, `en_GB-vctk-medium:p282`                                                                               |
+| `b2-listening-multiple-choice-0004`     | `en_GB-vctk-medium:p267`, `en_GB-vctk-medium:p287`                                                                                                         |
+| `b2-listening-multiple-choice-0005`     | `en_GB-vctk-medium:p240`, `en_GB-vctk-medium:p243`, `en_GB-vctk-medium:p277`                                                                               |
+| `b2-listening-multiple-choice-0006`     | `en_GB-vctk-medium:p294`, `en_GB-vctk-medium:p345`                                                                                                         |
+| `b2-listening-multiple-choice-0007`     | `en_GB-vctk-medium:p263`, `en_GB-vctk-medium:p264`, `en_GB-vctk-medium:p269`                                                                               |
+| `b2-listening-multiple-choice-0008`     | `en_GB-vctk-medium:p336`, `en_GB-vctk-medium:p360`                                                                                                         |
+| `b2-listening-sentence-completion-0001` | `en_US-libritts_r-medium:278`, `en_US-libritts_r-medium:329`                                                                                               |
+| `b2-listening-sentence-completion-0002` | `en_GB-vctk-medium:p234`, `en_GB-vctk-medium:p286`                                                                                                         |
+| `b2-listening-sentence-completion-0003` | `en_GB-vctk-medium:p241`                                                                                                                                   |
+| `b2-listening-sentence-completion-0004` | `en_GB-vctk-medium:p297`, `en_GB-vctk-medium:p316`                                                                                                         |
+| `b2-listening-sentence-completion-0005` | `en_GB-vctk-medium:p294`, `en_GB-vctk-medium:p311`                                                                                                         |
+| `b2-listening-sentence-completion-0006` | `en_GB-vctk-medium:p314`                                                                                                                                   |
+| `b2-listening-sentence-completion-0007` | `en_GB-vctk-medium:p259`, `en_GB-vctk-medium:p268`                                                                                                         |
+| `b2-listening-sentence-completion-0008` | `en_GB-vctk-medium:p248`                                                                                                                                   |
+
+Acentos de VCTK en el lote B2 (según la ficha de hablantes del corpus): escocés (p234, p237, p241, p246, p249, p252, p255, p263, p264), irlandés (p245, p283, p295, p313, p364), norirlandés (p261, p292, p351), galés (p253), estadounidense (p294, p297, p299, p311, p318, p334, p345, p360), canadiense (p316), australiano (p326, p374), sudafricano (p314, p336, p347) e indio (p248, p376), además del inglés de Inglaterra.
+
 ## Herramientas
 
 - Piper para Windows 2023.11.14-2 (MIT). Incluye espeak-ng (GPL) como herramienta local; no se distribuye con el repositorio ni afecta al audio generado.
 - ffmpeg 9.1 «essentials» de gyan.dev (build GPL) en `tools/ffmpeg/`; solo se usa para codificar a Opus mono (~24 kbps). Tampoco se distribuye.
-- Velocidad del habla: la tabla `LENGTH_SCALE` de `scripts/lib/audioPlan.ts` fija el `--length_scale` de Piper por nivel y modelo (B1: VCTK 1.9, LibriTTS-R 1.6; B2, valores iniciales: VCTK 1.6, LibriTTS-R 1.35; más alto = más lento) para que el audio B1 quede en unas 140-165 palabras por minuto y el B2 en unas 160-180; un modelo sin entrada usa su valor por defecto. El valor forma parte del `scriptHash`, así que tras cambiarla basta `pnpm generate:audio` para regenerar las tareas afectadas (la pausa `--silence` no entra en el hash porque es una opción de la línea de órdenes).
+- Velocidad del habla: la tabla `LENGTH_SCALE` de `scripts/lib/audioPlan.ts` fija el `--length_scale` de Piper por nivel y modelo (B1: VCTK 1.9, LibriTTS-R 1.6; B2: VCTK 1.6, LibriTTS-R 1.3; más alto = más lento) para que el audio B1 quede en unas 140-165 palabras por minuto y el B2 en unas 160-180 (calibrado con las 24 tareas B2: con VCTK 1.6 las tareas quedan entre 153 y 183 y la media en 167; LibriTTS-R pasó de 1.35, que daba 162, a 1.3, que da 167; como la velocidad natural de los hablantes de VCTK varía mucho, de unas 145 a 255 palabras por minuto con el mismo valor, en B2 se eligieron hablantes de velocidad media y se cambiaron los de las tareas que quedaban fuera del rango); un modelo sin entrada usa su valor por defecto. El valor forma parte del `scriptHash`, así que tras cambiarla basta `pnpm generate:audio` para regenerar las tareas afectadas (la pausa `--silence` no entra en el hash porque es una opción de la línea de órdenes).
 - Flujo: `pnpm setup:piper` (una vez) y `pnpm generate:audio [--force]`; ver `CLAUDE.md`.

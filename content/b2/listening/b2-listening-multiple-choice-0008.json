@@ -1,0 +1,325 @@
+{
+  "id": "b2-listening-multiple-choice-0008",
+  "level": "B2",
+  "activity": "listening",
+  "slot": "listening-2",
+  "topic": "misinformation",
+  "title": "Fact or fiction?",
+  "instructions": "You will hear a radio interview with a university lecturer who teaches people how to recognise false information online. For questions 1-10, choose the correct answer (A, B or C). You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "multiple-choice",
+  "items": [
+    {
+      "id": "1",
+      "prompt": "According to Naledi, why do people share false stories?",
+      "options": [
+        {
+          "id": "A",
+          "text": "They have not had a good education."
+        },
+        {
+          "id": "B",
+          "text": "They want to mislead other people."
+        },
+        {
+          "id": "C",
+          "text": "Strong feelings stop them from thinking carefully."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"The main reason is emotion ... And when we're emotional, we don't stop to check.\" A is wrong: \"Highly educated people share false information too.\""
+    },
+    {
+      "id": "2",
+      "prompt": "What is the most useful habit, in Naledi's opinion?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Pausing before sharing anything that upsets you."
+        },
+        {
+          "id": "B",
+          "text": "Getting all your news from a single source that you know you can trust."
+        },
+        {
+          "id": "C",
+          "text": "Staying away from social media completely."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"If a story makes you feel a strong emotion, that's exactly the moment to wait before sharing.\""
+    },
+    {
+      "id": "3",
+      "prompt": "What does the exercise with the two websites show?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Students can easily tell real websites from false ones."
+        },
+        {
+          "id": "B",
+          "text": "Students rarely look at medical information online."
+        },
+        {
+          "id": "C",
+          "text": "Students tend to trust websites because of how they look."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"Most of them trust whichever one looks more professional. Design is very easy to fake.\""
+    },
+    {
+      "id": "4",
+      "prompt": "What do professional fact-checkers do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "They study the original page in great detail."
+        },
+        {
+          "id": "B",
+          "text": "They quickly look elsewhere to find out who is behind a page."
+        },
+        {
+          "id": "C",
+          "text": "They contact the writer of the story directly."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"They spend very little time on the original page. They leave it almost immediately to find out who's behind it.\""
+    },
+    {
+      "id": "5",
+      "prompt": "What does Naledi say about false images?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Small mistakes in them will always give them away."
+        },
+        {
+          "id": "B",
+          "text": "Checking where they come from is more reliable than studying them."
+        },
+        {
+          "id": "C",
+          "text": "They are not yet a serious problem."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"Looking for tiny mistakes in an image ... won't work for much longer ... Don't ask, does this look real? Ask, where did this come from?\""
+    },
+    {
+      "id": "6",
+      "prompt": "What risk does Naledi describe?",
+      "options": [
+        {
+          "id": "A",
+          "text": "People may start to doubt trustworthy sources too."
+        },
+        {
+          "id": "B",
+          "text": "People may stop using the internet altogether."
+        },
+        {
+          "id": "C",
+          "text": "Schools may not spend enough time teaching young people about the subject."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"If people decide that nothing can be trusted, they stop paying attention to reliable information too\"."
+    },
+    {
+      "id": "7",
+      "prompt": "What is Naledi's view of social media companies?",
+      "options": [
+        {
+          "id": "A",
+          "text": "They have already solved most of the problem."
+        },
+        {
+          "id": "B",
+          "text": "They cannot be blamed for what users share."
+        },
+        {
+          "id": "C",
+          "text": "They should do more, but people cannot simply wait for them."
+        }
+      ],
+      "answer": "C",
+      "explanation": "They have \"a great deal\" of responsibility, \"But I don't think we can wait for them to fix it. Individuals and schools have to act as well.\""
+    },
+    {
+      "id": "8",
+      "prompt": "What does Naledi's story about the bird show?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Anyone can be fooled, even an expert."
+        },
+        {
+          "id": "B",
+          "text": "Students are better than teachers at spotting false images."
+        },
+        {
+          "id": "C",
+          "text": "Paintings are often mistaken for photographs."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"It was a useful reminder that nobody is safe from this, including people who teach it for a living.\""
+    },
+    {
+      "id": "9",
+      "prompt": "What does Naledi advise parents to do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Make strict rules about which websites their children are allowed to use."
+        },
+        {
+          "id": "B",
+          "text": "Examine doubtful stories together with their children."
+        },
+        {
+          "id": "C",
+          "text": "Avoid talking about false stories at home."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"Look at a strange story together and work out whether it's true.\" A is wrong: \"Children learn far more from watching how adults handle information than from being told rules.\""
+    },
+    {
+      "id": "10",
+      "prompt": "How does Naledi feel about the future?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Fairly hopeful, because more schools are teaching these skills."
+        },
+        {
+          "id": "B",
+          "text": "Confident that the problem will disappear as soon as the technology improves."
+        },
+        {
+          "id": "C",
+          "text": "Worried that false information is winning."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"Cautiously ... Now it's becoming part of what schools teach in many places ... It's a race, but I don't think it's one we're losing.\""
+    }
+  ],
+  "properNouns": ["Andrew", "Naledi", "Khumalo", "Fact", "Fiction"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Andrew",
+        "voice": "en_GB-vctk-medium:p360",
+        "text": "Welcome to Fact or Fiction. False information spreads online faster than ever, and with new tools that can create realistic fake photos and videos in seconds, it's getting harder to know what to believe. My guest is Doctor Naledi Khumalo, who teaches media skills at a university and runs workshops in schools. Naledi, why do people share false stories?"
+      },
+      {
+        "speaker": "Naledi",
+        "voice": "en_GB-vctk-medium:p336",
+        "text": "It's tempting to think it's because people are stupid, but that's not what the research shows. Highly educated people share false information too. The main reason is emotion. Stories that make us angry or afraid spread much faster than calm, accurate ones. And when we're emotional, we don't stop to check. We just press share."
+      },
+      {
+        "speaker": "Andrew",
+        "voice": "en_GB-vctk-medium:p360",
+        "text": "So what should people do?"
+      },
+      {
+        "speaker": "Naledi",
+        "voice": "en_GB-vctk-medium:p336",
+        "text": "The single most useful habit is what I call the pause. If a story makes you feel a strong emotion, that's exactly the moment to wait before sharing. Even thirty seconds helps. Ask yourself: who's telling me this, and how do they know?"
+      },
+      {
+        "speaker": "Andrew",
+        "voice": "en_GB-vctk-medium:p360",
+        "text": "Tell us about your work in schools."
+      },
+      {
+        "speaker": "Naledi",
+        "voice": "en_GB-vctk-medium:p336",
+        "text": "We often assume young people are experts online because they grew up with it. But being comfortable with technology isn't the same as being critical of it. In one exercise, we show students two websites, one from a real medical organisation and one we invented. Most of them trust whichever one looks more professional. Design is very easy to fake."
+      },
+      {
+        "speaker": "Andrew",
+        "voice": "en_GB-vctk-medium:p360",
+        "text": "So what do you teach them instead?"
+      },
+      {
+        "speaker": "Naledi",
+        "voice": "en_GB-vctk-medium:p336",
+        "text": "Something called lateral reading. Instead of staying on a website and studying it closely, you open new tabs and look at what other sources say about it. Professional fact-checkers do this. They spend very little time on the original page. They leave it almost immediately to find out who's behind it."
+      },
+      {
+        "speaker": "Andrew",
+        "voice": "en_GB-vctk-medium:p360",
+        "text": "What about these new tools that create fake images? Should we be worried?"
+      },
+      {
+        "speaker": "Naledi",
+        "voice": "en_GB-vctk-medium:p336",
+        "text": "Concerned, yes. Panicking, no. The fakes are getting better, and looking for tiny mistakes in an image, like strange hands, won't work for much longer. But the same principle still applies. Don't ask, does this look real? Ask, where did this come from? A real photo of a major event will almost always be reported by several independent news organisations."
+      },
+      {
+        "speaker": "Andrew",
+        "voice": "en_GB-vctk-medium:p360",
+        "text": "Is there a risk that people become so suspicious that they don't believe anything?"
+      },
+      {
+        "speaker": "Naledi",
+        "voice": "en_GB-vctk-medium:p336",
+        "text": "That's a real risk, and in some ways it's worse than believing false stories. If people decide that nothing can be trusted, they stop paying attention to reliable information too, about health, for example. My aim isn't to make people distrust everything. It's to help them decide who deserves their trust."
+      },
+      {
+        "speaker": "Andrew",
+        "voice": "en_GB-vctk-medium:p360",
+        "text": "What responsibility do the social media companies have?"
+      },
+      {
+        "speaker": "Naledi",
+        "voice": "en_GB-vctk-medium:p336",
+        "text": "A great deal. Their systems are designed to keep us scrolling, and emotional content keeps us scrolling. Some have added warning labels, which help a little. But I don't think we can wait for them to fix it. Individuals and schools have to act as well."
+      },
+      {
+        "speaker": "Andrew",
+        "voice": "en_GB-vctk-medium:p360",
+        "text": "Have you ever been fooled yourself?"
+      },
+      {
+        "speaker": "Naledi",
+        "voice": "en_GB-vctk-medium:p336",
+        "text": "Oh, yes. A couple of years ago I shared a beautiful photo of a rare bird that turned out to be a painting, changed on a computer. A student pointed it out to me, very kindly. It was a useful reminder that nobody is safe from this, including people who teach it for a living."
+      },
+      {
+        "speaker": "Andrew",
+        "voice": "en_GB-vctk-medium:p360",
+        "text": "What should parents do?"
+      },
+      {
+        "speaker": "Naledi",
+        "voice": "en_GB-vctk-medium:p336",
+        "text": "Talk about it at home, without lecturing. Look at a strange story together and work out whether it's true. Children learn far more from watching how adults handle information than from being told rules. And if they see you admit you got something wrong, that's a valuable lesson too."
+      },
+      {
+        "speaker": "Andrew",
+        "voice": "en_GB-vctk-medium:p360",
+        "text": "Finally, are you optimistic?"
+      },
+      {
+        "speaker": "Naledi",
+        "voice": "en_GB-vctk-medium:p336",
+        "text": "Cautiously. When I started, very few schools taught any of this. Now it's becoming part of what schools teach in many places. The tools for spreading false information are improving, but so are our skills. It's a race, but I don't think it's one we're losing."
+      }
+    ],
+    "audio": "content-audio/b2/b2-listening-multiple-choice-0008.opus",
+    "durationSeconds": 246.9,
+    "scriptHash": "07b2fe3a17e4b69898c91c65bcabc031a3c5751e5bf91869b26bb468856d5891"
+  }
+}

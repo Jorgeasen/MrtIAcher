@@ -1,0 +1,105 @@
+{
+  "id": "b2-listening-sentence-completion-0008",
+  "level": "B2",
+  "activity": "listening",
+  "slot": "listening-3",
+  "topic": "memory techniques",
+  "title": "How to remember almost anything",
+  "instructions": "You will hear a memory champion giving a talk to a group of students. Complete the sentences (1-10) with ONE word from the recording. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "sentence-completion",
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Anjali won the championship by memorising the order of a pack of ___.",
+      "answers": ["cards"],
+      "explanation": "\"I won the national memory championship by remembering the order of a pack of fifty-two playing cards in just under forty seconds.\""
+    },
+    {
+      "id": "2",
+      "prompt": "As a schoolgirl, she once left her ___ behind at a station.",
+      "answers": ["brother"],
+      "explanation": "She forgot her homework, her keys \"and once, memorably, her own brother at the train station.\""
+    },
+    {
+      "id": "3",
+      "prompt": "In ancient times, the technique helped people to remember long ___.",
+      "answers": ["speeches"],
+      "explanation": "\"Greek speakers used it to remember long speeches without notes.\""
+    },
+    {
+      "id": "4",
+      "prompt": "You put the things you need to remember in different ___ of a building you know.",
+      "answers": ["rooms"],
+      "explanation": "\"You place the things you want to remember in different rooms, as strange pictures.\""
+    },
+    {
+      "id": "5",
+      "prompt": "Our brains are much better at remembering images and ___ than lists of words.",
+      "answers": ["places"],
+      "explanation": "\"Our brains are very bad at remembering lists of words or numbers, but extremely good at remembering places and images\"."
+    },
+    {
+      "id": "6",
+      "prompt": "To remember to buy milk, she imagines a ___ in her living room.",
+      "answers": ["cow"],
+      "explanation": "\"I imagine a cow sitting on my sofa watching television.\""
+    },
+    {
+      "id": "7",
+      "prompt": "According to Anjali, success in competitions depends on ___ rather than intelligence.",
+      "answers": ["practice"],
+      "explanation": "\"What matters is practice, not intelligence.\""
+    },
+    {
+      "id": "8",
+      "prompt": "Forgetting where you put your phone is a problem of ___, not of memory.",
+      "answers": ["attention"],
+      "explanation": "\"That's a problem of attention, not memory. You weren't concentrating when you put it down.\""
+    },
+    {
+      "id": "9",
+      "prompt": "The brain organises and stores memories during ___.",
+      "answers": ["sleep"],
+      "explanation": "\"Sleep is the other thing people underestimate. Your brain sorts and stores memories while you're asleep\"."
+    },
+    {
+      "id": "10",
+      "prompt": "For their homework, the students should choose a familiar ___ and pick ten points along it.",
+      "answers": ["route"],
+      "explanation": "\"Tonight, choose a route you know well ... and pick ten points along it.\""
+    }
+  ],
+  "properNouns": ["Anjali", "Greek"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Anjali",
+        "voice": "en_GB-vctk-medium:p248",
+        "text": "Good afternoon, everyone. My name is Anjali, and three years ago I won the national memory championship by remembering the order of a pack of fifty-two playing cards in just under forty seconds. Now, I'm not telling you this to impress you. I'm telling you because I want you to understand that I was not born with a special memory. At school I was the student who forgot her homework, her keys, and once, memorably, her own brother at the train station."
+      },
+      {
+        "speaker": "Anjali",
+        "voice": "en_GB-vctk-medium:p248",
+        "text": "Everything changed when I was nineteen and read an article about a technique called the memory palace. The idea is over two thousand years old. Greek speakers used it to remember long speeches without notes. You imagine a building you know very well, your home, for example, and you place the things you want to remember in different rooms, as strange pictures. Then, when you need them, you simply walk through the building in your mind. Why does it work? Because our brains are very bad at remembering lists of words or numbers, but extremely good at remembering places and images, especially strange ones. If I want to remember to buy milk, I don't think the word milk. I imagine a cow sitting on my sofa watching television. It sounds silly, and it is silly, but that's exactly why it works."
+      },
+      {
+        "speaker": "Anjali",
+        "voice": "en_GB-vctk-medium:p248",
+        "text": "Training for competitions is hard work. I practise for about an hour every day, usually early in the morning, when the house is quiet, and before a competition I increase that to three hours. People think memory athletes must be extremely clever, but the best competitor I know left school at sixteen. What matters is practice, not intelligence. I should also tell you what memory training doesn't do. It won't help you remember where you left your phone, because that's a problem of attention, not memory. You weren't concentrating when you put it down. I still lose my phone at least twice a week."
+      },
+      {
+        "speaker": "Anjali",
+        "voice": "en_GB-vctk-medium:p248",
+        "text": "Sleep is the other thing people underestimate. Your brain sorts and stores memories while you're asleep, so staying up all night before an exam is the worst thing you can do. I learned that the hard way at university. So, here's a little homework for you. Tonight, choose a route you know well, perhaps from your front door to your bedroom, and pick ten points along it. Then try to place ten words from your English vocabulary list there. Tomorrow, walk the route in your mind and see how many you can find. I think you'll be surprised."
+      }
+    ],
+    "audio": "content-audio/b2/b2-listening-sentence-completion-0008.opus",
+    "durationSeconds": 166.9,
+    "scriptHash": "2f3d82865b2fa89d966b5158258a0b9bf1032106491727c058de746c89002a59"
+  }
+}

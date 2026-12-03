@@ -1,0 +1,125 @@
+{
+  "id": "b2-listening-matching-0001",
+  "level": "B2",
+  "activity": "listening",
+  "slot": "listening-1",
+  "topic": "remote work",
+  "title": "Working from home: six experiences",
+  "instructions": "You will hear six people talking about working from home. Match each speaker (1-6) with the statement (A-H) that best describes their experience. There are two statements you do not need. Use each statement only once. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    {
+      "id": "A",
+      "text": "They find it hard to keep their job and their private life apart."
+    },
+    {
+      "id": "B",
+      "text": "They get on better with the person they report to."
+    },
+    {
+      "id": "C",
+      "text": "They have moved further from the city as a result."
+    },
+    {
+      "id": "D",
+      "text": "They feel newer staff are missing out on informal learning."
+    },
+    {
+      "id": "E",
+      "text": "They have used the extra free time to take up something new."
+    },
+    {
+      "id": "F",
+      "text": "Their employer wants them back in the office every day."
+    },
+    {
+      "id": "G",
+      "text": "Their living expenses have risen."
+    },
+    {
+      "id": "H",
+      "text": "They have set up rules so that relatives do not disturb them."
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Speaker 1",
+      "answer": "D",
+      "explanation": "He learnt most of his job \"from overhearing how the senior people dealt with difficult clients\" and wonders how the new graduates, at home four days a week, \"are picking any of that up\"."
+    },
+    {
+      "id": "2",
+      "prompt": "Speaker 2",
+      "answer": "A",
+      "explanation": "She checks emails at ten at night and on Sundays, and \"the line between my job and my home life is still pretty blurred.\""
+    },
+    {
+      "id": "3",
+      "prompt": "Speaker 3",
+      "answer": "G",
+      "explanation": "\"My energy bills nearly doubled because I was there all day ... the allowance doesn't come close to covering the difference.\""
+    },
+    {
+      "id": "4",
+      "prompt": "Speaker 4",
+      "answer": "B",
+      "explanation": "Her manager now has weekly calls with each person: \"she understands my work far better now ... and we get on much better too.\""
+    },
+    {
+      "id": "5",
+      "prompt": "Speaker 5",
+      "answer": "H",
+      "explanation": "\"When the door's closed and there's a sign on it, Dad's at work, and unless something's on fire, you wait.\" F is wrong: it is his colleague's company that wants staff back, and he is \"very glad mine hasn't\"."
+    },
+    {
+      "id": "6",
+      "prompt": "Speaker 6",
+      "answer": "E",
+      "explanation": "With the hours she no longer spends on trains she joined a choir: \"I'd never sung in public in my life.\" C is wrong: she thought about moving to the coast, \"but that's not going to happen\"."
+    }
+  ],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Speaker 1",
+        "voice": "en_GB-vctk-medium:p259",
+        "text": "When I started in this job three years ago, everyone was in the office, and honestly, that's how I learnt most of what I know. Not from training courses, but from overhearing how the senior people dealt with difficult clients on the phone, or asking a quick question over a coffee. The graduates we take on now work from home four days a week, and I do wonder how they're picking any of that up. I get more done at home myself, no question, but I'm aware that something has been lost."
+      },
+      {
+        "speaker": "Speaker 2",
+        "voice": "en_GB-vctk-medium:p276",
+        "text": "The first few months were wonderful. No commuting, lunch in the garden. But gradually I noticed I was checking emails at ten at night and answering calls on Sunday mornings, because my laptop was always there on the kitchen table, looking at me. My partner pointed out that I hadn't really switched off for weeks. I've since bought a proper desk and put it in the spare room, but even so, the line between my job and my home life is still pretty blurred."
+      },
+      {
+        "speaker": "Speaker 3",
+        "voice": "en_GB-vctk-medium:p311",
+        "text": "People assume working from home saves you money, and in some ways it does. I've stopped paying for the train, and I don't buy lunch out every day. But nobody warned me about the heating. My apartment is old and badly insulated, and last winter my energy bills nearly doubled, because I was there all day instead of out. My employer gives us a small monthly allowance, but it doesn't come close to covering the difference. Honestly, I'm not sure I'm any better off."
+      },
+      {
+        "speaker": "Speaker 4",
+        "voice": "en_GB-vctk-medium:p313",
+        "text": "I was nervous at first, because my manager is the type who likes to see people at their desks. I was sure she'd assume we were all at home watching television. In fact, the opposite happened. Because she couldn't see us, she started setting clearer goals and having a proper call with each of us every week. I actually feel she understands my work far better now than when we sat three metres apart, and we get on much better too."
+      },
+      {
+        "speaker": "Speaker 5",
+        "voice": "en_GB-vctk-medium:p326",
+        "text": "With three kids under ten, working from home sounded like a nightmare, and the first week it was. Someone was always knocking on the door wanting a snack or help with a game. So we sat down as a family and agreed on a system. When the door's closed and there's a sign on it, Dad's at work, and unless something's on fire, you wait. It took a while, but they've got the hang of it. A friend's company has just ordered everyone back to the office full-time, and I'm very glad mine hasn't."
+      },
+      {
+        "speaker": "Speaker 6",
+        "voice": "en_GB-vctk-medium:p240",
+        "text": "I used to spend nearly three hours a day getting to work and back, which is fifteen hours a week just sitting on trains. When that suddenly disappeared, I didn't know what to do with myself. For a while I just slept more, which was lovely. Then a friend persuaded me to join a choir that meets on weekday mornings, before work. I'd never sung in public in my life, and we've just done our first concert. I did think about moving out to the coast, where houses are cheaper, but my partner's job is here, so that's not going to happen."
+      }
+    ],
+    "audio": "content-audio/b2/b2-listening-matching-0001.opus",
+    "durationSeconds": 176.2,
+    "scriptHash": "ea49c24274fa724f0fe2aa2778d5529b8b1e2aa35c4e7f3722024ec5b14ce530"
+  }
+}

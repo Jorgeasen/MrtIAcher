@@ -1,0 +1,335 @@
+{
+  "id": "b2-listening-multiple-choice-0001",
+  "level": "B2",
+  "activity": "listening",
+  "slot": "listening-2",
+  "topic": "urban gardening",
+  "title": "A garden on top of a car park",
+  "instructions": "You will hear a radio interview with a woman who started a community garden on the roof of a car park. For questions 1-10, choose the correct answer (A, B or C). You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "multiple-choice",
+  "items": [
+    {
+      "id": "1",
+      "prompt": "What first gave Niamh the idea for the garden?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The council asked local people to suggest uses for an empty building."
+        },
+        {
+          "id": "B",
+          "text": "She realised that a place she used regularly was going to waste."
+        },
+        {
+          "id": "C",
+          "text": "She was finally offered an allotment but found it too small."
+        }
+      ],
+      "answer": "B",
+      "explanation": "She was parking on the top floor and \"noticed that it was completely empty ... this is the sunniest spot in the whole neighbourhood, and nobody's using it.\" C is wrong: she had \"more or less given up\" on the allotment waiting list."
+    },
+    {
+      "id": "2",
+      "prompt": "Why did the council change its mind about the project?",
+      "options": [
+        {
+          "id": "A",
+          "text": "An expert's report removed its main worry."
+        },
+        {
+          "id": "B",
+          "text": "Local residents collected hundreds of signatures in support of the garden."
+        },
+        {
+          "id": "C",
+          "text": "Niamh offered to pay for repairs to the lift."
+        }
+      ],
+      "answer": "A",
+      "explanation": "The council was worried about the weight of the soil, but the engineer said \"the roof could take far more than we needed ... Once we had that report, the conversation changed completely.\""
+    },
+    {
+      "id": "3",
+      "prompt": "What surprised Niamh about the people who volunteered?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Most of them were students."
+        },
+        {
+          "id": "B",
+          "text": "They preferred to work on their own."
+        },
+        {
+          "id": "C",
+          "text": "Few of them had grown plants before."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"What surprised me was how many people came along who had never grown anything in their lives ... experienced gardeners ... are a minority.\" A is wrong: students are only one group in \"a real mix\"; B is wrong: many come \"because they want some company\"."
+    },
+    {
+      "id": "4",
+      "prompt": "What does Niamh say about the man in his eighties?",
+      "options": [
+        {
+          "id": "A",
+          "text": "He used to work as a gardener."
+        },
+        {
+          "id": "B",
+          "text": "He finds the physical work too tiring."
+        },
+        {
+          "id": "C",
+          "text": "He was often lonely before he joined."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"Before he joined, he sometimes went a whole week without having a proper conversation.\" A is wrong: his advice is something he \"read online the night before\"."
+    },
+    {
+      "id": "5",
+      "prompt": "What did the group learn in the first year?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Some plants could not survive in such an exposed place."
+        },
+        {
+          "id": "B",
+          "text": "The bees needed more space than the roof could offer."
+        },
+        {
+          "id": "C",
+          "text": "Potatoes had to be grown in deeper beds."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"We tried fruit trees in the first year and lost most of them in a single storm. Now we stick to things that stay low.\" B is wrong: the bees \"have been a great success\"."
+    },
+    {
+      "id": "6",
+      "prompt": "Why did the garden stop selling its vegetables?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The market did not bring in enough money."
+        },
+        {
+          "id": "B",
+          "text": "It led to bad feeling between neighbours."
+        },
+        {
+          "id": "C",
+          "text": "The food bank needed everything they grew."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"It created a strange atmosphere, people arguing about prices with their neighbours. So we stopped\". C is wrong: \"at least half\" goes to the food bank, not all of it."
+    },
+    {
+      "id": "7",
+      "prompt": "How does Niamh answer people who criticise projects like hers?",
+      "options": [
+        {
+          "id": "A",
+          "text": "She admits that the amount of food is not what makes the garden worthwhile."
+        },
+        {
+          "id": "B",
+          "text": "She claims that the garden will one day feed a large part of the city."
+        },
+        {
+          "id": "C",
+          "text": "She suggests that the critics would change their minds if they visited the garden."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"We're never going to feed the whole city from a car park. But I don't think that's the right way to measure it. What we've changed is how people feel about where they live.\""
+    },
+    {
+      "id": "8",
+      "prompt": "What does Niamh say about the winter months?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The garden closes until the spring."
+        },
+        {
+          "id": "B",
+          "text": "Most of the work moves indoors."
+        },
+        {
+          "id": "C",
+          "text": "Very few people come to help."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"In January there are days when it's just me and two others\"."
+    },
+    {
+      "id": "9",
+      "prompt": "Why is Niamh writing a guide?",
+      "options": [
+        {
+          "id": "A",
+          "text": "To raise money to cover the garden's insurance."
+        },
+        {
+          "id": "B",
+          "text": "So that other groups do not make the same mistakes."
+        },
+        {
+          "id": "C",
+          "text": "Because the council needs it before it gives permission."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"I'd much rather people learned from our mistakes than repeated them.\" Insurance and permissions are topics the guide covers, not reasons for writing it."
+    },
+    {
+      "id": "10",
+      "prompt": "What is Niamh's attitude to people with no gardening experience?",
+      "options": [
+        {
+          "id": "A",
+          "text": "In some ways she prefers them to experts."
+        },
+        {
+          "id": "B",
+          "text": "She thinks they should do a course first."
+        },
+        {
+          "id": "C",
+          "text": "She worries that they might damage the plants."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"They're exactly the kind of person we want. Honestly, the people who arrive knowing everything are often harder work.\""
+    }
+  ],
+  "properNouns": ["Niamh", "Byrne", "Tom", "City", "Matters", "England", "Saturday"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Tom",
+        "voice": "en_GB-vctk-medium:p256",
+        "text": "Good afternoon, and welcome to City Matters. My guest today is Niamh Byrne, who turned the empty roof of a multi-storey car park into one of the busiest community gardens in the north of England. Niamh, thanks for coming in."
+      },
+      {
+        "speaker": "Niamh",
+        "voice": "en_GB-vctk-medium:p283",
+        "text": "Thanks for having me, Tom."
+      },
+      {
+        "speaker": "Tom",
+        "voice": "en_GB-vctk-medium:p256",
+        "text": "So how did it all start? I imagine you didn't just wake up one morning and decide to grow carrots on a car park."
+      },
+      {
+        "speaker": "Niamh",
+        "voice": "en_GB-vctk-medium:p283",
+        "text": "Not quite, no. I'd been on the waiting list for an allotment for nearly six years, and I'd more or less given up. Then one evening I was parking on the top floor of the car park near my flat, as I did most days, and I noticed that it was completely empty. It turned out the council had stopped using that level because the lift kept breaking down. And I remember thinking, this is the sunniest spot in the whole neighbourhood, and nobody's using it."
+      },
+      {
+        "speaker": "Tom",
+        "voice": "en_GB-vctk-medium:p256",
+        "text": "And the council just said yes?"
+      },
+      {
+        "speaker": "Niamh",
+        "voice": "en_GB-vctk-medium:p283",
+        "text": "Eventually. The first answer was a polite no. They were worried about the weight of all that soil, which was fair enough, to be honest. So we paid an engineer to check the structure, and he told us the roof could take far more than we needed, as long as we used raised beds and kept them close to the supporting columns. Once we had that report, the conversation changed completely."
+      },
+      {
+        "speaker": "Tom",
+        "voice": "en_GB-vctk-medium:p256",
+        "text": "Who actually does the work up there?"
+      },
+      {
+        "speaker": "Niamh",
+        "voice": "en_GB-vctk-medium:p283",
+        "text": "About eighty volunteers at the moment, and they're a real mix. We've got retired people, students, a few families with small children. What surprised me was how many people came along who had never grown anything in their lives. I'd assumed we'd attract experienced gardeners, but actually they're a minority. Most people come because they want to learn, or, if I'm honest, because they want some company."
+      },
+      {
+        "speaker": "Tom",
+        "voice": "en_GB-vctk-medium:p256",
+        "text": "Company?"
+      },
+      {
+        "speaker": "Niamh",
+        "voice": "en_GB-vctk-medium:p283",
+        "text": "Yes. A lot of people in the flats around us live alone. One of our regulars, a man in his eighties, told me that before he joined, he sometimes went a whole week without having a proper conversation. Now he's up there every morning, giving everyone advice he read online the night before."
+      },
+      {
+        "speaker": "Tom",
+        "voice": "en_GB-vctk-medium:p256",
+        "text": "What do you actually grow?"
+      },
+      {
+        "speaker": "Niamh",
+        "voice": "en_GB-vctk-medium:p283",
+        "text": "Mostly vegetables and herbs, things that cope well with wind, because it gets very windy six floors up. We tried fruit trees in the first year and lost most of them in a single storm. Now we stick to things that stay low: beans, salad, potatoes in big bags. And we keep bees, which has been a great success."
+      },
+      {
+        "speaker": "Tom",
+        "voice": "en_GB-vctk-medium:p256",
+        "text": "What happens to everything you grow?"
+      },
+      {
+        "speaker": "Niamh",
+        "voice": "en_GB-vctk-medium:p283",
+        "text": "Volunteers can take some home, of course, but at least half goes to a food bank two streets away. Originally we sold vegetables at a small weekly market to cover our costs, but it created a strange atmosphere, people arguing about prices with their neighbours. So we stopped, and now we rely on grants and donations instead."
+      },
+      {
+        "speaker": "Tom",
+        "voice": "en_GB-vctk-medium:p256",
+        "text": "Some people have criticised projects like yours. They say they're nice, but they don't really change anything. How do you respond to that?"
+      },
+      {
+        "speaker": "Niamh",
+        "voice": "en_GB-vctk-medium:p283",
+        "text": "I understand the point. We're never going to feed the whole city from a car park. But I don't think that's the right way to measure it. What we've changed is how people feel about where they live. Damage to the car park has dropped. People who walked past each other for years now stop and chat. You can't put that in a spreadsheet, but it matters."
+      },
+      {
+        "speaker": "Tom",
+        "voice": "en_GB-vctk-medium:p256",
+        "text": "Have there been any real setbacks?"
+      },
+      {
+        "speaker": "Niamh",
+        "voice": "en_GB-vctk-medium:p283",
+        "text": "Plenty. Last summer someone left a tap running overnight and flooded the floor below, which didn't make us very popular with drivers. And keeping volunteers going through the winter is always hard. In January there are days when it's just me and two others, wearing four layers of clothes, wondering why we bother."
+      },
+      {
+        "speaker": "Tom",
+        "voice": "en_GB-vctk-medium:p256",
+        "text": "So what's next?"
+      },
+      {
+        "speaker": "Niamh",
+        "voice": "en_GB-vctk-medium:p283",
+        "text": "We've had enquiries from three other towns that want to do something similar, so we're writing a guide, a sort of step-by-step manual that covers the boring stuff: insurance, permissions, how to talk to engineers. I'd much rather people learned from our mistakes than repeated them."
+      },
+      {
+        "speaker": "Tom",
+        "voice": "en_GB-vctk-medium:p256",
+        "text": "Last question. What would you say to someone listening who'd like to get involved, but is worried they don't know anything about gardening?"
+      },
+      {
+        "speaker": "Niamh",
+        "voice": "en_GB-vctk-medium:p283",
+        "text": "That they're exactly the kind of person we want. Honestly, the people who arrive knowing everything are often harder work. Just come up on a Saturday morning. Bring some gloves, and maybe a flask of tea."
+      }
+    ],
+    "audio": "content-audio/b2/b2-listening-multiple-choice-0001.opus",
+    "durationSeconds": 258.9,
+    "scriptHash": "f5d7b72e3cf87db119427922d508bf023907f2c161ce4cde559dab41e0db8c03"
+  }
+}

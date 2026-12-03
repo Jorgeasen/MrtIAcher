@@ -1,0 +1,315 @@
+{
+  "id": "b2-listening-multiple-choice-0005",
+  "level": "B2",
+  "activity": "listening",
+  "slot": "listening-2",
+  "topic": "homework",
+  "title": "A school without homework",
+  "instructions": "You will hear a radio debate between a school deputy head and a parent about a school's decision to stop giving homework. For questions 1-10, choose the correct answer (A, B or C). You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "multiple-choice",
+  "items": [
+    {
+      "id": "1",
+      "prompt": "What was the main reason for the school's decision?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Teachers no longer had time to mark homework."
+        },
+        {
+          "id": "B",
+          "text": "A group of parents had asked the school to stop."
+        },
+        {
+          "id": "C",
+          "text": "There was little proof that it helped younger pupils."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"For younger students, the evidence that homework improves results is surprisingly weak.\""
+    },
+    {
+      "id": "2",
+      "prompt": "What is Lisa's main worry?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Her children will fall behind pupils at other schools."
+        },
+        {
+          "id": "B",
+          "text": "Children will not learn how to study without help."
+        },
+        {
+          "id": "C",
+          "text": "Teachers will be paid for doing less work."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"Homework teaches children to organise themselves, to work without a teacher standing over them ... how are they supposed to know how to study on their own?\""
+    },
+    {
+      "id": "3",
+      "prompt": "What will happen instead of homework?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Pupils will have time to study at school with staff on hand."
+        },
+        {
+          "id": "B",
+          "text": "Pupils will do exercises online at home."
+        },
+        {
+          "id": "C",
+          "text": "Pupils will have extra lessons at weekends."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"Every student will have an hour at the end of the afternoon in the library, with staff available to help.\""
+    },
+    {
+      "id": "4",
+      "prompt": "How has the school found time for the new study hour?",
+      "options": [
+        {
+          "id": "A",
+          "text": "By making the school day longer."
+        },
+        {
+          "id": "B",
+          "text": "By cancelling some of the music and sport activities that used to happen after school."
+        },
+        {
+          "id": "C",
+          "text": "By changing the timetable, including a shorter lunch break."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"We've shortened lunch by twenty minutes and moved some other things around. Nobody finishes later than before.\""
+    },
+    {
+      "id": "5",
+      "prompt": "According to Lisa, what has upset parents most?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The amount of homework that pupils used to get."
+        },
+        {
+          "id": "B",
+          "text": "The fact that teachers from other schools support the change."
+        },
+        {
+          "id": "C",
+          "text": "The way they were told about the decision."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"What upsets people most is that we weren't consulted. We found out from a letter, a week before the summer holidays.\""
+    },
+    {
+      "id": "6",
+      "prompt": "How does Daniel respond to Lisa's criticism?",
+      "options": [
+        {
+          "id": "A",
+          "text": "He insists that parents were fully consulted before the decision was announced."
+        },
+        {
+          "id": "B",
+          "text": "He admits a mistake but asks people to judge the results."
+        },
+        {
+          "id": "C",
+          "text": "He says the parents' committee was responsible."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"I'll accept that criticism ... But I'd ask people to judge the policy on its results, not on how it was announced.\""
+    },
+    {
+      "id": "7",
+      "prompt": "How will the school decide whether the policy has worked?",
+      "options": [
+        {
+          "id": "A",
+          "text": "By considering well-being as well as results."
+        },
+        {
+          "id": "B",
+          "text": "By comparing its results with those of other schools."
+        },
+        {
+          "id": "C",
+          "text": "By asking the teachers for their opinion."
+        }
+      ],
+      "answer": "A",
+      "explanation": "They will compare results with previous years \"But we'll also survey students and parents about stress and family life, because that's just as important to us.\""
+    },
+    {
+      "id": "8",
+      "prompt": "What compromise does Lisa suggest?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Giving homework only at weekends."
+        },
+        {
+          "id": "B",
+          "text": "Giving homework only to older pupils."
+        },
+        {
+          "id": "C",
+          "text": "A short period of reading each evening."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"I'd be happy with a small amount, say twenty minutes of reading every evening.\""
+    },
+    {
+      "id": "9",
+      "prompt": "What does Daniel suggest about his disagreement with Lisa?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Reading at home will now become compulsory."
+        },
+        {
+          "id": "B",
+          "text": "Their views are not as different as they appear."
+        },
+        {
+          "id": "C",
+          "text": "The school is now likely to change its policy because of the petition."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"I think Lisa and I are closer than this debate makes it sound.\" A is wrong: the school has \"chosen not to make it compulsory\"."
+    },
+    {
+      "id": "10",
+      "prompt": "What would make Lisa end her petition?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Parents being involved in future decisions."
+        },
+        {
+          "id": "B",
+          "text": "The school bringing back homework."
+        },
+        {
+          "id": "C",
+          "text": "Her children being happier at school."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"I just want parents to have a voice in decisions that affect their families. If that happens, I'll stop the petition tomorrow.\" C is wrong: her children are already happy there."
+    }
+  ],
+  "properNouns": ["Julie", "Daniel", "Shaw", "Lisa", "Grant", "Midlands"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Julie",
+        "voice": "en_GB-vctk-medium:p240",
+        "text": "A secondary school in the Midlands has caused a stir by announcing that from September, it will stop giving homework to students under fourteen. Today I'm joined by Daniel Shaw, deputy head of the school, and Lisa Grant, a parent who has started a petition against the decision. Daniel, why did you do it?"
+      },
+      {
+        "speaker": "Daniel",
+        "voice": "en_GB-vctk-medium:p243",
+        "text": "It wasn't a decision we took lightly. We spent a year looking at the research, and for younger students, the evidence that homework improves results is surprisingly weak. What we did find was that it was causing a lot of conflict at home, and that the students who most needed help were the least likely to get it, because they often didn't have a quiet place to work, or a parent who could help."
+      },
+      {
+        "speaker": "Julie",
+        "voice": "en_GB-vctk-medium:p240",
+        "text": "Lisa, you're not convinced."
+      },
+      {
+        "speaker": "Lisa",
+        "voice": "en_GB-vctk-medium:p277",
+        "text": "No. I accept that hours and hours of homework every night isn't helpful. But there's a big difference between too much and none at all. Homework teaches children to organise themselves, to work without a teacher standing over them. When they get to sixteen and suddenly have exams, how are they supposed to know how to study on their own?"
+      },
+      {
+        "speaker": "Julie",
+        "voice": "en_GB-vctk-medium:p240",
+        "text": "Daniel?"
+      },
+      {
+        "speaker": "Daniel",
+        "voice": "en_GB-vctk-medium:p243",
+        "text": "It's a fair point, and it's one we've thought about. We're not getting rid of independent study. We're moving it into the school day. Every student will have an hour at the end of the afternoon in the library, with staff available to help. The difference is that everyone gets the same conditions."
+      },
+      {
+        "speaker": "Lisa",
+        "voice": "en_GB-vctk-medium:p277",
+        "text": "But that makes the school day longer, and some children have activities after school, music, sport. My daughter plays in an orchestra on Tuesdays. Is she going to miss that?"
+      },
+      {
+        "speaker": "Daniel",
+        "voice": "en_GB-vctk-medium:p243",
+        "text": "No. The study hour is within normal hours. We've shortened lunch by twenty minutes and moved some other things around. Nobody finishes later than before."
+      },
+      {
+        "speaker": "Julie",
+        "voice": "en_GB-vctk-medium:p240",
+        "text": "Lisa, you've collected over two thousand signatures. Who are these people?"
+      },
+      {
+        "speaker": "Lisa",
+        "voice": "en_GB-vctk-medium:p277",
+        "text": "Mostly parents at the school, but also some teachers from other schools, which I think is significant. What upsets people most, though, is that we weren't consulted. We found out from a letter, a week before the summer holidays. If they'd asked us first, I think many parents would have been more open to the idea."
+      },
+      {
+        "speaker": "Daniel",
+        "voice": "en_GB-vctk-medium:p243",
+        "text": "I'll accept that criticism. We could have handled the communication much better, and I've said so to the parents' committee. But I'd ask people to judge the policy on its results, not on how it was announced."
+      },
+      {
+        "speaker": "Julie",
+        "voice": "en_GB-vctk-medium:p240",
+        "text": "So what would count as success?"
+      },
+      {
+        "speaker": "Daniel",
+        "voice": "en_GB-vctk-medium:p243",
+        "text": "We'll compare results at the end of the year with the previous three years. But we'll also survey students and parents about stress and family life, because that's just as important to us. If the results drop significantly, we'll think again. We're not too proud to change our minds."
+      },
+      {
+        "speaker": "Julie",
+        "voice": "en_GB-vctk-medium:p240",
+        "text": "Lisa, is there a compromise?"
+      },
+      {
+        "speaker": "Lisa",
+        "voice": "en_GB-vctk-medium:p277",
+        "text": "I'd be happy with a small amount, say twenty minutes of reading every evening. Reading is the one thing everybody agrees helps. Make it optional, even, but don't send the message that learning stops when you leave the building."
+      },
+      {
+        "speaker": "Daniel",
+        "voice": "en_GB-vctk-medium:p243",
+        "text": "Actually, we're already encouraging reading at home. We've just chosen not to make it compulsory, or to check it. I think Lisa and I are closer than this debate makes it sound."
+      },
+      {
+        "speaker": "Julie",
+        "voice": "en_GB-vctk-medium:p240",
+        "text": "Lisa, the last word."
+      },
+      {
+        "speaker": "Lisa",
+        "voice": "en_GB-vctk-medium:p277",
+        "text": "Just that I'm not against the school. My children are happy there. I just want parents to have a voice in decisions that affect their families. If that happens, I'll stop the petition tomorrow."
+      }
+    ],
+    "audio": "content-audio/b2/b2-listening-multiple-choice-0005.opus",
+    "durationSeconds": 218.4,
+    "scriptHash": "53a91772d385a5a407782ddb9983937f8d612dd88acd6ff712670c0d558ca75b"
+  }
+}

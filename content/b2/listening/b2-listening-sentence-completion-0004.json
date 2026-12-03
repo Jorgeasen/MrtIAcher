@@ -1,0 +1,169 @@
+{
+  "id": "b2-listening-sentence-completion-0004",
+  "level": "B2",
+  "activity": "listening",
+  "slot": "listening-3",
+  "topic": "long-distance cycling",
+  "title": "Eleven thousand kilometres by bike",
+  "instructions": "You will hear a podcast interview with a woman who has just cycled the length of South America. Complete the sentences (1-10) with ONE word from the recording. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "sentence-completion",
+  "items": [
+    {
+      "id": "1",
+      "prompt": "The idea for the trip came from a ___ that Erin borrowed while she was a student.",
+      "answers": ["book"],
+      "explanation": "\"When I was at university, a flatmate lent me a book written by a woman who'd ridden a horse along the Andes\"."
+    },
+    {
+      "id": "2",
+      "prompt": "The author of it had made her journey on a ___.",
+      "answers": ["horse"],
+      "explanation": "The book was by \"a woman who'd ridden a horse along the Andes\"; Erin chose a bicycle because it \"seemed more practical than a horse.\""
+    },
+    {
+      "id": "3",
+      "prompt": "Her training at home did not prepare her for the ___ in the mountains.",
+      "answers": ["altitude"],
+      "explanation": "\"Nothing prepares you for the altitude. The first time I rode over a pass at four thousand metres, I had a headache for three days.\""
+    },
+    {
+      "id": "4",
+      "prompt": "She wishes she had learned more ___ before she set off.",
+      "answers": ["Spanish"],
+      "explanation": "\"The other thing I wish I'd done was learn more Spanish.\""
+    },
+    {
+      "id": "5",
+      "prompt": "In Patagonia, she started early because of the strong afternoon ___.",
+      "answers": ["wind"],
+      "explanation": "\"By early afternoon the wind in Patagonia gets so strong it can literally push you off the road.\""
+    },
+    {
+      "id": "6",
+      "prompt": "Further south, she was often a guest of local ___.",
+      "answers": ["families"],
+      "explanation": "\"Further south I often stayed with local families.\""
+    },
+    {
+      "id": "7",
+      "prompt": "A taxi ___ helped her to get her stolen bike back.",
+      "answers": ["driver"],
+      "explanation": "\"A taxi driver had seen what happened, and he drove me around the town until we found the teenager who'd taken it.\""
+    },
+    {
+      "id": "8",
+      "prompt": "When she reached the end of the journey, she felt ___ rather than happy.",
+      "answers": ["empty"],
+      "explanation": "\"I'd imagined crying with joy, but actually I just sat in a café feeling empty.\""
+    },
+    {
+      "id": "9",
+      "prompt": "Since coming home, she has struggled with how ___ everything is.",
+      "answers": ["fast"],
+      "explanation": "\"Coming home has been harder than the trip in some ways. Everything here is so fast.\""
+    },
+    {
+      "id": "10",
+      "prompt": "She plans to write a ___ for women who want to travel alone by bike.",
+      "answers": ["guidebook"],
+      "explanation": "\"My plan now is to write a guidebook for women who want to cycle alone\"."
+    }
+  ],
+  "properNouns": [
+    "Ryan",
+    "Erin",
+    "Cole",
+    "Long",
+    "Way",
+    "Round",
+    "Colombia",
+    "Argentina",
+    "South",
+    "America",
+    "Andes",
+    "Patagonia",
+    "Peru"
+  ],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Ryan",
+        "voice": "en_GB-vctk-medium:p316",
+        "text": "Today on Long Way Round, I'm talking to Erin Cole, who has just cycled eleven thousand kilometres, from the north of Colombia all the way to the southern tip of Argentina. Erin, welcome home."
+      },
+      {
+        "speaker": "Erin",
+        "voice": "en_GB-vctk-medium:p297",
+        "text": "Thanks, Ryan. It still feels strange sleeping in the same bed every night."
+      },
+      {
+        "speaker": "Ryan",
+        "voice": "en_GB-vctk-medium:p316",
+        "text": "Why South America?"
+      },
+      {
+        "speaker": "Erin",
+        "voice": "en_GB-vctk-medium:p297",
+        "text": "Partly because of a book. When I was at university, a flatmate lent me a book written by a woman who'd ridden a horse along the Andes in the nineteen twenties, and it stayed with me. I'd always said I'd do something similar one day, but a bicycle seemed more practical than a horse."
+      },
+      {
+        "speaker": "Ryan",
+        "voice": "en_GB-vctk-medium:p316",
+        "text": "How did you prepare?"
+      },
+      {
+        "speaker": "Erin",
+        "voice": "en_GB-vctk-medium:p297",
+        "text": "Less than I should have, to be honest. I did a lot of cycling at home, but nothing prepares you for the altitude. The first time I rode over a pass at four thousand metres, I had a headache for three days. The other thing I wish I'd done was learn more Spanish. I could order food and ask for directions, but I couldn't have a real conversation for the first two months, and I missed out on so much because of that."
+      },
+      {
+        "speaker": "Ryan",
+        "voice": "en_GB-vctk-medium:p316",
+        "text": "What was a typical day like?"
+      },
+      {
+        "speaker": "Erin",
+        "voice": "en_GB-vctk-medium:p297",
+        "text": "I'd get up at first light, because by early afternoon the wind in Patagonia gets so strong it can literally push you off the road. I averaged about ninety kilometres a day, but on bad days it was twenty. In the north I usually camped, but further south I often stayed with local families. People were incredibly generous. I'd stop to ask for water and end up staying for dinner."
+      },
+      {
+        "speaker": "Ryan",
+        "voice": "en_GB-vctk-medium:p316",
+        "text": "Did anything go seriously wrong?"
+      },
+      {
+        "speaker": "Erin",
+        "voice": "en_GB-vctk-medium:p297",
+        "text": "My bike was stolen in Peru. I'd left it outside a market for literally two minutes. I was heartbroken, because it wasn't just a bike, it was my home. But the story ended well. A taxi driver had seen what happened, and he drove me around the town until we found the teenager who'd taken it. His mother made him give it back and say sorry."
+      },
+      {
+        "speaker": "Ryan",
+        "voice": "en_GB-vctk-medium:p316",
+        "text": "And how did it feel to reach the end?"
+      },
+      {
+        "speaker": "Erin",
+        "voice": "en_GB-vctk-medium:p297",
+        "text": "Strange. I'd imagined crying with joy, but actually I just sat in a café feeling empty. And coming home has been harder than the trip in some ways. Everything here is so fast. Everyone's in a hurry."
+      },
+      {
+        "speaker": "Ryan",
+        "voice": "en_GB-vctk-medium:p316",
+        "text": "So what's next?"
+      },
+      {
+        "speaker": "Erin",
+        "voice": "en_GB-vctk-medium:p297",
+        "text": "My plan now is to write a guidebook for women who want to cycle alone. When I was planning, I found very little practical information aimed at them, and I got a lot of messages on the way from women asking for advice. So it seems like the obvious next step."
+      }
+    ],
+    "audio": "content-audio/b2/b2-listening-sentence-completion-0004.opus",
+    "durationSeconds": 166.1,
+    "scriptHash": "184af261b88e4fd2e0e654a0d5ccc76a6886b3596686b2ee44d7a1d0918e56b7"
+  }
+}

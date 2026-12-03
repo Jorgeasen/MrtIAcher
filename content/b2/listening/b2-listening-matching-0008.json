@@ -1,0 +1,126 @@
+{
+  "id": "b2-listening-matching-0008",
+  "level": "B2",
+  "activity": "listening",
+  "slot": "listening-1",
+  "topic": "holiday disasters",
+  "title": "When holidays go wrong",
+  "instructions": "You will hear six people talking about a holiday that went wrong. Match each speaker (1-6) with the statement (A-H) that best describes their experience. There are two statements you do not need. Use each statement only once. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    {
+      "id": "A",
+      "text": "They lost an important document soon after arriving."
+    },
+    {
+      "id": "B",
+      "text": "Getting home cost them far more than they had expected."
+    },
+    {
+      "id": "C",
+      "text": "The experience made them more careful about organising trips."
+    },
+    {
+      "id": "D",
+      "text": "They got a date wrong when booking."
+    },
+    {
+      "id": "E",
+      "text": "What went wrong led to the best part of the holiday."
+    },
+    {
+      "id": "F",
+      "text": "They were unwell for part of the holiday."
+    },
+    {
+      "id": "G",
+      "text": "The place they stayed in did not match its description."
+    },
+    {
+      "id": "H",
+      "text": "The person they were travelling with made things worse."
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Speaker 1",
+      "answer": "A",
+      "explanation": "\"We'd only been in Lisbon for an hour when I realised my passport wasn't in my bag.\" H is wrong: her boyfriend \"was brilliant about it\"."
+    },
+    {
+      "id": "2",
+      "prompt": "Speaker 2",
+      "answer": "F",
+      "explanation": "\"That night I was terribly sick. I spent four days in the hotel room\". B is wrong: the insurance paid, \"so at least it didn't cost me anything.\""
+    },
+    {
+      "id": "3",
+      "prompt": "Speaker 3",
+      "answer": "D",
+      "explanation": "Their flight \"had left exactly a month earlier. I'd chosen February by mistake on the website.\""
+    },
+    {
+      "id": "4",
+      "prompt": "Speaker 4",
+      "answer": "G",
+      "explanation": "The sea view could only be seen by leaning over the balcony and \"the kitchen was also half the size of the one in the photos.\""
+    },
+    {
+      "id": "5",
+      "prompt": "Speaker 5",
+      "answer": "E",
+      "explanation": "After the car broke down, a farmer's family took them in: \"those three days were the highlight of the whole holiday.\""
+    },
+    {
+      "id": "6",
+      "prompt": "Speaker 6",
+      "answer": "C",
+      "explanation": "\"Now I book everything in advance and check it twice, and I always have a list of other options.\""
+    }
+  ],
+  "properNouns": ["Lisbon", "Thailand", "Rome"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Speaker 1",
+        "voice": "en_GB-vctk-medium:p261",
+        "text": "We'd only been in Lisbon for an hour when I realised my passport wasn't in my bag. I'd put it down while I was buying a coffee at the airport. I spent the first two days of the holiday queuing at the embassy instead of lying on the beach. My boyfriend was brilliant about it, actually. He came with me to every appointment and never complained once."
+      },
+      {
+        "speaker": "Speaker 2",
+        "voice": "en_GB-vctk-medium:p243",
+        "text": "On our second day in Thailand I ate some seafood from a market stall, and that night I was terribly sick. I spent four days in the hotel room, too weak to go anywhere. The worst part was seeing the photos my friends were posting from the islands. Luckily, the travel insurance paid for the doctor, so at least it didn't cost me anything."
+      },
+      {
+        "speaker": "Speaker 3",
+        "voice": "en_GB-vctk-medium:p295",
+        "text": "I'd booked the flights for the eleventh of March. Or so I thought. When we got to the airport with all our luggage, the woman at the desk told us, very politely, that our flight had left exactly a month earlier. I'd chosen February by mistake on the website. We managed to get the last two seats on an evening flight, but I've never felt so stupid."
+      },
+      {
+        "speaker": "Speaker 4",
+        "voice": "en_GB-vctk-medium:p311",
+        "text": "The website showed a lovely apartment with a balcony and a view of the sea. When we arrived, the balcony was there, all right, but it looked onto a car park, and you could only see the sea if you leaned right over the side. The kitchen was also half the size of the one in the photos. We complained, but the owner said the pictures were just to give us an idea."
+      },
+      {
+        "speaker": "Speaker 5",
+        "voice": "en_GB-vctk-medium:p246",
+        "text": "Our car broke down in the middle of nowhere, up in the mountains, and we had no phone signal. Eventually a farmer stopped and pulled us to his village with his tractor. The mechanic couldn't get the part until Monday, so the farmer's family invited us to stay. We ate with them, helped with the animals, and even went to a village wedding. Honestly, those three days were the highlight of the whole holiday."
+      },
+      {
+        "speaker": "Speaker 6",
+        "voice": "en_GB-vctk-medium:p287",
+        "text": "I used to be one of those people who just turned up and hoped for the best. Then, in Rome, we arrived at one in the morning to find that our hotel had given our room away. Every other hotel was full because of a big religious festival, and we ended up sleeping in the station. Now I book everything in advance and check it twice, and I always have a list of other options."
+      }
+    ],
+    "audio": "content-audio/b2/b2-listening-matching-0008.opus",
+    "durationSeconds": 140.3,
+    "scriptHash": "053138d7417c9a0003e91d5399b9c71db555accad6e62ca4b0c5921ecc4eb91f"
+  }
+}

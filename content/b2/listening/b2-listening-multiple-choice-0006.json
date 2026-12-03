@@ -1,0 +1,325 @@
+{
+  "id": "b2-listening-multiple-choice-0006",
+  "level": "B2",
+  "activity": "listening",
+  "slot": "listening-2",
+  "topic": "loneliness",
+  "title": "A call a week",
+  "instructions": "You will hear a podcast interview with the founder of a service that connects volunteers with older people who live alone. For questions 1-10, choose the correct answer (A, B or C). You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "multiple-choice",
+  "items": [
+    {
+      "id": "1",
+      "prompt": "What led Carol to start the service?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Something she found out about her mother's situation."
+        },
+        {
+          "id": "B",
+          "text": "A report by doctors about the effects of loneliness."
+        },
+        {
+          "id": "C",
+          "text": "Her own experience of living alone after moving."
+        }
+      ],
+      "answer": "A",
+      "explanation": "Her mother's neighbour called \"to say she hadn't seen her leave the building in two weeks. That frightened me.\""
+    },
+    {
+      "id": "2",
+      "prompt": "Why did Carol decide on phone calls rather than visits?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Visits cost the volunteers too much money."
+        },
+        {
+          "id": "B",
+          "text": "Calls are simpler, and many people talk more freely on the phone."
+        },
+        {
+          "id": "C",
+          "text": "Older people had specifically asked to be phoned rather than visited."
+        }
+      ],
+      "answer": "B",
+      "explanation": "Visits are \"complicated\" and many people dislike a stranger at home, while \"A phone call is simple ... many people find it easier to open up on the phone.\""
+    },
+    {
+      "id": "3",
+      "prompt": "What matters most when the service matches two people?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Being of a similar age."
+        },
+        {
+          "id": "B",
+          "text": "Having interests in common."
+        },
+        {
+          "id": "C",
+          "text": "Living in the same area."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"Not by age or background ... What matters most is shared interests.\""
+    },
+    {
+      "id": "4",
+      "prompt": "What has Carol discovered about the volunteers?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Most of them are retired people who have plenty of free time during the day."
+        },
+        {
+          "id": "B",
+          "text": "Many of them give up after a few weeks."
+        },
+        {
+          "id": "C",
+          "text": "Many of them gain as much as the people they call."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"The most common comment is that they feel less lonely themselves.\" A is wrong: many are \"young professionals\"."
+    },
+    {
+      "id": "5",
+      "prompt": "Why does the service avoid the word 'charity'?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Some people are too proud to accept help."
+        },
+        {
+          "id": "B",
+          "text": "It is not officially registered as a charity."
+        },
+        {
+          "id": "C",
+          "text": "The volunteers dislike the word."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"Many people say no at first because they're proud. They don't want to be seen as needing charity. So we never call it a charity call.\""
+    },
+    {
+      "id": "6",
+      "prompt": "What happened in one of the cases Carol describes?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A volunteer lost money to someone they met online."
+        },
+        {
+          "id": "B",
+          "text": "A volunteer went to live with an older man to look after him."
+        },
+        {
+          "id": "C",
+          "text": "A volunteer helped to stop a man from being cheated."
+        }
+      ],
+      "answer": "C",
+      "explanation": "A volunteer \"realised ... that a man was being taken advantage of financially by someone he'd met online. We were able to warn his family in time.\""
+    },
+    {
+      "id": "7",
+      "prompt": "What does Carol see as the main cause of loneliness today?",
+      "options": [
+        {
+          "id": "A",
+          "text": "People spend too much time on technology."
+        },
+        {
+          "id": "B",
+          "text": "Local communities have changed in important ways."
+        },
+        {
+          "id": "C",
+          "text": "Older people refuse to learn how to use the internet and video calls."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"It's too simple to blame technology ... The problem is more that our communities have changed.\""
+    },
+    {
+      "id": "8",
+      "prompt": "What does Carol encourage listeners to do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Pay attention to the people who live near them."
+        },
+        {
+          "id": "B",
+          "text": "Join her organisation as volunteers."
+        },
+        {
+          "id": "C",
+          "text": "Visit older people in care homes."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"Learn your neighbours' names. If you notice an older person on your street hasn't been around, knock on the door. You don't need to sign up for anything.\""
+    },
+    {
+      "id": "9",
+      "prompt": "What is stopping the service from growing?",
+      "options": [
+        {
+          "id": "A",
+          "text": "There is little interest in the countryside."
+        },
+        {
+          "id": "B",
+          "text": "Government rules make it difficult."
+        },
+        {
+          "id": "C",
+          "text": "It needs more helpers and more money."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"That means more volunteers and more money, and at the moment, we're relying almost entirely on small donations.\""
+    },
+    {
+      "id": "10",
+      "prompt": "How has Carol changed since starting the service?",
+      "options": [
+        {
+          "id": "A",
+          "text": "She feels more embarrassed in public."
+        },
+        {
+          "id": "B",
+          "text": "She is more ready to chat to people she doesn't know."
+        },
+        {
+          "id": "C",
+          "text": "She has started working on the service together with her children."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"I used to be the kind of person who hurried past everyone with my headphones on. Now I talk to people at the bus stop.\" A is wrong: it is her children who find it embarrassing."
+    }
+  ],
+  "properNouns": ["Sam", "Carol", "Bennett", "Hello", "Neighbour"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Sam",
+        "voice": "en_GB-vctk-medium:p345",
+        "text": "Today we're talking about loneliness, which some doctors now describe as being as harmful to health as smoking. My guest, Carol Bennett, set up Hello Neighbour, a free service that matches volunteers with older people who live alone, for a weekly phone call. Carol, how did it start?"
+      },
+      {
+        "speaker": "Carol",
+        "voice": "en_GB-vctk-medium:p294",
+        "text": "With my own mother, really. After my dad died, she moved into a small apartment on the other side of the country. She always told me she was fine, but one day her neighbour called to say she hadn't seen her leave the building in two weeks. That frightened me. It made me realise how easily someone can disappear from view, even in a busy city."
+      },
+      {
+        "speaker": "Sam",
+        "voice": "en_GB-vctk-medium:p345",
+        "text": "Why phone calls? Why not visits?"
+      },
+      {
+        "speaker": "Carol",
+        "voice": "en_GB-vctk-medium:p294",
+        "text": "We did consider visits, but they're complicated. Volunteers need background checks, they have to travel, and a lot of older people feel uncomfortable with a stranger in their home. A phone call is simple. And interestingly, many people find it easier to open up on the phone. There's no face to watch, no worrying about whether the house is tidy."
+      },
+      {
+        "speaker": "Sam",
+        "voice": "en_GB-vctk-medium:p345",
+        "text": "How do you match people?"
+      },
+      {
+        "speaker": "Carol",
+        "voice": "en_GB-vctk-medium:p294",
+        "text": "Not by age or background, which surprised me at first. We tried that, and it didn't make much difference. What matters most is shared interests. We had a twenty-three-year-old student matched with a ninety-year-old man because they both loved old jazz records. They talked for two hours the first time."
+      },
+      {
+        "speaker": "Sam",
+        "voice": "en_GB-vctk-medium:p345",
+        "text": "And what do the volunteers get out of it?"
+      },
+      {
+        "speaker": "Carol",
+        "voice": "en_GB-vctk-medium:p294",
+        "text": "More than they expect. When we survey volunteers, the most common comment is that they feel less lonely themselves. A lot of them are young professionals who've moved to a new city for work and don't know anyone. We set out to help older people, but it turns out loneliness isn't just an older person's problem."
+      },
+      {
+        "speaker": "Sam",
+        "voice": "en_GB-vctk-medium:p345",
+        "text": "Are there people who don't want to be helped?"
+      },
+      {
+        "speaker": "Carol",
+        "voice": "en_GB-vctk-medium:p294",
+        "text": "Absolutely, and we respect that. Some people are perfectly happy alone, and that's not the same as being lonely. The difference is whether you have contact when you want it. But we do find that many people say no at first because they're proud. They don't want to be seen as needing charity. So we never call it a charity call. We call it a chat."
+      },
+      {
+        "speaker": "Sam",
+        "voice": "en_GB-vctk-medium:p345",
+        "text": "Have there been any difficult moments?"
+      },
+      {
+        "speaker": "Carol",
+        "voice": "en_GB-vctk-medium:p294",
+        "text": "Of course. Volunteers sometimes become very attached, and then the person they call dies. We give them support when that happens, and some take a break. We also had a case where a volunteer realised, from the conversations, that a man was being taken advantage of financially by someone he'd met online. We were able to warn his family in time."
+      },
+      {
+        "speaker": "Sam",
+        "voice": "en_GB-vctk-medium:p345",
+        "text": "Do you think technology is part of the problem? People talk less face to face now."
+      },
+      {
+        "speaker": "Carol",
+        "voice": "en_GB-vctk-medium:p294",
+        "text": "It's too simple to blame technology. For many older people, video calls with their grandchildren are a lifeline. The problem is more that our communities have changed. People move more often, families are spread out, and local shops and post offices have closed. Those were the places where you used to bump into people without planning it."
+      },
+      {
+        "speaker": "Sam",
+        "voice": "en_GB-vctk-medium:p345",
+        "text": "So what can ordinary listeners do?"
+      },
+      {
+        "speaker": "Carol",
+        "voice": "en_GB-vctk-medium:p294",
+        "text": "Start small. Learn your neighbours' names. If you notice an older person on your street hasn't been around for a while, knock on the door. You don't need to sign up for anything. Most loneliness isn't solved by organisations like mine. It's solved by people paying a little more attention."
+      },
+      {
+        "speaker": "Sam",
+        "voice": "en_GB-vctk-medium:p345",
+        "text": "What's next for Hello Neighbour?"
+      },
+      {
+        "speaker": "Carol",
+        "voice": "en_GB-vctk-medium:p294",
+        "text": "We'd like to expand to rural areas, where being cut off can be even worse because of the distances. But that means more volunteers and more money, and at the moment, we're relying almost entirely on small donations. We've just applied for a government grant, so fingers crossed."
+      },
+      {
+        "speaker": "Sam",
+        "voice": "en_GB-vctk-medium:p345",
+        "text": "Last question. Has doing this changed you?"
+      },
+      {
+        "speaker": "Carol",
+        "voice": "en_GB-vctk-medium:p294",
+        "text": "Very much. I used to be the kind of person who hurried past everyone with my headphones on. Now I talk to people at the bus stop. My kids find it embarrassing. But I've learned that a short conversation can change someone's whole day, including mine."
+      }
+    ],
+    "audio": "content-audio/b2/b2-listening-multiple-choice-0006.opus",
+    "durationSeconds": 248.1,
+    "scriptHash": "3bb6bd285d0ba7b9f3d6baec4c5674492d9d53a74845e406f792d00c5fb98dc0"
+  }
+}
