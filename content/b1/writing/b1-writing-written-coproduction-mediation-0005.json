@@ -19,7 +19,7 @@
   },
   "infographic": {
     "title": "Cinema under the stars: this week's films",
-    "source": "Central Park Summer Cinema",
+    "source": "Riverside Park Summer Cinema",
     "sections": [
       {
         "heading": "Films",
@@ -49,6 +49,9 @@
   },
   "mediationFocus": "Mark needs to know which film is good for his family and what they have to know before they go. Pass on only the information from the programme that is useful for them, in your own words.",
   "mediationKey": "Expected selection: yes, there is a cinema in the park; on Wednesday there is The Lost Island, an adventure film for the whole family (Thursday is a horror film for over 18s only, so it is not for the children); a family ticket for two adults and two children costs 18 euros, online or at the gate from 21:00; the film starts at 22:00, which is quite late for the children; they can take sandwiches and drinks, but no glass bottles. Not relevant: the Friday film (they are free only on Wednesday and Thursday), the single ticket prices once the family ticket is given, and the chairs (a cushion is acceptable as a small extra). For point 3, a natural plan is to meet at the park gate at about 21:00 or a little earlier, for example to have dinner on the grass before the film.",
-  "properNouns": ["Mark", "Julia", "Lost", "Island", "Night", "Calls", "Paris", "Central"],
-  "source": { "origin": "original", "author": "Claude Code" }
+  "properNouns": ["Mark", "Julia", "Lost", "Island", "Night", "Calls", "Paris", "Riverside"],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
 }

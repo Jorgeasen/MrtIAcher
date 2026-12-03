@@ -35,7 +35,7 @@
         "facts": [
           "Call us or use our app to make an appointment.",
           "If you are very ill, you can come without an appointment from 8:00 to 10:00.",
-          "Visitors from other European countries must bring their European health card and their passport."
+          "Patients from other countries must bring their passport and their health insurance card."
         ]
       },
       {
@@ -49,7 +49,10 @@
     ]
   },
   "mediationFocus": "Emma needs to know how she can see a doctor today and what she must take. Pass on only the information from the notice that is useful for her, in your own words.",
-  "mediationKey": "Expected selection: she can go to the health centre this morning without an appointment between 8:00 and 10:00 because she is very ill (or call or use the app to make an appointment); she must take her European health card and her passport; the chemist's next door is open every day until 22:00 if the doctor gives her medicine. Not relevant: the Saturday and Sunday information (it is Friday and the centre is open), the children's doctor and the flu injections for people over 65. For point 3, the candidate may offer to go with her, to collect her medicine or to bring her some food.",
+  "mediationKey": "Expected selection: she can go to the health centre this morning without an appointment between 8:00 and 10:00 because she is very ill (or call or use the app to make an appointment); she must take her passport and her health insurance card; the chemist's next door is open every day until 22:00 if the doctor gives her medicine. Not relevant: the Saturday and Sunday information (it is Friday and the centre is open), the children's doctor and the flu injections for people over 65. For point 3, the candidate may offer to go with her, to collect her medicine or to bring her some food.",
   "properNouns": ["Emma", "Scotland", "San", "Pedro"],
-  "source": { "origin": "original", "author": "Claude Code" }
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
 }

@@ -27,7 +27,8 @@
         "facts": [
           "Day care: 15 euros a day, from 8:00 to 19:00.",
           "Stays of one night or more: 25 euros a night, with two long walks every day.",
-          "Dog taxi: we collect your dog from your home and take it back for 10 euros."
+          "Dog taxi: we collect your dog from your home and take it back for 10 euros, any time from 6:00 to 22:00.",
+          "Grooming: 20 euros for a wash and a haircut."
         ]
       },
       {
@@ -45,7 +46,7 @@
     ]
   },
   "mediationFocus": "Chris needs to know if the dog hotel is right for Max and what he has to do to book a stay. Pass on only the information from the leaflet that is useful for him, in your own words.",
-  "mediationKey": "Expected selection: stays cost 25 euros a night (seven nights, about 175 euros) with two long walks every day, which Max loves; Max gets on with other dogs, so the hotel can take him; the dog taxi collects Max from home for 10 euros, which solves the problem of the car and the early flight; before the stay Max must go for a free one-hour visit; Chris must bring Max's usual food and book at least two weeks before (by about 27 July), because it is summer. Not relevant: day care (he needs a whole week). For point 3, the candidate may offer to take Max to the free visit or to collect him when Chris comes back.",
+  "mediationKey": "Expected selection: stays cost 25 euros a night (seven nights, about 175 euros) with two long walks every day, which Max loves; Max gets on with other dogs, so the hotel can take him; the dog taxi collects Max from home for 10 euros from 6:00, which solves the problem of the car and the early flight; before the stay Max must go for a free one-hour visit; Chris must book at least two weeks before (by about 27 July), because it is summer. Minor facts (Max's usual food, the total price) are not required. Not relevant: day care (he needs a whole week) and grooming. For point 3, the candidate may offer to take Max to the free visit or to collect him when Chris comes back.",
   "properNouns": ["Chris", "Italy", "Max", "Happy", "Paws"],
   "source": { "origin": "original", "author": "Claude Code" }
 }

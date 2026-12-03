@@ -8,9 +8,12 @@
   "title": "A good place to eat",
   "instructions": "An English-language website for visitors to your area publishes reviews written by local people. Write a review of a restaurant or café that you know well.",
   "points": [
-    "Describe the place: where it is, what it looks like and what kind of food it serves.",
+    "Describe the place: where it is and what kind of food it serves.",
     "Tell readers about a meal you had there and what you thought of the food and the service.",
     "Say what kind of people would enjoy this place and whether you recommend it, and why."
   ],
-  "source": { "origin": "original", "author": "Claude Code" }
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
 }
