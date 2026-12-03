@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { VocabularyDeck } from '../../content/vocabularyDeck';
+import type { DeckSummary } from '../../content/vocabulary';
 
 /** First visit: the learner chooses the topics to learn (none are active by default). */
 export function TopicPicker({
   decks,
   onSave,
 }: {
-  decks: readonly VocabularyDeck[];
+  decks: readonly Pick<DeckSummary, 'id' | 'topic' | 'title' | 'wordCount'>[];
   /** Resolves false when the choice could not be saved. */
   onSave: (topics: string[]) => Promise<boolean>;
 }) {
@@ -50,7 +50,7 @@ export function TopicPicker({
               <span className="min-w-0 break-words">
                 <span className="font-medium">{deck.title}</span>{' '}
                 <span className="text-sm text-slate-600">
-                  ({t('vocabulary.topicWords', { count: deck.words.length })})
+                  ({t('vocabulary.topicWords', { count: deck.wordCount })})
                 </span>
               </span>
             </label>

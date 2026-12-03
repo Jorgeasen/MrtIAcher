@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { useSettings } from '../../app/settings/SettingsProvider';
-import { useContent } from '../../content/ContentProvider';
 import { getExamSpec } from '../../content/examSpecs';
+import { useTaskContent } from '../../content/useTaskContent';
 import type { Attempt } from '../../data/attempts';
 import { useRepositories } from '../../data/RepositoryProvider';
 import type { Level } from '../../domain/types';
+import { LoadError } from '../../ui/LoadError';
 import { abandoned, resumePath } from '../practice/attemptHelpers';
 import { ClockBadge, SubmitProblem } from '../section/SectionChrome';
 import { forMock, sectionInProgress, type MockSectionMode } from '../section/sectionMock';
@@ -50,13 +51,15 @@ function Message({ text, backPath }: { text: string; backPath: string }) {
 export function WritingSectionPage({ mock }: { mock?: MockSectionMode } = {}) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const content = useContent();
   const { attempts } = useRepositories();
   const [search] = useSearchParams();
   const [medium, setMedium] = useState<WritingMedium>(
     search.get('medium') === 'paper' ? 'paper' : 'typed',
   );
   const [view, setView] = useState<View>({ phase: 'loading' });
+  const sectionAttempt =
+    view.phase === 'resume' ? view.existing : view.phase === 'run' ? view.attempt : undefined;
+  const loaded = useTaskContent(sectionAttempt?.tasks.map((task) => task.taskId) ?? []);
   const { start, starting, problem } = useSectionStart(
     'writing',
     (attempt) => {
@@ -104,6 +107,9 @@ export function WritingSectionPage({ mock }: { mock?: MockSectionMode } = {}) {
   const button = 'rounded border border-slate-300 bg-white px-3 py-2 text-sm';
   const primary = 'rounded bg-indigo-600 px-3 py-2 text-sm text-white disabled:opacity-60';
 
+  if (sectionAttempt && loaded.status === 'loading') return <p>{t('common.loading')}</p>;
+  if (sectionAttempt && loaded.status === 'error') return <LoadError onRetry={loaded.retry} />;
+
   switch (view.phase) {
     case 'loading':
       return <p>{t('practice.loading')}</p>;
@@ -124,7 +130,7 @@ export function WritingSectionPage({ mock }: { mock?: MockSectionMode } = {}) {
         </div>
       );
     case 'resume': {
-      const playable = resolveWritingTasks(view.existing, content) !== null;
+      const playable = resolveWritingTasks(view.existing, loaded.tasks) !== null;
       return (
         <div className="space-y-3">
           <p>{t(playable ? 'section.inProgress' : 'section.unavailableTasks')}</p>
@@ -146,7 +152,7 @@ export function WritingSectionPage({ mock }: { mock?: MockSectionMode } = {}) {
       );
     }
     case 'run': {
-      const tasks = resolveWritingTasks(view.attempt, content);
+      const tasks = resolveWritingTasks(view.attempt, loaded.tasks);
       if (!tasks) return <Message text={t('section.unavailableTasks')} backPath={backPath} />;
       return (
         <WritingSection

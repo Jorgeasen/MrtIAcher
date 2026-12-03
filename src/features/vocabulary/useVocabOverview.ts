@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useSettings } from '../../app/settings/SettingsProvider';
-import { useVocabulary } from '../../content/VocabularyProvider';
+import { useDecks, type DecksState } from '../../content/useTaskContent';
 import { useRepositories } from '../../data/RepositoryProvider';
 import { buildSession } from '../../domain/vocab/session';
 import { sessionInputFor, type VocabData } from './vocabData';
@@ -14,12 +14,14 @@ export interface VocabOverview {
   dueCount: number | undefined;
   /** Reads the stored data again (after a change). */
   reload: () => void;
+  /** The decks of the target level, loaded on demand. */
+  decks: DecksState;
 }
 
 export function useVocabOverview(): VocabOverview {
   const { vocab } = useRepositories();
   const { settings, loaded } = useSettings();
-  const vocabulary = useVocabulary();
+  const decks = useDecks(settings.targetLevel);
   const [data, setData] = useState<VocabData | undefined>();
   const [version, setVersion] = useState(0);
   const [error, setError] = useState(false);
@@ -45,14 +47,14 @@ export function useVocabOverview(): VocabOverview {
   const reload = useCallback(() => setVersion((v) => v + 1), []);
 
   let dueCount: number | undefined;
-  if (data && loaded) {
+  if (data && loaded && decks.status === 'ready') {
     const level = settings.targetLevel;
     const session = buildSession(
-      sessionInputFor(data, vocabulary.getDecks(level), settings.vocab, level, data.loadedAt),
+      sessionInputFor(data, decks.decks, settings.vocab, level, data.loadedAt),
     );
     dueCount = session.due.length + session.fresh.length;
   }
-  return { data, error, dueCount, reload };
+  return { data, error, dueCount, reload, decks };
 }
 
 /** Cards for today's vocabulary session; undefined while loading. */

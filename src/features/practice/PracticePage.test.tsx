@@ -1,8 +1,8 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 import { App } from '../../app/App';
-import { createContentCatalog } from '../../content/contentCatalog';
+import { createContentCatalog, createLazyContentCatalog } from '../../content/contentCatalog';
 import { createMemoryRepositories } from '../../data/memory/createMemoryRepositories';
 import { fixtureFiles } from '../../test/fixtures/content';
 import { renderApp } from '../../test/renderApp';
@@ -212,4 +212,53 @@ it('keeps the attempt in progress after a failed check, and a later check comple
   await userEvent.click(screen.getByRole('button', { name: 'Check answers' }));
   expect(await screen.findByText('2 of 6 correct')).toBeInTheDocument();
   expect((await repos.attempts.listRecent('reading', 1))[0]?.status).toBe('completed');
+});
+
+/** A catalog whose task bodies arrive only when `release` is called (or fail with `fail`). */
+function gatedCatalog() {
+  const path = '/content/b1/reading/b1-reading-matching-0001.json';
+  const files = createContentCatalog(fixtureFiles);
+  const ref = files.findRef('b1-reading-matching-0001');
+  if (!ref) throw new Error('fixture');
+  let release: () => void = () => undefined;
+  let fail: () => void = () => undefined;
+  let calls = 0;
+  const catalog = createLazyContentCatalog({
+    index: [ref],
+    loaders: {
+      [path]: () => {
+        calls += 1;
+        return new Promise((resolve, reject) => {
+          release = () => resolve(fixtureFiles[path]);
+          fail = () => reject(new Error('Failed to fetch'));
+        });
+      },
+    },
+  });
+  return { catalog, release: () => release(), fail: () => fail(), calls: () => calls };
+}
+
+it('practice page shows the task after loading', async () => {
+  window.location.hash = '#/reading/practice/b1-reading-matching-0001';
+  const gated = gatedCatalog();
+  renderApp({ catalog: gated.catalog });
+  expect(await screen.findByText('Loading…')).toBeInTheDocument();
+  await vi.waitFor(() => expect(gated.calls()).toBe(1));
+  expect(screen.queryByLabelText('Item 1')).not.toBeInTheDocument();
+  act(() => gated.release());
+  expect(await screen.findByLabelText('Item 1')).toBeInTheDocument();
+});
+
+it('shows a retry button when loading fails', async () => {
+  window.location.hash = '#/reading/practice/b1-reading-matching-0001';
+  const gated = gatedCatalog();
+  vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  renderApp({ catalog: gated.catalog });
+  await vi.waitFor(() => expect(gated.calls()).toBe(1));
+  act(() => gated.fail());
+  expect(await screen.findByRole('alert')).toHaveTextContent('Could not load this content');
+  await userEvent.click(screen.getByRole('button', { name: 'Retry' }));
+  await vi.waitFor(() => expect(gated.calls()).toBe(2));
+  act(() => gated.release());
+  expect(await screen.findByLabelText('Item 1')).toBeInTheDocument();
 });

@@ -1,4 +1,4 @@
-import type { ContentCatalog } from '../../content/contentCatalog';
+import type { TaskLookup } from '../../content/contentCatalog';
 import type { TaskSpec } from '../../content/examSpec';
 import { getExamSpec } from '../../content/examSpecs';
 import type { WritingTaskContent } from '../../content/writingContent';
@@ -50,7 +50,7 @@ export function withMedium(attempt: Attempt, medium: WritingMedium): Attempt {
 /** The content and exam-spec slot of every task of the attempt; null if any no longer exists. */
 export function resolveWritingTasks(
   attempt: Attempt,
-  content: ContentCatalog,
+  content: Pick<TaskLookup, 'getWriting'>,
 ): WritingSectionTask[] | null {
   const resolved: WritingSectionTask[] = [];
   for (const entry of attempt.tasks) {

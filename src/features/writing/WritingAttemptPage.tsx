@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
-import { useContent } from '../../content/ContentProvider';
+import type { TaskLookup } from '../../content/contentCatalog';
 import { gradedCriteria } from '../../content/examSpec';
 import { getExamSpec } from '../../content/examSpecs';
 import { getRubric } from '../../content/rubrics';
 import type { Attempt } from '../../data/attempts';
 import { useRepositories } from '../../data/RepositoryProvider';
+import { WithTasks } from '../../ui/WithTasks';
 import { buildWritingPackage } from '../../prompts/writingPackage';
 import { resumePath } from '../practice/attemptHelpers';
 import { CopyPackage } from '../grading/CopyPackage';
@@ -81,12 +82,15 @@ export function WritingAttemptPage() {
     );
   }
   if (attempt.status !== 'completed') return <Message text={t('writing.grading.notFound')} />;
-  return <AttemptGrading key={attempt.id} initial={attempt} />;
+  return (
+    <WithTasks ids={attempt.tasks.map((task) => task.taskId)}>
+      {(tasks) => <AttemptGrading key={attempt.id} initial={attempt} content={tasks} />}
+    </WithTasks>
+  );
 }
 
-function AttemptGrading({ initial }: { initial: Attempt }) {
+function AttemptGrading({ initial, content }: { initial: Attempt; content: TaskLookup }) {
   const { t } = useTranslation();
-  const content = useContent();
   const { attempts } = useRepositories();
   const [attempt, setAttempt] = useState(initial);
   // Saves run one after another and each builds on the attempt the previous one stored, so a save

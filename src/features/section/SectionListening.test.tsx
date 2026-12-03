@@ -10,6 +10,7 @@ import { renderApp } from '../../test/renderApp';
 import { sharedAudio } from '../listening/sharedAudio';
 import { ListeningSection } from './ListeningSection';
 import { resolveSectionTasks, type SectionTask } from './sectionHelpers';
+import { lookupOf } from '../../test/taskLookup';
 
 // The fixture recordings are 4 s long; use 20 s ones so offsets inside a listening are testable.
 const files = structuredClone(fixtureFiles) as Record<
@@ -20,6 +21,7 @@ for (const [path, task] of Object.entries(files)) {
   if (path.includes('/listening/') && task.stimulus) task.stimulus.durationSeconds = 20;
 }
 const catalog = createContentCatalog(files);
+const fixtureTasks = lookupOf(files);
 const T0 = new Date('2026-12-01T10:00:00Z').getTime();
 // Reading 120 s, play 20 s, pause 30 s, play 20 s, review 60 s.
 const READING = 120;
@@ -184,7 +186,7 @@ it('unlocks the shared audio element inside the Resume click when no gesture cam
   log.length = 0;
   vi.setSystemTime(T0 + (READING + PLAY + PAUSE + 2) * 1000);
   const attempt = await repos.attempts.getInProgress('listening');
-  const tasks = resolveSectionTasks(attempt as Attempt, catalog);
+  const tasks = resolveSectionTasks(attempt as Attempt, fixtureTasks);
   render(
     <RepositoryProvider repos={repos}>
       <ListeningSection

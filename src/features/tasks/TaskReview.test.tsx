@@ -1,7 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
-import { createContentCatalog } from '../../content/contentCatalog';
 import type { TaskContent } from '../../content/taskContent';
 import type { Attempt } from '../../data/attempts';
 import { createMemoryRepositories } from '../../data/memory/createMemoryRepositories';
@@ -15,12 +14,13 @@ import { deckFixture } from '../../test/fixtures/vocabulary/decks';
 import { vocabularyOf } from '../../test/fixtures/vocabulary/vocabulary';
 import { renderRoute } from '../../test/renderRoute';
 import { TaskReview } from './TaskReview';
+import { lookupOf } from '../../test/taskLookup';
 
-const catalog = createContentCatalog(fixtureFiles);
+const fixtureTasks = lookupOf(fixtureFiles);
 const vocabulary = vocabularyOf(deckFixture());
 
 function fixture(id: string): TaskContent {
-  const found = catalog.get(id);
+  const found = fixtureTasks.get(id);
   if (!found) throw new Error(`no task ${id}`);
   return structuredClone(found);
 }

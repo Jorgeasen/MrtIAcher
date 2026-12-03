@@ -1,8 +1,10 @@
+import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 import { configDefaults } from 'vitest/config';
 import { VitePWA } from 'vite-plugin-pwa';
+import { contentIndexPlugin } from './scripts/lib/contentIndex.ts';
 
 const themeColor = '#4f46e5';
 
@@ -28,6 +30,8 @@ export default defineConfig({
     },
   },
   plugins: [
+    // `virtual:content-index`: the lists' data; task and deck bodies load on demand.
+    contentIndexPlugin(fileURLToPath(new URL('./content', import.meta.url))),
     react(),
     tailwindcss(),
     VitePWA({

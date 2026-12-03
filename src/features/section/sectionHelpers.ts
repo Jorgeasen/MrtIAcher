@@ -1,4 +1,4 @@
-import type { ContentCatalog } from '../../content/contentCatalog';
+import type { TaskLookup } from '../../content/contentCatalog';
 import type { TaskSpec } from '../../content/examSpec';
 import { getExamSpec } from '../../content/examSpecs';
 import type { TaskContent } from '../../content/taskContent';
@@ -45,7 +45,7 @@ export function newSectionAttempt(
 /** The content and spec of every task of the attempt; null if any of them no longer exists. */
 export function resolveSectionTasks(
   attempt: Attempt,
-  content: ContentCatalog,
+  content: Pick<TaskLookup, 'get'>,
 ): SectionTask[] | null {
   const specs = getExamSpec(attempt.level).activities[attempt.activity].tasks;
   const resolved: SectionTask[] = [];

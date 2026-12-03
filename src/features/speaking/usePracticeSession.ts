@@ -13,6 +13,7 @@ import {
   protectedRecordingIds,
   recordingFileName,
   speakingSectionPrepMinutes,
+  oralRef,
   speakingTaskSpec,
 } from './speakingHelpers';
 
@@ -97,7 +98,8 @@ export function usePracticeSession(attempt: Attempt, options: PracticeSessionOpt
   const speech = useSpeech();
 
   const entry = attempt.tasks[0];
-  const task = entry ? content.getSpeaking(entry.taskId) : undefined;
+  // Slot and type come from the index: the page has loaded the task body already.
+  const task = entry ? oralRef(content, entry.taskId) : undefined;
   const spec = task ? speakingTaskSpec(attempt.level, task) : undefined;
   const prepMs =
     (section ? speakingSectionPrepMinutes(attempt.level) : (spec?.prepMinutes ?? 0)) * MINUTE_MS;

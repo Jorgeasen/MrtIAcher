@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'vitest';
+import { B2_READING_MATCHING_ID, b2FixtureFiles } from '../test/fixtures/b2';
 import { fixtureFiles } from '../test/fixtures/content';
 import { speakingFixture, speakingFixtureFiles } from '../test/fixtures/speaking';
 import { writingFixture, writingFixtureFiles } from '../test/fixtures/writing';
-import { createContentCatalog, defaultCatalog } from './contentCatalog';
+import {
+  createContentCatalog,
+  createLazyContentCatalog,
+  defaultCatalog,
+  type TaskIndexEntry,
+} from './contentCatalog';
 
 const PRODUCTION = 'b1-writing-written-production-0001';
 const COPRODUCTION = 'b1-writing-written-coproduction-mediation-0001';
@@ -25,33 +31,34 @@ describe('createContentCatalog (writing)', () => {
     expect(catalog.listRefs('B1', 'reading').map((r) => r.id)).not.toContain(PRODUCTION);
   });
 
-  it('gets a writing task with getWriting, never with get', () => {
-    const task = catalog.getWriting(COPRODUCTION);
+  it('loads a writing task with loadWriting, never with loadObjective', async () => {
+    const task = await catalog.loadWriting(COPRODUCTION);
     expect(task?.type).toBe('written-coproduction-mediation');
     expect(task?.type === 'written-coproduction-mediation' && task.infographic.title).toBe(
       'City buses',
     );
-    expect(catalog.get(COPRODUCTION)).toBeUndefined();
-    expect(catalog.getWriting('b1-reading-matching-0001')).toBeUndefined();
+    expect(await catalog.loadObjective(COPRODUCTION)).toBeUndefined();
+    expect(await catalog.loadWriting('b1-reading-matching-0001')).toBeUndefined();
   });
 
-  it('throws when a writing file says another activity', () => {
+  it('rejects when a writing file says another activity', async () => {
     const files = {
       [writingPath(PRODUCTION)]: { ...writingFixture(PRODUCTION), activity: 'reading' },
     };
-    expect(() => createContentCatalog(files)).toThrow(/b1-writing-written-production-0001\.json/);
+    await expect(createContentCatalog(files).load(PRODUCTION)).rejects.toThrow(
+      /b1-writing-written-production-0001\.json/,
+    );
   });
 
-  it('throws when a writing task sits in an objective folder', () => {
-    const files = {
-      [`/content/b1/reading/${PRODUCTION}.json`]: writingFixture(PRODUCTION),
-    };
-    expect(() => createContentCatalog(files)).toThrow(/reading/);
+  it('rejects when a writing task sits in an objective folder', async () => {
+    const files = { [`/content/b1/reading/${PRODUCTION}.json`]: writingFixture(PRODUCTION) };
+    await expect(createContentCatalog(files).load(PRODUCTION)).rejects.toThrow(/reading/);
   });
 
-  it('throws when the writing id does not match the file name', () => {
-    const files = { [writingPath(PRODUCTION.replace('0001', '0009'))]: writingFixture(PRODUCTION) };
-    expect(() => createContentCatalog(files)).toThrow(/id/);
+  it('rejects when the writing id does not match the file name', async () => {
+    const id = PRODUCTION.replace('0001', '0009');
+    const files = { [writingPath(id)]: writingFixture(PRODUCTION) };
+    await expect(createContentCatalog(files).load(id)).rejects.toThrow(/id/);
   });
 });
 
@@ -77,26 +84,27 @@ describe('createContentCatalog (speaking and oral mediation)', () => {
     expect(catalog.listRefs('B1', 'writing').map((r) => r.id)).not.toContain(MONOLOGUE);
   });
 
-  it('gets an oral task with getSpeaking, never with get or getWriting', () => {
-    const task = catalog.getSpeaking(MEDIATION);
+  it('loads an oral task with loadSpeaking, never with loadObjective or loadWriting', async () => {
+    const task = await catalog.loadSpeaking(MEDIATION);
     expect(task?.type === 'oral-mediation' && task.infographic.title).toBe('Town Swimming Pool');
-    expect(catalog.getSpeaking(MONOLOGUE)?.type).toBe('oral-monologue');
-    expect(catalog.get(MONOLOGUE)).toBeUndefined();
-    expect(catalog.getWriting(MONOLOGUE)).toBeUndefined();
-    expect(catalog.getSpeaking('b1-writing-written-production-0001')).toBeUndefined();
+    expect((await catalog.loadSpeaking(MONOLOGUE))?.type).toBe('oral-monologue');
+    expect(await catalog.loadObjective(MONOLOGUE)).toBeUndefined();
+    expect(await catalog.loadWriting(MONOLOGUE)).toBeUndefined();
+    expect(await catalog.loadSpeaking('b1-writing-written-production-0001')).toBeUndefined();
   });
 
-  it('throws when an oral mediation sits in the speaking folder', () => {
+  it('rejects when an oral mediation sits in the speaking folder', async () => {
     const files = { [`/content/b1/speaking/${MEDIATION}.json`]: speakingFixture(MEDIATION) };
-    expect(() => createContentCatalog(files)).toThrow(/activity/);
+    await expect(createContentCatalog(files).load(MEDIATION)).rejects.toThrow(/activity/);
   });
 
-  it('throws naming the path when an oral task is invalid', () => {
+  it('rejects naming the path when an oral task is invalid', async () => {
     const task = speakingFixture(MONOLOGUE);
     task.questions = ['Only one?'];
-    expect(() =>
-      createContentCatalog({ [`/content/b1/speaking/${MONOLOGUE}.json`]: task }),
-    ).toThrow(/b1-speaking-oral-monologue-0001\.json: questions/);
+    const invalid = createContentCatalog({ [`/content/b1/speaking/${MONOLOGUE}.json`]: task });
+    await expect(invalid.load(MONOLOGUE)).rejects.toThrow(
+      /b1-speaking-oral-monologue-0001\.json: questions/,
+    );
   });
 });
 
@@ -107,10 +115,10 @@ function entry(suffix: string): [string, unknown] {
 }
 
 describe('createContentCatalog', () => {
-  it('is empty without files', () => {
+  it('is empty without files', async () => {
     const catalog = createContentCatalog({});
     expect(catalog.listRefs('B1', 'reading')).toEqual([]);
-    expect(catalog.get('b1-reading-matching-0001')).toBeUndefined();
+    expect(await catalog.load('b1-reading-matching-0001')).toBeUndefined();
   });
 
   it('lists refs by level and activity, sorted by id', () => {
@@ -131,33 +139,40 @@ describe('createContentCatalog', () => {
     expect(catalog.listRefs('B2', 'reading')).toEqual([]);
   });
 
-  it('gets a task by id', () => {
+  it('loads a task by id', async () => {
     const catalog = createContentCatalog(fixtureFiles);
-    expect(catalog.get('b1-reading-matching-0001')?.type).toBe('matching');
-    expect(catalog.get('nope-0001')).toBeUndefined();
+    expect((await catalog.loadObjective('b1-reading-matching-0001'))?.type).toBe('matching');
+    expect(await catalog.load('nope-0001')).toBeUndefined();
   });
 
-  it('throws naming the path when a file is invalid', () => {
-    const files = {
-      ...fixtureFiles,
-      '/content/b1/reading/b1-reading-matching-0001.json': { id: 'x' },
-    };
-    expect(() => createContentCatalog(files)).toThrow(
-      /\/content\/b1\/reading\/b1-reading-matching-0001\.json/,
-    );
+  it('knows the title, level and activity of a task without loading it', () => {
+    const catalog = createContentCatalog(fixtureFiles);
+    expect(catalog.findRef('b1-reading-matching-0001')).toMatchObject({
+      level: 'B1',
+      activity: 'reading',
+      slot: 'reading-1',
+      type: 'matching',
+      title: expect.any(String) as string,
+    });
+    expect(catalog.peek('b1-reading-matching-0001')).toBeUndefined();
+    expect(catalog.findRef('nope-0001')).toBeUndefined();
   });
 
-  it('throws when the id does not match the file name', () => {
+  it('rejects when the id does not match the file name', async () => {
     const [path, data] = entry('b1-reading-matching-0001.json');
-    expect(() => createContentCatalog({ [path.replace('0001', '0009')]: data })).toThrow(/id/);
+    const catalog = createContentCatalog({ [path.replace('0001', '0009')]: data });
+    await expect(catalog.load('b1-reading-matching-0009')).rejects.toThrow(/id/);
   });
 
-  it('throws when level or activity do not match the path', () => {
+  it('rejects when level or activity do not match the path', async () => {
     const [path, data] = entry('b1-reading-matching-0001.json');
-    expect(() => createContentCatalog({ [path.replace('/b1/', '/b2/')]: data })).toThrow(/level/);
-    expect(() =>
-      createContentCatalog({ [path.replace('/reading/', '/listening/')]: data }),
-    ).toThrow(/activity/);
+    const id = 'b1-reading-matching-0001';
+    await expect(
+      createContentCatalog({ [path.replace('/b1/', '/b2/')]: data }).load(id),
+    ).rejects.toThrow(/level/);
+    await expect(
+      createContentCatalog({ [path.replace('/reading/', '/listening/')]: data }).load(id),
+    ).rejects.toThrow(/activity/);
   });
 
   it('throws on a path outside the content layout', () => {
@@ -168,8 +183,80 @@ describe('createContentCatalog', () => {
   });
 });
 
+describe('lazy loading', () => {
+  const ID = 'b1-reading-matching-0001';
+  const [PATH, DATA] = entry(`${ID}.json`);
+  const index: TaskIndexEntry[] = [
+    {
+      id: ID,
+      level: 'B1',
+      activity: 'reading',
+      slot: 'reading-1',
+      type: 'matching',
+      topic: 'shops',
+      title: 'Shops',
+    },
+  ];
+  const counting = (data: unknown) => {
+    const calls: string[] = [];
+    const loaders = {
+      [PATH]: () => {
+        calls.push(PATH);
+        return Promise.resolve(data);
+      },
+    };
+    return { calls, catalog: createLazyContentCatalog({ index, loaders }) };
+  };
+
+  it('listRefs works without loading any task body', () => {
+    const { calls, catalog } = counting(DATA);
+    expect(catalog.listRefs('B1', 'reading').map((r) => r.id)).toEqual([ID]);
+    expect(catalog.findRef(ID)?.title).toBe('Shops');
+    expect(calls).toEqual([]);
+  });
+
+  it('load validates and caches', async () => {
+    const { calls, catalog } = counting(DATA);
+    const [first, second] = await Promise.all([catalog.load(ID), catalog.load(ID)]);
+    expect(second).toBe(first);
+    expect(await catalog.load(ID)).toBe(first);
+    expect(calls).toHaveLength(1);
+    expect(catalog.peek(ID)).toBe(first);
+
+    const invalid = counting({ id: 'x' });
+    await expect(invalid.catalog.load(ID)).rejects.toThrow(
+      /\/content\/b1\/reading\/b1-reading-matching-0001\.json/,
+    );
+    // A failed load is not cached: a retry asks the loader again.
+    await expect(invalid.catalog.load(ID)).rejects.toThrow();
+    expect(invalid.calls).toHaveLength(2);
+  });
+
+  it('load returns tasks of any level', async () => {
+    const catalog = createContentCatalog({ ...fixtureFiles, ...b2FixtureFiles });
+    expect((await catalog.loadObjective(B2_READING_MATCHING_ID))?.level).toBe('B2');
+    expect((await catalog.loadObjective(ID))?.level).toBe('B1');
+  });
+
+  it('rejects when the loader fails (offline, missing chunk)', async () => {
+    const catalog = createLazyContentCatalog({
+      index,
+      loaders: { [PATH]: () => Promise.reject(new Error('Failed to fetch')) },
+    });
+    await expect(catalog.load(ID)).rejects.toThrow(/Failed to fetch/);
+  });
+});
+
 describe('defaultCatalog', () => {
-  it('builds without errors from the bundled content', () => {
-    expect(Array.isArray(defaultCatalog.listRefs('B1', 'reading'))).toBe(true);
+  it('lists the bundled content from the index', () => {
+    expect(defaultCatalog.listRefs('B1', 'reading').length).toBeGreaterThan(0);
+  });
+
+  it('loads and validates every bundled task on demand', async () => {
+    for (const activity of ['reading', 'listening', 'writing', 'speaking', 'mediation'] as const) {
+      for (const ref of defaultCatalog.listRefs('B1', activity)) {
+        expect((await defaultCatalog.load(ref.id))?.id).toBe(ref.id);
+      }
+    }
   });
 });

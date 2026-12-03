@@ -93,13 +93,13 @@ export function WritingHome() {
   function label(a: Attempt): string {
     const exam = getExamSpec(a.level);
     const points = a.tasks.map((entry) => {
-      const writingTask = content.getWriting(entry.taskId);
+      const writingTask = content.findRef(entry.taskId);
       const slot = writingTask && writingTaskSpec(a.level, writingTask.slot);
       return slot ? pointsFor(entry.grading, slot.rubric?.criteria ?? []) : undefined;
     });
     if (a.mode === 'task') {
       const first = a.tasks[0];
-      const task = first && content.getWriting(first.taskId);
+      const task = first && content.findRef(first.taskId);
       const slot = task && writingTaskSpec(a.level, task.slot);
       return t('writing.recentTask', {
         title: task?.title ?? first?.taskId ?? '',

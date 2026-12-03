@@ -1,16 +1,16 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
-import { createContentCatalog } from '../../content/contentCatalog';
 import { writingFixtureFiles } from '../../test/fixtures/writing';
 import { WordCounter } from './WordCounter';
 import { writingTaskSpec } from './writingHelpers';
 import { WritingTaskView } from './WritingTaskView';
+import { lookupOf } from '../../test/taskLookup';
 
-const catalog = createContentCatalog(writingFixtureFiles);
+const fixtureTasks = lookupOf(writingFixtureFiles);
 
 function load(id: string) {
-  const task = catalog.getWriting(id);
+  const task = fixtureTasks.getWriting(id);
   const spec = task && writingTaskSpec(task.level, task.slot);
   if (!task || !spec) throw new Error('fixture');
   return { task, spec };

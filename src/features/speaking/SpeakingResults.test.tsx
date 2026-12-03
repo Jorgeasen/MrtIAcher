@@ -9,8 +9,10 @@ import { writingFixtureFiles } from '../../test/fixtures/writing';
 import { renderRoute } from '../../test/renderRoute';
 import { speakingGradingTasks } from './speakingGrading';
 import { SpeakingResults } from './SpeakingResults';
+import { lookupOf } from '../../test/taskLookup';
 
 const catalog = createContentCatalog({ ...speakingFixtureFiles, ...writingFixtureFiles });
+const fixtureTasks = lookupOf({ ...speakingFixtureFiles, ...writingFixtureFiles });
 const MONOLOGUE = 'b1-speaking-oral-monologue-0001';
 const DIALOGUE = 'b1-speaking-oral-dialogue-0001';
 const MEDIATION = 'b1-mediation-oral-mediation-0001';
@@ -84,7 +86,7 @@ async function show(attempt: Attempt, writtenMediation?: [Band, Band]) {
       ],
     });
   }
-  const tasks = speakingGradingTasks(attempt, catalog);
+  const tasks = speakingGradingTasks(attempt, fixtureTasks);
   if (!tasks) throw new Error('fixtures');
   renderRoute({
     path: '/',

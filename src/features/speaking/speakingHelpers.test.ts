@@ -18,14 +18,16 @@ import {
   speakingPassText,
   speakingTaskSpec,
 } from './speakingHelpers';
+import { lookupOf } from '../../test/taskLookup';
 
 const catalog = createContentCatalog(speakingFixtureFiles);
+const fixtureTasks = lookupOf(speakingFixtureFiles);
 const MONOLOGUE = 'b1-speaking-oral-monologue-0001';
 const DIALOGUE = 'b1-speaking-oral-dialogue-0001';
 const MEDIATION = 'b1-mediation-oral-mediation-0001';
 
 function task(id: string) {
-  const found = catalog.getSpeaking(id);
+  const found = fixtureTasks.getSpeaking(id);
   if (!found) throw new Error(id);
   return found;
 }
@@ -181,19 +183,22 @@ describe('speaking section helpers', () => {
 
   it('resolves the tasks of an attempt, or null when one no longer exists', () => {
     const a = newSpeakingSectionAttempt('B1', [MONOLOGUE, DIALOGUE, MEDIATION], 7);
-    expect(resolveSpeakingTasks(a, catalog)?.map((r) => r.spec.id)).toEqual([
+    expect(resolveSpeakingTasks(a, fixtureTasks)?.map((r) => r.spec.id)).toEqual([
       'speaking-1',
       'speaking-2',
       'mediation-oral',
     ]);
     expect(
-      resolveSpeakingTasks({ ...a, tasks: [{ taskId: 'gone', answers: {}, plays: 0 }] }, catalog),
+      resolveSpeakingTasks(
+        { ...a, tasks: [{ taskId: 'gone', answers: {}, plays: 0 }] },
+        fixtureTasks,
+      ),
     ).toBeNull();
   });
 
   it('builds one voice pass for several tasks, or nothing without their oral descriptors', () => {
     const a = newSpeakingSectionAttempt('B1', [MONOLOGUE, DIALOGUE, MEDIATION], 7);
-    const resolved = resolveSpeakingTasks(a, catalog) ?? [];
+    const resolved = resolveSpeakingTasks(a, fixtureTasks) ?? [];
     const pass = speakingVoicePass('B1', resolved, oralRubricFixture);
     expect(pass).toContain(MONOLOGUE);
     expect(pass).toContain(DIALOGUE);

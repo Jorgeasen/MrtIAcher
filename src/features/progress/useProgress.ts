@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSettings } from '../../app/settings/SettingsProvider';
 import { useContent } from '../../content/ContentProvider';
-import { useVocabulary } from '../../content/VocabularyProvider';
 import type { Attempt } from '../../data/attempts';
 import { useRepositories } from '../../data/RepositoryProvider';
 import { estimatedResult } from '../../domain/progress/estimate';
@@ -43,7 +42,6 @@ export type ProgressView =
 export function useProgress(): ProgressView {
   const repos = useRepositories();
   const content = useContent();
-  const vocabulary = useVocabulary();
   const { settings, loaded } = useSettings();
   const overview = useVocabOverview();
   const level = settings.targetLevel;
@@ -76,13 +74,17 @@ export function useProgress(): ProgressView {
   const ctx = useMemo(() => buildMarkContext(level, content), [level, content]);
 
   return useMemo<ProgressView>(() => {
-    if (raw === 'error' || overview.error) return { phase: 'error' };
-    if (!raw || !loaded || !overview.data) return { phase: 'loading' };
+    if (raw === 'error' || overview.error || overview.decks.status === 'error') {
+      return { phase: 'error' };
+    }
+    if (!raw || !loaded || !overview.data || overview.decks.status !== 'ready') {
+      return { phase: 'loading' };
+    }
     const { attempts, logs, at } = raw;
     const ofLevel = attempts.filter((a) => a.level === level);
     const days = practiceDays(attempts, logs);
     const wordIds = new Set([
-      ...vocabulary.getDecks(level).flatMap((d) => d.words.map((w) => w.id)),
+      ...overview.decks.decks.flatMap((d) => d.words.map((w) => w.id)),
       ...overview.data.ownWords.filter((w) => w.level === level).map((w) => w.id),
     ]);
     const counts = vocabCounts(overview.data.cards, wordIds);
@@ -102,5 +104,5 @@ export function useProgress(): ProgressView {
         ...counts,
       },
     };
-  }, [raw, overview.data, overview.error, overview.dueCount, loaded, level, ctx, vocabulary]);
+  }, [raw, overview.data, overview.error, overview.dueCount, overview.decks, loaded, level, ctx]);
 }

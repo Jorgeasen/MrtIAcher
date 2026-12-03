@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { createContentCatalog } from '../../content/contentCatalog';
 import type { Attempt } from '../../data/attempts';
 import type { CriterionId } from '../../domain/grading';
 import { speakingFixtureFiles } from '../../test/fixtures/speaking';
@@ -11,8 +10,9 @@ import {
   selfAssessedCriteria,
   speakingCriteria,
 } from './speakingGrading';
+import { lookupOf } from '../../test/taskLookup';
 
-const catalog = createContentCatalog({ ...speakingFixtureFiles, ...writingFixtureFiles });
+const fixtureTasks = lookupOf({ ...speakingFixtureFiles, ...writingFixtureFiles });
 const MONOLOGUE = 'b1-speaking-oral-monologue-0001';
 const MEDIATION = 'b1-mediation-oral-mediation-0001';
 const MONO_CRITERIA: CriterionId[] = [
@@ -49,8 +49,8 @@ function attempt(
 
 describe('speakingCriteria', () => {
   it('reads the criteria of the slot; only monologue and dialogue are self-assessed', () => {
-    const mono = catalog.getSpeaking(MONOLOGUE);
-    const med = catalog.getSpeaking(MEDIATION);
+    const mono = fixtureTasks.getSpeaking(MONOLOGUE);
+    const med = fixtureTasks.getSpeaking(MEDIATION);
     if (!mono || !med) throw new Error('fixtures');
     expect(speakingCriteria('B1', mono)).toEqual(MONO_CRITERIA);
     expect(speakingCriteria('B1', med)).toEqual(['mediation-task', 'mediation-strategies']);

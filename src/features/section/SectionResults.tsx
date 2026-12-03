@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
-import { useContent } from '../../content/ContentProvider';
 import { getExamSpec } from '../../content/examSpecs';
+import { useTaskContent } from '../../content/useTaskContent';
 import type { Attempt } from '../../data/attempts';
 import { useRepositories } from '../../data/RepositoryProvider';
 import { formatMark } from '../../ui/formatMark';
+import { LoadError } from '../../ui/LoadError';
 import { TaskReview } from '../tasks/TaskReview';
 
 function isObjective(value: string | undefined): value is 'reading' | 'listening' {
@@ -14,7 +15,6 @@ function isObjective(value: string | undefined): value is 'reading' | 'listening
 
 export function SectionResultsPage() {
   const { t, i18n } = useTranslation();
-  const content = useContent();
   const { attempts } = useRepositories();
   const { activity, attemptId } = useParams();
   const [attempt, setAttempt] = useState<Attempt | null | undefined | 'error'>();
@@ -35,13 +35,18 @@ export function SectionResultsPage() {
     };
   }, [attempts, attemptId]);
 
+  const loaded = useTaskContent(
+    attempt && attempt !== 'error' ? attempt.tasks.map((task) => task.taskId) : [],
+  );
+
   const back = isObjective(activity) ? (
     <Link to={`/${activity}`} className="inline-block text-indigo-700 underline">
       {t('section.results.back')}
     </Link>
   ) : null;
 
-  if (attempt === undefined) return <p>{t('practice.loading')}</p>;
+  if (attempt === undefined || loaded.status === 'loading') return <p>{t('practice.loading')}</p>;
+  if (loaded.status === 'error') return <LoadError onRetry={loaded.retry} />;
   if (attempt === 'error' || attempt === null || attempt.mode !== 'section') {
     return (
       <div className="space-y-3">
@@ -80,7 +85,7 @@ export function SectionResultsPage() {
         </p>
       </section>
       {attempt.tasks.map((entry, i) => {
-        const task = content.get(entry.taskId);
+        const task = loaded.tasks.get(entry.taskId);
         if (!task || !entry.score) return null;
         return (
           <section key={entry.taskId} className="space-y-3">

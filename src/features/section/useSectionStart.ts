@@ -49,12 +49,13 @@ export function useSectionStart(
       }
       const ids = picked.map((ref) => ref.id);
       if (activity === 'writing') {
-        if (!ids.every((id) => content.getWriting(id) !== undefined)) {
+        const tasks = await Promise.all(ids.map((id) => content.loadWriting(id)));
+        if (!tasks.every((t) => t !== undefined)) {
           setProblem({ kind: 'error' });
           return;
         }
       } else {
-        const tasks = ids.map((id) => content.get(id));
+        const tasks = await Promise.all(ids.map((id) => content.loadObjective(id)));
         if (!tasks.every((t): t is TaskContent => t !== undefined)) {
           setProblem({ kind: 'error' });
           return;

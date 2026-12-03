@@ -1,8 +1,8 @@
-import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSettings } from '../../app/settings/SettingsProvider';
-import type { DeckWord } from '../../content/vocabulary';
-import { useVocabulary } from '../../content/VocabularyProvider';
+import { useDecks } from '../../content/useTaskContent';
+import { matchDeckWord, type DeckWord } from '../../content/vocabulary';
 import { lemmaCandidates } from '../../domain/lemma';
 import type { ObjectiveActivity } from '../../domain/types';
 import { useRepositories } from '../../data/RepositoryProvider';
@@ -58,14 +58,18 @@ export function AddWordDialog({
   const { t } = useTranslation();
   const { vocab } = useRepositories();
   const { settings, loaded } = useSettings();
-  const { findDeckWord } = useVocabulary();
   const id = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const level = settings.targetLevel;
+  // The decks load on demand; until they are ready the dialog says it is loading.
+  const decks = useDecks(level);
+  const decksReady = loaded && decks.status === 'ready';
+  const deckWords = useMemo(() => decks.decks.flatMap((d) => d.words), [decks.decks]);
   // Set when the base form the learner confirms turns out to be a deck word.
   const [confirmedDeckWord, setConfirmedDeckWord] = useState<DeckWord | undefined>();
-  const deckWord = confirmedDeckWord ?? (loaded ? findDeckWord(level, pick.surface) : undefined);
+  const deckWord =
+    confirmedDeckWord ?? (decksReady ? matchDeckWord(deckWords, pick.surface) : undefined);
   const surface = pick.surface.toLowerCase();
 
   const [status, setStatus] = useState<Status>('loading');
@@ -87,7 +91,7 @@ export function AddWordDialog({
 
   const deckWordId = deckWord?.id;
   useEffect(() => {
-    if (!loaded) return;
+    if (!decksReady) return;
     let active = true;
     Promise.all([vocab.listCards(), vocab.listOwnWords()]).then(
       ([cards, own]) => {
@@ -111,7 +115,7 @@ export function AddWordDialog({
     return () => {
       active = false;
     };
-  }, [loaded, vocab, level, deckWordId, surface]);
+  }, [decksReady, vocab, level, deckWordId, surface]);
 
   async function addDeckWord() {
     if (!deckWord || saving || inFlight.current) return;
@@ -140,7 +144,7 @@ export function AddWordDialog({
       setProblem(cleanWord === '' ? 'wordRequired' : 'translationRequired');
       return;
     }
-    const deckMatch = findDeckWord(level, cleanWord);
+    const deckMatch = matchDeckWord(deckWords, cleanWord);
     if (deckMatch) {
       // The base form is a deck word: offer it (or say it is already in the reviews) instead.
       setProblem(undefined);
@@ -187,8 +191,10 @@ export function AddWordDialog({
     }
   }
 
-  const message =
-    status === 'loading'
+  const decksFailed = decks.status === 'error';
+  const message = decksFailed
+    ? t('common.loadError')
+    : status === 'loading'
       ? t('vocabulary.loading')
       : status === 'already'
         ? t('vocabulary.alreadyAdded')
@@ -231,6 +237,15 @@ export function AddWordDialog({
         )}
 
         {message && <p role="status">{message}</p>}
+        {decksFailed && (
+          <button
+            type="button"
+            onClick={decks.retry}
+            className="rounded bg-indigo-600 px-3 py-2 text-sm text-white"
+          >
+            {t('common.retry')}
+          </button>
+        )}
 
         {status === 'ready' && deckWord && (
           <button
