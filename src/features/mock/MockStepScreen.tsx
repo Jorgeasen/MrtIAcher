@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router';
 import type { Attempt } from '../../data/attempts';
 import { isOpenMock, type MockExam } from '../../data/mockExams';
+import { DiscardButton } from '../writing/WritingChrome';
 import { AbandonButton } from './AbandonButton';
 import { mockStepPath, stepState } from './mockHelpers';
 import { MockResult } from './MockResult';
@@ -83,9 +84,22 @@ export function MockStepScreen() {
               ? t('mock.stepInProgress', { activity })
               : t('mock.next', { activity })}
           </p>
-          <Link to={mockStepPath(mock.id, mock.current)} className={primary}>
-            {t('mock.continue')}
-          </Link>
+          <div className="flex flex-wrap items-start gap-2">
+            <Link to={mockStepPath(mock.id, mock.current)} className={primary}>
+              {t('mock.continue')}
+            </Link>
+            {state === 'not-started' && (
+              <DiscardButton
+                className={secondary}
+                onConfirm={() => void countAbsent()}
+                confirmKey="mock.countAbsentConfirm"
+                yesKey="mock.countAbsentYes"
+                noKey="mock.countAbsentNo"
+              >
+                {t('mock.countAbsent')}
+              </DiscardButton>
+            )}
+          </div>
         </section>
       )}
 

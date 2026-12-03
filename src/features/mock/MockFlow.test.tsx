@@ -68,6 +68,16 @@ it('explains the two parts on /mock and starts a mock exam with Start', async ()
   );
 });
 
+it('disables Start and says why when the level lacks content for a full mock exam', async () => {
+  const repos = createMemoryRepositories();
+  await repos.settings.update({ targetLevel: 'B2' });
+  open('/mock', repos);
+  expect(
+    await screen.findByText("There isn't enough content for a full mock exam at this level yet."),
+  ).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Start' })).toBeDisabled();
+});
+
 it('the "Mock exam" menu entry is no longer "coming soon"', async () => {
   open('/');
   const nav = screen.getByRole('navigation', { name: 'Main navigation' });
@@ -181,6 +191,27 @@ it('counts an interrupted step as not taken and moves on', async () => {
   const after = await mock(repos);
   expect(after?.steps[0]).toEqual({ activity: 'reading', attemptId: 'a1', absent: true });
   expect(after?.current).toBe(1);
+});
+
+it('counts a step that was not started as not taken, after confirming', async () => {
+  const repos = await seed({ status: 'oral', current: 3 });
+  open('/mock/m1', repos);
+  expect(await screen.findByText('Next activity: Speaking')).toBeInTheDocument();
+  await userEvent.click(screen.getByRole('button', { name: 'Count it as not taken' }));
+  expect(
+    screen.getByText(
+      'Count this activity as not taken? The mock exam will then be a fail, as at the EOI.',
+    ),
+  ).toBeInTheDocument();
+  await userEvent.click(screen.getByRole('button', { name: 'Keep it' }));
+  expect((await mock(repos))?.steps[3]?.absent).toBeUndefined();
+
+  await userEvent.click(screen.getByRole('button', { name: 'Count it as not taken' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Yes, count it as not taken' }));
+  expect(await screen.findByText('Mock exam finished.')).toBeInTheDocument();
+  const after = await mock(repos);
+  expect(after?.steps[3]).toEqual({ activity: 'speaking', absent: true });
+  expect(after?.status).toBe('completed');
 });
 
 it('after writing offers the oral part now or another day, then completes with speaking', async () => {

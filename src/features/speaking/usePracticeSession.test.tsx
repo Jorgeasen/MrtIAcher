@@ -109,6 +109,39 @@ describe('usePracticeSession', () => {
     expect(speech.recorders).toHaveLength(0);
   });
 
+  it('protects the recording of the speaking step in progress of the open mock exam', async () => {
+    const repos = createMemoryRepositories();
+    await repos.mockExams.save({
+      id: 'm1',
+      level: 'B1',
+      startedAt: T0 - 60 * MIN,
+      status: 'oral',
+      current: 3,
+      steps: [
+        { activity: 'reading', absent: true },
+        { activity: 'listening', absent: true },
+        { activity: 'writing', absent: true },
+        { activity: 'speaking', attemptId: 'mock-speaking' },
+      ],
+    });
+    await repos.attempts.save({
+      ...pendingAttempt(MONOLOGUE, 'mock-rec'),
+      id: 'mock-speaking',
+      status: 'in-progress',
+      finishedAt: undefined,
+      mockExamId: 'm1',
+    });
+    const save = vi.spyOn(repos.recordings, 'save');
+    const { result } = await setup(MONOLOGUE, { repos });
+    act(() => result.current.skipPrep());
+    act(() => result.current.startSpeaking());
+    await flush();
+    await act(() => result.current.stopSpeaking());
+    await flush();
+    expect(save).toHaveBeenCalledTimes(1);
+    expect(save.mock.calls[0]?.[1]).toContain('mock-rec');
+  });
+
   it('uses the mediation times', async () => {
     const { result } = await setup(MEDIATION);
     expect(result.current.prepRemainingMs).toBe(5 * MIN);

@@ -1,6 +1,10 @@
+import type { ContentCatalog } from '../../content/contentCatalog';
+import { getExamSpec } from '../../content/examSpecs';
 import type { Attempt } from '../../data/attempts';
 import { isOpenMock, MOCK_STEPS, type MockExam } from '../../data/mockExams';
+import { composeSection } from '../../domain/taskSelection';
 import type { Level } from '../../domain/types';
+import { composeSpeakingSection } from '../speaking/speakingHelpers';
 
 export function mockPath(id: string): string {
   return `/mock/${id}`;
@@ -8,6 +12,21 @@ export function mockPath(id: string): string {
 
 export function mockStepPath(id: string, index: number): string {
   return `/mock/${id}/step/${index}`;
+}
+
+/** True when the level has enough tasks to compose the four sections of a mock exam. */
+export function canComposeMock(level: Level, content: Pick<ContentCatalog, 'listRefs'>): boolean {
+  const spec = getExamSpec(level).activities;
+  const written = (['reading', 'listening', 'writing'] as const).every(
+    (activity) =>
+      composeSection(
+        spec[activity].tasks.map((s) => s.id),
+        content.listRefs(level, activity),
+        [],
+        () => 0,
+      ) !== null,
+  );
+  return written && composeSpeakingSection(level, content, [], () => 0) !== null;
 }
 
 /** A new mock exam: written part in progress, at its first step. */

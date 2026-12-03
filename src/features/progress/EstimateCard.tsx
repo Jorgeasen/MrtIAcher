@@ -10,9 +10,16 @@ type Ready = Extract<ProgressView, { phase: 'ready' }>;
 
 function Distance({ mark, target }: { mark: number | string; target: number }) {
   const { t, i18n } = useTranslation();
-  if (typeof mark !== 'number') return <>{t('progress.estimate.pending')}</>;
+  // The mark cell already says "Pending"; a dash keeps the table narrow (360 px in Spanish).
+  if (typeof mark !== 'number') return <>–</>;
   const missing = distanceTo(mark, target);
-  if (missing === 0) return <span aria-label={t('progress.estimate.reached')}>✓</span>;
+  if (missing === 0) {
+    return (
+      <span role="img" aria-label={t('progress.estimate.reached')}>
+        ✓
+      </span>
+    );
+  }
   return <>{`+${formatMark(i18n.language, missing)}`}</>;
 }
 

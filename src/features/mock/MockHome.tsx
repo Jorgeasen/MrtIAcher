@@ -1,7 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
+import { useSettings } from '../../app/settings/SettingsProvider';
+import { useContent } from '../../content/ContentProvider';
 import { AbandonButton } from './AbandonButton';
-import { mockPath } from './mockHelpers';
+import { canComposeMock, mockPath } from './mockHelpers';
 import { MockList } from './MockList';
 import { useOpenMock } from './useMockExam';
 
@@ -13,6 +15,9 @@ export function MockHome() {
   const navigate = useNavigate();
   const { view, start, abandon, busy, failed } = useOpenMock();
   const open = view.phase === 'ready' ? view.open : undefined;
+  const content = useContent();
+  const { settings } = useSettings();
+  const hasContent = canComposeMock(settings.targetLevel, content);
 
   async function onStart() {
     const mock = await start();
@@ -50,9 +55,17 @@ export function MockHome() {
         </section>
       )}
       {view.phase === 'ready' && !open && (
-        <button type="button" className={primary} disabled={busy} onClick={() => void onStart()}>
-          {busy ? t('mock.starting') : t('mock.start')}
-        </button>
+        <div className="space-y-2">
+          <button
+            type="button"
+            className={primary}
+            disabled={busy || !hasContent}
+            onClick={() => void onStart()}
+          >
+            {busy ? t('mock.starting') : t('mock.start')}
+          </button>
+          {!hasContent && <p className="text-sm text-slate-600">{t('mock.noContent')}</p>}
+        </div>
       )}
       <MockList key={open?.id ?? 'none'} />
     </div>

@@ -66,8 +66,10 @@ it('shows the estimate, the activity holding back and the distances to 5 and 6.5
   expect(within(listening).getByText('4.5')).toBeInTheDocument();
   expect(within(listening).getByText('+0.5')).toBeInTheDocument();
   expect(within(listening).getByText('+2')).toBeInTheDocument();
-  expect(within(row('Reading')).getAllByLabelText('Reached')).toHaveLength(2);
-  expect(within(row('Writing')).getAllByText('Pending')).toHaveLength(3);
+  expect(within(row('Reading')).getAllByRole('img', { name: 'Reached' })).toHaveLength(2);
+  // a pending mark says so once; the distances show a dash (keeps the table narrow)
+  expect(within(row('Writing')).getAllByText('Pending')).toHaveLength(1);
+  expect(within(row('Writing')).getAllByText('–')).toHaveLength(2);
 });
 
 it('draws one SVG line per activity with an accessible title, legend and data table', async () => {

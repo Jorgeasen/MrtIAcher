@@ -123,7 +123,11 @@ export function runBackupRepositoryContract(
       expect(again).toEqual({ added: zero(), updated: zero(), closedLocalMocks: [] });
       expect(await repos.backup.exportData()).toEqual(after);
       // Re-importing this device's own export is a no-op too.
-      expect(await repos.backup.importData(after)).toEqual({ added: zero(), updated: zero(), closedLocalMocks: [] });
+      expect(await repos.backup.importData(after)).toEqual({
+        added: zero(),
+        updated: zero(),
+        closedLocalMocks: [],
+      });
     });
 
     it('if a write fails, nothing changes', async () => {

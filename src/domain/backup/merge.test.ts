@@ -175,7 +175,12 @@ describe('mergeBackup: mock exams', () => {
 });
 
 describe('mergeBackup: loose attempts in progress', () => {
-  const open = (id: string, activity: Attempt['activity'], startedAt: number, mockExamId?: string) =>
+  const open = (
+    id: string,
+    activity: Attempt['activity'],
+    startedAt: number,
+    mockExamId?: string,
+  ) =>
     makeAttempt({
       id,
       activity,
@@ -213,7 +218,11 @@ describe('mergeBackup: loose attempts in progress', () => {
 
   it('keeps the newest when none of them is local', () => {
     const incoming = data({
-      attempts: [open('a', 'writing', 1000), open('b', 'writing', 3000), open('c', 'writing', 2000)],
+      attempts: [
+        open('a', 'writing', 1000),
+        open('b', 'writing', 3000),
+        open('c', 'writing', 2000),
+      ],
     });
     const { merged } = mergeBackup(data(), incoming);
     expect(statuses(merged.attempts)).toEqual({ a: 'abandoned', b: 'in-progress', c: 'abandoned' });

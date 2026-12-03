@@ -12,7 +12,7 @@ describe('AppLayout', () => {
     expect(within(nav).getAllByRole('link')).toHaveLength(NAV_ITEMS.length);
   });
 
-  it('navigates to a coming-soon page', async () => {
+  it('navigates to a section that has no content yet', async () => {
     const user = userEvent.setup();
     renderApp();
     const nav = screen.getByRole('navigation');
