@@ -32,9 +32,9 @@ function ActiveMark() {
  * The app shell: five destinations in a fixed bottom bar on phones and a sidebar from md up.
  * It has no title of its own: each screen renders its header (PageHeader, or its own h1).
  *
- * `main` keeps a 1rem padding for the screen's content; PageHeader cancels it with negative
- * margins (-mx-4 -mt-4) so its band runs edge to edge. The bottom padding clears the bar
- * (4rem) and the iPhone home indicator.
+ * `main` pads the screen's content with `page-main` (index.css): --page-pad plus the safe-area
+ * insets, and at the bottom the bar's height plus the home indicator. PageHeader cancels it with
+ * `page-bleed`, so both read the same variables.
  */
 export function AppLayout() {
   const { t, i18n } = useTranslation();
@@ -48,14 +48,17 @@ export function AppLayout() {
 
   return (
     <div className="min-h-screen bg-canvas text-ink md:flex">
-      <div className="md:sticky md:top-0 md:flex md:h-screen md:w-56 md:shrink-0 md:flex-col md:border-r md:border-line md:bg-surface">
+      <div
+        data-part="sidebar"
+        className="md:sticky md:top-0 md:flex md:h-screen md:w-[calc(14rem+env(safe-area-inset-left))] md:shrink-0 md:flex-col md:border-r md:border-line md:bg-surface md:pt-[env(safe-area-inset-top)] md:pb-[env(safe-area-inset-bottom)] md:pl-[env(safe-area-inset-left)]"
+      >
         <p className="hidden px-5 pt-5 pb-3 font-narrow text-xl font-bold text-cobalt md:block">
           MrtIAcher
         </p>
         <nav
           aria-label={t('nav.label')}
           hidden={typing}
-          className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] md:static md:border-t-0 md:bg-transparent md:px-2 md:pb-0"
+          className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] md:static md:border-t-0 md:bg-transparent md:px-2 md:pb-0"
         >
           <ul className="grid grid-cols-5 md:flex md:flex-col md:gap-1">
             {NAV_ITEMS.map(({ path, labelKey, icon: Icon }) => {
@@ -86,7 +89,7 @@ export function AppLayout() {
           <span>{t('nav.settings')}</span>
         </Link>
       </div>
-      <main className="min-w-0 flex-1 p-4 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-8">
+      <main className="page-main min-w-0 flex-1">
         <Outlet />
       </main>
     </div>

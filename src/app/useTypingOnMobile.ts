@@ -17,10 +17,16 @@ const NON_TEXT_INPUTS = new Set([
   'submit',
 ]);
 
-function isTextField(el: EventTarget | null): boolean {
+function isTextField(el: EventTarget | null): el is HTMLElement {
   if (el instanceof HTMLTextAreaElement) return true;
   if (el instanceof HTMLInputElement) return !NON_TEXT_INPUTS.has(el.type);
   return el instanceof HTMLElement && el.isContentEditable;
+}
+
+/** The focused text field, or null. */
+function focusedField(): HTMLElement | null {
+  const el = document.activeElement;
+  return isTextField(el) && el.isConnected ? el : null;
 }
 
 function mobileQuery(): MediaQueryList | null {
@@ -32,13 +38,15 @@ function mobileQuery(): MediaQueryList | null {
  * likely open. The fixed bottom bar hides then so it does not cover the field.
  */
 export function useTypingOnMobile(): boolean {
-  const [typing, setTyping] = useState(() => isTextField(document.activeElement));
+  const [field, setField] = useState<HTMLElement | null>(focusedField);
   const [mobile, setMobile] = useState(() => mobileQuery()?.matches ?? false);
 
   useEffect(() => {
-    const onFocusIn = (e: FocusEvent) => setTyping(isTextField(e.target));
-    // relatedTarget is the element taking the focus next, or null when the focus leaves.
-    const onFocusOut = (e: FocusEvent) => setTyping(isTextField(e.relatedTarget));
+    const onFocusIn = (e: FocusEvent) => setField(isTextField(e.target) ? e.target : null);
+    // relatedTarget is the element taking the focus next (null when the focus leaves), so moving
+    // between two fields never flips the state.
+    const onFocusOut = (e: FocusEvent) =>
+      setField(isTextField(e.relatedTarget) ? e.relatedTarget : null);
     document.addEventListener('focusin', onFocusIn);
     document.addEventListener('focusout', onFocusOut);
     const query = mobileQuery();
@@ -51,5 +59,16 @@ export function useTypingOnMobile(): boolean {
     };
   }, []);
 
-  return typing && mobile;
+  // WebKit fires no focusout when the focused field leaves the DOM (e.g. a screen change while
+  // typing): while a field is tracked, watch the DOM and re-check the focus.
+  useEffect(() => {
+    if (!field) return;
+    const observer = new MutationObserver(() => {
+      if (!field.isConnected) setField(focusedField());
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [field]);
+
+  return field !== null && mobile;
 }

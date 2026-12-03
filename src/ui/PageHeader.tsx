@@ -41,8 +41,8 @@ function SettingsLink({ className }: { className: string }) {
   );
 }
 
-// AppLayout's <main> pads its content by 1rem; the header cancels that so it runs edge to edge.
-const BLEED = '-mx-4 -mt-4 mb-4';
+// `page-bleed` (index.css) cancels the padding of AppLayout's <main> so the header runs edge to
+// edge, under the notch too; its own top padding keeps the content clear of the status bar.
 
 /** The screen's header. It renders the screen's only <h1>. */
 export function PageHeader({ variant, title, subtitle, skill, crumb, chips }: PageHeaderProps) {
@@ -52,9 +52,9 @@ export function PageHeader({ variant, title, subtitle, skill, crumb, chips }: Pa
 
   if (variant === 'hero') {
     return (
-      <header className={BLEED}>
+      <header className="page-bleed bg-cobalt">
         {strip}
-        <div className="azulejo px-4 pt-4 pb-8 text-white">
+        <div className="azulejo page-x pt-4 pb-8 text-white">
           <div className="flex items-center justify-between gap-2">
             <span className="font-narrow text-lg font-bold">MrtIAcher</span>
             <span className="flex items-center gap-1">
@@ -76,9 +76,9 @@ export function PageHeader({ variant, title, subtitle, skill, crumb, chips }: Pa
   }
 
   return (
-    <header className={BLEED}>
+    <header className="page-bleed bg-surface">
       {strip}
-      <div className="border-b border-line bg-surface px-4 pt-3 pb-3 text-ink">
+      <div className="page-x border-b border-line bg-surface pt-3 pb-3 text-ink">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0 pt-1">
             {crumb && (

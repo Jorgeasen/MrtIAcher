@@ -3,6 +3,11 @@ import { expect, test } from '@playwright/test';
 test('home loads with title', async ({ page }) => {
   await page.goto('./');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  // Without viewport-fit=cover iOS reports every env(safe-area-inset-*) as 0.
+  await expect(page.locator('meta[name="viewport"]')).toHaveAttribute(
+    'content',
+    /viewport-fit=cover/,
+  );
 });
 
 test('deep link opens the page', async ({ page }) => {

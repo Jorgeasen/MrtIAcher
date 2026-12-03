@@ -26,6 +26,6 @@ test('Settings opens from the header icon link on a phone', async ({ page }) => 
 test('Settings is in the sidebar on a wide screen', async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 768 });
   await page.goto('./');
-  await page.getByRole('link', { name: 'Settings' }).filter({ hasText: 'Settings' }).click();
+  await page.locator('[data-part="sidebar"]').getByRole('link', { name: 'Settings' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
 });

@@ -31,6 +31,49 @@
   --shadow-raised: 0 6px 20px rgb(18 60 140 / 0.15);
 }
 
+/*
+ * Page frame. With viewport-fit=cover the page runs under the notch, the status bar and the
+ * home indicator, so the env(safe-area-inset-*) values (0 where there is none) are added here.
+ * `page-main` pads AppLayout's <main>; `page-bleed` cancels exactly that padding so PageHeader
+ * runs edge to edge, and `page-x` gives the header's content the same side padding. All three
+ * share --page-pad. From md up the sidebar takes the left inset and there is no bottom bar.
+ */
+:root {
+  --page-pad: 1rem;
+  /* The bottom bar is 4rem tall; 1rem more of air under the last element. */
+  --bottom-bar-clearance: 5rem;
+}
+
+@utility page-main {
+  padding-top: calc(var(--page-pad) + env(safe-area-inset-top, 0px));
+  padding-right: calc(var(--page-pad) + env(safe-area-inset-right, 0px));
+  padding-bottom: calc(var(--bottom-bar-clearance) + env(safe-area-inset-bottom, 0px));
+  padding-left: calc(var(--page-pad) + env(safe-area-inset-left, 0px));
+  @media (width >= 48rem) {
+    padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+    padding-left: var(--page-pad);
+  }
+}
+
+@utility page-bleed {
+  margin-top: calc(-1 * (var(--page-pad) + env(safe-area-inset-top, 0px)));
+  margin-right: calc(-1 * (var(--page-pad) + env(safe-area-inset-right, 0px)));
+  margin-bottom: var(--page-pad);
+  margin-left: calc(-1 * (var(--page-pad) + env(safe-area-inset-left, 0px)));
+  padding-top: env(safe-area-inset-top, 0px);
+  @media (width >= 48rem) {
+    margin-left: calc(-1 * var(--page-pad));
+  }
+}
+
+@utility page-x {
+  padding-right: calc(var(--page-pad) + env(safe-area-inset-right, 0px));
+  padding-left: calc(var(--page-pad) + env(safe-area-inset-left, 0px));
+  @media (width >= 48rem) {
+    padding-left: var(--page-pad);
+  }
+}
+
 /* Azulejo: dots and arcs in translucent white on cobalt. Only for the large header. */
 @utility azulejo {
   background-color: var(--color-cobalt);
