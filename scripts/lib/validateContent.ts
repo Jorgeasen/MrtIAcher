@@ -511,25 +511,28 @@ export function validateContent(options: ValidateOptions): ValidateResult {
         const key = `${word.word.toLowerCase()}|${word.partOfSpeech}`;
         if (level === 'B1') b1Words.add(key);
         else b2Words.push({ label, index, key, word: word.word });
-        // A phrase weighs as its highest-ranked token; allowedWords count as B2.
+        // One pass over the tokens feeds both rules. A phrase weighs as its highest-ranked token;
+        // allowedWords count as B2 and are never above level.
         const lowerWord = word.word.toLowerCase();
-        const tokens = lowerWord.match(/\p{L}+(?:'\p{L}+)*/gu) ?? [];
-        const rank = allowed.has(lowerWord)
-          ? LEVEL_RANK.B2
-          : Math.max(0, ...tokens.map((t) => (allowed.has(t) ? LEVEL_RANK.B2 : wordRank(t))));
+        const phraseAllowed = allowed.has(lowerWord);
+        const aboveLevel: string[] = [];
+        let rank = phraseAllowed ? LEVEL_RANK.B2 : 0;
+        if (!phraseAllowed) {
+          for (const token of lowerWord.match(/\p{L}+(?:'\p{L}+)*/gu) ?? []) {
+            const tokenRank = allowed.has(token) ? LEVEL_RANK.B2 : wordRank(token);
+            rank = Math.max(rank, tokenRank);
+            if (!allowed.has(token) && tokenRank > LEVEL_RANK[deck.level]) aboveLevel.push(token);
+          }
+        }
         if (rank === LEVEL_RANK.B2) b2Count += 1;
         const first = wordFiles.get(word.id);
         if (first) {
           fail(`words.${index}.id — duplicate word id '${word.id}' (also in ${first})`);
         } else wordFiles.set(word.id, label);
-        const lower = word.word.toLowerCase();
-        if (allowed.has(lower)) return;
-        for (const token of lower.match(/\p{L}+(?:'\p{L}+)*/gu) ?? []) {
-          if (!allowed.has(token) && wordRank(token) > LEVEL_RANK[deck.level]) {
-            fail(
-              `words.${index}.word — '${token}' is above ${deck.level} (CEFR-J); fix the word or add it to the deck's allowedWords`,
-            );
-          }
+        for (const token of aboveLevel) {
+          fail(
+            `words.${index}.word — '${token}' is above ${deck.level} (CEFR-J); fix the word or add it to the deck's allowedWords`,
+          );
         }
       });
       if (deck.level === 'B2' && deck.words.length > 0) {

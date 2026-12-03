@@ -2,7 +2,8 @@
   "common": {
     "loading": "Loading…",
     "loadError": "Could not load this content. Check your connection and try again.",
-    "retry": "Retry"
+    "retry": "Retry",
+    "reload": "Reload"
   },
   "nav": {
     "label": "Main navigation",
