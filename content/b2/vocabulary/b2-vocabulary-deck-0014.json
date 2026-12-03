@@ -1,0 +1,243 @@
+{
+  "id": "b2-vocabulary-deck-0014",
+  "level": "B2",
+  "topic": "shopping",
+  "title": "Shopping and consumer society",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "words": [
+    {
+      "id": "b2-word-purchase-noun",
+      "word": "purchase",
+      "partOfSpeech": "noun",
+      "definition": "something that you buy, or the act of buying it",
+      "translation": "compra",
+      "example": "Keep your receipt as proof of ___.",
+      "answer": "purchase"
+    },
+    {
+      "id": "b2-word-retailer-noun",
+      "word": "retailer",
+      "partOfSpeech": "noun",
+      "definition": "a person or company that sells goods to the public",
+      "translation": "minorista, comercio",
+      "example": "Amazon is now the biggest online ___ in the world.",
+      "answer": "retailer"
+    },
+    {
+      "id": "b2-word-merchandise-noun",
+      "word": "merchandise",
+      "partOfSpeech": "noun",
+      "definition": "goods that are bought and sold, especially products connected with a band, team, etc.",
+      "translation": "productos, mercancía",
+      "example": "The band earns more from ___ like T-shirts and posters than from selling music.",
+      "answer": "merchandise",
+      "accepted": ["merch"]
+    },
+    {
+      "id": "b2-word-browse-verb",
+      "word": "browse",
+      "partOfSpeech": "verb",
+      "definition": "to look at things in a shop without a plan to buy anything in particular",
+      "translation": "mirar, curiosear",
+      "example": "I spent the whole afternoon ___ in second-hand bookshops without buying anything.",
+      "answer": "browsing"
+    },
+    {
+      "id": "b2-word-catalogue-noun",
+      "word": "catalogue",
+      "partOfSpeech": "noun",
+      "definition": "a book or list with pictures of all the things you can buy from a company",
+      "translation": "catálogo",
+      "example": "I ordered the sofa from their online ___.",
+      "answer": "catalogue",
+      "accepted": ["catalog"]
+    },
+    {
+      "id": "b2-word-packet-noun",
+      "word": "packet",
+      "partOfSpeech": "noun",
+      "definition": "a small paper or cardboard container in which goods are sold",
+      "translation": "paquete",
+      "example": "He smokes a ___ of cigarettes a day.",
+      "answer": "packet",
+      "accepted": ["pack"]
+    },
+    {
+      "id": "b2-word-faulty-adj",
+      "word": "faulty",
+      "partOfSpeech": "adjective",
+      "definition": "not working properly because something is wrong with it",
+      "translation": "defectuoso",
+      "example": "I took the ___ kettle back to the shop and got a new one.",
+      "answer": "faulty"
+    },
+    {
+      "id": "b2-word-affordable-adj",
+      "word": "affordable",
+      "partOfSpeech": "adjective",
+      "definition": "cheap enough for most people to buy",
+      "translation": "asequible",
+      "example": "At under 200 euros, the new phone is ___ for most students.",
+      "answer": "affordable"
+    },
+    {
+      "id": "b2-word-costly-adj",
+      "word": "costly",
+      "partOfSpeech": "adjective",
+      "definition": "very expensive",
+      "translation": "costoso",
+      "example": "Repairing the old car would be too ___, so we bought a new one.",
+      "answer": "costly"
+    },
+    {
+      "id": "b2-word-trolley-noun",
+      "word": "trolley",
+      "partOfSpeech": "noun",
+      "definition": "a large basket on wheels that you push round a supermarket",
+      "translation": "carro de la compra",
+      "example": "You need a one-euro coin to get a ___ at the supermarket entrance.",
+      "answer": "trolley",
+      "accepted": ["cart"]
+    },
+    {
+      "id": "b2-word-shopkeeper-noun",
+      "word": "shopkeeper",
+      "partOfSpeech": "noun",
+      "definition": "a person who owns or manages a small store",
+      "translation": "tendero/a, comerciante",
+      "example": "The ___ knew all his customers by name.",
+      "answer": "shopkeeper"
+    },
+    {
+      "id": "b2-word-stock-noun",
+      "word": "stock",
+      "partOfSpeech": "noun",
+      "definition": "the goods that a shop has available to sell",
+      "translation": "existencias",
+      "example": "Sorry, that size is out of ___ at the moment.",
+      "answer": "stock"
+    },
+    {
+      "id": "b2-word-impulse-noun",
+      "word": "impulse",
+      "partOfSpeech": "noun",
+      "definition": "a sudden wish to do something without thinking about it first",
+      "translation": "impulso",
+      "example": "I bought the jacket on ___, and now I regret it.",
+      "answer": "impulse"
+    },
+    {
+      "id": "b2-word-label-noun",
+      "word": "label",
+      "partOfSpeech": "noun",
+      "definition": "a piece of paper on a product that gives information about it",
+      "translation": "etiqueta",
+      "example": "Always read the ___ on food packets to check the ingredients.",
+      "answer": "label"
+    },
+    {
+      "id": "b2-word-rip-off-noun",
+      "word": "rip-off",
+      "partOfSpeech": "noun",
+      "definition": "something that costs much more than it should",
+      "translation": "timo, robo",
+      "example": "Eight euros for a coffee? What a ___!",
+      "answer": "rip-off",
+      "accepted": ["ripoff"]
+    },
+    {
+      "id": "b2-word-outlet-noun",
+      "word": "outlet",
+      "partOfSpeech": "noun",
+      "definition": "a shop that sells a particular brand of goods at lower prices",
+      "translation": "tienda outlet",
+      "example": "We bought our trainers at a factory ___ near the motorway.",
+      "answer": "outlet"
+    },
+    {
+      "id": "b2-word-posh-adj",
+      "word": "posh",
+      "partOfSpeech": "adjective",
+      "definition": "expensive and elegant, used by rich people",
+      "translation": "pijo, elegante",
+      "example": "They went to a ___ restaurant where the bill came to 300 euros.",
+      "answer": "posh"
+    },
+    {
+      "id": "b2-word-supplier-noun",
+      "word": "supplier",
+      "partOfSpeech": "noun",
+      "definition": "a company that provides goods to shops or other businesses",
+      "translation": "proveedor/a",
+      "example": "The supermarket buys all its fruit from local ___.",
+      "answer": "suppliers"
+    },
+    {
+      "id": "b2-word-splash-out-phrase",
+      "word": "splash out",
+      "partOfSpeech": "phrase",
+      "definition": "to spend a lot of money on something nice",
+      "translation": "darse un capricho, gastarse un dineral",
+      "example": "We ___ on a really good restaurant for our anniversary.",
+      "answer": "splashed out"
+    },
+    {
+      "id": "b2-word-shop-around-phrase",
+      "word": "shop around",
+      "partOfSpeech": "phrase",
+      "definition": "to compare prices in different places before you buy something",
+      "translation": "comparar precios",
+      "example": "It's worth ___ before you buy a new washing machine.",
+      "answer": "shopping around"
+    },
+    {
+      "id": "b2-word-consumer-noun",
+      "word": "consumer",
+      "partOfSpeech": "noun",
+      "definition": "a person who buys goods or services for their own use",
+      "translation": "consumidor/a",
+      "example": "The government has set up a new ___ protection agency to deal with complaints about online shopping.",
+      "answer": "consumer"
+    },
+    {
+      "id": "b2-word-advertise-verb",
+      "word": "advertise",
+      "partOfSpeech": "verb",
+      "definition": "to tell the public about a product in order to make them buy it",
+      "translation": "anunciar, hacer publicidad",
+      "example": "The company spends millions to ___ its perfumes on TV at Christmas.",
+      "answer": "advertise"
+    },
+    {
+      "id": "b2-word-delivery-noun",
+      "word": "delivery",
+      "partOfSpeech": "noun",
+      "definition": "the act of bringing goods to a person's home or office",
+      "translation": "entrega, envío",
+      "example": "Home ___ is free on orders over 30 euros.",
+      "answer": "delivery"
+    },
+    {
+      "id": "b2-word-luxury-noun",
+      "word": "luxury",
+      "partOfSpeech": "noun",
+      "definition": "something expensive that you enjoy but do not really need",
+      "translation": "lujo",
+      "example": "For us, eating out is a ___ we can only afford once a month.",
+      "answer": "luxury"
+    },
+    {
+      "id": "b2-word-giveaway-noun",
+      "word": "giveaway",
+      "partOfSpeech": "noun",
+      "definition": "something that is given free with a product to make people buy it",
+      "translation": "regalo promocional",
+      "example": "This month the magazine comes with a ___: a free beach bag.",
+      "answer": "giveaway",
+      "accepted": ["give-away"]
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "id": "b2-vocabulary-deck-0002",
+  "level": "B2",
+  "topic": "work",
+  "title": "Careers and the workplace",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "words": [
+    {
+      "id": "b2-word-employer-noun",
+      "word": "employer",
+      "partOfSpeech": "noun",
+      "definition": "a person or company that pays people to work for them",
+      "translation": "empleador/a, empresa",
+      "example": "The hospital is the largest ___ in the town, with over 3,000 staff.",
+      "answer": "employer"
+    },
+    {
+      "id": "b2-word-wage-noun",
+      "word": "wage",
+      "partOfSpeech": "noun",
+      "definition": "the money you are paid for your work, usually every week or for each hour",
+      "translation": "sueldo, salario (por horas o semanal)",
+      "example": "The government has raised the minimum ___ to nine euros an hour.",
+      "answer": "wage"
+    },
+    {
+      "id": "b2-word-overtime-noun",
+      "word": "overtime",
+      "partOfSpeech": "noun",
+      "definition": "extra hours that you spend at your job after your normal working day",
+      "translation": "horas extra",
+      "example": "I did ten hours of ___ this week, so my next pay cheque will be bigger.",
+      "answer": "overtime"
+    },
+    {
+      "id": "b2-word-resignation-noun",
+      "word": "resignation",
+      "partOfSpeech": "noun",
+      "definition": "the act of officially telling your employer that you are leaving your job",
+      "translation": "dimisión, renuncia",
+      "example": "She handed in her letter of ___ and leaves the company at the end of the month.",
+      "answer": "resignation"
+    },
+    {
+      "id": "b2-word-retirement-noun",
+      "word": "retirement",
+      "partOfSpeech": "noun",
+      "definition": "the period of your life after you stop working because of your age",
+      "translation": "jubilación",
+      "example": "After forty years as a nurse, she is looking forward to her ___ by the sea.",
+      "answer": "retirement"
+    },
+    {
+      "id": "b2-word-pension-noun",
+      "word": "pension",
+      "partOfSpeech": "noun",
+      "definition": "money paid regularly to someone who no longer works because of their age",
+      "translation": "pensión",
+      "example": "My grandfather lives on a small state ___ and a few savings.",
+      "answer": "pension"
+    },
+    {
+      "id": "b2-word-trainee-noun",
+      "word": "trainee",
+      "partOfSpeech": "noun",
+      "definition": "a person who is being taught the skills for a job, especially in an office or a profession (rather than an 'apprentice', who learns a trade, or an 'intern')",
+      "translation": "aprendiz, persona en prácticas",
+      "example": "The bank takes on twenty graduate ___ every September and teaches them the job for a year.",
+      "answer": "trainees"
+    },
+    {
+      "id": "b2-word-workaholic-noun",
+      "word": "workaholic",
+      "partOfSpeech": "noun",
+      "definition": "a person who spends far too many hours at their job and finds it hard to stop",
+      "translation": "adicto/a al trabajo",
+      "example": "My boss is a real ___: she answers emails at midnight and never takes holidays.",
+      "answer": "workaholic"
+    },
+    {
+      "id": "b2-word-feedback-noun",
+      "word": "feedback",
+      "partOfSpeech": "noun",
+      "definition": "comments about how well you have done something, so that you can improve",
+      "translation": "opiniones, valoración",
+      "example": "After each presentation, our manager gives us ___ on what went well and what we could do better.",
+      "answer": "feedback"
+    },
+    {
+      "id": "b2-word-supervise-verb",
+      "word": "supervise",
+      "partOfSpeech": "verb",
+      "definition": "to be in charge of people or work and check that things are done correctly",
+      "translation": "supervisar",
+      "example": "Two senior nurses ___ the new staff during their first month on the ward.",
+      "answer": "supervise"
+    },
+    {
+      "id": "b2-word-entrepreneur-noun",
+      "word": "entrepreneur",
+      "partOfSpeech": "noun",
+      "definition": "a person who starts their own business, often taking financial risks",
+      "translation": "emprendedor/a",
+      "example": "At 22 she was already a successful ___, having opened three cafés in two years.",
+      "answer": "entrepreneur"
+    },
+    {
+      "id": "b2-word-commute-verb",
+      "word": "commute",
+      "partOfSpeech": "verb",
+      "definition": "to travel regularly between your home and your place of work",
+      "translation": "desplazarse a diario al trabajo",
+      "example": "He ___ from Cádiz to Seville by train every day, two hours each way.",
+      "answer": "commutes",
+      "accepted": ["commuted"]
+    },
+    {
+      "id": "b2-word-redundant-adj",
+      "word": "redundant",
+      "partOfSpeech": "adjective",
+      "definition": "having lost your job because your employer no longer needs you",
+      "translation": "despedido (por reducción de plantilla)",
+      "example": "Two hundred workers were made ___ when the car factory closed.",
+      "answer": "redundant"
+    },
+    {
+      "id": "b2-word-downsize-verb",
+      "word": "downsize",
+      "partOfSpeech": "verb",
+      "definition": "to reduce the number of people who work in a company",
+      "translation": "reducir plantilla",
+      "example": "The bank is ___ and plans to close fifty branches this year.",
+      "answer": "downsizing"
+    },
+    {
+      "id": "b2-word-incentive-noun",
+      "word": "incentive",
+      "partOfSpeech": "noun",
+      "definition": "something that encourages a person to do something or to work harder",
+      "translation": "incentivo",
+      "example": "The company offers extra pay as an ___ to sell more insurance.",
+      "answer": "incentive"
+    },
+    {
+      "id": "b2-word-headquarters-noun",
+      "word": "headquarters",
+      "partOfSpeech": "noun",
+      "definition": "the main office of a large company or organisation",
+      "translation": "sede central",
+      "example": "The company has its ___ in Madrid and offices all over Spain.",
+      "answer": "headquarters",
+      "accepted": ["HQ"]
+    },
+    {
+      "id": "b2-word-client-noun",
+      "word": "client",
+      "partOfSpeech": "noun",
+      "definition": "a person who pays a professional, such as a lawyer, for a service",
+      "translation": "cliente (de un profesional)",
+      "example": "The lawyer has meetings with three new ___ this morning.",
+      "answer": "clients"
+    },
+    {
+      "id": "b2-word-conference-noun",
+      "word": "conference",
+      "partOfSpeech": "noun",
+      "definition": "a large formal meeting, often lasting several days, where people discuss a subject (more usual than 'congress'; a 'summit' is a meeting of leaders)",
+      "translation": "congreso",
+      "example": "She's giving a talk at an international ___ on climate change.",
+      "answer": "conference"
+    },
+    {
+      "id": "b2-word-paperwork-noun",
+      "word": "paperwork",
+      "partOfSpeech": "noun",
+      "definition": "the forms, letters and documents that are part of a job",
+      "translation": "papeleo",
+      "example": "Doctors complain that they spend more time on ___ than with their patients.",
+      "answer": "paperwork"
+    },
+    {
+      "id": "b2-word-qualification-noun",
+      "word": "qualification",
+      "partOfSpeech": "noun",
+      "definition": "an exam you have passed or a course you have finished that makes you suitable for a job (a general word, not only a 'degree' or 'certificate')",
+      "translation": "titulación",
+      "example": "A teaching ___ is not enough; you also need two years' experience.",
+      "answer": "qualification"
+    },
+    {
+      "id": "b2-word-self-employed-adj",
+      "word": "self-employed",
+      "partOfSpeech": "adjective",
+      "definition": "running your own business instead of being paid by a company",
+      "translation": "autónomo",
+      "example": "Since she became ___, she has chosen her own hours and her own clients.",
+      "answer": "self-employed",
+      "accepted": ["self employed"]
+    },
+    {
+      "id": "b2-word-career-noun",
+      "word": "career",
+      "partOfSpeech": "noun",
+      "definition": "the series of jobs that a person does in their working life, usually in one area",
+      "translation": "carrera profesional",
+      "example": "She had a long ___ in journalism before she went into politics.",
+      "answer": "career"
+    },
+    {
+      "id": "b2-word-bonus-noun",
+      "word": "bonus",
+      "partOfSpeech": "noun",
+      "definition": "an extra amount of money added to your normal pay",
+      "translation": "paga extra, prima",
+      "example": "Every employee got a Christmas ___ of 500 euros.",
+      "answer": "bonus"
+    },
+    {
+      "id": "b2-word-workplace-noun",
+      "word": "workplace",
+      "partOfSpeech": "noun",
+      "definition": "the office, factory, shop, etc. where people do their jobs",
+      "translation": "lugar de trabajo",
+      "example": "Smoking is now banned in every ___ in the country.",
+      "answer": "workplace"
+    },
+    {
+      "id": "b2-word-union-noun",
+      "word": "union",
+      "partOfSpeech": "noun",
+      "definition": "an organisation of workers that protects their rights and their pay",
+      "translation": "sindicato",
+      "example": "Most of the nurses belong to a ___ that negotiates their pay with the hospital.",
+      "answer": "union"
+    }
+  ]
+}

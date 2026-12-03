@@ -86,6 +86,37 @@ test.describe('vocabulary at 360px', () => {
     await expect(page.getByText('3 / 11')).toBeVisible();
   });
 
+  test('with the level set to B2, the first visit offers the B2 topics', async ({ page }) => {
+    await page.clock.install({ time: START });
+    await page.goto('#/settings');
+    await page.getByLabel('Target level').selectOption('B2');
+    await expect(page.getByLabel('Target level')).toHaveValue('B2');
+
+    await page.goto('#/vocabulary');
+    await expect(
+      page.getByRole('heading', { name: 'Choose the topics you want to learn' }),
+    ).toBeVisible();
+    // The B2 decks are offered, not the B1 ones.
+    await expect(page.getByRole('checkbox', { name: /Housing and neighbourhoods/ })).toBeVisible();
+    await expect(page.getByRole('checkbox', { name: /Home and housing/ })).toHaveCount(0);
+    const start = page.getByRole('button', { name: 'Start learning' });
+    await expect(start).toBeDisabled();
+    await page.getByRole('checkbox', { name: /Housing and neighbourhoods/ }).check();
+    await noHorizontalScroll(page);
+    await start.click();
+
+    await expect(page.getByText('10 cards for today')).toBeVisible();
+    await page.getByRole('link', { name: 'Review today' }).click();
+    await expect(page.getByText('1 / 10')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'accommodation', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Show meaning' }).click();
+    await expect(page.getByText('alojamiento, vivienda')).toBeVisible();
+    await noHorizontalScroll(page);
+    await page.getByRole('button', { name: 'Easy' }).click();
+    await expect(page.getByText('2 / 10')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'landlady', exact: true })).toBeVisible();
+  });
+
   test('add a deck word from a reading review and an own word from a listening transcript', async ({
     page,
   }) => {

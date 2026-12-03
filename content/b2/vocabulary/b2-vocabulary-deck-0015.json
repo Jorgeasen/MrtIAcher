@@ -1,0 +1,238 @@
+{
+  "id": "b2-vocabulary-deck-0015",
+  "level": "B2",
+  "topic": "politics",
+  "title": "Politics and government",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "words": [
+    {
+      "id": "b2-word-parliament-noun",
+      "word": "parliament",
+      "partOfSpeech": "noun",
+      "definition": "the group of elected people who make the laws of a country",
+      "translation": "parlamento",
+      "example": "The new law was approved by ___ yesterday.",
+      "answer": "parliament"
+    },
+    {
+      "id": "b2-word-legislation-noun",
+      "word": "legislation",
+      "partOfSpeech": "noun",
+      "definition": "a law or a group of laws",
+      "translation": "legislación",
+      "example": "New ___ will make it illegal to sell single-use plastic bags.",
+      "answer": "legislation"
+    },
+    {
+      "id": "b2-word-minister-noun",
+      "word": "minister",
+      "partOfSpeech": "noun",
+      "definition": "a member of the government who is in charge of a department",
+      "translation": "ministro/a",
+      "example": "The health ___ announced more money for hospitals.",
+      "answer": "minister"
+    },
+    {
+      "id": "b2-word-ballot-noun",
+      "word": "ballot",
+      "partOfSpeech": "noun",
+      "definition": "a system of voting, usually in secret, or the paper you vote on",
+      "translation": "votación, papeleta",
+      "example": "Voters fold their ___ papers and put them in the box.",
+      "answer": "ballot"
+    },
+    {
+      "id": "b2-word-voter-noun",
+      "word": "voter",
+      "partOfSpeech": "noun",
+      "definition": "a person who chooses a candidate or party in an election",
+      "translation": "votante, elector/a",
+      "example": "Young ___ are less likely to take part in elections.",
+      "answer": "voters"
+    },
+    {
+      "id": "b2-word-candidate-noun",
+      "word": "candidate",
+      "partOfSpeech": "noun",
+      "definition": "a person who is trying to be elected or chosen for a position",
+      "translation": "candidato/a",
+      "example": "There are four ___ for mayor in this year's election.",
+      "answer": "candidates"
+    },
+    {
+      "id": "b2-word-campaign-noun",
+      "word": "campaign",
+      "partOfSpeech": "noun",
+      "definition": "a series of planned activities to win an election or achieve a social or political aim",
+      "translation": "campaña",
+      "example": "During the election ___, the candidates visited every town in the province.",
+      "answer": "campaign"
+    },
+    {
+      "id": "b2-word-corruption-noun",
+      "word": "corruption",
+      "partOfSpeech": "noun",
+      "definition": "dishonest or illegal behaviour by people in power",
+      "translation": "corrupción",
+      "example": "Three councillors were arrested for ___ after taking money from builders.",
+      "answer": "corruption"
+    },
+    {
+      "id": "b2-word-reform-noun",
+      "word": "reform",
+      "partOfSpeech": "noun",
+      "definition": "a change made to a system to improve it",
+      "translation": "reforma",
+      "example": "The government promised a complete ___ of the education system.",
+      "answer": "reform"
+    },
+    {
+      "id": "b2-word-elect-verb",
+      "word": "elect",
+      "partOfSpeech": "verb",
+      "definition": "to choose someone for an official position by voting",
+      "translation": "elegir (por votación)",
+      "example": "She was ___ mayor in 2023 with 60% of the vote.",
+      "answer": "elected"
+    },
+    {
+      "id": "b2-word-resign-verb",
+      "word": "resign",
+      "partOfSpeech": "verb",
+      "definition": "to leave your job or position officially",
+      "translation": "dimitir",
+      "example": "The president ___ after the corruption scandal.",
+      "answer": "resigned"
+    },
+    {
+      "id": "b2-word-coalition-noun",
+      "word": "coalition",
+      "partOfSpeech": "noun",
+      "definition": "a government formed by two or more parties working together",
+      "translation": "coalición",
+      "example": "No party won a majority, so two of them formed a ___.",
+      "answer": "coalition"
+    },
+    {
+      "id": "b2-word-dictator-noun",
+      "word": "dictator",
+      "partOfSpeech": "noun",
+      "definition": "a ruler who has total power and was not elected by the people",
+      "translation": "dictador/a",
+      "example": "Franco was a ___ who ruled Spain for almost forty years.",
+      "answer": "dictator"
+    },
+    {
+      "id": "b2-word-ambassador-noun",
+      "word": "ambassador",
+      "partOfSpeech": "noun",
+      "definition": "an important official who represents their country in another country",
+      "translation": "embajador/a",
+      "example": "The Spanish ___ in London met the British prime minister.",
+      "answer": "ambassador"
+    },
+    {
+      "id": "b2-word-rally-noun",
+      "word": "rally",
+      "partOfSpeech": "noun",
+      "definition": "a large public meeting to support a political idea or party",
+      "translation": "mitin, concentración",
+      "example": "Thousands of people attended the ___ in the main square.",
+      "answer": "rally"
+    },
+    {
+      "id": "b2-word-regime-noun",
+      "word": "regime",
+      "partOfSpeech": "noun",
+      "definition": "a government, especially one that is not fair or democratic",
+      "translation": "régimen",
+      "example": "The military ___ put opposition leaders in prison.",
+      "answer": "regime"
+    },
+    {
+      "id": "b2-word-spokesman-noun",
+      "word": "spokesman",
+      "partOfSpeech": "noun",
+      "definition": "a person who gives the official view of a group or organisation to the public",
+      "translation": "portavoz",
+      "example": "A government ___ said that the minister was ill and would not attend.",
+      "answer": "spokesman",
+      "accepted": ["spokesperson", "spokeswoman"]
+    },
+    {
+      "id": "b2-word-treaty-noun",
+      "word": "treaty",
+      "partOfSpeech": "noun",
+      "definition": "a formal written agreement between two or more countries",
+      "translation": "tratado",
+      "example": "The two countries signed a peace ___ after years of war.",
+      "answer": "treaty"
+    },
+    {
+      "id": "b2-word-abolish-verb",
+      "word": "abolish",
+      "partOfSpeech": "verb",
+      "definition": "to officially end a law, a system or an institution",
+      "translation": "abolir",
+      "example": "Spain ___ the death penalty in 1978.",
+      "answer": "abolished"
+    },
+    {
+      "id": "b2-word-democracy-noun",
+      "word": "democracy",
+      "partOfSpeech": "noun",
+      "definition": "a system of government in which people choose their leaders by voting",
+      "translation": "democracia",
+      "example": "Spain became a ___ after Franco died in 1975.",
+      "answer": "democracy"
+    },
+    {
+      "id": "b2-word-opposition-noun",
+      "word": "opposition",
+      "partOfSpeech": "noun",
+      "definition": "the main parties in parliament that are not part of the government",
+      "translation": "oposición",
+      "example": "The leader of the ___ criticised the new budget.",
+      "answer": "opposition"
+    },
+    {
+      "id": "b2-word-policy-noun",
+      "word": "policy",
+      "partOfSpeech": "noun",
+      "definition": "a plan of action agreed by a government, party or company",
+      "translation": "política, medidas",
+      "example": "The government's housing ___ has failed to bring down rents.",
+      "answer": "policy"
+    },
+    {
+      "id": "b2-word-majority-noun",
+      "word": "majority",
+      "partOfSpeech": "noun",
+      "definition": "more than half of a group of people or things",
+      "translation": "mayoría",
+      "example": "The party won an absolute ___ in the election.",
+      "answer": "majority"
+    },
+    {
+      "id": "b2-word-election-noun",
+      "word": "election",
+      "partOfSpeech": "noun",
+      "definition": "the process of choosing people for official positions by voting",
+      "translation": "elecciones",
+      "example": "The next general ___ will be held in May.",
+      "answer": "election"
+    },
+    {
+      "id": "b2-word-debate-noun",
+      "word": "debate",
+      "partOfSpeech": "noun",
+      "definition": "a formal discussion in which people express different opinions",
+      "translation": "debate",
+      "example": "The two candidates will take part in a TV ___ on Monday night.",
+      "answer": "debate"
+    }
+  ]
+}

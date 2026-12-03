@@ -1,0 +1,238 @@
+{
+  "id": "b2-vocabulary-deck-0006",
+  "level": "B2",
+  "topic": "environment",
+  "title": "Environment and climate",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "words": [
+    {
+      "id": "b2-word-deforestation-noun",
+      "word": "deforestation",
+      "partOfSpeech": "noun",
+      "definition": "the cutting down of trees over a large area",
+      "translation": "deforestación",
+      "example": "Large-scale ___ in the Amazon is destroying the homes of thousands of animals.",
+      "answer": "deforestation"
+    },
+    {
+      "id": "b2-word-drought-noun",
+      "word": "drought",
+      "partOfSpeech": "noun",
+      "definition": "a long period of time with little or no rain",
+      "translation": "sequía",
+      "example": "After three years of ___, the reservoirs in Andalucía are almost empty.",
+      "answer": "drought"
+    },
+    {
+      "id": "b2-word-carbon-noun",
+      "word": "carbon",
+      "partOfSpeech": "noun",
+      "definition": "a chemical element found in coal and in all living things",
+      "translation": "carbono",
+      "example": "Trees absorb ___ dioxide from the air.",
+      "answer": "carbon"
+    },
+    {
+      "id": "b2-word-footprint-noun",
+      "word": "footprint",
+      "partOfSpeech": "noun",
+      "definition": "the effect that a person or activity has on the environment, especially the gases they produce",
+      "translation": "huella (ecológica)",
+      "example": "Flying less is one way to reduce your carbon ___.",
+      "answer": "footprint"
+    },
+    {
+      "id": "b2-word-toxic-adj",
+      "word": "toxic",
+      "partOfSpeech": "adjective",
+      "definition": "poisonous and harmful to people, animals or plants",
+      "translation": "tóxico",
+      "example": "The factory was dumping ___ waste into the river.",
+      "answer": "toxic"
+    },
+    {
+      "id": "b2-word-ozone-noun",
+      "word": "ozone",
+      "partOfSpeech": "noun",
+      "definition": "a gas high above the earth that protects it from the harmful rays of the sun",
+      "translation": "ozono",
+      "example": "The ___ layer protects us from ultraviolet light.",
+      "answer": "ozone"
+    },
+    {
+      "id": "b2-word-solar-adj",
+      "word": "solar",
+      "partOfSpeech": "adjective",
+      "definition": "using the energy of the sun",
+      "translation": "solar",
+      "example": "We put ___ panels on the roof, and now our electricity bill is tiny.",
+      "answer": "solar"
+    },
+    {
+      "id": "b2-word-species-noun",
+      "word": "species",
+      "partOfSpeech": "noun",
+      "definition": "a group of animals or plants of the same kind that can breed together",
+      "translation": "especie",
+      "example": "More than three hundred ___ of birds live in this national park.",
+      "answer": "species"
+    },
+    {
+      "id": "b2-word-disposal-noun",
+      "word": "disposal",
+      "partOfSpeech": "noun",
+      "definition": "the act of getting rid of something",
+      "translation": "eliminación, retirada",
+      "example": "The council is responsible for the safe ___ of old batteries.",
+      "answer": "disposal"
+    },
+    {
+      "id": "b2-word-litter-verb",
+      "word": "litter",
+      "partOfSpeech": "verb",
+      "definition": "to leave rubbish lying on the ground in a public place",
+      "translation": "ensuciar (con basura)",
+      "example": "Visitors who ___ the beach with plastic bottles will be fined.",
+      "answer": "litter"
+    },
+    {
+      "id": "b2-word-landslide-noun",
+      "word": "landslide",
+      "partOfSpeech": "noun",
+      "definition": "a mass of earth and rock that suddenly falls down the side of a hill",
+      "translation": "corrimiento de tierras",
+      "example": "Heavy rain caused a ___ that blocked the mountain road for days.",
+      "answer": "landslide"
+    },
+    {
+      "id": "b2-word-erupt-verb",
+      "word": "erupt",
+      "partOfSpeech": "verb",
+      "definition": "(of a volcano) to throw out fire, smoke and melted rock",
+      "translation": "entrar en erupción",
+      "example": "When the volcano on La Palma ___, thousands of people had to leave their homes.",
+      "answer": "erupted"
+    },
+    {
+      "id": "b2-word-evacuate-verb",
+      "word": "evacuate",
+      "partOfSpeech": "verb",
+      "definition": "to move people from a dangerous place to a safe one",
+      "translation": "evacuar",
+      "example": "Firefighters had to ___ three villages as the forest fire spread.",
+      "answer": "evacuate"
+    },
+    {
+      "id": "b2-word-polar-adj",
+      "word": "polar",
+      "partOfSpeech": "adjective",
+      "definition": "connected with the areas around the North Pole or the South Pole",
+      "translation": "polar",
+      "example": "Melting ice is a serious threat to ___ bears.",
+      "answer": "polar"
+    },
+    {
+      "id": "b2-word-temperate-adj",
+      "word": "temperate",
+      "partOfSpeech": "adjective",
+      "definition": "(of a climate) never very hot or very cold",
+      "translation": "templado",
+      "example": "Britain has a ___ climate, with mild winters and cool summers.",
+      "answer": "temperate"
+    },
+    {
+      "id": "b2-word-wilderness-noun",
+      "word": "wilderness",
+      "partOfSpeech": "noun",
+      "definition": "a large natural area of land that nobody has farmed or built on",
+      "translation": "territorio virgen",
+      "example": "Alaska still has huge areas of untouched ___ where bears and wolves live.",
+      "answer": "wilderness"
+    },
+    {
+      "id": "b2-word-fumes-noun",
+      "word": "fumes",
+      "partOfSpeech": "noun",
+      "definition": "smoke or gas that smells strong and is harmful to breathe",
+      "translation": "humos, gases",
+      "example": "Exhaust ___ from cars make the air in the city centre unhealthy.",
+      "answer": "fumes"
+    },
+    {
+      "id": "b2-word-global-warming-noun",
+      "word": "global warming",
+      "partOfSpeech": "noun",
+      "definition": "the slow increase in the temperature of the earth caused by gases such as carbon dioxide",
+      "translation": "calentamiento global",
+      "example": "Scientists agree that ___ is making heatwaves longer and more frequent.",
+      "answer": "global warming"
+    },
+    {
+      "id": "b2-word-wipe-out-phrase",
+      "word": "wipe out",
+      "partOfSpeech": "phrase",
+      "definition": "to destroy or kill something completely",
+      "translation": "acabar con, exterminar",
+      "example": "Hunting almost ___ the Iberian lynx in the last century.",
+      "answer": "wiped out"
+    },
+    {
+      "id": "b2-word-run-out-of-phrase",
+      "word": "run out of",
+      "partOfSpeech": "phrase",
+      "definition": "to use all of something so that there is none left",
+      "translation": "quedarse sin",
+      "example": "If we keep wasting water like this, the town will ___ it by August.",
+      "answer": "run out of"
+    },
+    {
+      "id": "b2-word-conservation-noun",
+      "word": "conservation",
+      "partOfSpeech": "noun",
+      "definition": "the protection of plants, animals and natural areas",
+      "translation": "conservación",
+      "example": "Doñana is one of the most important areas for wildlife ___ in Europe.",
+      "answer": "conservation"
+    },
+    {
+      "id": "b2-word-consumption-noun",
+      "word": "consumption",
+      "partOfSpeech": "noun",
+      "definition": "the amount of energy, water, etc. that people use",
+      "translation": "consumo",
+      "example": "Fuel ___ is much lower if you drive at 100 km/h instead of 130.",
+      "answer": "consumption"
+    },
+    {
+      "id": "b2-word-eco-friendly-adj",
+      "word": "eco-friendly",
+      "partOfSpeech": "adjective",
+      "definition": "not harmful to the environment",
+      "translation": "ecológico, respetuoso con el medio ambiente",
+      "example": "We only buy ___ cleaning products that do not pollute the water.",
+      "answer": "eco-friendly",
+      "accepted": ["ecofriendly", "eco friendly"]
+    },
+    {
+      "id": "b2-word-soil-noun",
+      "word": "soil",
+      "partOfSpeech": "noun",
+      "definition": "the top layer of the earth in which plants grow",
+      "translation": "tierra, suelo",
+      "example": "Olive trees grow well in dry, stony ___.",
+      "answer": "soil"
+    },
+    {
+      "id": "b2-word-crop-noun",
+      "word": "crop",
+      "partOfSpeech": "noun",
+      "definition": "a plant such as wheat or rice that farmers grow in large amounts",
+      "translation": "cultivo, cosecha",
+      "example": "Olives and almonds are the main ___ grown in this area.",
+      "answer": "crops"
+    }
+  ]
+}

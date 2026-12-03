@@ -1,0 +1,237 @@
+{
+  "id": "b2-vocabulary-deck-0012",
+  "level": "B2",
+  "topic": "crime",
+  "title": "Crime and the law",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "words": [
+    {
+      "id": "b2-word-burglary-noun",
+      "word": "burglary",
+      "partOfSpeech": "noun",
+      "definition": "the crime of entering a building to steal things",
+      "translation": "robo (en una vivienda)",
+      "example": "There has been a wave of ___ in our street, so we have changed the locks.",
+      "answer": "burglaries"
+    },
+    {
+      "id": "b2-word-shoplifting-noun",
+      "word": "shoplifting",
+      "partOfSpeech": "noun",
+      "definition": "the crime of stealing goods from a store while pretending to be a customer",
+      "translation": "hurto en tiendas",
+      "example": "Supermarkets lose millions every year because of ___.",
+      "answer": "shoplifting"
+    },
+    {
+      "id": "b2-word-fraud-noun",
+      "word": "fraud",
+      "partOfSpeech": "noun",
+      "definition": "the crime of getting money by tricking people",
+      "translation": "fraude, estafa",
+      "example": "He was found guilty of tax ___ after hiding millions abroad.",
+      "answer": "fraud"
+    },
+    {
+      "id": "b2-word-jury-noun",
+      "word": "jury",
+      "partOfSpeech": "noun",
+      "definition": "a group of ordinary people who decide in court whether someone is guilty",
+      "translation": "jurado",
+      "example": "The twelve members of the ___ took two days to agree that he was guilty.",
+      "answer": "jury"
+    },
+    {
+      "id": "b2-word-lawsuit-noun",
+      "word": "lawsuit",
+      "partOfSpeech": "noun",
+      "definition": "a case in a court brought by one person or company against another",
+      "translation": "demanda (judicial)",
+      "example": "The family filed a ___ against the hospital after the mistake.",
+      "answer": "lawsuit"
+    },
+    {
+      "id": "b2-word-sue-verb",
+      "word": "sue",
+      "partOfSpeech": "verb",
+      "definition": "to take legal action against someone, usually to get money from them",
+      "translation": "demandar",
+      "example": "She ___ the newspaper for publishing lies about her.",
+      "answer": "sued"
+    },
+    {
+      "id": "b2-word-offender-noun",
+      "word": "offender",
+      "partOfSpeech": "noun",
+      "definition": "a person who has committed a crime",
+      "translation": "delincuente, infractor/a",
+      "example": "Young ___ often do community service instead of going to prison.",
+      "answer": "offenders"
+    },
+    {
+      "id": "b2-word-testify-verb",
+      "word": "testify",
+      "partOfSpeech": "verb",
+      "definition": "to say what you know about something in a court of law",
+      "translation": "declarar, testificar",
+      "example": "In court, two people ___ that they had seen him leave the bank with a bag.",
+      "answer": "testified"
+    },
+    {
+      "id": "b2-word-imprisonment-noun",
+      "word": "imprisonment",
+      "partOfSpeech": "noun",
+      "definition": "the punishment of being kept in a jail",
+      "translation": "encarcelamiento, pena de cárcel",
+      "example": "He was sentenced to life ___ for the murder.",
+      "answer": "imprisonment"
+    },
+    {
+      "id": "b2-word-trial-noun",
+      "word": "trial",
+      "partOfSpeech": "noun",
+      "definition": "the process in a court of deciding whether someone is guilty of a crime",
+      "translation": "juicio",
+      "example": "The ___ of the three men will begin next week in Seville.",
+      "answer": "trial"
+    },
+    {
+      "id": "b2-word-hijack-verb",
+      "word": "hijack",
+      "partOfSpeech": "verb",
+      "definition": "to take control of a plane or other vehicle by force",
+      "translation": "secuestrar (un avión, un vehículo)",
+      "example": "Two armed men ___ the plane and forced it to land in Cyprus.",
+      "answer": "hijacked"
+    },
+    {
+      "id": "b2-word-gang-noun",
+      "word": "gang",
+      "partOfSpeech": "noun",
+      "definition": "an organised group of criminals",
+      "translation": "banda",
+      "example": "A ___ of car thieves stole forty cars in a single month.",
+      "answer": "gang"
+    },
+    {
+      "id": "b2-word-assault-noun",
+      "word": "assault",
+      "partOfSpeech": "noun",
+      "definition": "a violent attack on someone",
+      "translation": "agresión",
+      "example": "He was arrested for ___ after a fight outside a bar.",
+      "answer": "assault"
+    },
+    {
+      "id": "b2-word-penalty-noun",
+      "word": "penalty",
+      "partOfSpeech": "noun",
+      "definition": "a punishment for breaking a law or a rule",
+      "translation": "pena, sanción",
+      "example": "The ___ for drink-driving can include losing your licence.",
+      "answer": "penalty"
+    },
+    {
+      "id": "b2-word-ban-noun",
+      "word": "ban",
+      "partOfSpeech": "noun",
+      "definition": "an official rule that says something is not allowed",
+      "translation": "prohibición",
+      "example": "The city has introduced a ___ on cars in the old town.",
+      "answer": "ban"
+    },
+    {
+      "id": "b2-word-accusation-noun",
+      "word": "accusation",
+      "partOfSpeech": "noun",
+      "definition": "a statement saying that someone has done something wrong or illegal",
+      "translation": "acusación",
+      "example": "She strongly denies the ___ that she stole the money.",
+      "answer": "accusation"
+    },
+    {
+      "id": "b2-word-investigate-verb",
+      "word": "investigate",
+      "partOfSpeech": "verb",
+      "definition": "to try to find out all the facts about something, such as a crime",
+      "translation": "investigar",
+      "example": "Police are ___ a robbery at a jewellery shop in the town centre.",
+      "answer": "investigating"
+    },
+    {
+      "id": "b2-word-confess-verb",
+      "word": "confess",
+      "partOfSpeech": "verb",
+      "definition": "to admit that you have done something wrong or illegal",
+      "translation": "confesar",
+      "example": "After hours of questioning, he finally ___ to the murder.",
+      "answer": "confessed"
+    },
+    {
+      "id": "b2-word-get-away-with-phrase",
+      "word": "get away with",
+      "partOfSpeech": "phrase",
+      "definition": "to do something wrong and not be punished for it",
+      "translation": "salir impune de",
+      "example": "He cheated in the exam and ___ it.",
+      "answer": "got away with"
+    },
+    {
+      "id": "b2-word-break-into-phrase",
+      "word": "break into",
+      "partOfSpeech": "phrase",
+      "definition": "to enter a building or car by force, usually to steal something",
+      "translation": "entrar a robar en",
+      "example": "Thieves ___ our car last night and stole the radio.",
+      "answer": "broke into"
+    },
+    {
+      "id": "b2-word-suspect-noun",
+      "word": "suspect",
+      "partOfSpeech": "noun",
+      "definition": "a person who the police think may have committed a crime",
+      "translation": "sospechoso/a",
+      "example": "Police have arrested a ___ in connection with the robbery.",
+      "answer": "suspect"
+    },
+    {
+      "id": "b2-word-witness-noun",
+      "word": "witness",
+      "partOfSpeech": "noun",
+      "definition": "a person who sees a crime or an accident happen",
+      "translation": "testigo",
+      "example": "A ___ saw the driver run away after the crash.",
+      "answer": "witness"
+    },
+    {
+      "id": "b2-word-guilty-adj",
+      "word": "guilty",
+      "partOfSpeech": "adjective",
+      "definition": "having done something illegal",
+      "translation": "culpable",
+      "example": "The jury found him ___ of fraud.",
+      "answer": "guilty"
+    },
+    {
+      "id": "b2-word-evidence-noun",
+      "word": "evidence",
+      "partOfSpeech": "noun",
+      "definition": "facts, objects or signs that show that something is true",
+      "translation": "pruebas",
+      "example": "The police found no ___ that he had been in the house.",
+      "answer": "evidence"
+    },
+    {
+      "id": "b2-word-sentence-noun",
+      "word": "sentence",
+      "partOfSpeech": "noun",
+      "definition": "the punishment that a judge gives to someone who is guilty",
+      "translation": "condena",
+      "example": "The judge gave him a two-year ___ for robbery.",
+      "answer": "sentence"
+    }
+  ]
+}

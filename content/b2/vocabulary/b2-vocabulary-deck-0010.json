@@ -1,0 +1,239 @@
+{
+  "id": "b2-vocabulary-deck-0010",
+  "level": "B2",
+  "topic": "relationships",
+  "title": "Relationships and social life",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "words": [
+    {
+      "id": "b2-word-affectionate-adj",
+      "word": "affectionate",
+      "partOfSpeech": "adjective",
+      "definition": "showing love and care in a gentle way",
+      "translation": "cariñoso",
+      "example": "Our cat is very ___ and always wants to sit on your lap.",
+      "answer": "affectionate"
+    },
+    {
+      "id": "b2-word-compassion-noun",
+      "word": "compassion",
+      "partOfSpeech": "noun",
+      "definition": "a feeling stronger than pity or sympathy: you understand someone's suffering and want to help them",
+      "translation": "compasión",
+      "example": "She felt deep ___ for the refugees she met at the border.",
+      "answer": "compassion"
+    },
+    {
+      "id": "b2-word-engagement-noun",
+      "word": "engagement",
+      "partOfSpeech": "noun",
+      "definition": "an agreement to marry someone",
+      "translation": "compromiso (de boda)",
+      "example": "They announced their ___ at her parents' anniversary party.",
+      "answer": "engagement"
+    },
+    {
+      "id": "b2-word-breakup-noun",
+      "word": "breakup",
+      "partOfSpeech": "noun",
+      "definition": "the end of a romantic relationship",
+      "translation": "ruptura",
+      "example": "After the ___, she moved back in with her parents.",
+      "answer": "breakup",
+      "accepted": ["break-up"]
+    },
+    {
+      "id": "b2-word-divorce-noun",
+      "word": "divorce",
+      "partOfSpeech": "noun",
+      "definition": "the legal end of a marriage",
+      "translation": "divorcio",
+      "example": "Her parents got a ___ when she was ten.",
+      "answer": "divorce"
+    },
+    {
+      "id": "b2-word-widow-noun",
+      "word": "widow",
+      "partOfSpeech": "noun",
+      "definition": "a woman whose husband has died",
+      "translation": "viuda",
+      "example": "Her husband died young, leaving her a ___ with three children.",
+      "answer": "widow"
+    },
+    {
+      "id": "b2-word-stepfather-noun",
+      "word": "stepfather",
+      "partOfSpeech": "noun",
+      "definition": "the man who is married to your mother but is not your real dad",
+      "translation": "padrastro",
+      "example": "My ___ has looked after me like his own son since he married my mum.",
+      "answer": "stepfather"
+    },
+    {
+      "id": "b2-word-upbringing-noun",
+      "word": "upbringing",
+      "partOfSpeech": "noun",
+      "definition": "the way parents care for a child and teach them how to behave (not 'education', which means teaching at school)",
+      "translation": "crianza, educación",
+      "example": "Her strict ___ explains why she is always so polite to older people.",
+      "answer": "upbringing"
+    },
+    {
+      "id": "b2-word-sympathetic-adj",
+      "word": "sympathetic",
+      "partOfSpeech": "adjective",
+      "definition": "kind to someone who has problems, and showing that you understand how they feel",
+      "translation": "comprensivo",
+      "example": "My boss was very ___ when my father was ill and let me work from home.",
+      "answer": "sympathetic"
+    },
+    {
+      "id": "b2-word-sociable-adj",
+      "word": "sociable",
+      "partOfSpeech": "adjective",
+      "definition": "liking to meet and spend time with other people",
+      "translation": "sociable",
+      "example": "He's very ___ and loves going to parties and meeting new people.",
+      "answer": "sociable"
+    },
+    {
+      "id": "b2-word-quarrel-noun",
+      "word": "quarrel",
+      "partOfSpeech": "noun",
+      "definition": "an angry argument between people who know each other well",
+      "translation": "riña, pelea",
+      "example": "They had a ___ about money and didn't speak to each other for a week.",
+      "answer": "quarrel"
+    },
+    {
+      "id": "b2-word-betray-verb",
+      "word": "betray",
+      "partOfSpeech": "verb",
+      "definition": "to hurt someone who trusts you, for example by telling their secrets",
+      "translation": "traicionar",
+      "example": "I felt ___ when my best friend told everyone my secret.",
+      "answer": "betrayed"
+    },
+    {
+      "id": "b2-word-socialise-verb",
+      "word": "socialise",
+      "partOfSpeech": "verb",
+      "definition": "to spend time with other people for pleasure",
+      "translation": "relacionarse, alternar",
+      "example": "I don't have much time to ___ since I started my new job.",
+      "answer": "socialise",
+      "accepted": ["socialize"]
+    },
+    {
+      "id": "b2-word-peer-noun",
+      "word": "peer",
+      "partOfSpeech": "noun",
+      "definition": "a person of the same age or social position as you",
+      "translation": "igual, compañero/a",
+      "example": "Teenagers care a lot about what their ___ think of them.",
+      "answer": "peers"
+    },
+    {
+      "id": "b2-word-courtesy-noun",
+      "word": "courtesy",
+      "partOfSpeech": "noun",
+      "definition": "polite and respectful behaviour",
+      "translation": "cortesía",
+      "example": "It's common ___ to reply to a wedding invitation.",
+      "answer": "courtesy"
+    },
+    {
+      "id": "b2-word-nuisance-noun",
+      "word": "nuisance",
+      "partOfSpeech": "noun",
+      "definition": "a person or thing that causes trouble or annoys you",
+      "translation": "molestia, pesado/a",
+      "example": "Our neighbour's barking dog is a real ___.",
+      "answer": "nuisance"
+    },
+    {
+      "id": "b2-word-caring-adj",
+      "word": "caring",
+      "partOfSpeech": "adjective",
+      "definition": "kind and helpful to other people",
+      "translation": "atento, cariñoso",
+      "example": "She's a ___ person who always looks after her friends when they're ill.",
+      "answer": "caring"
+    },
+    {
+      "id": "b2-word-adore-verb",
+      "word": "adore",
+      "partOfSpeech": "verb",
+      "definition": "to love someone very much",
+      "translation": "adorar",
+      "example": "The children ___ their grandmother and visit her every Sunday.",
+      "answer": "adore"
+    },
+    {
+      "id": "b2-word-make-up-phrase",
+      "word": "make up",
+      "partOfSpeech": "phrase",
+      "definition": "to become friends again after an argument",
+      "translation": "hacer las paces, reconciliarse",
+      "example": "They had a terrible row but ___ the next day.",
+      "answer": "made up"
+    },
+    {
+      "id": "b2-word-go-out-with-phrase",
+      "word": "go out with",
+      "partOfSpeech": "phrase",
+      "definition": "to be in a romantic relationship and see someone regularly",
+      "translation": "salir con",
+      "example": "How long has he been ___ her?",
+      "answer": "going out with"
+    },
+    {
+      "id": "b2-word-fall-for-phrase",
+      "word": "fall for",
+      "partOfSpeech": "phrase",
+      "definition": "to start to love someone romantically",
+      "translation": "enamorarse de",
+      "example": "She ___ him the moment she saw him.",
+      "answer": "fell for"
+    },
+    {
+      "id": "b2-word-loyal-adj",
+      "word": "loyal",
+      "partOfSpeech": "adjective",
+      "definition": "always supporting a person, an idea or an organisation",
+      "translation": "leal, fiel",
+      "example": "A ___ friend stands by you even when things go wrong.",
+      "answer": "loyal"
+    },
+    {
+      "id": "b2-word-companion-noun",
+      "word": "companion",
+      "partOfSpeech": "noun",
+      "definition": "a person or animal that you spend a lot of time with",
+      "translation": "compañero/a",
+      "example": "My dog has been my faithful ___ for twelve years.",
+      "answer": "companion"
+    },
+    {
+      "id": "b2-word-bond-noun",
+      "word": "bond",
+      "partOfSpeech": "noun",
+      "definition": "a close connection that joins two or more people",
+      "translation": "vínculo, lazo",
+      "example": "There is a strong ___ between the twins.",
+      "answer": "bond"
+    },
+    {
+      "id": "b2-word-commitment-noun",
+      "word": "commitment",
+      "partOfSpeech": "noun",
+      "definition": "a promise to stay with and support a person",
+      "translation": "compromiso",
+      "example": "Marriage is a serious ___ that should not be taken lightly.",
+      "answer": "commitment"
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "id": "b2-vocabulary-deck-0013",
+  "level": "B2",
+  "topic": "culture",
+  "title": "Arts and culture",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "words": [
+    {
+      "id": "b2-word-masterpiece-noun",
+      "word": "masterpiece",
+      "partOfSpeech": "noun",
+      "definition": "an excellent painting, book, film, etc., the best of its kind",
+      "translation": "obra maestra",
+      "example": "Las Meninas is considered Velázquez's greatest ___.",
+      "answer": "masterpiece"
+    },
+    {
+      "id": "b2-word-playwright-noun",
+      "word": "playwright",
+      "partOfSpeech": "noun",
+      "definition": "a person who writes works for the theatre",
+      "translation": "dramaturgo/a",
+      "example": "Lorca was a poet and ___ from Granada.",
+      "answer": "playwright"
+    },
+    {
+      "id": "b2-word-rehearsal-noun",
+      "word": "rehearsal",
+      "partOfSpeech": "noun",
+      "definition": "a practice of a play, concert, etc. before the real performance",
+      "translation": "ensayo",
+      "example": "The actors have a final ___ the night before the show opens.",
+      "answer": "rehearsal"
+    },
+    {
+      "id": "b2-word-audition-noun",
+      "word": "audition",
+      "partOfSpeech": "noun",
+      "definition": "a short performance to show whether you are good enough for a part in a play, film, etc.",
+      "translation": "prueba, casting",
+      "example": "She went to an ___ for a part in a musical.",
+      "answer": "audition"
+    },
+    {
+      "id": "b2-word-genre-noun",
+      "word": "genre",
+      "partOfSpeech": "noun",
+      "definition": "a particular type of art, music, film or writing",
+      "translation": "género",
+      "example": "Science fiction is my favourite ___ of film.",
+      "answer": "genre"
+    },
+    {
+      "id": "b2-word-sketch-noun",
+      "word": "sketch",
+      "partOfSpeech": "noun",
+      "definition": "a quick, simple drawing",
+      "translation": "boceto, esbozo",
+      "example": "The artist made a few ___ of the cathedral before he started painting it.",
+      "answer": "sketches"
+    },
+    {
+      "id": "b2-word-exhibit-verb",
+      "word": "exhibit",
+      "partOfSpeech": "verb",
+      "definition": "to show works of art in a museum or gallery",
+      "translation": "exponer",
+      "example": "The museum ___ works by young local artists every spring.",
+      "answer": "exhibits"
+    },
+    {
+      "id": "b2-word-ballet-noun",
+      "word": "ballet",
+      "partOfSpeech": "noun",
+      "definition": "a type of dance that tells a story with music but no words",
+      "translation": "ballet",
+      "example": "She has danced ___ since she was four and now performs with a national company.",
+      "answer": "ballet"
+    },
+    {
+      "id": "b2-word-conductor-noun",
+      "word": "conductor",
+      "partOfSpeech": "noun",
+      "definition": "a person who stands in front of an orchestra and directs it",
+      "translation": "director/a de orquesta",
+      "example": "The ___ raised his arms and the music began.",
+      "answer": "conductor"
+    },
+    {
+      "id": "b2-word-melody-noun",
+      "word": "melody",
+      "partOfSpeech": "noun",
+      "definition": "a tune; the main musical line of a song",
+      "translation": "melodía",
+      "example": "I can remember the ___ of the song, but not the words.",
+      "answer": "melody"
+    },
+    {
+      "id": "b2-word-lyrics-noun",
+      "word": "lyrics",
+      "partOfSpeech": "noun",
+      "definition": "the words of a song",
+      "translation": "letra (de una canción)",
+      "example": "I love the music, but I can't understand the ___.",
+      "answer": "lyrics"
+    },
+    {
+      "id": "b2-word-bestseller-noun",
+      "word": "bestseller",
+      "partOfSpeech": "noun",
+      "definition": "a book that a very large number of people buy",
+      "translation": "superventas",
+      "example": "Her first novel became an international ___.",
+      "answer": "bestseller",
+      "accepted": ["best-seller"]
+    },
+    {
+      "id": "b2-word-narrator-noun",
+      "word": "narrator",
+      "partOfSpeech": "noun",
+      "definition": "the person who tells the story in a book or film",
+      "translation": "narrador/a",
+      "example": "The ___ of the novel is a ten-year-old boy.",
+      "answer": "narrator"
+    },
+    {
+      "id": "b2-word-plot-noun",
+      "word": "plot",
+      "partOfSpeech": "noun",
+      "definition": "the series of events that form the story of a book or film",
+      "translation": "trama, argumento",
+      "example": "The ___ of the film was so complicated that I got lost halfway through.",
+      "answer": "plot"
+    },
+    {
+      "id": "b2-word-venue-noun",
+      "word": "venue",
+      "partOfSpeech": "noun",
+      "definition": "the place where an event such as a concert takes place",
+      "translation": "recinto, sede",
+      "example": "The concert was moved to a bigger ___ because so many tickets were sold.",
+      "answer": "venue"
+    },
+    {
+      "id": "b2-word-carnival-noun",
+      "word": "carnival",
+      "partOfSpeech": "noun",
+      "definition": "a public festival with music, costumes and dancing in the streets",
+      "translation": "carnaval",
+      "example": "Cádiz is famous for its ___ in February.",
+      "answer": "carnival"
+    },
+    {
+      "id": "b2-word-contemporary-adj",
+      "word": "contemporary",
+      "partOfSpeech": "adjective",
+      "definition": "belonging to the present time",
+      "translation": "contemporáneo",
+      "example": "Picasso's work is modern art; ___ art is made by artists who are alive today.",
+      "answer": "contemporary"
+    },
+    {
+      "id": "b2-word-legend-noun",
+      "word": "legend",
+      "partOfSpeech": "noun",
+      "definition": "an old story that may or may not be true",
+      "translation": "leyenda",
+      "example": "According to ___, the castle is haunted by a Moorish princess.",
+      "answer": "legend"
+    },
+    {
+      "id": "b2-word-clap-verb",
+      "word": "clap",
+      "partOfSpeech": "verb",
+      "definition": "to hit your hands together several times to show that you liked something",
+      "translation": "aplaudir",
+      "example": "The audience ___ along to the music during the last song.",
+      "answer": "clapped"
+    },
+    {
+      "id": "b2-word-cast-noun",
+      "word": "cast",
+      "partOfSpeech": "noun",
+      "definition": "all the actors in a film or play",
+      "translation": "reparto",
+      "example": "The film has a brilliant ___, including three Oscar winners.",
+      "answer": "cast"
+    },
+    {
+      "id": "b2-word-sculpture-noun",
+      "word": "sculpture",
+      "partOfSpeech": "noun",
+      "definition": "a work of art made by shaping stone, wood, metal, etc.",
+      "translation": "escultura",
+      "example": "She makes abstract ___ out of old car parts and broken bicycles.",
+      "answer": "sculptures"
+    },
+    {
+      "id": "b2-word-portrait-noun",
+      "word": "portrait",
+      "partOfSpeech": "noun",
+      "definition": "a painting or photograph of a person",
+      "translation": "retrato",
+      "example": "Goya painted a famous ___ of the king and his family.",
+      "answer": "portrait"
+    },
+    {
+      "id": "b2-word-poetry-noun",
+      "word": "poetry",
+      "partOfSpeech": "noun",
+      "definition": "writing arranged in short lines, often with rhyme and rhythm",
+      "translation": "poesía",
+      "example": "Lorca's ___ is full of images of the moon and death.",
+      "answer": "poetry"
+    },
+    {
+      "id": "b2-word-critic-noun",
+      "word": "critic",
+      "partOfSpeech": "noun",
+      "definition": "a person whose job is to give opinions about films, books, music, etc.",
+      "translation": "crítico/a",
+      "example": "The film ___ gave the movie only two stars out of five.",
+      "answer": "critic"
+    },
+    {
+      "id": "b2-word-orchestra-noun",
+      "word": "orchestra",
+      "partOfSpeech": "noun",
+      "definition": "a large group of musicians who play classical music together",
+      "translation": "orquesta",
+      "example": "She plays the violin in the city's symphony ___.",
+      "answer": "orchestra"
+    }
+  ]
+}

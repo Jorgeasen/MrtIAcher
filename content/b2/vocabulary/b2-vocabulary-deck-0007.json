@@ -1,0 +1,238 @@
+{
+  "id": "b2-vocabulary-deck-0007",
+  "level": "B2",
+  "topic": "media",
+  "title": "News and the media",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "words": [
+    {
+      "id": "b2-word-tabloid-noun",
+      "word": "tabloid",
+      "partOfSpeech": "noun",
+      "definition": "a newspaper with small pages, a lot of photos and stories about famous people",
+      "translation": "periódico sensacionalista",
+      "example": "The ___ are full of gossip about the singer's divorce.",
+      "answer": "tabloids"
+    },
+    {
+      "id": "b2-word-editorial-noun",
+      "word": "editorial",
+      "partOfSpeech": "noun",
+      "definition": "a newspaper article that gives the paper's own opinion on an issue",
+      "translation": "editorial",
+      "example": "Today's ___ criticises the government's new housing law.",
+      "answer": "editorial"
+    },
+    {
+      "id": "b2-word-caption-noun",
+      "word": "caption",
+      "partOfSpeech": "noun",
+      "definition": "the words printed under a picture to explain what it shows",
+      "translation": "pie de foto",
+      "example": "The ___ under the photo gives the names of everyone in the team.",
+      "answer": "caption"
+    },
+    {
+      "id": "b2-word-broadcaster-noun",
+      "word": "broadcaster",
+      "partOfSpeech": "noun",
+      "definition": "a company that sends out radio or television programmes",
+      "translation": "cadena, emisora",
+      "example": "The BBC is Britain's main public ___.",
+      "answer": "broadcaster"
+    },
+    {
+      "id": "b2-word-publicity-noun",
+      "word": "publicity",
+      "partOfSpeech": "noun",
+      "definition": "the attention given to someone or something by newspapers, television, etc.",
+      "translation": "publicidad, difusión",
+      "example": "The singer's 'secret' wedding was just a ___ stunt to sell her new album.",
+      "answer": "publicity"
+    },
+    {
+      "id": "b2-word-scandal-noun",
+      "word": "scandal",
+      "partOfSpeech": "noun",
+      "definition": "an event that shocks people because it involves bad or dishonest behaviour by important people",
+      "translation": "escándalo",
+      "example": "The mayor lost the election after a ___ about his expenses.",
+      "answer": "scandal"
+    },
+    {
+      "id": "b2-word-correspondent-noun",
+      "word": "correspondent",
+      "partOfSpeech": "noun",
+      "definition": "a journalist who reports from a particular place or on a particular subject",
+      "translation": "corresponsal",
+      "example": "Our Paris ___ sent this report from outside the Élysée Palace.",
+      "answer": "correspondent"
+    },
+    {
+      "id": "b2-word-presenter-noun",
+      "word": "presenter",
+      "partOfSpeech": "noun",
+      "definition": "a person who introduces a TV or radio programme",
+      "translation": "presentador/a",
+      "example": "The ___ welcomed the guests and introduced the first song of the night.",
+      "answer": "presenter"
+    },
+    {
+      "id": "b2-word-publication-noun",
+      "word": "publication",
+      "partOfSpeech": "noun",
+      "definition": "the act of printing a book, article, etc. and making it available to the public",
+      "translation": "publicación",
+      "example": "The novel was banned soon after its ___ in 1936.",
+      "answer": "publication"
+    },
+    {
+      "id": "b2-word-subtitle-noun",
+      "word": "subtitle",
+      "partOfSpeech": "noun",
+      "definition": "words at the bottom of a screen that translate what is being said",
+      "translation": "subtítulo",
+      "example": "I watch British series with English ___ to improve my listening.",
+      "answer": "subtitles"
+    },
+    {
+      "id": "b2-word-soundtrack-noun",
+      "word": "soundtrack",
+      "partOfSpeech": "noun",
+      "definition": "the music that is played during a film",
+      "translation": "banda sonora",
+      "example": "The ___ of that film won an Oscar for best music.",
+      "answer": "soundtrack"
+    },
+    {
+      "id": "b2-word-misleading-adj",
+      "word": "misleading",
+      "partOfSpeech": "adjective",
+      "definition": "giving people the wrong idea or impression",
+      "translation": "engañoso",
+      "example": "The advert was ___: the 'free' holiday actually cost 500 euros.",
+      "answer": "misleading"
+    },
+    {
+      "id": "b2-word-exaggerate-verb",
+      "word": "exaggerate",
+      "partOfSpeech": "verb",
+      "definition": "to make something seem bigger, better or worse than it really is",
+      "translation": "exagerar",
+      "example": "Some newspapers ___ the dangers of new technology to sell more copies.",
+      "answer": "exaggerate"
+    },
+    {
+      "id": "b2-word-journalism-noun",
+      "word": "journalism",
+      "partOfSpeech": "noun",
+      "definition": "the work of collecting, writing and publishing news",
+      "translation": "periodismo",
+      "example": "She studied ___ at university and now works for a local newspaper.",
+      "answer": "journalism"
+    },
+    {
+      "id": "b2-word-quote-verb",
+      "word": "quote",
+      "partOfSpeech": "verb",
+      "definition": "to repeat the exact words that someone said or wrote",
+      "translation": "citar",
+      "example": "The article ___ the mayor as saying that the beach would reopen soon.",
+      "answer": "quoted",
+      "accepted": ["quotes"]
+    },
+    {
+      "id": "b2-word-anonymous-adj",
+      "word": "anonymous",
+      "partOfSpeech": "adjective",
+      "definition": "with a name that is not known or not made public",
+      "translation": "anónimo",
+      "example": "The newspaper received an ___ letter about the corruption at the town hall.",
+      "answer": "anonymous"
+    },
+    {
+      "id": "b2-word-controversy-noun",
+      "word": "controversy",
+      "partOfSpeech": "noun",
+      "definition": "a lot of public disagreement and argument about something",
+      "translation": "polémica",
+      "example": "The decision to close the hospital caused great ___ in the region.",
+      "answer": "controversy"
+    },
+    {
+      "id": "b2-word-follower-noun",
+      "word": "follower",
+      "partOfSpeech": "noun",
+      "definition": "a person who chooses to see another person's posts on social media",
+      "translation": "seguidor/a",
+      "example": "The singer has over five million ___ on Instagram.",
+      "answer": "followers"
+    },
+    {
+      "id": "b2-word-newsworthy-adj",
+      "word": "newsworthy",
+      "partOfSpeech": "adjective",
+      "definition": "interesting or important enough to be reported",
+      "translation": "de interés periodístico",
+      "example": "The editor didn't think the story was ___ enough for the front page.",
+      "answer": "newsworthy"
+    },
+    {
+      "id": "b2-word-fake-adj",
+      "word": "fake",
+      "partOfSpeech": "adjective",
+      "definition": "not real, but made to look real",
+      "translation": "falso",
+      "example": "Be careful what you share: a lot of ___ news spreads on social media.",
+      "answer": "fake"
+    },
+    {
+      "id": "b2-word-bulletin-noun",
+      "word": "bulletin",
+      "partOfSpeech": "noun",
+      "definition": "a short news programme on TV or radio",
+      "translation": "boletín informativo",
+      "example": "We heard about the accident on the nine o'clock news ___.",
+      "answer": "bulletin"
+    },
+    {
+      "id": "b2-word-showbiz-noun",
+      "word": "showbiz",
+      "partOfSpeech": "noun",
+      "definition": "the business of entertainment, such as films, television and pop music",
+      "translation": "mundo del espectáculo, farándula",
+      "example": "She writes about ___ for a celebrity magazine and knows every actor in Hollywood.",
+      "answer": "showbiz"
+    },
+    {
+      "id": "b2-word-manipulate-verb",
+      "word": "manipulate",
+      "partOfSpeech": "verb",
+      "definition": "to influence or control people in a clever and dishonest way",
+      "translation": "manipular",
+      "example": "Some news channels ___ their audience by showing only one side of the story.",
+      "answer": "manipulate"
+    },
+    {
+      "id": "b2-word-transcript-noun",
+      "word": "transcript",
+      "partOfSpeech": "noun",
+      "definition": "a written copy of words that were spoken, for example in an interview",
+      "translation": "transcripción",
+      "example": "You can read a full ___ of the interview on our website.",
+      "answer": "transcript"
+    },
+    {
+      "id": "b2-word-press-noun",
+      "word": "press",
+      "partOfSpeech": "noun",
+      "definition": "newspapers and the journalists who work for them",
+      "translation": "prensa",
+      "example": "The actor refused to speak to the ___ when he left the court.",
+      "answer": "press"
+    }
+  ]
+}

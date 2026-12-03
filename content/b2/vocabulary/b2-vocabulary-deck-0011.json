@@ -1,0 +1,237 @@
+{
+  "id": "b2-vocabulary-deck-0011",
+  "level": "B2",
+  "topic": "society",
+  "title": "Society and social issues",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "words": [
+    {
+      "id": "b2-word-immigrant-noun",
+      "word": "immigrant",
+      "partOfSpeech": "noun",
+      "definition": "a person who has come to live in a country from another country",
+      "translation": "inmigrante",
+      "example": "Many ___ work on the farms and in the greenhouses of Almería.",
+      "answer": "immigrants"
+    },
+    {
+      "id": "b2-word-refugee-noun",
+      "word": "refugee",
+      "partOfSpeech": "noun",
+      "definition": "a person who has been forced to leave their country because of war or danger",
+      "translation": "refugiado/a",
+      "example": "Thousands of ___ crossed the border to escape the fighting.",
+      "answer": "refugees"
+    },
+    {
+      "id": "b2-word-racism-noun",
+      "word": "racism",
+      "partOfSpeech": "noun",
+      "definition": "unfair treatment of people because of their skin colour or ethnic origin",
+      "translation": "racismo",
+      "example": "The footballer spoke out against ___ after fans insulted him.",
+      "answer": "racism"
+    },
+    {
+      "id": "b2-word-discriminate-verb",
+      "word": "discriminate",
+      "partOfSpeech": "verb",
+      "definition": "to treat a person or group worse than others",
+      "translation": "discriminar",
+      "example": "It is illegal to ___ against workers because of their age.",
+      "answer": "discriminate"
+    },
+    {
+      "id": "b2-word-welfare-noun",
+      "word": "welfare",
+      "partOfSpeech": "noun",
+      "definition": "help, especially money, that the state gives to people who need it",
+      "translation": "bienestar, ayudas sociales",
+      "example": "Spain's ___ state pays for free healthcare, pensions and unemployment benefit.",
+      "answer": "welfare"
+    },
+    {
+      "id": "b2-word-stereotype-noun",
+      "word": "stereotype",
+      "partOfSpeech": "noun",
+      "definition": "a fixed idea about what a type of person is like, which is often wrong",
+      "translation": "estereotipo",
+      "example": "The film plays with the ___ that all Spanish people love flamenco.",
+      "answer": "stereotype"
+    },
+    {
+      "id": "b2-word-community-noun",
+      "word": "community",
+      "partOfSpeech": "noun",
+      "definition": "the people who live in one area, or who share the same origin or interests",
+      "translation": "comunidad",
+      "example": "The local ___ raised money to repair the old church.",
+      "answer": "community"
+    },
+    {
+      "id": "b2-word-tolerant-adj",
+      "word": "tolerant",
+      "partOfSpeech": "adjective",
+      "definition": "willing to accept beliefs or ways of living that are different from your own",
+      "translation": "tolerante",
+      "example": "Young people today are more ___ of different lifestyles than their grandparents were.",
+      "answer": "tolerant"
+    },
+    {
+      "id": "b2-word-ethnic-adj",
+      "word": "ethnic",
+      "partOfSpeech": "adjective",
+      "definition": "connected with a group of people who share the same culture or origin",
+      "translation": "étnico",
+      "example": "London has many ___ minorities, each with its own food and festivals.",
+      "answer": "ethnic"
+    },
+    {
+      "id": "b2-word-sexism-noun",
+      "word": "sexism",
+      "partOfSpeech": "noun",
+      "definition": "unfair treatment of people, especially women, because of their gender",
+      "translation": "sexismo",
+      "example": "She wrote a book about ___ in the world of football.",
+      "answer": "sexism"
+    },
+    {
+      "id": "b2-word-abuse-noun",
+      "word": "abuse",
+      "partOfSpeech": "noun",
+      "definition": "cruel or violent treatment of someone",
+      "translation": "maltrato, abuso",
+      "example": "Children who suffer ___ at home need protection.",
+      "answer": "abuse"
+    },
+    {
+      "id": "b2-word-dignity-noun",
+      "word": "dignity",
+      "partOfSpeech": "noun",
+      "definition": "the respect that every person deserves",
+      "translation": "dignidad",
+      "example": "Elderly people in care homes should be treated with ___.",
+      "answer": "dignity"
+    },
+    {
+      "id": "b2-word-rights-noun",
+      "word": "rights",
+      "partOfSpeech": "noun",
+      "definition": "the things that the law says everyone is allowed to have or do",
+      "translation": "derechos",
+      "example": "Women fought for equal ___ for decades.",
+      "answer": "rights"
+    },
+    {
+      "id": "b2-word-integrate-verb",
+      "word": "integrate",
+      "partOfSpeech": "verb",
+      "definition": "to become part of a group or society",
+      "translation": "integrarse",
+      "example": "Learning the language helps newcomers to ___ into their new community.",
+      "answer": "integrate"
+    },
+    {
+      "id": "b2-word-addiction-noun",
+      "word": "addiction",
+      "partOfSpeech": "noun",
+      "definition": "the condition of being unable to stop taking drugs, drinking alcohol, etc.",
+      "translation": "adicción",
+      "example": "He finally got treatment for his ___ to gambling.",
+      "answer": "addiction"
+    },
+    {
+      "id": "b2-word-gambling-noun",
+      "word": "gambling",
+      "partOfSpeech": "noun",
+      "definition": "risking money on games of cards, horse races, etc.",
+      "translation": "juego (de apuestas)",
+      "example": "Online ___ is becoming a serious problem among teenagers.",
+      "answer": "gambling"
+    },
+    {
+      "id": "b2-word-outsider-noun",
+      "word": "outsider",
+      "partOfSpeech": "noun",
+      "definition": "a person who is not accepted as a member of a group",
+      "translation": "forastero/a, marginado/a",
+      "example": "Even after ten years in the village, he still felt like an ___.",
+      "answer": "outsider"
+    },
+    {
+      "id": "b2-word-privilege-noun",
+      "word": "privilege",
+      "partOfSpeech": "noun",
+      "definition": "a special advantage that only some people have",
+      "translation": "privilegio",
+      "example": "Education should be a right for everyone, not a ___ for the rich.",
+      "answer": "privilege"
+    },
+    {
+      "id": "b2-word-poverty-noun",
+      "word": "poverty",
+      "partOfSpeech": "noun",
+      "definition": "the state of being very poor",
+      "translation": "pobreza",
+      "example": "One in four children in the region lives in ___.",
+      "answer": "poverty"
+    },
+    {
+      "id": "b2-word-homeless-adj",
+      "word": "homeless",
+      "partOfSpeech": "adjective",
+      "definition": "having nowhere to live",
+      "translation": "sin hogar",
+      "example": "The charity runs a shelter for ___ people in the city centre.",
+      "answer": "homeless"
+    },
+    {
+      "id": "b2-word-charity-noun",
+      "word": "charity",
+      "partOfSpeech": "noun",
+      "definition": "an organisation that collects money to help people in need",
+      "translation": "organización benéfica",
+      "example": "All the money from the concert went to a ___ that helps refugees.",
+      "answer": "charity"
+    },
+    {
+      "id": "b2-word-equality-noun",
+      "word": "equality",
+      "partOfSpeech": "noun",
+      "definition": "the fact of having the same rights and chances as everyone else",
+      "translation": "igualdad",
+      "example": "The law guarantees ___ between men and women at work.",
+      "answer": "equality"
+    },
+    {
+      "id": "b2-word-prejudice-noun",
+      "word": "prejudice",
+      "partOfSpeech": "noun",
+      "definition": "an unfair opinion about a person or group that is not based on facts",
+      "translation": "prejuicio",
+      "example": "She tried to overcome her ___ and get to know her new neighbours.",
+      "answer": "prejudice"
+    },
+    {
+      "id": "b2-word-unemployment-noun",
+      "word": "unemployment",
+      "partOfSpeech": "noun",
+      "definition": "the situation in which people want a job but cannot find one",
+      "translation": "desempleo, paro",
+      "example": "Youth ___ in Spain is among the highest in Europe.",
+      "answer": "unemployment"
+    },
+    {
+      "id": "b2-word-minority-noun",
+      "word": "minority",
+      "partOfSpeech": "noun",
+      "definition": "a small group within a larger group that is different in race, religion, etc.",
+      "translation": "minoría",
+      "example": "The Roma are the largest ___ in Europe.",
+      "answer": "minority"
+    }
+  ]
+}

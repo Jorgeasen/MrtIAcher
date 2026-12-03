@@ -1,0 +1,238 @@
+{
+  "id": "b2-vocabulary-deck-0016",
+  "level": "B2",
+  "topic": "personality",
+  "title": "Character and emotions",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "words": [
+    {
+      "id": "b2-word-arrogant-adj",
+      "word": "arrogant",
+      "partOfSpeech": "adjective",
+      "definition": "thinking that you are better or more important than other people",
+      "translation": "arrogante",
+      "example": "He's so ___ that he never listens to anyone else's ideas.",
+      "answer": "arrogant"
+    },
+    {
+      "id": "b2-word-bossy-adj",
+      "word": "bossy",
+      "partOfSpeech": "adjective",
+      "definition": "always telling other people what to do",
+      "translation": "mandón",
+      "example": "My older sister was very ___ when we were children.",
+      "answer": "bossy"
+    },
+    {
+      "id": "b2-word-cheeky-adj",
+      "word": "cheeky",
+      "partOfSpeech": "adjective",
+      "definition": "rude in a funny way, without showing respect",
+      "translation": "descarado",
+      "example": "Don't be ___ to your grandmother!",
+      "answer": "cheeky"
+    },
+    {
+      "id": "b2-word-moody-adj",
+      "word": "moody",
+      "partOfSpeech": "adjective",
+      "definition": "whose feelings change quickly, and who is often bad-tempered",
+      "translation": "de humor cambiante",
+      "example": "Teenagers can be ___: happy one minute and angry the next.",
+      "answer": "moody"
+    },
+    {
+      "id": "b2-word-sensible-adj",
+      "word": "sensible",
+      "partOfSpeech": "adjective",
+      "definition": "able to make good decisions based on reason",
+      "translation": "sensato",
+      "example": "It was ___ to take an umbrella, because it rained all day.",
+      "answer": "sensible"
+    },
+    {
+      "id": "b2-word-sensitive-adj",
+      "word": "sensitive",
+      "partOfSpeech": "adjective",
+      "definition": "easily upset by what other people say or do",
+      "translation": "sensible, susceptible",
+      "example": "Be careful what you say; he's very ___ about his weight.",
+      "answer": "sensitive"
+    },
+    {
+      "id": "b2-word-modest-adj",
+      "word": "modest",
+      "partOfSpeech": "adjective",
+      "definition": "not talking much about your own abilities or achievements",
+      "translation": "modesto",
+      "example": "She's very ___ about her success and never boasts.",
+      "answer": "modest"
+    },
+    {
+      "id": "b2-word-thoughtful-adj",
+      "word": "thoughtful",
+      "partOfSpeech": "adjective",
+      "definition": "kind and always considering what other people need",
+      "translation": "considerado, atento",
+      "example": "It was very ___ of you to bring me flowers.",
+      "answer": "thoughtful"
+    },
+    {
+      "id": "b2-word-reluctant-adj",
+      "word": "reluctant",
+      "partOfSpeech": "adjective",
+      "definition": "not wanting to do something",
+      "translation": "reacio",
+      "example": "He was ___ to lend me his car, but in the end he agreed.",
+      "answer": "reluctant"
+    },
+    {
+      "id": "b2-word-impulsive-adj",
+      "word": "impulsive",
+      "partOfSpeech": "adjective",
+      "definition": "acting suddenly without thinking first",
+      "translation": "impulsivo",
+      "example": "He is very ___ and once bought a car the same day he saw it.",
+      "answer": "impulsive"
+    },
+    {
+      "id": "b2-word-optimistic-adj",
+      "word": "optimistic",
+      "partOfSpeech": "adjective",
+      "definition": "expecting good things to happen",
+      "translation": "optimista",
+      "example": "I'm ___ that we'll win on Saturday.",
+      "answer": "optimistic"
+    },
+    {
+      "id": "b2-word-pessimistic-adj",
+      "word": "pessimistic",
+      "partOfSpeech": "adjective",
+      "definition": "always expecting bad things to happen",
+      "translation": "pesimista",
+      "example": "Don't be so ___; I'm sure the exam went well.",
+      "answer": "pessimistic"
+    },
+    {
+      "id": "b2-word-furious-adj",
+      "word": "furious",
+      "partOfSpeech": "adjective",
+      "definition": "extremely angry",
+      "translation": "furioso",
+      "example": "Dad was ___ when he saw the scratch on his new car.",
+      "answer": "furious"
+    },
+    {
+      "id": "b2-word-astonished-adj",
+      "word": "astonished",
+      "partOfSpeech": "adjective",
+      "definition": "very surprised",
+      "translation": "asombrado",
+      "example": "We were ___ to hear that she had won the lottery.",
+      "answer": "astonished"
+    },
+    {
+      "id": "b2-word-thrilled-adj",
+      "word": "thrilled",
+      "partOfSpeech": "adjective",
+      "definition": "very pleased and excited",
+      "translation": "encantado, entusiasmado",
+      "example": "I'm ___ that you can come to the wedding!",
+      "answer": "thrilled"
+    },
+    {
+      "id": "b2-word-relieved-adj",
+      "word": "relieved",
+      "partOfSpeech": "adjective",
+      "definition": "happy because something unpleasant has stopped or has not happened",
+      "translation": "aliviado",
+      "example": "I was so ___ when the doctor said it was nothing serious.",
+      "answer": "relieved"
+    },
+    {
+      "id": "b2-word-irritated-adj",
+      "word": "irritated",
+      "partOfSpeech": "adjective",
+      "definition": "annoyed, especially by something that continues",
+      "translation": "irritado, molesto",
+      "example": "She was ___ by the constant noise from the building site.",
+      "answer": "irritated"
+    },
+    {
+      "id": "b2-word-grief-noun",
+      "word": "grief",
+      "partOfSpeech": "noun",
+      "definition": "great sadness, especially when someone dies",
+      "translation": "dolor, pena",
+      "example": "She was overcome with ___ after her husband's death.",
+      "answer": "grief"
+    },
+    {
+      "id": "b2-word-witty-adj",
+      "word": "witty",
+      "partOfSpeech": "adjective",
+      "definition": "clever and funny in the way you use words",
+      "translation": "ingenioso, ocurrente",
+      "example": "His speech was so ___ that everyone was laughing.",
+      "answer": "witty"
+    },
+    {
+      "id": "b2-word-naughty-adj",
+      "word": "naughty",
+      "partOfSpeech": "adjective",
+      "definition": "(of a child) behaving badly and not doing what they are told",
+      "translation": "travieso",
+      "example": "The ___ boy hid his sister's shoes in the garden.",
+      "answer": "naughty"
+    },
+    {
+      "id": "b2-word-clumsy-adj",
+      "word": "clumsy",
+      "partOfSpeech": "adjective",
+      "definition": "often dropping or breaking things, or falling over",
+      "translation": "torpe",
+      "example": "I'm so ___; I've broken another glass.",
+      "answer": "clumsy"
+    },
+    {
+      "id": "b2-word-determined-adj",
+      "word": "determined",
+      "partOfSpeech": "adjective",
+      "definition": "having a strong wish to do something and not letting anything stop you",
+      "translation": "decidido",
+      "example": "She failed last year, but she is ___ to pass the exam this time.",
+      "answer": "determined"
+    },
+    {
+      "id": "b2-word-temper-noun",
+      "word": "temper",
+      "partOfSpeech": "noun",
+      "definition": "a tendency to become angry very quickly",
+      "translation": "mal genio",
+      "example": "He lost his ___ and started shouting at the referee.",
+      "answer": "temper"
+    },
+    {
+      "id": "b2-word-frustrated-adj",
+      "word": "frustrated",
+      "partOfSpeech": "adjective",
+      "definition": "annoyed because you cannot do or achieve what you want",
+      "translation": "frustrado",
+      "example": "I get ___ when I cannot express myself in English.",
+      "answer": "frustrated"
+    },
+    {
+      "id": "b2-word-open-minded-adj",
+      "word": "open-minded",
+      "partOfSpeech": "adjective",
+      "definition": "willing to accept new ideas and opinions",
+      "translation": "abierto de mente",
+      "example": "My grandparents are very ___ and are always happy to try new things.",
+      "answer": "open-minded",
+      "accepted": ["open minded"]
+    }
+  ]
+}
