@@ -6,7 +6,7 @@
   "slot": "writing-2",
   "topic": "school trips",
   "title": "A museum visit for an exchange group",
-  "instructions": "You help the parents' association at your children's school, which is organising an exchange with a school in England. One of the English teachers, Mr Hughes, has written to you. Read his email and the information from the science museum. Then write an email to Mr Hughes.",
+  "instructions": "You help the parents' association at your children's school, which is organising an exchange with a school in England. A teacher from the English school, Mr Hughes, has written to you. Read his email and the information from the science museum. Then write an email to Mr Hughes.",
   "points": [
     "Introduce yourself briefly and thank Mr Hughes for his message.",
     "Recommend a day and a plan for the visit that suit his group, and explain the cost.",
@@ -34,7 +34,7 @@
         "heading": "Prices",
         "facts": [
           "Students: 6 euros with a guided tour, 4 euros without a guided tour.",
-          "Planetarium show at 12:30 every day: 3 euros extra per person.",
+          "Planetarium show at 12:30 every day, in Spanish and English: 3 euros extra per person.",
           "Teachers with school groups enter free, including the planetarium (one teacher for every ten students)."
         ]
       },
