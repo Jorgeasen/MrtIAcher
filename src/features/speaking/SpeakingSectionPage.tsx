@@ -324,6 +324,7 @@ function SectionRunner({
           text={voicePass}
           label={t('speaking.copyPass')}
           boxLabel={t('speaking.passLabel')}
+          variant="secondary"
         />
       </div>
     );

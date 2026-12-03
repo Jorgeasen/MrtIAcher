@@ -115,6 +115,9 @@ export function SpeakingHome() {
     });
   }
 
+  // «Continue» is the main action while something is in progress.
+  const sectionVariant = inProgress ? 'secondary' : 'primary';
+
   return (
     <SkillFrame title={t('nav.speaking')} subtitle={t('speaking.level', { level })}>
       {!recordingSupported && (
@@ -165,12 +168,16 @@ export function SpeakingHome() {
 
           <Card as="section" className="space-y-2">
             {sectionPossible ? (
-              <Link to="/speaking/section" className={buttonClass('primary')}>
+              <Link to="/speaking/section" className={buttonClass(sectionVariant)}>
                 {sectionLabel}
               </Link>
             ) : (
               <>
-                <Button disabled aria-describedby="speaking-section-reason">
+                <Button
+                  variant={sectionVariant}
+                  disabled
+                  aria-describedby="speaking-section-reason"
+                >
                   {sectionLabel}
                 </Button>
                 <p id="speaking-section-reason" className="text-sm text-ink/75">

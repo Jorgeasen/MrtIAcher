@@ -23,15 +23,14 @@ export function taskCrumb(
   return part > 0 ? t('task.crumb', { activity, n: part }) : activity;
 }
 
-/** The labels under a writing task's title: task type, word range and level. */
+/** The labels under a writing task's title: task type, word range (when set) and level. */
 export function writingChips(
   task: { type: string; level: Level },
   spec: { wordsMin?: number | undefined; wordsMax?: number | undefined },
   t: TFunction,
 ): string[] {
-  return [
-    t(`taskType.${task.type}`),
-    t('writing.wordsChip', { min: spec.wordsMin ?? 0, max: spec.wordsMax ?? 0 }),
-    task.level,
-  ];
+  const { wordsMin: min, wordsMax: max } = spec;
+  const words =
+    min !== undefined && max !== undefined ? [t('writing.wordsChip', { min, max })] : [];
+  return [t(`taskType.${task.type}`), ...words, task.level];
 }

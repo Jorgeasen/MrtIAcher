@@ -2,16 +2,20 @@ import { useTranslation } from 'react-i18next';
 import type { WritingCoproductionContent } from '../../content/writingContent';
 import { Card } from '../../ui/Card';
 
-/** The infographic of a mediation task: a card with the mediation strip on top. */
+/**
+ * The infographic of a mediation task: a card with the mediation strip on top, or (`embedded`)
+ * plain content inside another card that already has the strip.
+ */
 export function InfographicCard({
   infographic,
+  embedded = false,
 }: {
   infographic: WritingCoproductionContent['infographic'];
+  embedded?: boolean;
 }) {
   const { t } = useTranslation();
-  return (
-    <Card className="min-w-0 space-y-3 overflow-hidden break-words">
-      <div aria-hidden="true" className="-mx-4 -mt-4 h-1.5 bg-skill-mediation-accent" />
+  const body = (
+    <>
       <h3 className="text-base font-extrabold">{infographic.title}</h3>
       <div className="grid gap-3 sm:grid-cols-2">
         {infographic.sections.map((section) => (
@@ -28,6 +32,13 @@ export function InfographicCard({
       <p className="text-xs text-ink/75">
         {t('writing.infographicSource', { source: infographic.source })}
       </p>
+    </>
+  );
+  if (embedded) return <div className="min-w-0 space-y-3 break-words">{body}</div>;
+  return (
+    <Card className="min-w-0 space-y-3 overflow-hidden break-words">
+      <div aria-hidden="true" className="-mx-4 -mt-4 h-1.5 bg-skill-mediation-accent" />
+      {body}
     </Card>
   );
 }

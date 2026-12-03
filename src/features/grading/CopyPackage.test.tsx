@@ -68,3 +68,11 @@ it('takes another label for the button and the fallback box', async () => {
   await user.click(screen.getByRole('button', { name: 'Copy examiner pass' }));
   expect(await screen.findByRole('textbox', { name: 'Examiner pass' })).toHaveValue(PACKAGE);
 });
+
+it('is a primary button by default and secondary when asked', () => {
+  const { unmount } = render(<CopyPackage text={PACKAGE} />);
+  expect(screen.getByRole('button', { name: 'Copy package' })).toHaveClass('bg-saffron');
+  unmount();
+  render(<CopyPackage text={PACKAGE} variant="secondary" />);
+  expect(screen.getByRole('button', { name: 'Copy package' })).not.toHaveClass('bg-saffron');
+});

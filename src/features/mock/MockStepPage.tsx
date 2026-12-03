@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link, Navigate, useParams } from 'react-router';
 import { LINK_CLASS } from '../../ui/linkClass';
+import { SkillFrame } from '../../ui/SkillFrame';
 import { SectionPage } from '../section/SectionPage';
 import { SpeakingSectionPage } from '../speaking/SpeakingSectionPage';
 import { WritingSectionPage } from '../writing/WritingSectionPage';
@@ -13,16 +14,22 @@ export function MockStepPage() {
   const { mockId, index } = useParams();
   const { view, mode } = useMockStep(mockId, index);
 
-  if (view.phase === 'loading') return <p>{t('practice.loading')}</p>;
+  if (view.phase === 'loading') {
+    return (
+      <SkillFrame title={t('nav.mockExam')} skill="mock">
+        <p>{t('practice.loading')}</p>
+      </SkillFrame>
+    );
+  }
   if (view.phase === 'closed') return <Navigate to={mockId ? mockPath(mockId) : '/mock'} replace />;
   if (view.phase === 'error' || !mode) {
     return (
-      <div className="space-y-3">
+      <SkillFrame title={t('nav.mockExam')} skill="mock">
         <p>{t('practice.loadError')}</p>
         <Link to="/mock" className={LINK_CLASS}>
           {t('practice.back')}
         </Link>
-      </div>
+      </SkillFrame>
     );
   }
 

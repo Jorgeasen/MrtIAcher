@@ -69,7 +69,7 @@ export function SpeakingCard({ task, spec }: { task: SpeakingTaskContent; spec?:
             <h2 className={label}>{t('speaking.card.focus')}</h2>
             <p>{task.mediationFocus}</p>
           </div>
-          <InfographicCard infographic={task.infographic} />
+          <InfographicCard infographic={task.infographic} embedded />
         </>
       )}
     </Card>

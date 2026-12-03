@@ -13,8 +13,11 @@ export function CopyPackage({
   text,
   label,
   boxLabel,
+  variant = 'primary',
 }: {
   text: string;
+  /** Secondary when another action on the screen is the main one. */
+  variant?: 'primary' | 'secondary';
   /** Button text; "Copy package" by default. */
   label?: string;
   /** Label of the fallback box; "Correction package" by default. */
@@ -39,7 +42,9 @@ export function CopyPackage({
 
   return (
     <div className="space-y-2">
-      <Button onClick={() => void copy()}>{label ?? t('writing.grading.copy')}</Button>
+      <Button variant={variant} onClick={() => void copy()}>
+        {label ?? t('writing.grading.copy')}
+      </Button>
       {state === 'copied' && (
         <p role="status" className="text-sm font-semibold text-success">
           {t('writing.grading.copied')}

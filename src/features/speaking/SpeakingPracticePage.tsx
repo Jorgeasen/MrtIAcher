@@ -402,7 +402,7 @@ function PassButtons({
       {transcriptPackage !== undefined && (
         <div className="space-y-1">
           <p className="text-sm text-ink/75">{t('speaking.packageHint')}</p>
-          <CopyPackage text={transcriptPackage} />
+          <CopyPackage text={transcriptPackage} variant="secondary" />
         </div>
       )}
       <div className="space-y-1">
@@ -411,6 +411,7 @@ function PassButtons({
           text={voicePass}
           label={t('speaking.copyPass')}
           boxLabel={t('speaking.passLabel')}
+          variant="secondary"
         />
       </div>
     </div>

@@ -120,6 +120,9 @@ export function WritingHome() {
     });
   }
 
+  // «Continue» is the main action while something is in progress.
+  const sectionVariant = inProgress ? 'secondary' : 'primary';
+
   return (
     <SkillFrame title={t('nav.writing')} subtitle={t('writing.level', { level })}>
       {inProgress && (
@@ -179,13 +182,13 @@ export function WritingHome() {
             {sectionPossible ? (
               <Link
                 to={`/writing/section${mediumQuery(medium)}`}
-                className={buttonClass('primary')}
+                className={buttonClass(sectionVariant)}
               >
                 {t('activity.fullSection', { minutes: spec.durationMinutes })}
               </Link>
             ) : (
               <>
-                <Button disabled aria-describedby="writing-section-reason">
+                <Button variant={sectionVariant} disabled aria-describedby="writing-section-reason">
                   {t('activity.fullSection', { minutes: spec.durationMinutes })}
                 </Button>
                 <p id="writing-section-reason" className="text-sm text-ink/75">

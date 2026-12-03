@@ -37,6 +37,16 @@ function open(id: string, repos: Repositories = createMemoryRepositories(), sear
   });
 }
 
+it("has the task's title as the page's only h1, with its crumb and chips", async () => {
+  open(PRODUCTION);
+  await screen.findByRole('textbox', { name: 'Your answer' });
+  const headings = screen.getAllByRole('heading', { level: 1 });
+  expect(headings).toHaveLength(1);
+  expect(headings[0]).toHaveTextContent('A new hobby');
+  expect(screen.getByText('Writing · Part 1')).toBeInTheDocument();
+  expect(screen.getByText('125–150 words')).toBeInTheDocument();
+});
+
 it('writes a task without a clock and hands it in after confirmation', async () => {
   const { repos } = open(PRODUCTION);
   const box = await screen.findByRole('textbox', { name: 'Your answer' });
