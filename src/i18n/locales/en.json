@@ -109,6 +109,7 @@
     "creditsTitle": "Credits",
     "creditsVoices": "Synthetic voices generated with Piper using the VCTK and LibriTTS-R models (CC BY 4.0).",
     "creditsVocabulary": "Vocabulary level data: CEFR-J Vocabulary Profile (Tono Lab, TUFS).",
+    "creditsFonts": "Fonts: Young Serif, Archivo and Archivo Narrow (SIL Open Font License 1.1).",
     "creditsPiper": "Piper",
     "creditsVctk": "VCTK",
     "creditsLibritts": "LibriTTS-R",
@@ -618,6 +619,14 @@
       "learning_one": "{{count}} word in learning",
       "learning_other": "{{count}} words in learning",
       "open": "Go to vocabulary"
+    }
+  },
+  "ui": {
+    "markBar": {
+      "value": "{{mark}} out of 10, pass mark {{min}}",
+      "pending": "pending",
+      "pendingLabel": "Mark pending, pass mark {{min}}",
+      "none": "No mark yet, pass mark {{min}}"
     }
   }
 }

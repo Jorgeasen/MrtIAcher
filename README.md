@@ -44,6 +44,7 @@ Documento de diseño: [docs/superpowers/specs/2026-12-01-mrtiacher-design.md](do
 
 - Voces sintéticas generadas con [Piper](https://github.com/rhasspy/piper) a partir de los modelos entrenados con VCTK ([CC BY 4.0](https://datashare.ed.ac.uk/handle/10283/3443), Univ. de Edimburgo) y LibriTTS-R ([CC BY 4.0](https://www.openslr.org/141/)). Detalles en [docs/content/voices.md](docs/content/voices.md).
 - Datos de nivel de vocabulario: [CEFR-J Vocabulary Profile](https://github.com/openlanguageprofiles/olp-en-cefrj) (Tono Lab, TUFS; uso comercial permitido citando la fuente). Detalles en [docs/content/level-check.md](docs/content/level-check.md).
+- Tipografías [Young Serif](https://fontsource.org/fonts/young-serif), [Archivo](https://fontsource.org/fonts/archivo) y [Archivo Narrow](https://fontsource.org/fonts/archivo-narrow) ([SIL Open Font License 1.1](https://openfontlicense.org)), servidas desde la propia app con los paquetes de Fontsource.
 
 ## Licencia
 

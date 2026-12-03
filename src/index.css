@@ -1,1 +1,59 @@
 @import 'tailwindcss';
+
+/* Design tokens (spec 2026-12-03-visual-redesign §5). */
+@theme {
+  --color-cobalt: #123c8c;
+  --color-ink: #0f2340;
+  --color-saffron: #f2b632;
+  --color-canvas: #f6f8fb;
+  --color-surface: #ffffff;
+  --color-line: #e3e9f3;
+
+  /* Per skill: a light background (with `ink` text) and an accent for the strip, crumbs and
+     icons. Every accent has contrast >= 4.5:1 on white, on `canvas` and on its own background. */
+  --color-skill-reading: #ffd3bf;
+  --color-skill-reading-accent: #9a4a24;
+  --color-skill-listening: #bfe6ea;
+  --color-skill-listening-accent: #1a6670;
+  --color-skill-writing: #ffe7a3;
+  --color-skill-writing-accent: #7a5200;
+  --color-skill-speaking: #d3efcc;
+  --color-skill-speaking-accent: #2e6b2a;
+  --color-skill-mediation: #e3d8fb;
+  --color-skill-mediation-accent: #5b3fa8;
+
+  --font-serif: 'Young Serif', ui-serif, Georgia, serif;
+  --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-narrow: 'Archivo Narrow', 'Archivo', ui-sans-serif, system-ui, sans-serif;
+
+  /* Soft, cobalt-tinted shadows, only for raised cards. */
+  --shadow-card: 0 2px 10px rgb(18 60 140 / 0.08);
+  --shadow-raised: 0 6px 20px rgb(18 60 140 / 0.15);
+}
+
+/* Azulejo: dots and arcs in translucent white on cobalt. Only for the large header. */
+@utility azulejo {
+  background-color: var(--color-cobalt);
+  background-image:
+    radial-gradient(circle at 12px 12px, rgb(255 255 255 / 0.16) 3px, transparent 4px),
+    radial-gradient(circle at 0 0, transparent 9px, rgb(255 255 255 / 0.09) 10px, transparent 11px);
+  background-size: 24px 24px;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-cobalt);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

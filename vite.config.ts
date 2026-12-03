@@ -6,7 +6,7 @@ import { configDefaults } from 'vitest/config';
 import { VitePWA } from 'vite-plugin-pwa';
 import { contentIndexPlugin } from './scripts/lib/contentIndex.ts';
 
-const themeColor = '#4f46e5';
+const themeColor = '#123c8c';
 
 export default defineConfig({
   base: '/MrtIAcher/',

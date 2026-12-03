@@ -129,6 +129,7 @@ export function SettingsPage() {
         </h2>
         <p>{t('settings.creditsVoices')}</p>
         <p>{t('settings.creditsVocabulary')}</p>
+        <p>{t('settings.creditsFonts')}</p>
         <ul className="flex flex-wrap gap-x-4 gap-y-1 underline">
           {CREDIT_LINKS.map(({ key, href }) => (
             <li key={key}>
