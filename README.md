@@ -13,9 +13,11 @@ https://jorgeasen.github.io/MrtIAcher/
 
 ## Capturas
 
-<!-- TODO: añadir capturas de pantalla cuando haya interfaz -->
-
-_Pendiente._
+<p>
+  <img src="docs/screenshots/home.png" width="260" alt="Inicio en el móvil: cabecera azul con el saludo, la tarjeta «Para hoy» y las cinco destrezas, cada una con su barra de nota">
+  <img src="docs/screenshots/practice.png" width="260" alt="Practicar en el móvil: las cinco destrezas, cada una en su color, con una línea que dice qué se practica">
+  <img src="docs/screenshots/reading-task.png" width="260" alt="Una tarea de reading en el móvil: cabecera con la franja de lectura, el título y el tipo de tarea, y el texto del artículo">
+</p>
 
 ## Stack
 
