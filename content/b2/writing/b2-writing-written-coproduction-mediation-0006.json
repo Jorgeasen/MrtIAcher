@@ -1,0 +1,55 @@
+{
+  "id": "b2-writing-written-coproduction-mediation-0006",
+  "level": "B2",
+  "activity": "writing",
+  "type": "written-coproduction-mediation",
+  "slot": "writing-2",
+  "topic": "health centre",
+  "title": "Helping a neighbour with the health centre",
+  "instructions": "Margaret, a retired British woman who lives in your building, has written to you about a leaflet from the local health centre. Read her email and the leaflet. Then write an email to Margaret.",
+  "points": [
+    "Reassure Margaret and tell her you are happy to help.",
+    "Explain clearly how the new system works for her, taking her situation into account.",
+    "Mention any other service that could be useful for her and offer some practical help."
+  ],
+  "input": {
+    "kind": "email",
+    "from": "Margaret",
+    "subject": "The health centre",
+    "body": "Dear neighbour, I hope you don't mind me writing to you. The health centre has sent me a leaflet about a new appointment system and I'm afraid I'm completely lost. My grandson set up this email for me, but I don't have one of those smartphones, only my old mobile. And my hearing isn't what it was, so I find phone calls very difficult. I need to have my blood pressure checked every month, and I also need new tablets for my heart every month. At 74, all these changes are a bit too much for me! What do I have to do now? With many thanks, Margaret (flat 2A)"
+  },
+  "infographic": {
+    "title": "New appointment system from 1 October",
+    "source": "San Roque Health Centre",
+    "sections": [
+      {
+        "heading": "How to make an appointment with your doctor",
+        "facts": [
+          "Online, through the HealthNow mobile app, 24 hours a day.",
+          "By phone, Monday to Friday, from 8:00 to 14:00.",
+          "In person at reception, Monday to Friday, from 8:00 to 10:00 only."
+        ]
+      },
+      {
+        "heading": "Prescriptions",
+        "facts": [
+          "No appointment is needed to renew a prescription: ask at reception or use the app.",
+          "Patients with long-term conditions can ask their doctor for a prescription that lasts six months.",
+          "Medicines can be collected at any chemist's with your health card."
+        ]
+      },
+      {
+        "heading": "Other services",
+        "facts": [
+          "Blood pressure checks with the nurse: Tuesday and Thursday, from 9:00 to 11:00, no appointment needed.",
+          "Home visits are only for patients who cannot leave their home.",
+          "Free flu vaccine for people over 65 from 15 October: ask at reception."
+        ]
+      }
+    ]
+  },
+  "mediationFocus": "Margaret needs simple, practical instructions that suit her: she has no smartphone and finds phone calls difficult. Select only what is useful for her, explain it step by step and use a warm, respectful tone, clear and without technical language.",
+  "mediationKey": "Expected selection: since she has no smartphone and phone calls are difficult, she should go in person to reception, Monday to Friday from 8:00 to 10:00 only; she does not need an appointment for her monthly blood pressure check: the nurse does it on Tuesday and Thursday from 9:00 to 11:00; for her heart tablets there are two steps: first, she can book a doctor's appointment in person at reception (8:00 to 10:00) to ask for a six-month prescription, as it is a long-term condition, so she will not have to renew it every month; until then, she renews the monthly prescription at reception without an appointment; she collects the medicine at any chemist's with her health card. Other useful service: the free flu vaccine for over-65s from 15 October (she is 74), asked for at reception. Not relevant: the app, the phone line, home visits (she can leave her home). For point 3, the candidate may offer to go with her the first time, or to remind her of the days and times.",
+  "properNouns": ["Margaret", "San", "Roque", "HealthNow"],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

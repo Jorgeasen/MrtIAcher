@@ -1,0 +1,16 @@
+{
+  "id": "b2-writing-written-production-0006",
+  "level": "B2",
+  "activity": "writing",
+  "type": "written-production",
+  "slot": "writing-1",
+  "topic": "town planning",
+  "title": "A new use for the old car park",
+  "instructions": "Your local council has announced a plan to turn a large car park in the town centre into a public park with trees, a playground and an outdoor café. Residents have been invited to give their views. Write a formal letter to the council giving your opinion on the plan.",
+  "points": [
+    "State clearly whether you support the plan and give your main reasons.",
+    "Point out any problems the plan could create, for example for drivers, local shops or people who have difficulty walking.",
+    "Suggest changes or additional measures that would make the project work better for everyone."
+  ],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

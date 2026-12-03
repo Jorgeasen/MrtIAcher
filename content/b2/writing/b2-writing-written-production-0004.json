@@ -1,0 +1,16 @@
+{
+  "id": "b2-writing-written-production-0004",
+  "level": "B2",
+  "activity": "writing",
+  "type": "written-production",
+  "slot": "writing-1",
+  "topic": "eating out",
+  "title": "A place to eat that visitors should know about",
+  "instructions": "A website for English-speaking visitors to your region publishes reviews written by local people. Write a review of a restaurant, a café or a market food stall in your area that you know well.",
+  "points": [
+    "Describe the place, its atmosphere and the kind of food it serves.",
+    "Assess the quality of the food and the service, and say whether it offers good value for money.",
+    "Say what kind of visitors would enjoy it most and whether there is anything they should be careful about."
+  ],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

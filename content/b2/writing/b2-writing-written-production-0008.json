@@ -1,0 +1,16 @@
+{
+  "id": "b2-writing-written-production-0008",
+  "level": "B2",
+  "activity": "writing",
+  "type": "written-production",
+  "slot": "writing-1",
+  "topic": "social media",
+  "title": "Young people and social media: a proposal",
+  "instructions": "Your town council is worried about how much time children and teenagers spend on social media and is asking residents for ideas. Write a proposal for the council suggesting what the town could do about it. Give your proposal a title and use headings.",
+  "points": [
+    "Describe the main problems that social media causes for children and teenagers in your town, with examples.",
+    "Propose two or three specific actions for the council, schools or families, and explain how each one would help.",
+    "Explain why your proposal would work better than simply banning social media for children under 16, and what it would need to succeed."
+  ],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "b2-writing-written-coproduction-mediation-0004",
+  "level": "B2",
+  "activity": "writing",
+  "type": "written-coproduction-mediation",
+  "slot": "writing-2",
+  "topic": "school trips",
+  "title": "A museum visit for an exchange group",
+  "instructions": "You help the parents' association at your children's school, which is organising an exchange with a school in England. A teacher from the English school, Mr Hughes, has written to you. Read his email and the information from the science museum. Then write an email to Mr Hughes.",
+  "points": [
+    "Introduce yourself briefly and thank Mr Hughes for his message.",
+    "Recommend a day and a plan for the visit that suit his group, and explain the cost.",
+    "Give him any practical advice he needs for the day and tell him what he has to do to book."
+  ],
+  "input": {
+    "kind": "email",
+    "from": "David Hughes",
+    "subject": "Exchange visit: science museum",
+    "body": "Hello, Ms García gave me your email address and said you might be able to help. I'm bringing 20 students aged 13 and 14, together with one other teacher, on our exchange visit from Monday 5 to Friday 9 April. We'd like to spend a morning at the science museum in your city, but it would have to be on Tuesday or Thursday, as the other days are already planned. Our students' Spanish is very basic. We have a budget of about 10 euros per student for the visit. One of the students has a serious nut allergy. Could you look at the museum's information and tell me what you would suggest? Many thanks, David Hughes"
+  },
+  "infographic": {
+    "title": "Discovery Science Museum: visits for schools",
+    "source": "Discovery Science Museum, Education Department",
+    "sections": [
+      {
+        "heading": "Guided tours",
+        "facts": [
+          "Guided tours in English: Thursday mornings only, from 10:00 to 12:00.",
+          "Guided tours in Spanish: every morning from Tuesday to Friday.",
+          "The museum is closed on Mondays."
+        ]
+      },
+      {
+        "heading": "Prices",
+        "facts": [
+          "Students: 6 euros with a guided tour, 4 euros without a guided tour.",
+          "Planetarium show at 12:30 every day, in Spanish and English: 3 euros extra per person.",
+          "Teachers with school groups enter free, including the planetarium (one teacher for every ten students)."
+        ]
+      },
+      {
+        "heading": "Practical information",
+        "facts": [
+          "The museum café cannot guarantee that its food is free from nuts.",
+          "Groups may eat their own packed lunches in the picnic area from 12:00 to 15:00.",
+          "School groups must book by email at least ten days before the visit."
+        ]
+      }
+    ]
+  },
+  "mediationFocus": "Mr Hughes needs a plan that fits his dates, his budget and his students' needs. Select only the relevant details from the museum information, work out the cost for the group and write in a polite, semi-formal tone to someone you have never met.",
+  "mediationKey": "Expected selection: Thursday 8 April, because the only guided tours in English are on Thursday mornings (10:00 to 12:00) and the students' Spanish is very basic; the tour costs 6 euros per student and the 12:30 planetarium show 3 euros more, so 9 euros per student, within his budget of 10 (180 euros for 20 students); the two teachers go free, planetarium included, because there is one teacher for every ten students. Practical advice: the café cannot guarantee nut-free food, so the students should bring packed lunches, which they can eat in the picnic area (12:00 to 15:00), for example after the planetarium. Booking: by email at least ten days before, so by 29 March at the latest. Not relevant or to be rejected: Tuesday (tours only in Spanish, or no guide for 4 euros), closed on Mondays. Also acceptable: the tour without the planetarium (6 euros) if the candidate explains the choice.",
+  "properNouns": ["David", "Hughes", "García", "England"],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

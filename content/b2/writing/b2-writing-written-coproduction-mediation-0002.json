@@ -1,0 +1,55 @@
+{
+  "id": "b2-writing-written-coproduction-mediation-0002",
+  "level": "B2",
+  "activity": "writing",
+  "type": "written-coproduction-mediation",
+  "slot": "writing-2",
+  "topic": "rubbish collection",
+  "title": "New rubbish rules in the residence",
+  "instructions": "You share a flat in an international student residence with Liam, Marta and Kenji. Liam has written in your flat's group chat about a notice from the residence management. Read his message and the notice. Then write a message to the whole group.",
+  "points": [
+    "Reply to Liam's message and greet the rest of the group.",
+    "Explain the changes that affect your flat and what everybody needs to do.",
+    "Propose a fair way of sharing the tasks and ask the others to agree."
+  ],
+  "input": {
+    "kind": "chat",
+    "from": "Liam (Flat 3B group chat)",
+    "body": "Hi everyone! I'm away until Sunday and I've just seen the photo Marta posted of the new rubbish notice, but I can't read it properly on my phone. Does anything change for us? Last time we argued for a week about who takes the bins out, so let's sort it out early this time! Also, what are we supposed to do with the old green bin?"
+  },
+  "infographic": {
+    "title": "New rubbish and recycling rules from 1 April",
+    "source": "Riverside Student Residence, Management Office",
+    "sections": [
+      {
+        "heading": "Collection days",
+        "facts": [
+          "Food waste (new brown bin): collected on Monday, Wednesday and Friday.",
+          "Plastic and cans (yellow bin): collected on Tuesday.",
+          "Paper and cardboard (blue bin): collected on Thursday.",
+          "Bins must be left in the courtyard by 21:00 on the evening before collection."
+        ]
+      },
+      {
+        "heading": "Changes",
+        "facts": [
+          "Each flat will receive a new brown bin for food waste.",
+          "The old green bins will be collected from outside each flat on 31 March.",
+          "Glass will no longer be collected in the building: please use the street containers next to the main entrance."
+        ]
+      },
+      {
+        "heading": "Fines and help",
+        "facts": [
+          "Bags left outside the bins will lead to a 50-euro fine, shared between everyone in the flat.",
+          "Free reusable bags are available at reception, Monday to Friday, 9:00 to 14:00.",
+          "The residence gym will be closed for repairs from 3 to 10 April."
+        ]
+      }
+    ]
+  },
+  "mediationFocus": "Your flatmates need a short, clear summary of the new rules: what they have to do and when, and why it matters. Leave out what does not affect them and keep the tone friendly but organised, as the message is for the whole group.",
+  "mediationKey": "Expected selection: from 1 April there is a new brown bin for food waste; the old green bin just has to be left outside the flat on 31 March to be collected (Liam's question); the bins go to the courtyard by 21:00 the evening before collection, which means five evenings a week: Sunday (food), Monday (plastic and cans), Tuesday (food), Wednesday (paper and cardboard) and Thursday (food); glass now goes to the street containers next to the main entrance; bags left outside the bins mean a 50-euro fine shared by the whole flat, which is the reason to organise well; optional: free reusable bags at reception, weekdays 9:00 to 14:00. Not relevant: the gym closure. The candidate should turn the collection days into 'evenings to take the bins out' rather than copy the list. For point 3, any fair rota is acceptable (for example, each person takes one or two evenings, or one person per week), with a request for the others to confirm.",
+  "properNouns": ["Liam", "Marta", "Kenji", "Riverside"],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "b2-writing-written-coproduction-mediation-0003",
+  "level": "B2",
+  "activity": "writing",
+  "type": "written-coproduction-mediation",
+  "slot": "writing-2",
+  "topic": "business events",
+  "title": "A venue for the training day",
+  "instructions": "You work in the Spanish office of an international company. Your manager in the UK, Rachel Moore, has asked you to check a conference centre near your office. Read her email and the centre's brochure. Then write an email to Rachel.",
+  "points": [
+    "Tell Rachel whether the centre meets the needs she mentioned.",
+    "Give her the total cost of the option you recommend and explain how you have calculated it.",
+    "Point out anything that could cause problems for her plans and suggest what to do next."
+  ],
+  "input": {
+    "kind": "email",
+    "from": "Rachel Moore",
+    "subject": "Training day venue",
+    "body": "Hi, as you know, we're planning a one-day training event for 25 people from the UK and Spanish teams, and we were thinking of a date in late May. Someone has sent me the brochure of a conference centre near your office. Could you check whether it would work for us? We need a room for all 25 people with a projector, a smaller room for group work in the afternoon, and lunch for everyone. Two of our colleagues use wheelchairs. Our maximum budget is 2,000 euros. Thanks a lot, Rachel"
+  },
+  "infographic": {
+    "title": "Olivar Conference Centre: day packages for companies",
+    "source": "Olivar Conference Centre, Events Department",
+    "sections": [
+      {
+        "heading": "Rooms",
+        "facts": [
+          "Sierra Room: up to 30 people, projector and sound system included.",
+          "Meeting rooms A and B: up to 12 people each.",
+          "All rooms are on the ground floor and fully accessible for wheelchair users."
+        ]
+      },
+      {
+        "heading": "Day packages (price per person)",
+        "facts": [
+          "Basic: room and two coffee breaks, 45 euros.",
+          "Full day: room, two coffee breaks and lunch, 70 euros.",
+          "Extra meeting room: 150 euros per afternoon."
+        ]
+      },
+      {
+        "heading": "Booking conditions",
+        "facts": [
+          "A 30% deposit is required to confirm the booking.",
+          "Free cancellation up to 14 days before the event.",
+          "The centre is closed for staff holidays from 20 to 31 May.",
+          "Free car park with 40 spaces. The airport is 20 minutes away by taxi."
+        ]
+      }
+    ]
+  },
+  "mediationFocus": "Rachel needs to know quickly whether this centre is suitable. Select the facts that match her requirements, give her a total cost, warn her about any problem with her plans and use a polite, professional tone suitable for writing to a manager.",
+  "mediationKey": "Expected selection: the Sierra Room holds up to 30 people and has a projector; one extra meeting room (A or B) for the afternoon group work costs 150 euros; all rooms are on the ground floor and accessible for wheelchair users; the full-day package includes lunch at 70 euros per person, so 25 x 70 = 1,750 euros plus 150 for the extra room = 1,900 euros, within her 2,000-euro budget. Main problem: the centre is closed from 20 to 31 May, so 'late May' is not possible; the candidate should suggest a date before 20 May or in early June and checking availability quickly. Also useful: a 30% deposit (570 euros) confirms the booking and cancellation is free up to 14 days before. Optional: the airport is 20 minutes away by taxi, useful for the UK team. Not relevant: the basic package (no lunch), the 40-space car park. Also acceptable: two extra rooms (300 euros, total 2,050) only if the candidate notices it goes over budget.",
+  "properNouns": ["Rachel", "Moore", "Olivar", "Sierra"],
+  "source": { "origin": "original", "author": "Claude Code" }
+}
