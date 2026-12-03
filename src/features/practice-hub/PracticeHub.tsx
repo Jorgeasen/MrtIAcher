@@ -11,7 +11,7 @@ export function PracticeHub() {
   return (
     <div>
       <PageHeader variant="hero" title={t('nav.practice')} />
-      <ul className="flex flex-col gap-2 px-4 py-4">
+      <ul className="flex flex-col gap-2">
         {ACTIVITIES.map((activity) => (
           <li key={activity}>
             <Link

@@ -41,6 +41,9 @@ function SettingsLink({ className }: { className: string }) {
   );
 }
 
+// AppLayout's <main> pads its content by 1rem; the header cancels that so it runs edge to edge.
+const BLEED = '-mx-4 -mt-4 mb-4';
+
 /** The screen's header. It renders the screen's only <h1>. */
 export function PageHeader({ variant, title, subtitle, skill, crumb, chips }: PageHeaderProps) {
   const { settings, loaded } = useSettings();
@@ -49,7 +52,7 @@ export function PageHeader({ variant, title, subtitle, skill, crumb, chips }: Pa
 
   if (variant === 'hero') {
     return (
-      <header>
+      <header className={BLEED}>
         {strip}
         <div className="azulejo px-4 pt-4 pb-8 text-white">
           <div className="flex items-center justify-between gap-2">
@@ -73,7 +76,7 @@ export function PageHeader({ variant, title, subtitle, skill, crumb, chips }: Pa
   }
 
   return (
-    <header>
+    <header className={BLEED}>
       {strip}
       <div className="border-b border-line bg-surface px-4 pt-3 pb-3 text-ink">
         <div className="flex items-start justify-between gap-2">

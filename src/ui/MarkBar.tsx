@@ -8,7 +8,8 @@ interface MarkBarProps {
   min: number;
 }
 
-const percent = (value: number) => `${Math.min(10, Math.max(0, value)) * 10}%`;
+// Rounded to a tenth of a percent so float noise (6.2 * 10 = 62.000…01) never reaches the style.
+const percent = (value: number) => `${Math.round(Math.min(10, Math.max(0, value)) * 100) / 10}%`;
 
 /** A 0-10 bar with a tick at the pass mark. The colour is never the only signal: it is labelled. */
 export function MarkBar({ mark, min }: MarkBarProps) {
@@ -37,7 +38,7 @@ export function MarkBar({ mark, min }: MarkBarProps) {
         )}
         <div
           data-part="min"
-          className="absolute -top-0.5 -bottom-0.5 w-0.5 -translate-x-1/2 bg-ink/50"
+          className="absolute -top-0.5 -bottom-0.5 w-0.5 -translate-x-1/2 bg-ink ring-1 ring-surface"
           style={{ left: percent(min) }}
         />
       </div>

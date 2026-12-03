@@ -2,12 +2,13 @@ export type ButtonVariant = 'primary' | 'secondary' | 'quiet';
 export type ButtonSize = 'md' | 'sm';
 
 const BASE =
-  'inline-flex items-center justify-center gap-2 text-center transition-colors motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-60';
+  'inline-flex items-center justify-center gap-2 text-center transition-colors disabled:cursor-not-allowed disabled:opacity-60';
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'rounded-xl bg-saffron text-ink font-extrabold hover:brightness-95',
-  secondary: 'rounded-xl bg-surface text-ink font-semibold border border-line hover:border-cobalt',
-  quiet: 'rounded text-cobalt font-semibold underline-offset-2 hover:underline',
+  primary: 'rounded-xl bg-saffron text-ink font-extrabold not-disabled:hover:brightness-95',
+  secondary:
+    'rounded-xl bg-surface text-ink font-semibold border border-line not-disabled:hover:border-cobalt',
+  quiet: 'rounded text-cobalt font-semibold underline-offset-2 not-disabled:hover:underline',
 };
 
 // The quiet variant is a link-like text button: no padding, only the touch height.

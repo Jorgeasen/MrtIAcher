@@ -30,6 +30,9 @@ it('fills the bar to the mark, within 0 to 10, and places the pass mark', () => 
   const part = (name: string) => container.querySelector<HTMLElement>(`[data-part="${name}"]`);
   expect(part('fill')?.style.width).toBe('62%');
   expect(part('min')?.style.left).toBe('50%');
+  rerender(<MarkBar mark={4.01} min={6.5} />);
+  expect(part('fill')?.style.width).toBe('40.1%');
+  expect(part('min')?.style.left).toBe('65%');
   rerender(<MarkBar mark={12} min={5} />);
   expect(part('fill')?.style.width).toBe('100%');
   rerender(<MarkBar mark="pending" min={5} />);

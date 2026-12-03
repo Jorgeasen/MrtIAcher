@@ -37,3 +37,12 @@ it('renders a non-submitting button that forwards its props', async () => {
   await userEvent.click(button);
   expect(onClick).toHaveBeenCalledTimes(1);
 });
+
+it('applies hover styles only when the button is not disabled', () => {
+  for (const variant of ['primary', 'secondary', 'quiet'] as const) {
+    const classes = buttonClass(variant).split(' ');
+    const hovers = classes.filter((c) => c.includes('hover:'));
+    expect(hovers.length).toBeGreaterThan(0);
+    for (const c of hovers) expect(c.startsWith('not-disabled:hover:')).toBe(true);
+  }
+});
