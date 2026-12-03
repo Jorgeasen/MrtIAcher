@@ -1,0 +1,154 @@
+{
+  "id": "b1-reading-multiple-choice-0006",
+  "level": "B1",
+  "activity": "reading",
+  "slot": "reading-3",
+  "topic": "languages",
+  "title": "Coffee, conversation and two languages",
+  "instructions": "Read the article about learning a language. For questions 1-10, choose the correct answer (A, B or C).",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "properNouns": ["Jonas", "Hamburg", "Seville"],
+  "type": "multiple-choice",
+  "stimulus": {
+    "kind": "text",
+    "title": "Coffee, conversation and two languages",
+    "paragraphs": [
+      {
+        "text": "Two years ago I decided that I wanted to learn German. My sister had married a man from Germany, and at family dinners I could not understand a word of what his parents said. I bought a course book and downloaded an app, but after three months I could only say things like 'The cat is under the table'. I could read a little, but I was too shy to speak."
+      },
+      {
+        "text": "Then a friend told me about language exchanges. The idea is simple: you meet someone who speaks the language you are learning and who wants to learn yours. You spend half the time speaking one language and half the time speaking the other. It is free, and you learn the kind of language that people really use, not the language of course books."
+      },
+      {
+        "text": "I found my partner, Jonas, on a website for language exchanges. He was a student from Hamburg who was spending a year in Seville and wanted to improve his Spanish. We met for the first time in a café near the cathedral. I was so nervous that I forgot even the words I knew, but Jonas was patient and made jokes about his own mistakes in Spanish. By the end of the hour I felt much more relaxed."
+      },
+      {
+        "text": "We agreed to meet twice a week, always for one hour: thirty minutes in German and thirty in Spanish. At first we talked about simple things like our families, our studies and our weekends. Later we discussed films, politics and even football, which was difficult, because he supported a team I can't stand. We used the clock on my phone so that neither language took more time than the other."
+      },
+      {
+        "text": "Jonas corrected me, but not all the time. We decided that he would only stop me when a mistake made the meaning unclear. The other mistakes he wrote on a paper napkin, and at the end we looked at them together. I still have a box full of napkins with my mistakes on them."
+      },
+      {
+        "text": "Of course, a language exchange is not the same as a class. Jonas was not a teacher, and when I asked him to explain grammar rules, he often had no idea. 'It just sounds right,' he would say. So I continued with my course book at home and used our meetings to practise what I had studied."
+      },
+      {
+        "text": "Jonas went back to Germany last summer, but we still talk on video once a week. At my sister's last family dinner, I spent the whole evening talking to her husband's parents in German. It was not perfect, but they understood me, and I understood them. For me, that is what learning a language is about."
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Why did the writer want to learn German?",
+      "options": [
+        { "id": "A", "text": "To talk to the family of the sister's husband" },
+        { "id": "B", "text": "To find a better job" },
+        { "id": "C", "text": "To study at a university in Germany" }
+      ],
+      "answer": "A",
+      "explanation": "\"My sister had married a man from Germany, and at family dinners I could not understand a word of what his parents said.\""
+    },
+    {
+      "id": "2",
+      "prompt": "After three months with a course book and an app, the writer",
+      "options": [
+        { "id": "A", "text": "could speak German quite well." },
+        { "id": "B", "text": "did not feel able to speak." },
+        { "id": "C", "text": "had stopped studying." }
+      ],
+      "answer": "B",
+      "explanation": "\"I could read a little, but I was too shy to speak.\""
+    },
+    {
+      "id": "3",
+      "prompt": "According to the writer, one advantage of a language exchange is that",
+      "options": [
+        { "id": "A", "text": "you get an official certificate." },
+        { "id": "B", "text": "you do not need to study at home." },
+        { "id": "C", "text": "you learn the language people use every day." }
+      ],
+      "answer": "C",
+      "explanation": "\"you learn the kind of language that people really use\". B is wrong: the writer \"continued with my course book at home\"."
+    },
+    {
+      "id": "4",
+      "prompt": "How did the writer feel at the end of the first meeting?",
+      "options": [
+        { "id": "A", "text": "Still very nervous" },
+        { "id": "B", "text": "Disappointed with Jonas" },
+        { "id": "C", "text": "Calmer than at the start" }
+      ],
+      "answer": "C",
+      "explanation": "\"By the end of the hour I felt much more relaxed.\" The writer was nervous only at the start, so A is wrong."
+    },
+    {
+      "id": "5",
+      "prompt": "How did they divide their time in each meeting?",
+      "options": [
+        { "id": "A", "text": "They spent the same time on each language." },
+        { "id": "B", "text": "They spoke German one week and Spanish the next." },
+        { "id": "C", "text": "They spoke mostly German." }
+      ],
+      "answer": "A",
+      "explanation": "\"thirty minutes in German and thirty in Spanish\", and they made sure \"neither language took more time than the other\"."
+    },
+    {
+      "id": "6",
+      "prompt": "Why was football a difficult subject?",
+      "options": [
+        { "id": "A", "text": "The writer knows nothing about football." },
+        { "id": "B", "text": "Jonas supported a team the writer does not like." },
+        { "id": "C", "text": "Jonas was not interested in football." }
+      ],
+      "answer": "B",
+      "explanation": "\"he supported a team I can't stand.\""
+    },
+    {
+      "id": "7",
+      "prompt": "When did Jonas stop the writer to correct a mistake?",
+      "options": [
+        { "id": "A", "text": "Only when the mistake made the meaning unclear" },
+        { "id": "B", "text": "Every time the writer made a mistake" },
+        { "id": "C", "text": "Never; he only corrected at the end" }
+      ],
+      "answer": "A",
+      "explanation": "\"he would only stop me when a mistake made the meaning unclear.\" B is wrong: \"Jonas corrected me, but not all the time\". C is wrong because some mistakes were corrected straight away."
+    },
+    {
+      "id": "8",
+      "prompt": "What did Jonas do with the other mistakes?",
+      "options": [
+        { "id": "A", "text": "He forgot about them." },
+        { "id": "B", "text": "He sent them to the writer by email." },
+        { "id": "C", "text": "He wrote them down to look at later." }
+      ],
+      "answer": "C",
+      "explanation": "\"The other mistakes he wrote on a paper napkin, and at the end we looked at them together.\""
+    },
+    {
+      "id": "9",
+      "prompt": "Why did the writer continue with the course book?",
+      "options": [
+        { "id": "A", "text": "Jonas told the writer to." },
+        { "id": "B", "text": "Jonas could not always explain grammar." },
+        { "id": "C", "text": "The meetings were too short." }
+      ],
+      "answer": "B",
+      "explanation": "\"when I asked him to explain grammar rules, he often had no idea... So I continued with my course book at home\"."
+    },
+    {
+      "id": "10",
+      "prompt": "What happened at the last family dinner?",
+      "options": [
+        { "id": "A", "text": "The writer was able to communicate in German." },
+        { "id": "B", "text": "The writer spoke German without any mistakes." },
+        { "id": "C", "text": "Jonas came to the dinner too." }
+      ],
+      "answer": "A",
+      "explanation": "\"It was not perfect, but they understood me, and I understood them.\" B is wrong because \"It was not perfect\", and C is wrong because Jonas \"went back to Germany\"."
+    }
+  ]
+}

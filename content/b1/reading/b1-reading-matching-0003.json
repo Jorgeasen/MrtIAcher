@@ -1,0 +1,64 @@
+{
+  "id": "b1-reading-matching-0003",
+  "level": "B1",
+  "activity": "reading",
+  "slot": "reading-1",
+  "topic": "food",
+  "title": "Eating well when money is short",
+  "instructions": "Read the article from a student magazine 'Eating well when money is short'. Match each paragraph (1-6) with the heading (A-H) that best summarises it. There are two headings you do not need. Use each heading only once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "properNouns": ["Rosa"],
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    { "id": "A", "text": "Frozen food is not a bad choice" },
+    { "id": "B", "text": "Take some family recipes with you" },
+    { "id": "C", "text": "Decide what you need before you go" },
+    { "id": "D", "text": "Share the cooking and the costs" },
+    { "id": "E", "text": "Eating out does not have to be expensive" },
+    { "id": "F", "text": "Cook once, eat several times" },
+    { "id": "G", "text": "Do not believe everything on the packet" },
+    { "id": "H", "text": "Be careful with what you drink" }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "The most expensive way to buy food is without a list. When you walk around a supermarket with no idea of what you need, you come home with biscuits, crisps and three things you already had. Spend ten minutes on Sunday deciding what you will eat during the week, check what is already in the cupboard, and write down only what is missing. Then try to buy just what is on the list.",
+      "answer": "C",
+      "explanation": "The paragraph tells you to plan your meals and make a list at home: \"Spend ten minutes on Sunday deciding what you will eat during the week... and write down only what is missing.\""
+    },
+    {
+      "id": "2",
+      "prompt": "Making a big pot of soup, rice or pasta sauce takes almost the same time as making a small one. So when you cook, make four portions instead of one. Eat one that evening, take one to class the next day and keep the rest in the fridge for later in the week. On busy nights, you will have a hot meal ready in five minutes instead of ordering a pizza.",
+      "answer": "F",
+      "explanation": "The advice is to cook a large amount and eat it on different days: \"make four portions instead of one. Eat one that evening, take one to class the next day\". The pizza is only an example of what you avoid, so E is wrong."
+    },
+    {
+      "id": "3",
+      "prompt": "Many students think that fresh vegetables are always better, but that is not always true. Frozen peas or fish are picked or caught and then frozen within hours, so they keep most of their goodness. They are often cheaper, and they do not go bad at the back of the fridge. A bag of frozen vegetables can last for months, and you only use what you need.",
+      "answer": "A",
+      "explanation": "The paragraph defends frozen food: it keeps \"most of their goodness\", is \"often cheaper\" and does \"not go bad\". It says nothing about reading the information on packets, so G is wrong."
+    },
+    {
+      "id": "4",
+      "prompt": "It is surprising how much money disappears on drinks. A coffee on the way to class, a can of cola in the afternoon and a bottle of water from a machine can easily cost you more than twenty euros a week. Carry a bottle of tap water with you and make your coffee at home in the morning. Your wallet, and probably your teeth, will thank you.",
+      "answer": "H",
+      "explanation": "The paragraph is about the cost of drinks: \"It is surprising how much money disappears on drinks\", and it suggests tap water and coffee made at home."
+    },
+    {
+      "id": "5",
+      "prompt": "If you live with other students, think about cooking together. Buying a big bag of rice or a large pack of chicken is much cheaper than buying small ones, but it is difficult to use it all alone. In some flats, each person cooks for everyone one night a week, and the shopping is paid for from a shared box. You save money, and dinner becomes a social event.",
+      "answer": "D",
+      "explanation": "Flatmates take turns to cook (\"each person cooks for everyone one night a week\") and pay for the food together (\"the shopping is paid for from a shared box\")."
+    },
+    {
+      "id": "6",
+      "prompt": "Finally, before you leave home, ask someone in your family to show you how to make three or four simple dishes. Rosa, a second-year student, says the best thing she took to university was not her laptop but a notebook with her grandmother's recipes. 'Every time I make her lentils, I save money and I remember home,' she says.",
+      "answer": "B",
+      "explanation": "The paragraph advises learning dishes from your family before you leave, and Rosa took \"a notebook with her grandmother's recipes\" to university."
+    }
+  ]
+}

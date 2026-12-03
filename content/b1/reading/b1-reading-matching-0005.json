@@ -1,0 +1,63 @@
+{
+  "id": "b1-reading-matching-0005",
+  "level": "B1",
+  "activity": "reading",
+  "slot": "reading-1",
+  "topic": "shopping",
+  "title": "How to survive the January sales",
+  "instructions": "Read the article from a consumer magazine 'How to survive the January sales'. Match each paragraph (1-6) with the heading (A-H) that best summarises it. There are two headings you do not need. Use each heading only once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    { "id": "A", "text": "Know what you want before you go" },
+    { "id": "B", "text": "Not every offer is a real one" },
+    { "id": "C", "text": "Find out how to take things back" },
+    { "id": "D", "text": "Choose the right moment" },
+    { "id": "E", "text": "Look carefully and try it on" },
+    { "id": "F", "text": "The sales are on the internet too" },
+    { "id": "G", "text": "Take a friend with you" },
+    { "id": "H", "text": "Pay in cash to spend less" }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "In January, almost every shop window has signs saying '50% off' or 'Prices down'. But be careful. Some shops raise their prices in December so that the sale price in January is really the normal price. Other shops bring in cheaper products, made especially for the sales, that were never sold at the higher price. If you have been watching something for a while, you will know if the offer is really a good one.",
+      "answer": "B",
+      "explanation": "The paragraph warns that some sale prices are not real discounts: shops \"raise their prices in December so that the sale price in January is really the normal price\"."
+    },
+    {
+      "id": "2",
+      "prompt": "On the first day of the sales, some people wait outside the big stores before they open. If you want something special in a popular size, you probably need to be one of them. By the second week, the best things have gone and the shops look as if a storm has passed through them. On the other hand, prices often fall even further at the end of the month.",
+      "answer": "D",
+      "explanation": "The paragraph compares going on the first day, when you find the best things, with going at the end of the month, when \"prices often fall even further\". It is about when to go."
+    },
+    {
+      "id": "3",
+      "prompt": "Clothes in the sales often end up in the wrong place, with buttons missing or a small mark on them. Look closely at anything you pick up, and try it on even if the queue for the changing rooms is long. Something that is half price but too small is not a bargain; it is just money in the wrong place.",
+      "answer": "E",
+      "explanation": "\"Look closely at anything you pick up, and try it on even if the queue for the changing rooms is long.\""
+    },
+    {
+      "id": "4",
+      "prompt": "Many people do not know that the rules for returning things can be different in the sales. Some shops will not give you your money back but only a card to spend in the same shop, and others allow only fifteen days instead of thirty. Ask before you pay, and keep your receipt in a safe place. Without it, most shops will not accept anything back.",
+      "answer": "C",
+      "explanation": "The paragraph is about the rules for returning things: \"the rules for returning things can be different in the sales\", so you should ask and keep the receipt."
+    },
+    {
+      "id": "5",
+      "prompt": "The biggest danger of the sales is buying things just because they are cheap. Before you go, write down what you really need, for example a winter coat or a pair of boots, and how much you want to spend. When you see something that is not on your list, ask yourself: would I buy this at the normal price? If the answer is no, leave it.",
+      "answer": "A",
+      "explanation": "\"Before you go, write down what you really need... and how much you want to spend.\" The paragraph is about planning, not about how to pay, so H is wrong."
+    },
+    {
+      "id": "6",
+      "prompt": "The sales do not only happen in the street. Online shops have their own offers, and they often start before Christmas. Prices on the internet can go up and down several times in the same day, so if you see a price you like, do not wait too long. Remember, however, that you may have to pay for delivery, and sending things back can take time.",
+      "answer": "F",
+      "explanation": "The paragraph is about online sales: \"Online shops have their own offers\" and \"Prices on the internet can go up and down\"."
+    }
+  ]
+}

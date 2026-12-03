@@ -1,0 +1,123 @@
+{
+  "id": "b1-reading-gapped-text-0008",
+  "level": "B1",
+  "activity": "reading",
+  "slot": "reading-2",
+  "topic": "family",
+  "title": "The brother nobody knew about",
+  "instructions": "Read the personal story from a magazine. Complete gaps 1-10 with the sentences (A-L). There are two sentences that you do not need. Use each sentence only once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "properNouns": ["Manuel", "Andrés", "Galicia", "Seville", "Argentina", "Silvia", "Buenos Aires"],
+  "type": "gapped-text",
+  "stimulus": {
+    "kind": "text",
+    "title": "The brother nobody knew about",
+    "paragraphs": [
+      {
+        "text": "My grandfather Manuel never talked much about his childhood. We knew that he had grown up in a small village in Galicia and that he had moved to Seville when he was nineteen. {{gap:1}} Whenever we asked about his family, he changed the subject."
+      },
+      {
+        "text": "Everything changed two years ago, when my aunt was emptying his old desk after he died. {{gap:2}} On the back, someone had written in pencil: 'Manuel and Andrés, 1958'."
+      },
+      {
+        "text": "None of us had ever heard of anyone called Andrés. {{gap:3}} My mother thought he might be a cousin or a friend from school, but the two boys looked very similar. {{gap:4}}"
+      },
+      {
+        "text": "I decided to find out more. I started by searching online, but most records from that time only exist on paper, in the village where people were born. {{gap:5}} So last summer I took the train to Galicia and spent a week in the village and at the town hall."
+      },
+      {
+        "text": "The woman at the town hall was incredibly helpful. {{gap:6}} After two days of searching through old books, she found it: Andrés had been born in 1946, two years after my grandfather, to the same parents."
+      },
+      {
+        "text": "So my grandfather had a younger brother. But what had happened to him? {{gap:7}} In the village bar, an old man told me that Andrés had gone to Argentina as a teenager, like many young people at that time, and that he had never come back."
+      },
+      {
+        "text": "Back home, I wrote to a group on social media for families with relatives in Argentina. {{gap:8}} Three weeks later I got a message from a woman in Buenos Aires called Silvia. She had seen the photo and recognised the boy on the right. {{gap:9}}"
+      },
+      {
+        "text": "Last month Silvia came to Seville with her two sons, and we met for the first time. {{gap:10}} We cried, we laughed and we looked at photos until three in the morning. We have a whole new family, and I only wish my grandfather had been there to see it."
+      }
+    ]
+  },
+  "candidates": [
+    { "id": "A", "text": "I posted the photo together with everything I had found out." },
+    {
+      "id": "B",
+      "text": "My grandfather had told me all about him when I was a child."
+    },
+    { "id": "C", "text": "They had the same ears, the same smile and the same dark curly hair." },
+    { "id": "D", "text": "The only way to see them was to go there in person." },
+    {
+      "id": "E",
+      "text": "From the moment she walked through the door, it felt as if we had always known each other."
+    },
+    {
+      "id": "F",
+      "text": "At the bottom of a drawer she found a photo of two boys sitting on a wall."
+    },
+    { "id": "G", "text": "Andrés was still alive and living in a small village near Seville." },
+    { "id": "H", "text": "It was her father, who had died only five years earlier." },
+    { "id": "I", "text": "Apart from that, his early life was a mystery to all of us." },
+    { "id": "J", "text": "The town hall books said nothing more about him after 1960." },
+    {
+      "id": "K",
+      "text": "We showed the photo to everyone in the family, but nobody knew who he was."
+    },
+    { "id": "L", "text": "She stayed with me for hours, even after the office had closed." }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "answer": "I",
+      "explanation": "\"Apart from that\" refers to the only two facts the family knew (the village in Galicia and the move to Seville). The rest was a mystery because he \"changed the subject\"."
+    },
+    {
+      "id": "2",
+      "answer": "F",
+      "explanation": "\"she\" is the aunt who was emptying the desk, and \"On the back\" in the next sentence refers to the back of the photo."
+    },
+    {
+      "id": "3",
+      "answer": "K",
+      "explanation": "The sentence continues the idea that nobody \"had ever heard of anyone called Andrés\". B is wrong because the grandfather \"never talked much about his childhood\"."
+    },
+    {
+      "id": "4",
+      "answer": "C",
+      "explanation": "\"They\" are \"the two boys\"; the sentence gives details of why they \"looked very similar\"."
+    },
+    {
+      "id": "5",
+      "answer": "D",
+      "explanation": "\"them\" refers to the records that \"only exist on paper, in the village\", and \"So\" in the next sentence shows the result: the writer travelled to Galicia."
+    },
+    {
+      "id": "6",
+      "answer": "L",
+      "explanation": "The sentence is an example of how \"incredibly helpful\" the woman was, and the next sentence shows her search was successful."
+    },
+    {
+      "id": "7",
+      "answer": "J",
+      "explanation": "The official books could not answer the question \"what had happened to him?\", so the writer found the answer in the village bar."
+    },
+    {
+      "id": "8",
+      "answer": "A",
+      "explanation": "The writer shared the photo in the social media group, which is why Silvia \"had seen the photo\" three weeks later."
+    },
+    {
+      "id": "9",
+      "answer": "H",
+      "explanation": "\"It\" refers to \"the boy on the right\", Andrés: he was Silvia's father. G is wrong because Andrés went to Argentina and \"never came back\"."
+    },
+    {
+      "id": "10",
+      "answer": "E",
+      "explanation": "\"she\" is Silvia, who \"came to Seville\" to meet the family for the first time; the next sentence describes how well the meeting went."
+    }
+  ]
+}

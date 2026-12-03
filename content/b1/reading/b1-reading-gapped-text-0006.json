@@ -1,0 +1,132 @@
+{
+  "id": "b1-reading-gapped-text-0006",
+  "level": "B1",
+  "activity": "reading",
+  "slot": "reading-2",
+  "topic": "cinema",
+  "title": "The village cinema that came back to life",
+  "instructions": "Read the article from a regional newspaper. Complete gaps 1-10 with the sentences (A-L). There are two sentences that you do not need. Use each sentence only once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "properNouns": ["Villanueva", "Rosa", "Díaz"],
+  "type": "gapped-text",
+  "stimulus": {
+    "kind": "text",
+    "title": "The village cinema that came back to life",
+    "paragraphs": [
+      {
+        "text": "For almost twenty years, the old cinema in Villanueva was closed. The doors were locked, the windows were broken and birds lived under the roof. {{gap:1}} Today, it is open again five nights a week, and on Saturdays it is often full."
+      },
+      {
+        "text": "The story began in 2022, when a group of neighbours decided to try to save the building. {{gap:2}} Together they organised concerts, sold cakes at the market and asked everyone they knew to give a little money. In eighteen months they collected more than 40,000 euros."
+      },
+      {
+        "text": "That was not enough to repair the whole building, so the town council agreed to pay for a new roof. {{gap:3}} Local builders gave their time for free at weekends, and a retired carpenter made new wooden seats."
+      },
+      {
+        "text": "The biggest problem was the equipment. {{gap:4}} Then the group heard that a cinema in the city was closing and selling everything. They bought its screen and sound system at a very low price."
+      },
+      {
+        "text": "The cinema opened again last October with an old comedy. {{gap:5}} Many of the older people in the audience cried when the lights went down, and at the end everybody stood up and clapped."
+      },
+      {
+        "text": "Running the cinema is not easy. {{gap:6}} The tickets cost only five euros, so the money from them only just pays for the electricity and the films. Everyone who works there, from the ticket office to the bar, is a volunteer. {{gap:7}}"
+      },
+      {
+        "text": "The programme tries to offer something for everyone. {{gap:8}} On Sunday afternoons there are films for children, and once a month there is a film in English with Spanish subtitles, which is very popular with secondary school students."
+      },
+      {
+        "text": "For the people of Villanueva, the cinema is more than a place to watch films. {{gap:9}} 'Before, young people had to drive forty minutes to the city to go out,' says Rosa Díaz, one of the volunteers. {{gap:10}}"
+      }
+    ]
+  },
+  "candidates": [
+    { "id": "A", "text": "Films are expensive to rent, especially new ones." },
+    {
+      "id": "B",
+      "text": "Most of them were in their sixties and seventies and remembered going there as children."
+    },
+    {
+      "id": "C",
+      "text": "The council paid for everything, so the neighbours did not need to do anything."
+    },
+    { "id": "D", "text": "It has become a meeting point for the whole village." },
+    {
+      "id": "E",
+      "text": "A modern screen and sound system cost far more than the group had left."
+    },
+    {
+      "id": "F",
+      "text": "Some people in the village wanted to knock it down and build flats."
+    },
+    { "id": "G", "text": "Sadly, very few people came to the first film." },
+    {
+      "id": "H",
+      "text": "There are new films on Fridays and Saturdays, and older classics on Thursdays."
+    },
+    { "id": "I", "text": "The rest of the work was done by volunteers." },
+    {
+      "id": "J",
+      "text": "She says that now they stay in the village, and the bars nearby are busy again."
+    },
+    { "id": "K", "text": "Without them, the doors would have to close again within a month." },
+    {
+      "id": "L",
+      "text": "It was the same film that had been shown on the last night before it closed."
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "answer": "F",
+      "explanation": "The sentence continues the description of the old, empty building, and \"Today, it is open again\" shows a contrast with this plan to knock it down."
+    },
+    {
+      "id": "2",
+      "answer": "B",
+      "explanation": "\"them\" refers to \"a group of neighbours\"; the next sentence starts with \"Together they organised concerts\", so the neighbours are still the subject."
+    },
+    {
+      "id": "3",
+      "answer": "I",
+      "explanation": "The council paid only for the roof, and the next sentence gives examples of the volunteers: builders who \"gave their time for free\" and a retired carpenter. C is wrong because the council did not pay for everything."
+    },
+    {
+      "id": "4",
+      "answer": "E",
+      "explanation": "The sentence explains \"The biggest problem\": the group did not have enough money for equipment, so they bought it \"at a very low price\"."
+    },
+    {
+      "id": "5",
+      "answer": "L",
+      "explanation": "\"It\" refers to \"an old comedy\". Showing the same film as on the last night explains why older people \"cried when the lights went down\". G is wrong because the audience \"stood up and clapped\"."
+    },
+    {
+      "id": "6",
+      "answer": "A",
+      "explanation": "The sentence gives a reason why \"Running the cinema is not easy\", and the next sentence says that ticket money \"only just pays for the electricity and the films\"."
+    },
+    {
+      "id": "7",
+      "answer": "K",
+      "explanation": "\"them\" refers to the volunteers; without people working for free, the cinema could not pay its costs."
+    },
+    {
+      "id": "8",
+      "answer": "H",
+      "explanation": "The sentence starts the list of what the cinema offers \"for everyone\", and the next sentence continues it with Sunday films for children and films in English."
+    },
+    {
+      "id": "9",
+      "answer": "D",
+      "explanation": "The sentence explains why the cinema is \"more than a place to watch films\": people meet there."
+    },
+    {
+      "id": "10",
+      "answer": "J",
+      "explanation": "\"She\" is Rosa Díaz, and \"they\" are the young people who \"had to drive forty minutes to the city\" before."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "b1-reading-matching-0006",
+  "level": "B1",
+  "activity": "reading",
+  "slot": "reading-1",
+  "topic": "money",
+  "title": "Teaching children about money",
+  "instructions": "Read the article from a parents' magazine 'Teaching children about money'. Match each paragraph (1-6) with the heading (A-H) that best summarises it. There are two headings you do not need. Use each heading only once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    { "id": "A", "text": "Waiting for something special" },
+    { "id": "B", "text": "Explain where money comes from" },
+    { "id": "C", "text": "Cards and phones use real money too" },
+    { "id": "D", "text": "Pay them for helping at home" },
+    { "id": "E", "text": "Small mistakes are good lessons" },
+    { "id": "F", "text": "Open a bank account early" },
+    { "id": "G", "text": "Learning at the supermarket" },
+    { "id": "H", "text": "A weekly amount with clear rules" }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Young children often think that money simply comes out of a machine in the wall. Explain to them, in simple words, that the money in the machine is there because you work for it. Some parents take their children to see where they work, or tell them how many hours they need to work to pay for a new bike. This helps children understand that money is limited.",
+      "answer": "B",
+      "explanation": "The paragraph tells parents to explain \"that the money in the machine is there because you work for it\"."
+    },
+    {
+      "id": "2",
+      "prompt": "From the age of six or seven, many experts suggest giving children a small amount of money every week. The amount is not important, but the rules are. Pay it on the same day, do not give extra when it runs out, and let the child decide how to spend it. In this way, children learn that money has to last until the next payment.",
+      "answer": "H",
+      "explanation": "The paragraph suggests \"giving children a small amount of money every week\" and says \"the rules are\" important. The money is not a payment for jobs at home, so D is wrong."
+    },
+    {
+      "id": "3",
+      "prompt": "This last point is not easy for parents. If your eight-year-old spends all of his money on sweets on Monday and has nothing left for the comic he wanted on Friday, you will want to help. Don't. A small mistake with five euros now is a much cheaper lesson than a big mistake with a whole month's pay at twenty-five.",
+      "answer": "E",
+      "explanation": "Parents should not help when the child spends everything, because \"A small mistake with five euros now is a much cheaper lesson\"."
+    },
+    {
+      "id": "4",
+      "prompt": "Children who always spend everything never learn the pleasure of waiting. Help your child choose something that costs more than a week's money, like a game or a football, and work out together how many weeks they need to save. A glass jar works better than a money box for young children, because they can see the coins growing.",
+      "answer": "A",
+      "explanation": "The child saves for several weeks to buy something more expensive: \"the pleasure of waiting\" and \"how many weeks they need to save\"."
+    },
+    {
+      "id": "5",
+      "prompt": "The supermarket is a perfect classroom. Give your child a short list and a fixed amount of money, and ask them to find the best prices. Older children can compare the price of one big packet with two small ones. They are often surprised to discover how much a normal family shop costs.",
+      "answer": "G",
+      "explanation": "\"The supermarket is a perfect classroom\": children use a list and some money there to compare prices."
+    },
+    {
+      "id": "6",
+      "prompt": "Today many children rarely see their parents pay with notes and coins. When you pay with a card or your phone, it can look like magic: you touch the machine and you get the shopping for free. Explain that a card takes money from the same account as the machine in the wall, and from time to time show older children the bank app.",
+      "answer": "C",
+      "explanation": "The paragraph explains that paying by card or phone is not free: \"a card takes money from the same account as the machine in the wall\". It mentions an account but says nothing about opening one for the child, so F is wrong."
+    }
+  ]
+}

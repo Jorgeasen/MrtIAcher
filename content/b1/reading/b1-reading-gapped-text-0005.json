@@ -1,0 +1,135 @@
+{
+  "id": "b1-reading-gapped-text-0005",
+  "level": "B1",
+  "activity": "reading",
+  "slot": "reading-2",
+  "topic": "volunteering",
+  "title": "My Saturdays at the food bank",
+  "instructions": "Read the blog post about volunteering. Complete gaps 1-10 with the sentences (A-L). There are two sentences that you do not need. Use each sentence only once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "properNouns": ["Carmen"],
+  "type": "gapped-text",
+  "stimulus": {
+    "kind": "text",
+    "title": "My Saturdays at the food bank",
+    "paragraphs": [
+      {
+        "text": "When I lost my job last year, I suddenly had a lot of free time and very little money. A friend suggested that I should help at the food bank in our neighbourhood. {{gap:1}} I said yes mainly because I needed a reason to get out of bed on Saturday mornings."
+      },
+      {
+        "text": "On my first day I arrived at half past eight. The food bank is in an old garage behind the church, and it was already full of boxes. {{gap:2}} Carmen, the woman in charge, gave me a yellow T-shirt and put me in the team that checks and sorts the food. I had never seen so much pasta in my life."
+      },
+      {
+        "text": "Sorting sounds boring, but it is important. {{gap:3}} We also put the food into groups, such as tins, pasta, rice and breakfast things, so that each family gets a box with a bit of everything. It takes about two hours, and it is a good time to chat with the other volunteers."
+      },
+      {
+        "text": "At eleven the doors open and the families arrive. {{gap:4}} Some are elderly people living alone; others are young parents with babies in their arms. Many of them have jobs but still cannot pay for everything at the end of the month. {{gap:5}}"
+      },
+      {
+        "text": "The most important rule is respect. {{gap:6}} We say good morning, we use people's names and we let them choose some of the things they take, just like in a normal shop."
+      },
+      {
+        "text": "Not every day is a good day. {{gap:7}} Last winter we ran out of milk and oil two weeks before Christmas, and we had to send some families home with half-empty boxes. {{gap:8}}"
+      },
+      {
+        "text": "Six months ago I found a new job, but I still go to the food bank every Saturday. {{gap:9}} I have made good friends there, and I have learned that almost anyone can need help at some point in their life. {{gap:10}}"
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "id": "A",
+      "text": "Prices have gone up so much that one salary is often not enough for a family."
+    },
+    {
+      "id": "B",
+      "text": "After my first morning, I decided that it was not the right place for me."
+    },
+    { "id": "C", "text": "Sometimes there is simply not enough food for everyone." },
+    {
+      "id": "D",
+      "text": "She had been helping there for years and said they always needed more people."
+    },
+    {
+      "id": "E",
+      "text": "If you have a few free hours a week, I can promise you they will be well spent."
+    },
+    {
+      "id": "F",
+      "text": "We look at the date on every packet and throw away anything that is too old."
+    },
+    {
+      "id": "G",
+      "text": "Carmen always says that people who come here must feel welcome, not judged."
+    },
+    { "id": "H", "text": "Unfortunately, I had to stop going when I started my new job." },
+    {
+      "id": "I",
+      "text": "Shops and local people bring food during the week, and on Saturdays it all has to be checked."
+    },
+    { "id": "J", "text": "I simply could not imagine my weekends without it now." },
+    {
+      "id": "K",
+      "text": "Luckily, after a message on local radio, people brought so much that we had milk until March."
+    },
+    {
+      "id": "L",
+      "text": "I was surprised by how different they were from what I had imagined."
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "answer": "D",
+      "explanation": "\"She\" refers to the friend in the sentence before, and \"there\" to the food bank. The friend's experience explains her suggestion."
+    },
+    {
+      "id": "2",
+      "answer": "I",
+      "explanation": "The sentence explains where the \"boxes\" come from and why the writer's team must check the food on Saturdays."
+    },
+    {
+      "id": "3",
+      "answer": "F",
+      "explanation": "The sentence describes the first part of sorting; the next sentence begins \"We also put the food into groups\", which adds a second part."
+    },
+    {
+      "id": "4",
+      "answer": "L",
+      "explanation": "\"they\" refers to \"the families\", and the next sentences show how different they are: elderly people, young parents and people with jobs."
+    },
+    {
+      "id": "5",
+      "answer": "A",
+      "explanation": "The sentence explains why people \"have jobs but still cannot pay for everything at the end of the month\": one salary is not enough."
+    },
+    {
+      "id": "6",
+      "answer": "G",
+      "explanation": "Carmen's words explain \"The most important rule is respect\", and the next sentence gives examples of how the volunteers make people feel welcome."
+    },
+    {
+      "id": "7",
+      "answer": "C",
+      "explanation": "The sentence explains why \"Not every day is a good day\", and the next sentence gives an example: \"we ran out of milk and oil\"."
+    },
+    {
+      "id": "8",
+      "answer": "K",
+      "explanation": "\"Luckily\" introduces a happy end to the problem of running out of milk: after the radio message \"we had milk until March\"."
+    },
+    {
+      "id": "9",
+      "answer": "J",
+      "explanation": "\"it\" refers to the food bank, and the sentence explains why the writer still goes \"every Saturday\" after finding a job. H is wrong because the writer says \"I still go to the food bank\"."
+    },
+    {
+      "id": "10",
+      "answer": "E",
+      "explanation": "The writer ends the post with advice to readers: helping for \"a few free hours a week\" is worth it. B is wrong because the writer still goes there \"every Saturday\"."
+    }
+  ]
+}
