@@ -154,7 +154,7 @@ export function ListeningSection({
 
   return (
     <div className="space-y-4">
-      <div className="sticky top-0 space-y-2 border-b border-slate-200 bg-white py-2">
+      <div className="sticky top-[env(safe-area-inset-top)] space-y-2 border-b border-slate-200 bg-white py-2">
         <ClockBadge clock={clock} />
         {phase && (
           <p className="flex flex-wrap items-baseline gap-2">

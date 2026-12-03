@@ -6,14 +6,17 @@
     "reload": "Recargar"
   },
   "nav": {
+    "skipToContent": "Saltar al contenido",
     "label": "Navegación principal",
     "home": "Inicio",
+    "practice": "Practicar",
     "reading": "Lectura",
     "listening": "Comprensión oral",
     "writing": "Escritura",
     "speaking": "Expresión oral",
     "mediation": "Mediación",
     "vocabulary": "Vocabulario",
+    "words": "Palabras",
     "mockExam": "Simulacro",
     "progress": "Progreso",
     "settings": "Ajustes"
@@ -109,6 +112,7 @@
     "creditsTitle": "Créditos",
     "creditsVoices": "Voces sintéticas generadas con Piper a partir de los modelos VCTK y LibriTTS-R (CC BY 4.0).",
     "creditsVocabulary": "Datos de nivel de vocabulario: CEFR-J Vocabulary Profile (Tono Lab, TUFS).",
+    "creditsFonts": "Tipografías: Young Serif, Archivo y Archivo Narrow (SIL Open Font License 1.1).",
     "creditsPiper": "Piper",
     "creditsVctk": "VCTK",
     "creditsLibritts": "LibriTTS-R",
@@ -619,5 +623,20 @@
       "learning_other": "{{count}} palabras en aprendizaje",
       "open": "Ir a vocabulario"
     }
+  },
+  "ui": {
+    "markBar": {
+      "value": "{{mark}} de 10, aprobado en {{min}}",
+      "pending": "pendiente",
+      "pendingLabel": "Nota pendiente, aprobado en {{min}}",
+      "none": "Sin nota todavía, aprobado en {{min}}"
+    }
+  },
+  "practiceHub": {
+    "reading": "Tres partes con textos de opinión y divulgación",
+    "listening": "Tres partes con audio",
+    "writing": "Producción y mediación escrita",
+    "speaking": "Monólogo y diálogo",
+    "mediation": "Mediación oral a partir de una infografía"
   }
 }

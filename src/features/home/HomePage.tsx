@@ -1,17 +1,19 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
+import { PageHeader } from '../../ui/PageHeader';
 import { useDueCount } from '../vocabulary/useVocabOverview';
 
+// Temporary until the Home redesign: the hero header keeps Settings reachable on phones.
 export function HomePage() {
   const { t } = useTranslation();
   const dueCount = useDueCount();
   return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-bold">MrtIAcher</h1>
+    <div>
+      <PageHeader variant="hero" title="MrtIAcher" />
       {dueCount !== undefined && (
         <Link
           to="/vocabulary"
-          className="block rounded border border-slate-200 bg-white p-4 font-medium text-indigo-700 underline"
+          className="block rounded-2xl border border-line bg-surface p-4 font-semibold text-cobalt underline"
         >
           {t('vocabulary.dueCount', { count: dueCount })}
         </Link>

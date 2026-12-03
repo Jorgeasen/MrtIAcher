@@ -7,13 +7,16 @@
   },
   "nav": {
     "label": "Main navigation",
+    "skipToContent": "Skip to content",
     "home": "Home",
+    "practice": "Practice",
     "reading": "Reading",
     "listening": "Listening",
     "writing": "Writing",
     "speaking": "Speaking",
     "mediation": "Mediation",
     "vocabulary": "Vocabulary",
+    "words": "Words",
     "mockExam": "Mock exam",
     "progress": "Progress",
     "settings": "Settings"
@@ -109,6 +112,7 @@
     "creditsTitle": "Credits",
     "creditsVoices": "Synthetic voices generated with Piper using the VCTK and LibriTTS-R models (CC BY 4.0).",
     "creditsVocabulary": "Vocabulary level data: CEFR-J Vocabulary Profile (Tono Lab, TUFS).",
+    "creditsFonts": "Fonts: Young Serif, Archivo and Archivo Narrow (SIL Open Font License 1.1).",
     "creditsPiper": "Piper",
     "creditsVctk": "VCTK",
     "creditsLibritts": "LibriTTS-R",
@@ -619,5 +623,20 @@
       "learning_other": "{{count}} words in learning",
       "open": "Go to vocabulary"
     }
+  },
+  "ui": {
+    "markBar": {
+      "value": "{{mark}} out of 10, pass mark {{min}}",
+      "pending": "pending",
+      "pendingLabel": "Mark pending, pass mark {{min}}",
+      "none": "No mark yet, pass mark {{min}}"
+    }
+  },
+  "practiceHub": {
+    "reading": "Three parts with opinion and popular-science texts",
+    "listening": "Three parts with audio",
+    "writing": "Written production and mediation",
+    "speaking": "Monologue and dialogue",
+    "mediation": "Spoken mediation from an infographic"
   }
 }
