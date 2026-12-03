@@ -27,7 +27,6 @@ import {
 import { RecordingIndicator, SpeakingProblems } from './SpeakingStatus';
 import { usePracticeSession } from './usePracticeSession';
 
-const RECENT_TASKS = 10;
 const MINUTE_MS = 60_000;
 
 type View =
@@ -100,7 +99,7 @@ export function SpeakingSectionPage({ mock }: { mock?: MockSectionMode } = {}) {
     setStarting(true);
     setProblem(undefined);
     try {
-      const recent = await attempts.recentTaskIds('speaking', RECENT_TASKS);
+      const recent = await attempts.recentTaskIds('speaking');
       const picked = composeSpeakingSection(level, content, recent, Math.random);
       if (!picked) {
         setProblem('noContent');

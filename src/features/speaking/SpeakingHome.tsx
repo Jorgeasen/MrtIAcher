@@ -22,7 +22,6 @@ import {
 } from './speakingHelpers';
 
 const RECENT_RESULTS = 5;
-const RECENT_TASKS = 10;
 /** Every criterion is marked out of 10. */
 const BAND_MAX = 10;
 
@@ -44,7 +43,7 @@ export function SpeakingHome() {
     let active = true;
     void Promise.all([
       attempts.listRecent('speaking', RECENT_RESULTS),
-      attempts.recentTaskIds('speaking', RECENT_TASKS),
+      attempts.recentTaskIds('speaking'),
       attempts.getInProgress('speaking'),
     ]).then(([results, ids, current]) => {
       if (!active) return;

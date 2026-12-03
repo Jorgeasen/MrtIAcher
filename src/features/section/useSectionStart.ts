@@ -10,8 +10,6 @@ import { useRepositories } from '../../data/RepositoryProvider';
 import { composeSection } from '../../domain/taskSelection';
 import { newSectionAttempt, unavailableRecordings } from './sectionHelpers';
 
-const RECENT_TASKS = 10;
-
 export type StartProblem =
   { kind: 'noContent' } | { kind: 'audio'; titles: string[] } | { kind: 'error' };
 
@@ -38,7 +36,7 @@ export function useSectionStart(
     try {
       const sectionLevel = level ?? settings.targetLevel;
       const slots = getExamSpec(sectionLevel).activities[activity].tasks.map((s) => s.id);
-      const recent = await attempts.recentTaskIds(activity, RECENT_TASKS);
+      const recent = await attempts.recentTaskIds(activity);
       const picked = composeSection(
         slots,
         content.listRefs(sectionLevel, activity),

@@ -20,7 +20,6 @@ import {
 } from './writingHelpers';
 
 const RECENT_RESULTS = 5;
-const RECENT_TASKS = 10;
 
 export function WritingHome() {
   const { t, i18n } = useTranslation();
@@ -40,7 +39,7 @@ export function WritingHome() {
     let active = true;
     void Promise.all([
       attempts.listRecent('writing', RECENT_RESULTS),
-      attempts.recentTaskIds('writing', RECENT_TASKS),
+      attempts.recentTaskIds('writing'),
       attempts.getInProgress('writing'),
     ]).then(([results, ids, current]) => {
       if (!active) return;

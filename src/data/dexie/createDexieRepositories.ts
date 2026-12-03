@@ -56,7 +56,7 @@ export function createDexieRepositories(db: MrtIAcherDB): Repositories {
       recentTaskIds: async (activity, limit) =>
         taskIdsNewestFirst(
           newestCompleted(await completedOf(activity), Number.POSITIVE_INFINITY),
-          limit,
+          limit ?? Number.POSITIVE_INFINITY,
         ),
     },
     recordings: createDexieRecordingRepository(db),
