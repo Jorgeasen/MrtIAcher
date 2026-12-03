@@ -1,0 +1,64 @@
+{
+  "id": "b2-reading-matching-0001",
+  "level": "B2",
+  "activity": "reading",
+  "slot": "reading-1",
+  "topic": "remote work",
+  "title": "The hidden costs of working from home",
+  "instructions": "Read the article 'The hidden costs of working from home'. Match each paragraph (1-6) with the heading (A-I) that best summarises it. There are three headings you do not need. Use each heading only once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    { "id": "A", "text": "Who pays the bills now?" },
+    { "id": "B", "text": "The numbers show nothing has been lost" },
+    { "id": "C", "text": "Being watched instead of being trusted" },
+    { "id": "D", "text": "Hours that disappear in a different way" },
+    { "id": "E", "text": "City centres pay the price" },
+    { "id": "F", "text": "A compromise that only works by design" },
+    { "id": "G", "text": "Lessons that nobody writes down" },
+    { "id": "H", "text": "When there is no door to close" },
+    { "id": "I", "text": "Staff ask to be paid more" }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "When offices closed their doors in 2020, millions of employees celebrated the end of the daily journey to work. For many, an hour or more on crowded trains simply vanished. Yet surveys carried out since then suggest that this free time has rarely been spent on hobbies or family. Instead, a large share of it has been absorbed by work itself: the laptop is opened earlier, meetings run into the evening, and an email that once waited until morning now gets answered at ten at night. The journey has gone, but the working day has quietly stretched to fill the gap.",
+      "answer": "D",
+      "explanation": "The time once spent travelling has been used up by longer working days: \"this free time has rarely been spent on hobbies or family. Instead, a large share of it has been absorbed by work itself.\" The time is not really gained; it is lost to work instead of the train."
+    },
+    {
+      "id": "2",
+      "prompt": "Experienced staff often adapt well to remote work, because they already know how their organisation really functions. Young employees are in a very different position. Much of what makes someone good at a job is picked up by overhearing a colleague handle a difficult phone call, or by asking a quick question across the desk. None of this appears in a training manual. A graduate who starts a career from a bedroom may complete every task on the list and still fail to absorb the unspoken habits that would help them progress.",
+      "answer": "G",
+      "explanation": "The paragraph is about the informal knowledge that young employees miss when they are not in the office: \"None of this appears in a training manual\" and they \"fail to absorb the unspoken habits\" that help people progress."
+    },
+    {
+      "id": "3",
+      "prompt": "There is also a financial side that companies rarely mention. An office comes with heating, lighting, coffee and a proper chair, all provided by the employer. At home, every one of these becomes a personal expense. During cold winters, some remote workers have reported energy bills that rose by a third, while others have spent hundreds of euros on desks and screens to avoid back pain. A handful of firms offer an allowance to cover these costs, but most do not, which means part of the cost of running a business has simply been transferred to the staff.",
+      "answer": "A",
+      "explanation": "The costs of heating, light and furniture have moved from the company to the employee: \"part of the cost of running a business has simply been transferred to the staff.\" I is wrong: nobody asks for a higher salary; the paragraph only says that most firms do not give an allowance."
+    },
+    {
+      "id": "4",
+      "prompt": "Psychologists point to a less visible problem. For most of us, home has traditionally been the place where we recover from the pressures of the day. When the kitchen table becomes a workplace, that separation disappears. People who live in small flats are especially affected, since they cannot leave their work in another room at six o'clock. Some say they find it hard to relax in their own living room, because the sight of the laptop reminds them of unfinished tasks. Without a physical boundary, the mind struggles to switch off.",
+      "answer": "H",
+      "explanation": "The paragraph explains that work and private life mix when there is no separate space: people in small flats \"cannot leave their work in another room\" and \"Without a physical boundary, the mind struggles to switch off.\""
+    },
+    {
+      "id": "5",
+      "prompt": "Managers, meanwhile, have had to learn to lead teams they cannot see, and not all of them have found it easy. Some companies have responded by installing software that records how often staff move their mouse or how long they spend in each application. Supporters say such tools help to keep productivity high. Critics reply that they measure activity rather than results, and that they send employees a clear message: we do not believe you are working unless we can prove it. Not surprisingly, staff in closely monitored teams report lower levels of job satisfaction.",
+      "answer": "C",
+      "explanation": "The paragraph criticises software that checks what employees do, because it tells them \"we do not believe you are working unless we can prove it\". B is wrong: supporters say the tools keep productivity high, but the paragraph gives no figures showing that nothing has been lost."
+    },
+    {
+      "id": "6",
+      "prompt": "None of this means that we should all return to the office five days a week. Most workers who have tried both prefer a mixture, and the evidence suggests that a hybrid model can combine the best of each. But it will not happen by accident. Teams need to agree which days they meet in person, companies need to decide who pays for what, and leaders need to judge people on what they achieve. A hybrid arrangement that is simply left to develop on its own is likely to bring together the disadvantages of both worlds.",
+      "answer": "F",
+      "explanation": "The writer supports a mixture of home and office work, but only if it is carefully organised: \"it will not happen by accident\" and a model \"simply left to develop on its own\" brings the disadvantages of both."
+    }
+  ]
+}

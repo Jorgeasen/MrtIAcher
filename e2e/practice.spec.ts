@@ -45,6 +45,33 @@ test('practice review marks a wrongly answered item as Incorrect', async ({ page
   await expect(item1.getByText('Incorrect', { exact: true })).toBeVisible();
 });
 
+test('B2 reading-2: the same person can answer two items, with no penalty', async ({ page }) => {
+  await page.goto('#/settings');
+  const level = page.getByLabel('Target level');
+  await level.selectOption('B2');
+  await expect(level).toHaveValue('B2');
+
+  await page.goto('#/reading/practice/b2-reading-matching-0009');
+  await expect(
+    page.getByRole('heading', { name: 'Starting again: five career changes' }).first(),
+  ).toBeVisible();
+
+  // Items 1 and 8 are both answered by Tom (B): choosing B twice is allowed in reading-2.
+  await page.getByLabel('Item 1', { exact: true }).selectOption('B');
+  await page.getByLabel('Item 8', { exact: true }).selectOption('B');
+  await expect(page.getByText(/used more than once/)).toHaveCount(0);
+  await page.getByRole('button', { name: 'Check answers' }).click();
+
+  await expect(page.getByRole('heading', { name: 'Review' })).toBeVisible();
+  await expect(page.getByText('2 of 10 correct')).toBeVisible();
+  await expect(page.getByText('Extra answers: 0')).toBeVisible();
+  const item1 = page
+    .getByRole('listitem')
+    .filter({ hasText: 'Which person underestimated how much the lower salary' });
+  await expect(item1.getByText('Correct', { exact: true })).toBeVisible();
+  await expect(item1.getByText('Correct answer: B — Tom')).toBeVisible();
+});
+
 test.describe('360px', () => {
   test.use({ viewport: { width: 360, height: 740 } });
 

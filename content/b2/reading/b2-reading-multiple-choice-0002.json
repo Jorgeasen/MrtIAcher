@@ -1,0 +1,243 @@
+{
+  "id": "b2-reading-multiple-choice-0002",
+  "level": "B2",
+  "activity": "reading",
+  "slot": "reading-3",
+  "topic": "memory",
+  "title": "Can we trust our memories?",
+  "instructions": "Read the article from a popular science magazine. For questions 1-10, choose the correct answer (A, B or C).",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "multiple-choice",
+  "stimulus": {
+    "kind": "text",
+    "title": "Can we trust our memories?",
+    "paragraphs": [
+      {
+        "text": "Every family has a story that gets told at birthday dinners. In mine, it is the summer afternoon when somebody fell off a small boat into a lake. My brother is absolutely certain that it was me; I can clearly picture him climbing out, soaking wet and furious. Neither of us is lying, and neither of us is willing to give way. For years I assumed that one of us simply had a bad memory. It was only when I began reading about how memory works that I realised we might both be wrong."
+      },
+      {
+        "text": "Most of us think of memory as a kind of video recording: the event is stored, and when we remember it, we press play. Psychologists have known for decades that this is not how it works. In a famous series of experiments, researchers gave volunteers short descriptions of several events from their childhood, provided by their relatives. One of the events, getting lost in a shopping centre at the age of five, had never actually happened. After a few interviews, around a quarter of the participants said they remembered it, and some added details of their own: the colour of the stranger's coat, the shop where they were found."
+      },
+      {
+        "text": "The explanation is that memory is reconstructive. Rather than keeping a complete copy of each experience, the brain stores the general outline and a few striking details. Each time we recall the event, we rebuild it, filling the gaps with what we know, what we expect and what other people have told us since. This may sound like a design fault, but it is actually rather efficient. Storing every detail of every day would be impossible, and a flexible memory has one great advantage: the same system that rebuilds the past allows us to imagine and plan for situations that have not happened yet."
+      },
+      {
+        "text": "The consequences are not always harmless. In criminal trials, few kinds of evidence are as persuasive as a witness who says, with complete conviction, 'That is the man I saw.' Yet when hundreds of old convictions were later re-examined using DNA evidence, a large majority of the innocent people who had been sent to prison had been identified by confident eyewitnesses. These witnesses were not dishonest. They genuinely believed what they remembered. The problem is that how sure we feel about a memory tells us surprisingly little about whether it is accurate."
+      },
+      {
+        "text": "Some police forces have responded by changing the way identifications are carried out. The officer who shows a witness a line of possible suspects is now often someone who does not know which person is under suspicion, so that they cannot influence the witness, even unconsciously, through a look or a tone of voice. Witnesses are also asked to say how confident they are immediately, before anyone gives them feedback. Studies show that confidence tends to rise over the following weeks, especially if a witness is told that they picked the 'right' person."
+      },
+      {
+        "text": "Our memories are also being shaped in more ordinary ways. Many people now photograph almost everything they experience, from meals to concerts. Some researchers believe that this habit can weaken our recall: when we know a camera is recording, we pay less attention ourselves, and later we may remember the photo rather than the moment. Others argue that pictures help us return to experiences we would otherwise have forgotten completely. The evidence so far points in both directions, and the debate is far from settled."
+      },
+      {
+        "text": "None of this means we should doubt everything we remember. Most of our memories are accurate enough for everyday life. But it might make us a little more modest. The next time my brother and I argue about the lake, I intend to admit that my vivid picture of him dripping on the shore may be partly my own invention. Whether he will make the same admission is, of course, another question."
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "1",
+      "prompt": "The writer tells the story about the lake to show that",
+      "options": [
+        {
+          "id": "A",
+          "text": "two people can sincerely remember one event differently."
+        },
+        {
+          "id": "B",
+          "text": "the writer's brother has always had a weaker memory than the writer."
+        },
+        {
+          "id": "C",
+          "text": "family stories usually become more exciting over time."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"Neither of us is lying\", yet each remembers the other falling in; the writer realises \"we might both be wrong\". B is wrong: the writer only \"assumed\" one of them had a bad memory and later changed this view."
+    },
+    {
+      "id": "2",
+      "prompt": "What happened in the experiments described in paragraph 2?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Most volunteers could not recall real events from their childhood."
+        },
+        {
+          "id": "B",
+          "text": "Relatives disagreed about what had happened to the volunteers."
+        },
+        {
+          "id": "C",
+          "text": "Some came to recall an event that never happened."
+        }
+      ],
+      "answer": "C",
+      "explanation": "Getting lost in a shopping centre \"had never actually happened\", but \"around a quarter of the participants said they remembered it\". Relatives provided the descriptions; nothing says they disagreed (B)."
+    },
+    {
+      "id": "3",
+      "prompt": "According to paragraph 3, the brain stores",
+      "options": [
+        {
+          "id": "A",
+          "text": "a complete version of important experiences only."
+        },
+        {
+          "id": "B",
+          "text": "the main features of an event and some memorable details."
+        },
+        {
+          "id": "C",
+          "text": "mainly what other people tell us about events."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"the brain stores the general outline and a few striking details.\" A is wrong: it does not keep \"a complete copy\". Other people's information is used when we rebuild a memory, not as the main thing stored (C)."
+    },
+    {
+      "id": "4",
+      "prompt": "What benefit of this kind of memory does the writer mention?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It makes us more honest about the past."
+        },
+        {
+          "id": "B",
+          "text": "It helps us recognise faces and places more quickly."
+        },
+        {
+          "id": "C",
+          "text": "It allows us to think about events in the future."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"the same system that rebuilds the past allows us to imagine and plan for situations that have not happened yet.\""
+    },
+    {
+      "id": "5",
+      "prompt": "The re-examined criminal cases suggest that",
+      "options": [
+        {
+          "id": "A",
+          "text": "many witnesses had deliberately lied in court to help the police."
+        },
+        {
+          "id": "B",
+          "text": "DNA evidence is less reliable than people think."
+        },
+        {
+          "id": "C",
+          "text": "a witness who feels certain can still be mistaken."
+        }
+      ],
+      "answer": "C",
+      "explanation": "Many innocent people \"had been identified by confident eyewitnesses\"; \"how sure we feel about a memory tells us surprisingly little about whether it is accurate.\" A is wrong: \"These witnesses were not dishonest.\" DNA evidence was used to re-examine the cases, not criticised (B)."
+    },
+    {
+      "id": "6",
+      "prompt": "Why is the officer showing the suspects often someone who does not know the case?",
+      "options": [
+        {
+          "id": "A",
+          "text": "So that the witness's choice is not affected by small signals."
+        },
+        {
+          "id": "B",
+          "text": "So that the suspects feel they are being treated fairly."
+        },
+        {
+          "id": "C",
+          "text": "Because experienced officers are needed for other tasks."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"so that they cannot influence the witness, even unconsciously, through a look or a tone of voice.\""
+    },
+    {
+      "id": "7",
+      "prompt": "Witnesses are asked about their confidence immediately because",
+      "options": [
+        {
+          "id": "A",
+          "text": "they often forget the suspect's face after a few weeks."
+        },
+        {
+          "id": "B",
+          "text": "their certainty tends to increase later."
+        },
+        {
+          "id": "C",
+          "text": "courts do not accept statements made later."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"confidence tends to rise over the following weeks, especially if a witness is told that they picked the 'right' person.\""
+    },
+    {
+      "id": "8",
+      "prompt": "Some researchers believe that taking many photos",
+      "options": [
+        {
+          "id": "A",
+          "text": "may make us remember the picture, not the event."
+        },
+        {
+          "id": "B",
+          "text": "helps us to notice more details at the time it happens."
+        },
+        {
+          "id": "C",
+          "text": "has no effect at all on what we remember later."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"later we may remember the photo rather than the moment.\" B is the opposite: \"we pay less attention ourselves\". C is not what these researchers believe."
+    },
+    {
+      "id": "9",
+      "prompt": "What is the current state of research on photos and memory?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It has proved that photos damage our memory."
+        },
+        {
+          "id": "B",
+          "text": "The results so far are mixed."
+        },
+        {
+          "id": "C",
+          "text": "Very few studies have been done."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"The evidence so far points in both directions, and the debate is far from settled.\" A is wrong: that is only what \"some researchers believe\"."
+    },
+    {
+      "id": "10",
+      "prompt": "In the future, the writer intends to",
+      "options": [
+        {
+          "id": "A",
+          "text": "accept that the memory of the lake may not be completely reliable."
+        },
+        {
+          "id": "B",
+          "text": "stop discussing the lake with the brother."
+        },
+        {
+          "id": "C",
+          "text": "ask other relatives who is right about the lake."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"I intend to admit that my vivid picture of him dripping on the shore may be partly my own invention.\" The writer expects to argue again (\"The next time my brother and I argue\"), so B is wrong."
+    }
+  ]
+}

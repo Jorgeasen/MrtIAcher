@@ -1,0 +1,243 @@
+{
+  "id": "b2-reading-multiple-choice-0001",
+  "level": "B2",
+  "activity": "reading",
+  "slot": "reading-3",
+  "topic": "advertising",
+  "title": "Selling to children in the age of influencers",
+  "instructions": "Read the article written by a parent and journalist. For questions 1-10, choose the correct answer (A, B or C).",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "multiple-choice",
+  "stimulus": {
+    "kind": "text",
+    "title": "Selling to children in the age of influencers",
+    "paragraphs": [
+      {
+        "text": "When I was a child, advertising was easy to recognise. It arrived in breaks between cartoons, it came with a cheerful song, and my parents could turn the volume down or send me to brush my teeth. My own children, who are nine and eleven, live in a very different world. Their favourite video makers are young adults who film themselves opening boxes of toys, trying new sweets or playing the latest games. Many of them are paid by the companies whose products they show. For my children, the line between being entertained and being sold something has all but disappeared."
+      },
+      {
+        "text": "This matters because of the way children's minds develop. Psychologists generally agree that children under the age of seven or eight do not understand that an advert is designed to persuade them. Older children can usually identify a traditional television commercial, but they find it far harder when the message comes from someone who feels like a friend. In one study, most ten-year-olds who watched a video of a popular presenter believed she recommended a game simply because she liked it, even though a small label on the screen said that the video was sponsored."
+      },
+      {
+        "text": "That label is, in theory, the main protection. In many countries, influencers are required by law to show clearly when they have been paid. In practice, the warning is often tiny, appears for a couple of seconds, or is hidden among a long list of hashtags at the end of a description that no child will ever read. Regulators admit privately that they cannot possibly check the millions of videos uploaded every day, and they tend to act only when someone makes a formal complaint."
+      },
+      {
+        "text": "The products being promoted are rarely neutral. A large share are sugary snacks, fast food and, increasingly, purchases inside games. Many popular games are free to download but make their money by selling virtual items: new outfits for a character, special weapons, extra lives. These are often offered for a limited time only, and children quickly learn that classmates who have the latest item enjoy a certain status. One mother I spoke to discovered that her twelve-year-old son had spent almost two hundred euros in a single afternoon, using a bank card that had been saved on the family tablet."
+      },
+      {
+        "text": "The industry has its arguments. Companies point out that advertising pays for the free entertainment that children enjoy, and that parents are ultimately responsible for what happens at home. Some marketing experts go further, claiming that today's children are far more aware of advertising techniques than adults give them credit for. There is some truth in all of this. But it seems unreasonable to expect a ten-year-old to resist methods that have been carefully developed by teams of psychologists and data analysts whose job is precisely to overcome that resistance."
+      },
+      {
+        "text": "What does seem to help is education. Several studies have shown that children who are taught how advertising works, who pays for it and how it tries to influence feelings, become noticeably more critical, even after just a few lessons. In my own home, we have turned it into something of a game. When we watch videos together, we pause and ask a simple question: who paid for this? My children now spot sponsored content faster than I do, and they take a certain pleasure in announcing it."
+      },
+      {
+        "text": "Banning advertising aimed at children on the internet is probably impossible, and I am not convinced it would even be desirable. But that does not mean nothing can be done. Platforms could stop showing personalised adverts to users under sixteen, which some already do in certain countries. Schools could include media education in the normal timetable rather than as an occasional extra. And parents, myself included, could spend a little more time watching what our children watch. None of these measures is enough on its own; together, they might give children a fairer chance."
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "1",
+      "prompt": "In the first paragraph, the writer's main point is that",
+      "options": [
+        {
+          "id": "A",
+          "text": "children today spend more time watching cartoons than in the past."
+        },
+        {
+          "id": "B",
+          "text": "it is now harder for children to know when they are being sold something."
+        },
+        {
+          "id": "C",
+          "text": "parents used to protect children from advertising more."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"For my children, the line between being entertained and being sold something has all but disappeared.\" The writer's parents could turn the volume down, but the point of the paragraph is the change in advertising, not parents' behaviour, so C is wrong."
+    },
+    {
+      "id": "2",
+      "prompt": "According to the study in paragraph 2, many ten-year-olds",
+      "options": [
+        {
+          "id": "A",
+          "text": "did not see that the praise might be paid for."
+        },
+        {
+          "id": "B",
+          "text": "could not recognise a traditional television advert."
+        },
+        {
+          "id": "C",
+          "text": "noticed the label but decided to ignore it."
+        }
+      ],
+      "answer": "A",
+      "explanation": "Most ten-year-olds \"believed she recommended a game simply because she liked it\", although the video was sponsored, so they did not see that she was paid. B is wrong: older children \"can usually identify a traditional television commercial\". Nothing suggests they noticed the label, so C is wrong."
+    },
+    {
+      "id": "3",
+      "prompt": "What does the writer say about the labels on sponsored videos?",
+      "options": [
+        {
+          "id": "A",
+          "text": "They are not required by law in most countries."
+        },
+        {
+          "id": "B",
+          "text": "Most children understand them perfectly well."
+        },
+        {
+          "id": "C",
+          "text": "They are frequently presented in a way that children will miss."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"the warning is often tiny, appears for a couple of seconds, or is hidden among a long list of hashtags\". A is wrong: influencers are \"required by law\" to show them in many countries."
+    },
+    {
+      "id": "4",
+      "prompt": "Regulators, according to the writer,",
+      "options": [
+        {
+          "id": "A",
+          "text": "mostly wait for complaints before acting."
+        },
+        {
+          "id": "B",
+          "text": "regularly check large numbers of the videos uploaded each day."
+        },
+        {
+          "id": "C",
+          "text": "are planning stricter laws for influencers."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"they tend to act only when someone makes a formal complaint.\" B is wrong: they \"cannot possibly check the millions of videos\". No new laws are mentioned (C)."
+    },
+    {
+      "id": "5",
+      "prompt": "The story of the twelve-year-old boy shows",
+      "options": [
+        {
+          "id": "A",
+          "text": "that popular games are expensive to download."
+        },
+        {
+          "id": "B",
+          "text": "how easily large sums can be spent inside a game."
+        },
+        {
+          "id": "C",
+          "text": "that the boy had been given permission to use the card."
+        }
+      ],
+      "answer": "B",
+      "explanation": "He spent \"almost two hundred euros in a single afternoon\" because the card was saved on the tablet. A is wrong: the games are \"free to download\". The mother \"discovered\" what had happened, so he had not been given permission."
+    },
+    {
+      "id": "6",
+      "prompt": "Why, according to the writer, do children feel pressure to buy virtual items?",
+      "options": [
+        {
+          "id": "A",
+          "text": "They are only on sale briefly and bring status."
+        },
+        {
+          "id": "B",
+          "text": "The games stop working properly unless something is bought."
+        },
+        {
+          "id": "C",
+          "text": "Influencers give them discount codes."
+        }
+      ],
+      "answer": "A",
+      "explanation": "The items are \"offered for a limited time only\" and classmates who have them \"enjoy a certain status\". Nothing says the games stop working or that there are discount codes."
+    },
+    {
+      "id": "7",
+      "prompt": "How does the writer respond to the industry's arguments?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The writer dismisses them as dishonest marketing."
+        },
+        {
+          "id": "B",
+          "text": "The writer believes children can easily resist advertising techniques."
+        },
+        {
+          "id": "C",
+          "text": "The writer accepts some points but sees the contest as unfair."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"There is some truth in all of this. But it seems unreasonable to expect a ten-year-old to resist methods ... developed by teams of psychologists.\" The writer does not dismiss the arguments (A), and B is the opposite of \"unreasonable to expect a ten-year-old to resist\"."
+    },
+    {
+      "id": "8",
+      "prompt": "What effect does teaching children about advertising seem to have?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It makes them more critical fairly quickly."
+        },
+        {
+          "id": "B",
+          "text": "It only works if lessons continue for several years."
+        },
+        {
+          "id": "C",
+          "text": "It makes them less interested in watching videos."
+        }
+      ],
+      "answer": "A",
+      "explanation": "Children \"become noticeably more critical, even after just a few lessons.\" This contradicts B; C is not mentioned."
+    },
+    {
+      "id": "9",
+      "prompt": "At home, the writer",
+      "options": [
+        {
+          "id": "A",
+          "text": "does not let the children watch any sponsored videos."
+        },
+        {
+          "id": "B",
+          "text": "checks each video before the children are allowed to see it."
+        },
+        {
+          "id": "C",
+          "text": "turns spotting paid content into a game."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"we have turned it into something of a game ... we pause and ask a simple question: who paid for this?\" They watch videos together, so sponsored videos are not banned (A), and nothing says the writer checks them in advance (B)."
+    },
+    {
+      "id": "10",
+      "prompt": "In the final paragraph, the writer concludes that",
+      "options": [
+        {
+          "id": "A",
+          "text": "online advertising for children should be banned."
+        },
+        {
+          "id": "B",
+          "text": "several groups need to act together, as no single measure is enough."
+        },
+        {
+          "id": "C",
+          "text": "parents should take full responsibility for the problem."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"None of these measures is enough on its own; together, they might give children a fairer chance.\" A is wrong: a ban is \"probably impossible\" and perhaps not \"desirable\"; parents are only one of three groups, so C is wrong."
+    }
+  ]
+}

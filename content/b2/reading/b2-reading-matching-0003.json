@@ -1,0 +1,65 @@
+{
+  "id": "b2-reading-matching-0003",
+  "level": "B2",
+  "activity": "reading",
+  "slot": "reading-1",
+  "topic": "citizen science",
+  "title": "Science without a laboratory",
+  "instructions": "Read the article 'Science without a laboratory'. Match each paragraph (1-6) with the heading (A-I) that best summarises it. There are three headings you do not need. Use each heading only once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "properNouns": ["Darwin"],
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    { "id": "A", "text": "Budget cuts leave researchers no choice" },
+    { "id": "B", "text": "What volunteers take away" },
+    { "id": "C", "text": "Answering the sceptics" },
+    { "id": "D", "text": "Machines take over the job" },
+    { "id": "E", "text": "Strength in numbers" },
+    { "id": "F", "text": "The youngest helpers lead the way" },
+    { "id": "G", "text": "Nothing new under the sun" },
+    { "id": "H", "text": "Credit where it is due?" },
+    { "id": "I", "text": "Spotted by an amateur" }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "The phrase 'citizen science' may sound modern, but the idea behind it is centuries old. Darwin relied on letters from hundreds of farmers, gardeners and collectors who sent him observations from all over the world. Weather records in many countries go back so far precisely because ordinary people, often teachers or priests, took the trouble to measure rainfall every single day. What has changed is not the principle that non-professionals can contribute to research, but the tools they use and the number of people who take part.",
+      "answer": "G",
+      "explanation": "The writer says the idea \"is centuries old\" and gives historical examples; only the tools and the number of participants have changed."
+    },
+    {
+      "id": "2",
+      "prompt": "Those numbers are now enormous. A single scientist studying the migration of butterflies could never be in a thousand places at once, but a free phone app can turn thousands of walkers into observers. Each sighting is recorded with a photo, a time and an exact position. Put together, these small contributions allow researchers to draw maps covering an entire continent, something that would have required an impossible budget and a whole army of employees only twenty years ago.",
+      "answer": "E",
+      "explanation": "Thousands of people recording what they see allow scientists to cover \"an entire continent\", which one researcher could never do. D is wrong: the phone app is a tool used by people; it does not replace them."
+    },
+    {
+      "id": "3",
+      "prompt": "Not every scientist was convinced at first. A common objection was that untrained volunteers would make mistakes, confusing one species with another or recording data carelessly. Project organisers have taken these concerns seriously. Many now offer short online courses, ask several people to check each observation independently and use statistical methods to identify unusual results. When the data has been compared with measurements taken by experts, it has often proved just as reliable, and in some projects even more so, simply because there is so much of it.",
+      "answer": "C",
+      "explanation": "Some scientists doubted that volunteers could be accurate; organisers responded with training and checks, and the data \"has often proved just as reliable\"."
+    },
+    {
+      "id": "4",
+      "prompt": "Occasionally, volunteers do far more than collect data. In one well-known astronomy project, members of the public were asked to sort photographs of distant galaxies by their shape. A schoolteacher with no scientific training noticed a strange green cloud in one image and asked about it on the project's forum. Professional astronomers had looked at the same area of the sky before without paying attention to it. The object turned out to be a type that had never been described, and it became the subject of several research papers.",
+      "answer": "I",
+      "explanation": "A schoolteacher \"with no scientific training\" noticed an object that professional astronomers had not paid attention to, and it turned out to be new to science."
+    },
+    {
+      "id": "5",
+      "prompt": "The benefits do not only go one way. People who take part in these projects often say that they look at their surroundings differently afterwards. Someone who has spent a summer counting bees is more likely to notice when the flowers in a local park are cut down, and more likely to complain about it. Surveys also show that participants develop a better understanding of how science works, including the fact that results are uncertain and can change, which makes them less likely to believe false claims.",
+      "answer": "B",
+      "explanation": "The paragraph is about what participants gain: they see their surroundings differently and understand science better. F is wrong: nothing is said about children."
+    },
+    {
+      "id": "6",
+      "prompt": "Some critics, however, believe the relationship can be unequal. Volunteers give their time and energy for free, while universities receive the grants and researchers build their careers on the results. In many published studies, the thousands of people who gathered the data are thanked in a single sentence at the end, if at all. A growing number of projects now list volunteers by name or invite them to help write reports, but this is still far from standard practice.",
+      "answer": "H",
+      "explanation": "The paragraph argues that volunteers are often not properly recognised: they are \"thanked in a single sentence at the end, if at all\". A is wrong: the paragraph does not say that universities use volunteers because of a lack of money."
+    }
+  ]
+}

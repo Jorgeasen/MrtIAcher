@@ -1,0 +1,111 @@
+{
+  "id": "b2-reading-matching-0009",
+  "level": "B2",
+  "activity": "reading",
+  "slot": "reading-2",
+  "topic": "career change",
+  "title": "Starting again: five career changes",
+  "instructions": "Read what five people say about changing career. For questions 1-10, choose the person (A-E) who says each thing. You can choose a person more than once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "properNouns": ["Lucía", "Tom", "Priya", "Marek", "Helen"],
+  "stimulus": {
+    "kind": "text",
+    "title": "Starting again: five career changes",
+    "paragraphs": [
+      {
+        "id": "A",
+        "text": "A. Lucía, former lawyer, now a baker: For ten years I worked on cases that dragged on for so long that I often forgot how they had started. I would go home every evening without being able to point to a single thing I had finished. One Monday morning I simply handed in my notice, with no plan at all, which I would not recommend to anyone. Now I have my own small bakery. I start at four, I am on my feet until the afternoon and my back aches most evenings. But every morning there is a row of loaves on the counter that did not exist a few hours earlier, and people come in and buy them."
+      },
+      {
+        "id": "B",
+        "text": "B. Tom, former accountant, now a primary school teacher: I had always enjoyed helping my nephews with their homework, and at some point I realised that I was more interested in that than in my job. I knew teachers earned less, of course, and I thought I was prepared for it. I wasn't. Giving up holidays abroad and going back to sharing a flat at thirty-five was a shock. My parents were openly unhappy about it; in their eyes I was throwing away a respectable career, and some friends seemed to agree. They have softened since then, especially after visiting my classroom."
+      },
+      {
+        "id": "C",
+        "text": "C. Priya, former journalist, now a software developer: I didn't really choose to leave journalism; the newspaper I worked for closed, and there were very few jobs left in the sector. I did a six-month programming course with people half my age, which I actually found rather fun. What surprised me was how much of my old job I still use. As a reporter I learned to ask the right questions and to explain complicated things simply, and that is exactly what you need when a client doesn't know what they want. I earn more now than I ever did as a journalist."
+      },
+      {
+        "id": "D",
+        "text": "D. Marek, former factory manager, now a nurse: When my father was in hospital, I spent weeks by his bed, watching the nurses. My daughter noticed how much I talked about them and kept telling me I should apply for training. Without her, I don't think I would have dared. At forty-eight I found myself in lectures with people who could have been my children. I was convinced they would see me as a strange old man, and for the first month I hardly spoke. In the end, they were very welcoming, and two of them are now close friends."
+      },
+      {
+        "id": "E",
+        "text": "E. Helen, former bank employee, now a furniture maker: My decision was the opposite of impulsive. For three years I took evening classes in woodwork, built up savings and sold a few pieces at weekend markets to see whether there was any demand. By the time I left the bank, I already had a list of customers, so money was never really a worry. I haven't completely cut my ties with finance, either: one day a week I still keep the accounts for a couple of small local businesses. It is useful income, and to be honest, I would miss the numbers."
+      }
+    ]
+  },
+  "type": "matching",
+  "reusableOptions": true,
+  "options": [
+    { "id": "A", "text": "Lucía" },
+    { "id": "B", "text": "Tom" },
+    { "id": "C", "text": "Priya" },
+    { "id": "D", "text": "Marek" },
+    { "id": "E", "text": "Helen" }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Which person underestimated how much the lower salary would affect their life?",
+      "answer": "B",
+      "explanation": "Tom: \"I knew teachers earned less, of course, and I thought I was prepared for it. I wasn't.\" Helen says money \"was never really a worry\" and Priya earns more now."
+    },
+    {
+      "id": "2",
+      "prompt": "Which person was persuaded to make the change by a family member?",
+      "answer": "D",
+      "explanation": "Marek: \"My daughter ... kept telling me I should apply for training. Without her, I don't think I would have dared.\" Tom's family were against his change, not in favour of it."
+    },
+    {
+      "id": "3",
+      "prompt": "Which person finds the new job physically demanding?",
+      "answer": "A",
+      "explanation": "Lucía: \"I am on my feet until the afternoon and my back aches most evenings.\""
+    },
+    {
+      "id": "4",
+      "prompt": "Which person prepared for the change over a long period?",
+      "answer": "E",
+      "explanation": "Helen: \"My decision was the opposite of impulsive. For three years I took evening classes...\" Lucía left \"with no plan at all\"."
+    },
+    {
+      "id": "5",
+      "prompt": "Which person still relies on abilities developed in their previous job?",
+      "answer": "C",
+      "explanation": "Priya: \"What surprised me was how much of my old job I still use.\" Helen still works in finance one day a week, but that is keeping part of the old job, not using its skills in the new one."
+    },
+    {
+      "id": "6",
+      "prompt": "Which person was frustrated by never seeing the result of their work?",
+      "answer": "A",
+      "explanation": "Lucía: \"I would go home every evening without being able to point to a single thing I had finished.\""
+    },
+    {
+      "id": "7",
+      "prompt": "Which person was afraid of how younger classmates would react to them?",
+      "answer": "D",
+      "explanation": "Marek: \"I was convinced they would see me as a strange old man.\" Priya also studied with younger people, but she \"actually found rather fun\" the course."
+    },
+    {
+      "id": "8",
+      "prompt": "Which person faced criticism from people close to them?",
+      "answer": "B",
+      "explanation": "Tom: \"My parents were openly unhappy about it; in their eyes I was throwing away a respectable career.\""
+    },
+    {
+      "id": "9",
+      "prompt": "Which person continues to do some work connected with their old profession?",
+      "answer": "E",
+      "explanation": "Helen: \"one day a week I still keep the accounts for a couple of small local businesses.\""
+    },
+    {
+      "id": "10",
+      "prompt": "Which person changed career mainly because of circumstances outside their control?",
+      "answer": "C",
+      "explanation": "Priya: \"I didn't really choose to leave journalism; the newspaper I worked for closed.\""
+    }
+  ]
+}

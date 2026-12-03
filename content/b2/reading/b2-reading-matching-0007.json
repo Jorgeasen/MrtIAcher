@@ -1,0 +1,65 @@
+{
+  "id": "b2-reading-matching-0007",
+  "level": "B2",
+  "activity": "reading",
+  "slot": "reading-1",
+  "topic": "food waste",
+  "title": "The food that never reaches a plate",
+  "instructions": "Read the article 'The food that never reaches a plate'. Match each paragraph (1-6) with the heading (A-I) that best summarises it. There are three headings you do not need. Use each heading only once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "properNouns": ["France"],
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    { "id": "A", "text": "Restaurants serve less" },
+    { "id": "B", "text": "Judged on appearance" },
+    { "id": "C", "text": "Farmers have never earned more" },
+    { "id": "D", "text": "New tools and new rules" },
+    { "id": "E", "text": "A little thought saves a lot" },
+    { "id": "F", "text": "Words on the packet that mislead" },
+    { "id": "G", "text": "Worse for the planet than it looks" },
+    { "id": "H", "text": "Leftovers end hunger" },
+    { "id": "I", "text": "Not only someone else's fault" }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Ask people who is responsible for food waste and most will point to supermarkets or restaurants. The figures tell a different story. In wealthy countries, more than half of all the food that is thrown away comes from private homes. Each household loses the equivalent of several hundred euros a year in food that goes off in the fridge or is cooked and left uneaten. It is easy to criticise large companies, but the habits of ordinary families make up the biggest single part of the problem.",
+      "answer": "I",
+      "explanation": "People blame supermarkets and restaurants, but \"more than half of all the food that is thrown away comes from private homes\": households are also responsible."
+    },
+    {
+      "id": "2",
+      "prompt": "One reason for this is confusion about the dates printed on packaging. A 'use by' date matters for safety: after it, fresh meat or fish may make you ill. A 'best before' date, by contrast, only indicates when the product is at its best; biscuits, rice or tinned food are usually perfectly fine weeks or even months later. Many consumers do not know the difference and throw away food that is completely safe to eat, simply because a date has passed.",
+      "answer": "F",
+      "explanation": "Consumers misunderstand the dates on packets and throw away food that is \"completely safe to eat\"."
+    },
+    {
+      "id": "3",
+      "prompt": "A great deal of food is lost before it even reaches the shops. Supermarkets set strict standards for the size, shape and colour of fruit and vegetables, because they believe customers will not choose a crooked carrot or a pear with a mark on its skin. Products that do not meet these standards are often left in the field or turned into animal feed. Some farmers estimate that up to a third of their harvest never leaves the farm, even though there is nothing wrong with its taste or quality.",
+      "answer": "B",
+      "explanation": "Fruit and vegetables are rejected because of their \"size, shape and colour\", although \"there is nothing wrong with its taste or quality\". C is wrong: farmers lose part of their harvest; the paragraph says nothing about high earnings."
+    },
+    {
+      "id": "4",
+      "prompt": "The consequences go well beyond wasted money. Producing food requires land, water, fuel and fertiliser, and all of this is wasted along with the food itself. In addition, when food rots in rubbish dumps it releases gases that trap heat in the atmosphere. According to some estimates, if food waste were a country, it would be the third largest producer of these gases in the world, after China and the United States.",
+      "answer": "G",
+      "explanation": "Food waste wastes resources and produces gases that heat the atmosphere; it is a major cause of climate change, more serious than people realise."
+    },
+    {
+      "id": "5",
+      "prompt": "Fortunately, solutions are appearing. Mobile apps now allow bakeries, cafés and supermarkets to sell what is left at the end of the day at a fraction of the usual price, and millions of people use them. Governments have also started to act. In France, large supermarkets are no longer allowed to destroy unsold food that is still edible; instead, they must give it to charities. Other countries are considering similar laws.",
+      "answer": "D",
+      "explanation": "The paragraph presents apps that sell leftover food cheaply and a French law against destroying edible food. H is wrong: charities receive the food, but the text does not say this ends hunger."
+    },
+    {
+      "id": "6",
+      "prompt": "For individuals, the most useful changes happen before the weekly shop. Checking what is already in the cupboards, planning meals for the next few days and writing a list make it much less likely that you will buy things you do not need. Special offers such as 'three for the price of two' are only a bargain if you actually eat all three. And when there is too much, the freezer is a far better destination than the bin.",
+      "answer": "E",
+      "explanation": "The paragraph advises planning before shopping: checking the cupboards, planning meals and writing a list. A is wrong: it is about households, not restaurants."
+    }
+  ]
+}

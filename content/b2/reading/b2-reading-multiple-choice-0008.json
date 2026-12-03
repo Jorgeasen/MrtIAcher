@@ -1,0 +1,245 @@
+{
+  "id": "b2-reading-multiple-choice-0008",
+  "level": "B2",
+  "activity": "reading",
+  "slot": "reading-3",
+  "topic": "rewilding",
+  "title": "Letting nature take over",
+  "instructions": "Read the article about a new approach to protecting nature. For questions 1-10, choose the correct answer (A, B or C).",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "properNouns": ["Tomás"],
+  "allowedWords": ["rewilding"],
+  "type": "multiple-choice",
+  "stimulus": {
+    "kind": "text",
+    "title": "Letting nature take over",
+    "paragraphs": [
+      {
+        "text": "Fifteen years ago, Tomás stopped growing crops on the steep fields above his village in the north of Spain. The work was hard, the prices were low and his children had moved to the city. He expected the land to become an untidy mess. Instead, something remarkable happened. Within a decade, young oak trees had covered the slopes, wild boar and deer had appeared, and birds he had not seen since childhood were nesting again. 'I didn't plant a single tree,' he says. 'I just stopped interfering.'"
+      },
+      {
+        "text": "What happened on his land by accident is what supporters of 'rewilding' are trying to achieve on purpose. Traditional conservation usually focuses on protecting particular species or habitats, often through constant management: cutting grass, controlling water levels, removing plants that are considered unwelcome. Rewilding takes a different approach. It aims to reduce human intervention and allow natural processes to shape the landscape. In some projects, this also means bringing back animals that once lived in the area but disappeared long ago, such as large grazing animals, beavers or even predators."
+      },
+      {
+        "text": "The best-known example comes from a national park in the United States, where wolves were returned in the 1990s after an absence of seventy years. According to the popular version of the story, the wolves changed the behaviour of deer, which stopped grazing in open valleys; trees then recovered along the rivers, birds and beavers returned, and even the shape of the rivers changed. It is a beautiful story, and it has been shared millions of times. Some ecologists, however, believe it has been simplified, and that other factors, such as changes in climate and hunting, also played an important part."
+      },
+      {
+        "text": "In Europe, the opportunity for rewilding is growing for an unexpected reason. As young people leave the countryside for the cities, millions of hectares of farmland are being abandoned, particularly in mountain areas where farming has always been difficult. Supporters argue that, rather than fighting this trend, we could use it to create large connected areas where nature can recover, benefiting both wildlife and the climate, since forests absorb carbon from the atmosphere."
+      },
+      {
+        "text": "Not everyone is enthusiastic. For many people in rural areas, the return of wolves means dead sheep and sleepless nights. Some feel that rewilding is a project designed by city-based environmental groups who will never have to live with its consequences. Others regret the loss of landscapes that were shaped by generations of farmers and form part of their identity. There are practical concerns too. Land that is left alone quickly fills with dense bushes, and in hot, dry summers this vegetation can turn small fires into enormous ones."
+      },
+      {
+        "text": "Economic arguments may help to bridge the gap. In one mountain village, a group of former shepherds now earn a living by guiding visitors to watch vultures and bears, and two small hotels have opened to accommodate them. Young people who would once have left are staying to work in tourism. Yet the writer of a recent report warns against seeing this as a universal solution: not every remote valley can attract enough visitors to support a community, and tourism brings its own pressures."
+      },
+      {
+        "text": "Rewilding is not a replacement for farming, nor should it be imposed on communities that do not want it. The projects that have worked best share one feature: local people were involved from the start, helped to decide what should happen and received a fair share of the benefits. When that happens, a return of wild nature can be a source of pride rather than resentment. Tomás, for one, is happy. 'My grandfather would not recognise the hills,' he says. 'But I think he would like what he saw.'"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "1",
+      "prompt": "What happened after Tomás stopped farming his fields?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Wild plants and animals came back on their own."
+        },
+        {
+          "id": "B",
+          "text": "He planted oak trees to protect the slopes."
+        },
+        {
+          "id": "C",
+          "text": "Trees grew back quickly, but most wild animals stayed away."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"I didn't plant a single tree ... I just stopped interfering.\" Oak trees grew, and boar, deer and birds returned, so C is wrong. B is wrong: he did not plant anything."
+    },
+    {
+      "id": "2",
+      "prompt": "How is rewilding different from traditional conservation?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It only protects particular species."
+        },
+        {
+          "id": "B",
+          "text": "It involves less human control of the landscape."
+        },
+        {
+          "id": "C",
+          "text": "It requires constant management of habitats."
+        }
+      ],
+      "answer": "B",
+      "explanation": "Rewilding \"aims to reduce human intervention\". A and C describe traditional conservation."
+    },
+    {
+      "id": "3",
+      "prompt": "Some rewilding projects also",
+      "options": [
+        {
+          "id": "A",
+          "text": "return animals that used to live in the area."
+        },
+        {
+          "id": "B",
+          "text": "remove predators in order to protect grazing animals."
+        },
+        {
+          "id": "C",
+          "text": "plant forests on land that was never farmed."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"this also means bringing back animals that once lived in the area but disappeared long ago\"."
+    },
+    {
+      "id": "4",
+      "prompt": "What does the writer say about the story of the wolves in the United States?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It has been proved false by recent research."
+        },
+        {
+          "id": "B",
+          "text": "It shows that wolves are dangerous to other animals."
+        },
+        {
+          "id": "C",
+          "text": "Some experts think it is more complicated than the popular version."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"Some ecologists, however, believe it has been simplified, and that other factors ... also played an important part.\" They do not say it is false (A)."
+    },
+    {
+      "id": "5",
+      "prompt": "Why is there a growing opportunity for rewilding in Europe?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Farming in mountain areas has become more profitable."
+        },
+        {
+          "id": "B",
+          "text": "Large areas of farmland are no longer being used."
+        },
+        {
+          "id": "C",
+          "text": "Governments are buying land from farmers."
+        }
+      ],
+      "answer": "B",
+      "explanation": "\"millions of hectares of farmland are being abandoned\" as young people move to the cities."
+    },
+    {
+      "id": "6",
+      "prompt": "One reason why some rural people oppose rewilding is that they",
+      "options": [
+        {
+          "id": "A",
+          "text": "want more tourists to visit their villages."
+        },
+        {
+          "id": "B",
+          "text": "think that wolves have no effect on farming."
+        },
+        {
+          "id": "C",
+          "text": "feel it is being decided by outsiders."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"Some feel that rewilding is a project designed by city-based environmental groups who will never have to live with its consequences.\" B is the opposite: wolves mean \"dead sheep\"."
+    },
+    {
+      "id": "7",
+      "prompt": "What practical danger of abandoned land does the writer mention?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Fires can become much more serious."
+        },
+        {
+          "id": "B",
+          "text": "Rivers can flood more easily."
+        },
+        {
+          "id": "C",
+          "text": "The soil becomes too dry for young trees to grow."
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"this vegetation can turn small fires into enormous ones.\""
+    },
+    {
+      "id": "8",
+      "prompt": "The example of the mountain village shows that",
+      "options": [
+        {
+          "id": "A",
+          "text": "wild animals can create new ways of making a living."
+        },
+        {
+          "id": "B",
+          "text": "former shepherds have returned to keeping sheep."
+        },
+        {
+          "id": "C",
+          "text": "most young people still leave for the cities."
+        }
+      ],
+      "answer": "A",
+      "explanation": "Former shepherds \"earn a living by guiding visitors to watch vultures and bears\" and young people \"are staying to work in tourism\", so C is wrong."
+    },
+    {
+      "id": "9",
+      "prompt": "What warning does the recent report give?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Tourism always damages wildlife."
+        },
+        {
+          "id": "B",
+          "text": "Hotels should never be built in remote mountain valleys."
+        },
+        {
+          "id": "C",
+          "text": "Tourism cannot support every remote community."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"not every remote valley can attract enough visitors to support a community\". The report says tourism \"brings its own pressures\", not that it always damages wildlife (A)."
+    },
+    {
+      "id": "10",
+      "prompt": "According to the writer, the most successful rewilding projects",
+      "options": [
+        {
+          "id": "A",
+          "text": "replaced farming completely in the areas concerned."
+        },
+        {
+          "id": "B",
+          "text": "were introduced quickly, without long discussions."
+        },
+        {
+          "id": "C",
+          "text": "included local people in decisions and benefits."
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"local people were involved from the start, helped to decide what should happen and received a fair share of the benefits.\" A is wrong: \"Rewilding is not a replacement for farming\"."
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "b2-reading-matching-0013",
+  "level": "B2",
+  "activity": "reading",
+  "slot": "reading-2",
+  "topic": "social media",
+  "title": "Logging off",
+  "instructions": "Read what five people say about taking a break from social media. For questions 1-10, choose the person (A-E) who says each thing. You can choose a person more than once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "properNouns": ["Ruth", "Kenji", "Alba", "Marcus", "Zoe"],
+  "stimulus": {
+    "kind": "text",
+    "title": "Logging off",
+    "paragraphs": [
+      {
+        "id": "A",
+        "text": "A. Ruth, 29: I used to scroll through other people's holidays, weddings and perfect kitchens every night before bed, and I always ended up feeling that my own life was dull. Nobody posts their bad days, of course, but knowing that didn't help. Since I closed my accounts six months ago, I fall asleep much faster and I wake up less tired. I still have a messaging app to stay in touch with my family, but that is all. I don't miss the rest at all."
+      },
+      {
+        "id": "B",
+        "text": "B. Kenji, 23: The worst part of leaving was finding out about parties after they had happened. My friends organise everything in group chats on one particular platform, and once I was gone, nobody remembered to text me separately. That hurt. On the other hand, it showed me something useful. I had over eight hundred contacts, but when I stopped posting, only a handful of people bothered to get in touch. Those are my real friends, and I see them more now than before."
+      },
+      {
+        "id": "C",
+        "text": "C. Alba, 35: I have to be honest: my break lasted exactly three weeks. I read all the articles about how much happier I would be, but I didn't notice any real difference in my mood. What I did notice was that I had no idea what was happening in my neighbourhood, because the local association only announces events online. So I went back. I do try to be more careful, though, and I no longer check my phone the moment I wake up."
+      },
+      {
+        "id": "D",
+        "text": "D. Marcus, 51: I left after an argument with my cousin about politics got completely out of hand. We wrote things in public that we would never have said face to face, and we didn't speak for a year afterwards. That was the moment I decided enough was enough. Interestingly, I am now better informed than I was. Instead of reading whatever angry headline appeared on my screen, I pay for a proper newspaper and actually read the full articles."
+      },
+      {
+        "id": "E",
+        "text": "E. Zoe, 26: As a graphic designer, I can't afford to disappear completely; most of my clients find me through my profile. What I did was change the way I use it. I only post my work, I never read the comments under news stories, and I have set a timer on my phone that locks the apps after thirty minutes a day. In my view, the platforms are just tools. The trouble starts when we let them decide how we spend our attention instead of deciding for ourselves."
+      }
+    ]
+  },
+  "type": "matching",
+  "reusableOptions": true,
+  "options": [
+    { "id": "A", "text": "Ruth" },
+    { "id": "B", "text": "Kenji" },
+    { "id": "C", "text": "Alba" },
+    { "id": "D", "text": "Marcus" },
+    { "id": "E", "text": "Zoe" }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Which person decided to leave after damaging a family relationship?",
+      "answer": "D",
+      "explanation": "Marcus left after an online argument with his cousin: \"we didn't speak for a year afterwards. That was the moment I decided enough was enough.\""
+    },
+    {
+      "id": "2",
+      "prompt": "Which person keeps using social media for professional reasons?",
+      "answer": "E",
+      "explanation": "Zoe: \"most of my clients find me through my profile\" and \"I only post my work\". Ruth keeps a messaging app, but only for her family."
+    },
+    {
+      "id": "3",
+      "prompt": "Which person was left out of social events after leaving?",
+      "answer": "B",
+      "explanation": "Kenji found out \"about parties after they had happened\" because \"nobody remembered to text me separately\"."
+    },
+    {
+      "id": "4",
+      "prompt": "Which person has been sleeping better since leaving?",
+      "answer": "A",
+      "explanation": "Ruth: \"I fall asleep much faster and I wake up less tired.\""
+    },
+    {
+      "id": "5",
+      "prompt": "Which person gave up the break after a short time?",
+      "answer": "C",
+      "explanation": "Alba: \"my break lasted exactly three weeks\" and \"So I went back.\""
+    },
+    {
+      "id": "6",
+      "prompt": "Which person uses a device setting to limit their time online?",
+      "answer": "E",
+      "explanation": "Zoe has \"set a timer on my phone that locks the apps after thirty minutes a day\". Alba only tries not to check her phone first thing; she does not mention any setting."
+    },
+    {
+      "id": "7",
+      "prompt": "Which person now follows current affairs in a more serious way?",
+      "answer": "D",
+      "explanation": "Marcus: \"I pay for a proper newspaper and actually read the full articles.\""
+    },
+    {
+      "id": "8",
+      "prompt": "Which person felt worse about their own life after seeing other people's posts?",
+      "answer": "A",
+      "explanation": "Ruth: \"I always ended up feeling that my own life was dull.\""
+    },
+    {
+      "id": "9",
+      "prompt": "Which person discovered who their true friends were?",
+      "answer": "B",
+      "explanation": "Kenji: \"only a handful of people bothered to get in touch. Those are my real friends.\""
+    },
+    {
+      "id": "10",
+      "prompt": "Which person believes the real problem lies in the way people use the platforms?",
+      "answer": "E",
+      "explanation": "Zoe: \"the platforms are just tools. The trouble starts when we let them decide how we spend our attention.\""
+    }
+  ]
+}

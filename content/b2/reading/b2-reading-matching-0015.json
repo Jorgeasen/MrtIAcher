@@ -1,0 +1,126 @@
+{
+  "id": "b2-reading-matching-0015",
+  "level": "B2",
+  "activity": "reading",
+  "slot": "reading-2",
+  "topic": "museums",
+  "title": "What museums mean to me",
+  "instructions": "Read what five people say about museums. For questions 1-10, choose the person (A-E) who says each thing. You can choose a person more than once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "properNouns": ["Pablo", "Hannah", "Yusuf", "Elena", "Greg"],
+  "stimulus": {
+    "kind": "text",
+    "title": "What museums mean to me",
+    "paragraphs": [
+      {
+        "id": "A",
+        "text": "A. Pablo: I love art, but I have almost given up on the famous galleries. Last summer I waited an hour to see a well-known portrait, and when I finally got near it, I could hardly see it behind a wall of raised phones. Most people took their photo and walked away without looking at the painting itself for even a second. Now, when I visit a big museum, I go on the evenings when it stays open late, ideally midweek and in winter. You would be amazed how empty some rooms are at eight o'clock on a rainy Wednesday."
+      },
+      {
+        "id": "B",
+        "text": "B. Hannah: My job is extremely stressful, and museums are where I recover. I never try to see everything; that is the quickest way to get exhausted. I choose two or three works and sit in front of each one for twenty minutes or more, noticing details I would otherwise miss. I also enjoy discovering the little places that guidebooks ignore: a museum of old clocks, the house of a forgotten poet. They are rarely crowded, the staff love to chat, and I always leave calmer than when I arrived."
+      },
+      {
+        "id": "C",
+        "text": "C. Yusuf: At school I was dragged round so many dusty glass cases that I swore I would never enter a museum again. It was only in my thirties, when I took my own children to a science museum, that I changed my mind. There were experiments to try, screens that answered questions and a room where you could feel an earthquake. The kids loved it, and so, to my surprise, did I. I think I was finally old enough to be curious rather than bored."
+      },
+      {
+        "id": "D",
+        "text": "D. Elena: I have been a guide at a national museum for twelve years, and I am very proud of it. But some of the questions visitors ask have made me think. Many of our most valuable objects were taken from other countries at a time when those countries had no power to refuse. I now believe that, where a community clearly asks for them, these objects should be sent back. Museums would lose some treasures, but they would gain a great deal of respect."
+      },
+      {
+        "id": "E",
+        "text": "E. Greg: Culture should not be a luxury. In my city, a family of four pays more than fifty euros to visit the main museum, which means that many families simply never go. Some museums offer one free afternoon a month, but then they are so packed that you can barely move. I would like to see entry made free for everyone, all the time, paid for by taxes, as already happens in some countries. A museum that only the comfortable can afford is failing at its basic job."
+      }
+    ]
+  },
+  "type": "matching",
+  "reusableOptions": true,
+  "options": [
+    {
+      "id": "A",
+      "text": "Pablo"
+    },
+    {
+      "id": "B",
+      "text": "Hannah"
+    },
+    {
+      "id": "C",
+      "text": "Yusuf"
+    },
+    {
+      "id": "D",
+      "text": "Elena"
+    },
+    {
+      "id": "E",
+      "text": "Greg"
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Which person enjoys visiting museums that few tourists know about?",
+      "answer": "B",
+      "explanation": "Hannah enjoys \"the little places that guidebooks ignore\", which \"are rarely crowded\"."
+    },
+    {
+      "id": "2",
+      "prompt": "Which person is annoyed by visitors who photograph works of art instead of looking at them?",
+      "answer": "A",
+      "explanation": "Pablo: \"Most people took their photo and walked away without looking at the painting itself for even a second.\""
+    },
+    {
+      "id": "3",
+      "prompt": "Which person thinks some objects should be returned to the places they came from?",
+      "answer": "D",
+      "explanation": "Elena: \"where a community clearly asks for them, these objects should be sent back.\""
+    },
+    {
+      "id": "4",
+      "prompt": "Which person changed their opinion of museums as an adult?",
+      "answer": "C",
+      "explanation": "Yusuf swore at school \"I would never enter a museum again\", but \"in my thirties ... I changed my mind\"."
+    },
+    {
+      "id": "5",
+      "prompt": "Which person believes that the public should pay for museums through taxes?",
+      "answer": "E",
+      "explanation": "Greg: \"I would like to see entry made free for everyone, all the time, paid for by taxes.\""
+    },
+    {
+      "id": "6",
+      "prompt": "Which person prefers to study a small number of works in depth?",
+      "answer": "B",
+      "explanation": "Hannah: \"I choose two or three works and sit in front of each one for twenty minutes or more.\""
+    },
+    {
+      "id": "7",
+      "prompt": "Which person was pleasantly surprised by a museum where visitors can take part?",
+      "answer": "C",
+      "explanation": "Yusuf describes \"experiments to try\" and a room to \"feel an earthquake\": \"The kids loved it, and so, to my surprise, did I.\""
+    },
+    {
+      "id": "8",
+      "prompt": "Which person times their visits to avoid the crowds?",
+      "answer": "A",
+      "explanation": "Pablo goes \"on the evenings when it stays open late, ideally midweek and in winter\". Greg complains about crowds on free afternoons, but he does not say he changes when he goes."
+    },
+    {
+      "id": "9",
+      "prompt": "Which person's opinion has been shaped by their work in a museum?",
+      "answer": "D",
+      "explanation": "Elena is a guide, and \"some of the questions visitors ask have made me think\"."
+    },
+    {
+      "id": "10",
+      "prompt": "Which person uses museum visits to cope with the pressure of their job?",
+      "answer": "B",
+      "explanation": "Hannah: \"My job is extremely stressful, and museums are where I recover\" and \"I always leave calmer\"."
+    }
+  ]
+}
