@@ -658,6 +658,7 @@
       "due_other": "{{count}} tarjetas para repasar",
       "review": "Repasar",
       "nothingDue": "Hoy no tienes nada que repasar",
+      "dueError": "No se pudieron cargar las tarjetas de hoy.",
       "weakest": "Lo que más flojea",
       "waitingFor": "Pendiente de nota",
       "noData": "Haz una primera tarea para ver cómo vas",

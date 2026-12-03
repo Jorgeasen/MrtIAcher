@@ -3,12 +3,17 @@ import type { ReactNode } from 'react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { SettingsProvider } from '../../app/settings/SettingsProvider';
 import { ContentProvider } from '../../content/ContentProvider';
-import { createContentCatalog } from '../../content/contentCatalog';
-import { createVocabulary } from '../../content/vocabulary';
+import { createContentCatalog, type ContentCatalog } from '../../content/contentCatalog';
+import { createLazyVocabulary, createVocabulary, type Vocabulary } from '../../content/vocabulary';
 import { VocabularyProvider } from '../../content/VocabularyProvider';
 import { createMemoryRepositories } from '../../data/memory/createMemoryRepositories';
 import type { Repositories } from '../../data/repositories';
 import { RepositoryProvider } from '../../data/RepositoryProvider';
+import { CRITERION_IDS, type Band, type CriterionId } from '../../domain/grading';
+import { speakingFixtureFiles } from '../../test/fixtures/speaking';
+import { deckFixture } from '../../test/fixtures/vocabulary/decks';
+import { vocabularyOf } from '../../test/fixtures/vocabulary/vocabulary';
+import { writingFixtureFiles } from '../../test/fixtures/writing';
 import { attempt } from '../../test/progressFixtures';
 import { newMockExam } from '../mock/mockHelpers';
 import { useHomeView, type HomeView } from './useHomeView';
@@ -18,11 +23,19 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-function render(repos: Repositories) {
+interface Options {
+  catalog?: ContentCatalog;
+  vocabulary?: Vocabulary;
+}
+
+function render(
+  repos: Repositories,
+  { catalog = createContentCatalog({}), vocabulary = createVocabulary({}) }: Options = {},
+) {
   const wrapper = ({ children }: { children: ReactNode }) => (
     <RepositoryProvider repos={repos}>
-      <ContentProvider catalog={createContentCatalog({})}>
-        <VocabularyProvider vocabulary={createVocabulary({})}>
+      <ContentProvider catalog={catalog}>
+        <VocabularyProvider vocabulary={vocabulary}>
           <SettingsProvider>{children}</SettingsProvider>
         </VocabularyProvider>
       </ContentProvider>
@@ -31,8 +44,11 @@ function render(repos: Repositories) {
   return renderHook(() => useHomeView(), { wrapper });
 }
 
-async function ready(repos: Repositories): Promise<Extract<HomeView, { phase: 'ready' }>> {
-  const { result } = render(repos);
+async function ready(
+  repos: Repositories,
+  options?: Options,
+): Promise<Extract<HomeView, { phase: 'ready' }>> {
+  const { result } = render(repos, options);
   await waitFor(() => expect(result.current.phase).toBe('ready'));
   const view = result.current;
   if (view.phase !== 'ready') throw new Error('not ready');
@@ -148,4 +164,73 @@ it('a load failure offers a retry that reads everything again', async () => {
   act(() => view.retry());
   await waitFor(() => expect(result.current.phase).toBe('ready'));
   expect(listRecent).toHaveBeenCalledTimes(2);
+});
+
+/** A graded task where every criterion has the band `value` (only the task's own ones count). */
+function graded(taskId: string, value: Band) {
+  const marks: Partial<Record<CriterionId, Band>> = {};
+  for (const id of CRITERION_IDS) marks[id] = value;
+  return { taskId, answers: {}, plays: 0, grading: { status: 'graded' as const, marks } };
+}
+
+it('every skill at or above the pass mark and the mean too: all good', async () => {
+  const repos = createMemoryRepositories();
+  await repos.attempts.save(attempt({ id: 'r', activity: 'reading', sectionMark: 8 }));
+  await repos.attempts.save(attempt({ id: 'l', activity: 'listening', sectionMark: 8 }));
+  await repos.attempts.save(
+    attempt({
+      id: 'w',
+      activity: 'writing',
+      tasks: [
+        graded('b1-writing-written-production-0001', 8),
+        graded('b1-writing-written-coproduction-mediation-0001', 8),
+      ],
+    }),
+  );
+  await repos.attempts.save(
+    attempt({
+      id: 's',
+      activity: 'speaking',
+      tasks: [
+        graded('b1-speaking-oral-monologue-0001', 8),
+        graded('b1-speaking-oral-dialogue-0001', 8),
+        graded('b1-mediation-oral-mediation-0001', 8),
+      ],
+    }),
+  );
+  const view = await ready(repos, {
+    catalog: createContentCatalog({ ...speakingFixtureFiles, ...writingFixtureFiles }),
+  });
+  for (const mark of Object.values(view.marks)) expect(mark).toBeGreaterThanOrEqual(5);
+  expect(view.focus).toBe('all-good');
+});
+
+it('a deck that fails to load keeps the page and offers a retry for the cards due', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  const deck = deckFixture();
+  let calls = 0;
+  const vocabulary = createLazyVocabulary({
+    index: vocabularyOf(deck).listDecks('B1'),
+    loaders: {
+      [`/content/b1/vocabulary/${deck.id}.json`]: () => {
+        calls += 1;
+        return calls === 1 ? Promise.reject(new Error('Failed to fetch')) : Promise.resolve(deck);
+      },
+    },
+  });
+  const repos = createMemoryRepositories();
+  await repos.settings.update({ vocab: { activeTopics: { B1: ['work'] } } });
+  const { result } = render(repos, { vocabulary });
+  await waitFor(() => {
+    const view = result.current;
+    expect(view.phase === 'ready' && view.dueCount).toBe('error');
+  });
+  const view = result.current;
+  if (view.phase !== 'ready' || !view.dueRetry) throw new Error('no retry');
+  const { dueRetry } = view;
+  act(() => dueRetry());
+  await waitFor(() => {
+    const next = result.current;
+    expect(next.phase === 'ready' && next.dueCount).toBe(2);
+  });
 });

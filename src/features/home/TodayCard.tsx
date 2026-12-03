@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
+import { Button } from '../../ui/Button';
 import { buttonClass } from '../../ui/buttonClass';
 import { Card } from '../../ui/Card';
 import { skillTheme } from '../../ui/skills';
@@ -8,7 +9,9 @@ import { mockPath } from '../mock/mockHelpers';
 import type { HomeFocus, LastMock } from './useHomeView';
 
 export interface TodayCardProps {
-  dueCount: number | undefined;
+  dueCount: number | 'error' | undefined;
+  /** Loads the cards due again after an error. */
+  dueRetry?: () => void;
   focus: HomeFocus;
   lastMock: LastMock;
 }
@@ -23,9 +26,21 @@ function Row({ children }: { children: ReactNode }) {
   );
 }
 
-function DueRow({ dueCount }: { dueCount: number | undefined }) {
+function DueRow({ dueCount, dueRetry }: Pick<TodayCardProps, 'dueCount' | 'dueRetry'>) {
   const { t } = useTranslation();
   if (dueCount === undefined) return <Row>{t('common.loading')}</Row>;
+  if (dueCount === 'error') {
+    return (
+      <Row>
+        <span role="alert">{t('home.today.dueError')}</span>
+        {dueRetry && (
+          <Button variant="quiet" size="sm" onClick={dueRetry}>
+            {t('common.retry')}
+          </Button>
+        )}
+      </Row>
+    );
+  }
   if (dueCount === 0) return <Row>{t('home.today.nothingDue')}</Row>;
   return (
     <Row>
@@ -113,7 +128,10 @@ export function TodayCard({ data }: { data?: TodayCardProps }) {
       </h2>
       {data ? (
         <ul>
-          <DueRow dueCount={data.dueCount} />
+          <DueRow
+            dueCount={data.dueCount}
+            {...(data.dueRetry ? { dueRetry: data.dueRetry } : {})}
+          />
           <FocusRow focus={data.focus} />
           <MockRow lastMock={data.lastMock} />
         </ul>

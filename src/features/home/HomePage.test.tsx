@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createMemoryRepositories } from '../../data/memory/createMemoryRepositories';
@@ -136,6 +137,15 @@ describe('TodayCard', () => {
     renderCard({ dueCount: 14 });
     expect(screen.getByText('14 cards to review')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Review' })).toHaveAttribute('href', '/vocabulary');
+  });
+
+  it('cards due that could not load: an inline retry, the rest of the card stays', async () => {
+    const dueRetry = vi.fn();
+    renderCard({ dueCount: 'error', dueRetry });
+    expect(screen.getByRole('alert')).toHaveTextContent('Could not load the cards for today.');
+    await userEvent.click(screen.getByRole('button', { name: 'Retry' }));
+    expect(dueRetry).toHaveBeenCalledOnce();
+    expect(screen.getByRole('link', { name: 'Start a mock exam' })).toBeInTheDocument();
   });
 
   it('nothing due: says so, with no Review link', () => {

@@ -658,6 +658,7 @@
       "due_other": "{{count}} cards to review",
       "review": "Review",
       "nothingDue": "Nothing to review today",
+      "dueError": "Could not load the cards for today.",
       "weakest": "Weakest skill",
       "waitingFor": "Waiting for marks",
       "noData": "Do a first task to see how you are doing",

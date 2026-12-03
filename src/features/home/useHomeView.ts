@@ -3,6 +3,7 @@ import { useSettings } from '../../app/settings/SettingsProvider';
 import { useContent } from '../../content/ContentProvider';
 import type { Attempt } from '../../data/attempts';
 import { useRepositories } from '../../data/RepositoryProvider';
+import type { Settings } from '../../data/settings';
 import { daysUntil } from '../../domain/calendar';
 import { mockResult } from '../../domain/progress/mockResult';
 import { ACTIVITIES, type Activity, type Level } from '../../domain/types';
@@ -22,21 +23,39 @@ export type LastMock =
 
 export type HomeMark = number | 'pending' | null;
 
+export interface HomeHeader {
+  name?: string;
+  /** Local calendar days to the exam; null without a date or once it has passed. */
+  daysLeft: number | null;
+}
+
+/** The greeting's name and the days to the exam, from the settings. */
+export function headerFromSettings(
+  settings: Pick<Settings, 'displayName' | 'examDate'>,
+  now: Date,
+): HomeHeader {
+  return {
+    ...(settings.displayName !== undefined ? { name: settings.displayName } : {}),
+    daysLeft: settings.examDate ? daysUntil(settings.examDate, now) : null,
+  };
+}
+
 export type HomeView =
   | { phase: 'loading' }
   | { phase: 'error'; retry: () => void }
-  | {
+  | (HomeHeader & {
       phase: 'ready';
-      name?: string;
-      /** Local calendar days to the exam; null without a date or once it has passed. */
-      daysLeft: number | null;
-      /** Cards for today's vocabulary session; undefined while the decks load. */
-      dueCount: number | undefined;
+      /**
+       * Cards for today's vocabulary session; undefined while the decks load, 'error' when they
+       * could not be loaded (then `dueRetry` loads them again).
+       */
+      dueCount: number | 'error' | undefined;
+      dueRetry?: () => void;
       focus: HomeFocus;
       lastMock: LastMock;
       marks: Record<Activity, HomeMark>;
       minPerActivity: number;
-    };
+    });
 
 type MockState = { level: Level; mock: LastMock } | 'error' | undefined;
 
@@ -82,10 +101,6 @@ export function useHomeView(): HomeView {
   }, [repos, content, level, version]);
 
   const progressRetry = progress.phase === 'error' ? progress.retry : undefined;
-  const decksRetry =
-    progress.phase === 'ready' && progress.vocab.status === 'error'
-      ? progress.vocab.retry
-      : undefined;
   const mockFailed = mockState === 'error';
   const retry = useCallback(() => {
     if (mockFailed) {
@@ -93,17 +108,10 @@ export function useHomeView(): HomeView {
       setVersion((v) => v + 1);
     }
     progressRetry?.();
-    decksRetry?.();
-  }, [mockFailed, progressRetry, decksRetry]);
+  }, [mockFailed, progressRetry]);
 
   return useMemo<HomeView>(() => {
-    if (
-      progress.phase === 'error' ||
-      mockFailed ||
-      (progress.phase === 'ready' && progress.vocab.status === 'error')
-    ) {
-      return { phase: 'error', retry };
-    }
+    if (progress.phase === 'error' || mockFailed) return { phase: 'error', retry };
     if (progress.phase === 'loading' || mockState === undefined || mockState.level !== level) {
       return { phase: 'loading' };
     }
@@ -117,15 +125,17 @@ export function useHomeView(): HomeView {
         typeof mark === 'number' ? mark : mark === 'pending' && !noData ? mark : null;
     }
     const back = holdingBack(result, rule);
+    const { vocab } = progress;
     return {
       phase: 'ready',
-      ...(settings.displayName !== undefined ? { name: settings.displayName } : {}),
-      daysLeft: settings.examDate ? daysUntil(settings.examDate, new Date()) : null,
-      dueCount: progress.vocab.status === 'ready' ? progress.vocab.dueCount : undefined,
+      ...headerFromSettings(settings, new Date()),
+      ...(vocab.status === 'error'
+        ? { dueCount: 'error', dueRetry: vocab.retry }
+        : { dueCount: vocab.status === 'ready' ? vocab.dueCount : undefined }),
       focus: noData ? 'no-data' : (back ?? 'all-good'),
       lastMock: mockState.mock,
       marks,
       minPerActivity: rule.minPerActivity,
     };
-  }, [progress, mockState, mockFailed, level, retry, settings.displayName, settings.examDate]);
+  }, [progress, mockState, mockFailed, level, retry, settings]);
 }

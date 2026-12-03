@@ -80,11 +80,16 @@ export function useProgress(): ProgressView {
     };
   }, [repos, version]);
 
+  // Reads again only what failed: the attempts and logs, the stored vocabulary, or both.
+  const rawFailed = raw === 'error';
+  const vocabFailed = overview.error;
   const retry = useCallback(() => {
-    setRaw(undefined);
-    setVersion((v) => v + 1);
-    reloadVocab();
-  }, [reloadVocab]);
+    if (rawFailed) {
+      setRaw(undefined);
+      setVersion((v) => v + 1);
+    }
+    if (vocabFailed) reloadVocab();
+  }, [rawFailed, vocabFailed, reloadVocab]);
 
   const ctx = useMemo(() => buildMarkContext(level, content), [level, content]);
 

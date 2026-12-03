@@ -25,6 +25,29 @@ test.describe('Home on a phone', () => {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 
+  test('the bottom bar does not cover the Mediation tile, the last one', async ({ page }) => {
+    await page.goto('./');
+    const tile = page
+      .getByRole('list', { name: 'Your skills' })
+      .getByRole('link', { name: /^Mediation/ });
+    await expect(tile).toBeVisible();
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+
+    const bar = await page.getByRole('navigation', { name: 'Main navigation' }).boundingBox();
+    const box = await tile.boundingBox();
+    expect(bar).not.toBeNull();
+    expect(box).not.toBeNull();
+    if (!bar || !box) return;
+    expect(box.y + box.height).toBeLessThanOrEqual(bar.y);
+    const onTop = await page.evaluate(
+      ({ x, y }) => document.elementFromPoint(x, y)?.closest('a')?.getAttribute('href') ?? null,
+      { x: box.x + box.width / 2, y: box.y + box.height / 2 },
+    );
+    expect(onTop).toBe('#/mediation');
+    await tile.click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Mediation' })).toBeVisible();
+  });
+
   test('the name from Settings shows in the greeting', async ({ page }) => {
     await page.goto('#/settings');
     const name = page.getByLabel('Your name');
