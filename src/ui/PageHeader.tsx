@@ -46,6 +46,7 @@ function SettingsLink({ className }: { className: string }) {
 
 /** The screen's header. It renders the screen's only <h1>. */
 export function PageHeader({ variant, title, subtitle, skill, crumb, chips }: PageHeaderProps) {
+  const { t } = useTranslation();
   const { settings, loaded } = useSettings();
   const theme = skill ? colours(skill) : null;
   const strip = theme && <div data-part="strip" className={`h-1.5 ${theme.strip}`} />;
@@ -60,6 +61,7 @@ export function PageHeader({ variant, title, subtitle, skill, crumb, chips }: Pa
             <span className="flex items-center gap-1">
               {loaded && (
                 <span className="rounded-lg bg-saffron px-2 py-0.5 text-sm font-extrabold text-ink">
+                  <span className="sr-only">{t('settings.targetLevel')}: </span>
                   {settings.targetLevel}
                 </span>
               )}

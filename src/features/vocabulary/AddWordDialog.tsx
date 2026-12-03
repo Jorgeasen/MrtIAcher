@@ -215,7 +215,7 @@ export function AddWordDialog({
           close();
         }
       }}
-      className="fixed inset-x-0 top-auto bottom-0 m-0 max-h-[85vh] w-full max-w-none overflow-y-auto border-t border-slate-300 bg-white p-4 shadow-lg backdrop:bg-slate-900/40"
+      className="fixed inset-x-0 top-auto bottom-0 m-0 max-h-[85vh] w-full max-w-none overflow-y-auto border-t border-slate-300 bg-white p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pl-[calc(1rem+env(safe-area-inset-left))] pr-[calc(1rem+env(safe-area-inset-right))] shadow-lg backdrop:bg-slate-900/40"
     >
       <div className="mx-auto max-w-xl min-w-0 space-y-3 break-words">
         <h2

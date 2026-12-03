@@ -6,6 +6,7 @@
     "reload": "Recargar"
   },
   "nav": {
+    "skipToContent": "Saltar al contenido",
     "label": "Navegación principal",
     "home": "Inicio",
     "practice": "Practicar",

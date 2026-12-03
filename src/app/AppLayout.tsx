@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, Outlet, useLocation } from 'react-router';
+import { Link, NavigationType, Outlet, useLocation, useNavigationType } from 'react-router';
 import { IconSettings } from '../ui/icons';
 import { activeNav } from './activeNav';
 import { NAV_ITEMS } from './routes';
@@ -39,6 +39,7 @@ function ActiveMark() {
 export function AppLayout() {
   const { t, i18n } = useTranslation();
   const { pathname } = useLocation();
+  const navType = useNavigationType();
   const typing = useTypingOnMobile();
   const current = activeNav(pathname);
   const onSettings = pathname === '/settings';
@@ -46,8 +47,24 @@ export function AppLayout() {
     document.documentElement.lang = i18n.language;
   }, [i18n.language]);
 
+  // Forward navigation opens a page at the top; back/forward keep the browser's position.
+  useEffect(() => {
+    if (navType !== NavigationType.Pop) window.scrollTo(0, 0);
+  }, [pathname, navType]);
+
   return (
     <div className="min-h-screen bg-canvas text-ink md:flex">
+      <a
+        href="#main"
+        onClick={(event) => {
+          // HashRouter owns the hash: focus main instead of letting "#main" replace the route.
+          event.preventDefault();
+          document.getElementById('main')?.focus();
+        }}
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-xl focus:bg-cobalt focus:px-4 focus:py-2 focus:font-bold focus:text-white"
+      >
+        {t('nav.skipToContent')}
+      </a>
       <div
         data-part="sidebar"
         className="md:sticky md:top-0 md:flex md:h-screen md:w-[calc(14rem+env(safe-area-inset-left))] md:shrink-0 md:flex-col md:border-r md:border-line md:bg-surface md:pt-[env(safe-area-inset-top)] md:pb-[env(safe-area-inset-bottom)] md:pl-[env(safe-area-inset-left)]"
@@ -89,8 +106,10 @@ export function AppLayout() {
           <span>{t('nav.settings')}</span>
         </Link>
       </div>
-      <main className="page-main min-w-0 flex-1">
-        <Outlet />
+      <main id="main" tabIndex={-1} className="page-main min-w-0 flex-1 focus:outline-none">
+        <Suspense fallback={<p>{t('practice.loading')}</p>}>
+          <Outlet />
+        </Suspense>
       </main>
     </div>
   );

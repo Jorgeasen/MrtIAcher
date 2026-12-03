@@ -40,6 +40,21 @@ test.describe('on a phone', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Reading' })).toBeVisible();
   });
 
+  test('opens the next screen at the top after navigating from the bottom of a long one', async ({
+    page,
+  }) => {
+    await page.goto('#/reading/practice/b1-reading-multiple-choice-0001');
+    await expect(page.getByRole('button', { name: 'Check answers' })).toBeVisible();
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+    await page
+      .getByRole('navigation', { name: 'Main navigation' })
+      .getByRole('link', { name: 'Progress' })
+      .click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Progress' })).toBeVisible();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  });
+
   test('the bottom bar does not cover the last button of a long task', async ({ page }) => {
     await page.goto('#/reading/practice/b1-reading-multiple-choice-0001');
     const check = page.getByRole('button', { name: 'Check answers' });

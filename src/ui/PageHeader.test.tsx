@@ -14,6 +14,7 @@ it('renders the hero header with one h1, the brand, the level and a Settings lin
   expect(screen.getByText('12 days left')).toBeInTheDocument();
   expect(screen.getByText('MrtIAcher')).toBeInTheDocument();
   expect(await screen.findByText('B1')).toBeInTheDocument();
+  expect(screen.getByText('Target level:', { exact: false })).toHaveClass('sr-only');
   expect(screen.getByRole('link', { name: 'Settings' })).toHaveAttribute('href', '/settings');
 });
 

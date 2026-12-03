@@ -105,6 +105,38 @@ describe('AppLayout', () => {
     });
   });
 
+  it('has a skip link to the main region as the first focusable element', async () => {
+    const user = userEvent.setup();
+    renderApp();
+    const skip = screen.getByRole('link', { name: 'Skip to content' });
+    expect(skip).toHaveAttribute('href', '#main');
+    expect(screen.getByRole('main')).toHaveAttribute('id', 'main');
+    await user.tab();
+    expect(skip).toHaveFocus();
+    await user.click(skip);
+    expect(screen.getByRole('main')).toHaveFocus();
+    expect(window.location.hash).not.toBe('#main');
+  });
+
+  describe('scroll reset', () => {
+    it('scrolls to the top on a forward navigation and not on back', async () => {
+      const scrollTo = vi.fn();
+      vi.stubGlobal('scrollTo', scrollTo);
+      const user = userEvent.setup();
+      renderApp();
+      scrollTo.mockClear();
+      await user.click(within(nav()).getByRole('link', { name: 'Practice' }));
+      expect(scrollTo).toHaveBeenCalledWith(0, 0);
+      scrollTo.mockClear();
+      await act(async () => {
+        window.history.back();
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      });
+      await waitFor(() => expect(current()).toEqual(['Home']));
+      expect(scrollTo).not.toHaveBeenCalled();
+    });
+  });
+
   it('redirects unknown routes to home', () => {
     window.location.hash = '#/nope';
     renderApp();
