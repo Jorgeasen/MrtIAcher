@@ -1,0 +1,16 @@
+{
+  "id": "b2-writing-written-production-0001",
+  "level": "B2",
+  "activity": "writing",
+  "type": "written-production",
+  "slot": "writing-1",
+  "topic": "remote work",
+  "title": "Working from home: here to stay?",
+  "instructions": "An English-language magazine for young professionals is running a series called 'The future of work'. Write an opinion article on the following question: is working from home really better than working in an office?",
+  "points": [
+    "Discuss the main advantages of working from home, both for employees and for companies.",
+    "Consider the disadvantages, for example the effects on teamwork, career opportunities or mental health.",
+    "Give your own conclusion and suggest how companies could find the right balance."
+  ],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

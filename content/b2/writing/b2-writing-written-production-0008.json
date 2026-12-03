@@ -1,0 +1,16 @@
+{
+  "id": "b2-writing-written-production-0008",
+  "level": "B2",
+  "activity": "writing",
+  "type": "written-production",
+  "slot": "writing-1",
+  "topic": "social media",
+  "title": "Should social media have an age limit?",
+  "instructions": "An English-language website for young people is holding a debate on the question: 'Should children under 16 be banned from social media?' Write an opinion article for the website giving your view.",
+  "points": [
+    "Discuss the risks that social media can present for children and teenagers.",
+    "Consider the benefits it may also offer them, and whether a ban would be realistic.",
+    "Give your own conclusion and suggest what parents, schools or technology companies could do."
+  ],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

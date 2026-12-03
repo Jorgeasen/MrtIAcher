@@ -1,0 +1,55 @@
+{
+  "id": "b2-writing-written-coproduction-mediation-0001",
+  "level": "B2",
+  "activity": "writing",
+  "type": "written-coproduction-mediation",
+  "slot": "writing-2",
+  "topic": "weekend trips",
+  "title": "A weekend on the coast",
+  "instructions": "Your English friend Ben and his partner Sophie are coming to stay with you and want to spend a weekend on the coast. Read Ben's email and the information about a regional travel pass. Then write an email to Ben.",
+  "points": [
+    "Tell Ben how you feel about their visit and react to their plans.",
+    "Explain whether the travel pass is a good option for them and why, and give them the information they need to plan their weekend.",
+    "Offer to do something to help them get ready for the trip."
+  ],
+  "input": {
+    "kind": "email",
+    "from": "Ben",
+    "subject": "Flights booked!",
+    "body": "Hi! Great news: Sophie and I have finally booked our flights, so we'll be at your place on Friday 12 March. We'd love to spend the Saturday and Sunday on the coast, but after paying for the flights we're a bit short of money. Sophie gets terribly sick on buses, so we'd rather avoid long road journeys. Oh, and we have to be back at your flat by 8 p.m. on Sunday, because our flight home leaves very early on Monday. You mentioned a weekend travel pass. Is it worth buying? And is there anything special on the coast that we really shouldn't miss? Cheers, Ben"
+  },
+  "infographic": {
+    "title": "Coast Explorer: the weekend pass for the seaside",
+    "source": "Regional Transport Authority",
+    "sections": [
+      {
+        "heading": "What the pass includes",
+        "facts": [
+          "Unlimited travel on regional trains to all coastal towns for two days in a row.",
+          "The ferry from Puerto Blanco to Isla Verde, a small island with a protected beach and sea caves (40 minutes each way).",
+          "The pass is not valid on coaches."
+        ]
+      },
+      {
+        "heading": "Prices",
+        "facts": [
+          "Coast Explorer pass: 38 euros per person, or 33 euros if you buy it online before the day you travel.",
+          "Without the pass: return train ticket from the city to Puerto Blanco, 24 euros; return ferry ticket to Isla Verde, 18 euros.",
+          "Coaches to the coast: 15 euros return, about 3 hours each way."
+        ]
+      },
+      {
+        "heading": "Train times",
+        "facts": [
+          "Trains to the coast leave every hour from 7:00. The journey to Puerto Blanco takes 1 hour 10 minutes.",
+          "Last train back to the city: Saturday at 22:30, Sunday at 18:30.",
+          "Bicycles travel free on trains from Monday to Friday."
+        ]
+      }
+    ]
+  },
+  "mediationFocus": "Ben needs to decide whether to buy the pass. Choose only the information that matters for his situation (money, Sophie's problem with buses, the time they must be back), compare the costs and give him a clear recommendation in a friendly, informal tone.",
+  "mediationKey": "Expected selection: the pass covers regional trains for two days in a row (Saturday and Sunday) and the ferry to Isla Verde, the island with a protected beach and sea caves, which answers 'anything special'; buying online before the day of travel brings it down from 38 to 33 euros each; without the pass, the train (24) plus the ferry (18) costs 42 euros each, so the pass saves them 9 euros each (18 for the two of them) if they visit the island; if they only go to Puerto Blanco, the 24-euro return train ticket is cheaper than the pass. They must catch the last Sunday train at 18:30, which arrives at about 19:40, before 8 p.m. Not relevant or to be rejected: the coaches, although cheaper (15 euros), take about 3 hours each way and Sophie gets sick on buses; free bicycles (weekdays only); the Saturday 22:30 train. A good answer synthesises the comparison (pass worth it only with the island) instead of listing every price. For point 3, the candidate may offer to buy the passes online before Saturday, check the timetable or take them to the station.",
+  "properNouns": ["Ben", "Sophie", "Puerto", "Blanco", "Isla", "Verde"],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

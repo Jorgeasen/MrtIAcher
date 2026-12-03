@@ -1,0 +1,16 @@
+{
+  "id": "b2-writing-written-production-0007",
+  "level": "B2",
+  "activity": "writing",
+  "type": "written-production",
+  "slot": "writing-1",
+  "topic": "online shopping",
+  "title": "A disappointing online order",
+  "instructions": "Three weeks ago you ordered a laptop from an online shop. It arrived late, it was not the model you had paid for, and nobody has answered the two emails you sent to customer service. Write a formal letter of complaint to the company's customer service manager.",
+  "points": [
+    "Explain what you ordered, what you received and what happened when you tried to contact the company.",
+    "Describe the problems this situation has caused you.",
+    "State clearly what you expect the company to do and by when, and what you will do if they do not reply."
+  ],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

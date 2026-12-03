@@ -1,0 +1,61 @@
+{
+  "id": "b2-writing-written-coproduction-mediation-0005",
+  "level": "B2",
+  "activity": "writing",
+  "type": "written-coproduction-mediation",
+  "slot": "writing-2",
+  "topic": "online learning",
+  "title": "Choosing an online course",
+  "instructions": "Your Irish friend Chloe has sent you a message about an online course she wants to do. Read her message and the information from the course website. Then write a reply to Chloe.",
+  "points": [
+    "React to Chloe's decision and encourage her.",
+    "Recommend the course that suits her best and explain why the other options are less suitable.",
+    "Tell her what she should do now to get the best price, and suggest a way to find out whether the course is right for her."
+  ],
+  "input": {
+    "kind": "chat",
+    "from": "Chloe",
+    "body": "Hi! Big decision: I'm going to do an online course in digital marketing, so that one day I can stop working on the hotel reception desk! I found this website, but there are too many options and I'm getting confused. I work shifts, so I can only study about five hours a week, usually late at night. My limit is 200 euros. And it has to give me a certificate that companies actually value, otherwise what's the point? Which one would you choose?"
+  },
+  "infographic": {
+    "title": "SkillUp Online: courses in digital marketing",
+    "source": "SkillUp Online",
+    "sections": [
+      {
+        "heading": "Introduction to Digital Marketing",
+        "facts": [
+          "6 weeks, about 3 hours a week. All videos available at any time.",
+          "Price: 90 euros.",
+          "Certificate of completion from SkillUp (not officially recognised)."
+        ]
+      },
+      {
+        "heading": "Professional Certificate in Digital Marketing",
+        "facts": [
+          "12 weeks, about 5 hours a week. All videos and exercises available at any time.",
+          "Price: 240 euros, or 180 euros if you sign up before 30 June.",
+          "Certificate recognised by the National Marketing Association."
+        ]
+      },
+      {
+        "heading": "Advanced Diploma in Digital Marketing",
+        "facts": [
+          "24 weeks, about 10 hours a week, with live online classes on Mondays and Wednesdays at 18:00.",
+          "Price: 450 euros.",
+          "Certificate recognised by the National Marketing Association."
+        ]
+      },
+      {
+        "heading": "For all courses",
+        "facts": [
+          "The first week is a free trial: if you cancel during the first seven days, you pay nothing.",
+          "Courses start on the first Monday of every month."
+        ]
+      }
+    ]
+  },
+  "mediationFocus": "Chloe needs help to choose. Compare the three courses against her time, her budget and the certificate she needs, recommend one and tell her briefly why the others do not suit her. Write in a friendly, informal tone.",
+  "mediationKey": "Expected selection: the Professional Certificate: about 5 hours a week, which is what she has; everything can be done at any time, so it fits shifts and late-night study; its certificate is recognised by the National Marketing Association; it costs 240 euros, over her limit, but only 180 euros if she signs up before 30 June, so she should sign up before that date. Why not the others: the Introduction is cheap (90 euros) and fits her time, but its certificate is not officially recognised; the Advanced Diploma needs about 10 hours a week, has live classes at 18:00 (difficult with shifts) and costs 450 euros. For point 3: the free first week lets her try the course and cancel without paying. Optional: courses start on the first Monday of every month. A good answer does not copy all three course descriptions but compares them by her three needs.",
+  "properNouns": ["Chloe", "SkillUp"],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

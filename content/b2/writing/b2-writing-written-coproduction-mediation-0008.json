@@ -1,0 +1,55 @@
+{
+  "id": "b2-writing-written-coproduction-mediation-0008",
+  "level": "B2",
+  "activity": "writing",
+  "type": "written-coproduction-mediation",
+  "slot": "writing-2",
+  "topic": "renting a flat",
+  "title": "Is this the right flat?",
+  "instructions": "Your friend Jake, from Australia, is moving to your city for work and has found a flat online. Read his message and the advert. Then write a reply to Jake.",
+  "points": [
+    "Congratulate Jake on his new job.",
+    "Tell him whether the flat suits his needs, including the real monthly cost and what he has to pay before moving in.",
+    "Answer his request about visiting the flat and suggest when you could do it."
+  ],
+  "input": {
+    "kind": "chat",
+    "from": "Jake",
+    "body": "Hey! Guess what, I got the job at the University Hospital! I start on 1 September. I've found a flat online that looks perfect, but the advert is really long and I haven't got time to read it all properly. The owner wants an answer by Friday. My budget is 750 a month including bills, and of course I'm bringing Biscuit, my little dog. It would be great to walk to work. Could you have a look and tell me what you think? And could you possibly go and see it for me?"
+  },
+  "infographic": {
+    "title": "To let: two-bedroom flat in San Bernardo",
+    "source": "Casa Sur Property Agency",
+    "sections": [
+      {
+        "heading": "The flat",
+        "facts": [
+          "Two bedrooms, fully furnished, with a large balcony.",
+          "Third floor, no lift.",
+          "Ten minutes on foot from the University Hospital."
+        ]
+      },
+      {
+        "heading": "Costs",
+        "facts": [
+          "Rent: 650 euros a month.",
+          "Bills (water, electricity and internet): about 80 euros a month, not included in the rent.",
+          "Deposit: two months' rent, paid before moving in.",
+          "Minimum contract: one year."
+        ]
+      },
+      {
+        "heading": "Conditions",
+        "facts": [
+          "Small pets are allowed with an extra deposit of 200 euros.",
+          "Available from 1 September.",
+          "Viewings: Saturdays from 10:00 to 13:00, or on weekdays by appointment."
+        ]
+      }
+    ]
+  },
+  "mediationFocus": "Jake has no time to read the advert and must decide by Friday. Pick out what matters for his budget, his dog and his job, work out the real costs for him and give him your honest opinion in a friendly, informal tone.",
+  "mediationKey": "Expected selection: it is ten minutes on foot from the University Hospital, so he can walk to work; it is available from 1 September, the day he starts; the rent is 650 euros but bills of about 80 are not included, so about 730 euros a month, within his 750 but with little left over; small pets are allowed, so Biscuit can come, but with an extra deposit of 200 euros; before moving in he pays a deposit of two months' rent (1,300 euros) plus 200 for the dog, 1,500 euros in total; the minimum contract is one year. Possible drawbacks: third floor with no lift (with a dog, shopping, moving in). Visit: Saturday viewings are too late because the owner wants an answer by Friday, so the candidate should offer to ask for a weekday appointment before Friday. Not essential: furnished, balcony, two bedrooms (may be mentioned briefly as positives).",
+  "properNouns": ["Jake", "Australia", "Biscuit", "San", "Bernardo", "Casa", "Sur"],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "b2-writing-written-coproduction-mediation-0007",
+  "level": "B2",
+  "activity": "writing",
+  "type": "written-coproduction-mediation",
+  "slot": "writing-2",
+  "topic": "bike sharing",
+  "title": "Getting around by bike during the conference",
+  "instructions": "Tom Avery, a colleague from your company's London office, is coming to a conference in your city. Read his email and the information about the city's bike-sharing scheme. Then write an email to Tom.",
+  "points": [
+    "Reply to Tom and say you are looking forward to meeting him.",
+    "Explain which option he should choose, how much it will cost him and how he can pay.",
+    "Warn him about anything that could affect his plans and suggest what he can do about it."
+  ],
+  "input": {
+    "kind": "email",
+    "from": "Tom Avery",
+    "subject": "Bikes?",
+    "body": "Hi! Just a quick question before the conference. I'll be in town from Tuesday 1 to Friday 4 June, staying at a hotel in the old town, and the conference is at the Exhibition Centre. I'd much rather cycle than take taxis every day, and I've read that your city has a bike-sharing scheme. Is it easy for a visitor to use? I haven't got a Spanish bank account, only a UK credit card. Also, there's a conference dinner on the Wednesday that won't finish before half past midnight. Any tips? See you soon, Tom"
+  },
+  "infographic": {
+    "title": "CityBike: the city's bike-sharing scheme",
+    "source": "City Council, Transport Department",
+    "sections": [
+      {
+        "heading": "Passes",
+        "facts": [
+          "Annual pass for residents: 40 euros (Spanish ID card and Spanish bank account needed).",
+          "Visitor pass: 3 days for 15 euros or 7 days for 25 euros, paid by any credit card through the CityBike app.",
+          "Single trip without a pass: 2 euros for up to 30 minutes."
+        ]
+      },
+      {
+        "heading": "Using the bikes",
+        "facts": [
+          "With a pass, the first 45 minutes of every trip are free; after that, 1 euro for each extra 30 minutes.",
+          "Bikes must be returned to a station. There are stations in the old town and at the Exhibition Centre.",
+          "Electric bikes cost 50 cents extra per trip."
+        ]
+      },
+      {
+        "heading": "Rules",
+        "facts": [
+          "Bikes cannot be ridden in the pedestrian streets of the old town between 10:00 and 20:00.",
+          "Helmets are recommended but not compulsory.",
+          "The service runs from 6:00 to midnight."
+        ]
+      }
+    ]
+  },
+  "mediationFocus": "Tom needs to know whether the scheme works for a visitor like him and what to watch out for. Select the information that fits his dates, his way of paying and his plans, and write in a friendly but professional tone, as you would to a colleague you have not met yet.",
+  "mediationKey": "Expected selection: he cannot get the residents' pass (it needs a Spanish ID card and bank account), but the visitor pass can be paid with any credit card through the CityBike app; he is in town for four days (Tuesday to Friday), so the 7-day pass for 25 euros covers his whole stay; also acceptable: the 3-day pass (15 euros) plus single trips at 2 euros on the fourth day, if the candidate explains it is cheaper only with few trips; with a pass the first 45 minutes of each trip are free; there are stations in the old town and at the Exhibition Centre, where he has to leave the bike. Warnings: bikes cannot be ridden in the old town's pedestrian streets between 10:00 and 20:00, so he may have to walk the bike there; the service ends at midnight, so after the Wednesday dinner (which ends after 00:30) he will need a taxi or to walk. Not relevant: helmets, electric bikes (optional), the cost of extra time.",
+  "properNouns": ["Tom", "Avery", "London", "CityBike"],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

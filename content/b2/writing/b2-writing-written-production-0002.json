@@ -1,0 +1,16 @@
+{
+  "id": "b2-writing-written-production-0002",
+  "level": "B2",
+  "activity": "writing",
+  "type": "written-production",
+  "slot": "writing-1",
+  "topic": "tourism",
+  "title": "Tourism: a benefit or a burden?",
+  "instructions": "In your English class you have been discussing how tourism affects popular cities. Your teacher has asked you to write a short essay with the following title: 'Mass tourism does more harm than good to the cities that receive it.' Do you agree?",
+  "points": [
+    "Explain the economic benefits that tourism can bring to a city and its residents.",
+    "Analyse the problems it can cause, for example for housing, the environment or local culture.",
+    "Reach a balanced conclusion and suggest at least one measure that could reduce the negative effects."
+  ],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "b2-writing-written-production-0005",
+  "level": "B2",
+  "activity": "writing",
+  "type": "written-production",
+  "slot": "writing-1",
+  "topic": "facilities for young people",
+  "title": "Leisure facilities for young people",
+  "instructions": "Your town council wants to improve the leisure facilities for people aged 14 to 25 and has asked residents to send in reports. Write a report for the council on the current situation in your town or neighbourhood. Give your report a title and use headings.",
+  "points": [
+    "Describe the facilities that young people use at the moment, such as sports areas, libraries or youth centres, and how well they work.",
+    "Identify the main problems or what is missing, using examples from your own experience.",
+    "Make specific recommendations and explain how they would benefit young people and the rest of the community."
+  ],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

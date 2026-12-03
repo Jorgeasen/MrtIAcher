@@ -1,0 +1,16 @@
+{
+  "id": "b2-writing-written-production-0003",
+  "level": "B2",
+  "activity": "writing",
+  "type": "written-production",
+  "slot": "writing-1",
+  "topic": "books",
+  "title": "A book that changed my mind",
+  "instructions": "An international online book club is collecting reviews from its members for a section called 'Books that changed my mind'. Write a review of a book, a novel or a non-fiction book, that made you see something in a different way.",
+  "points": [
+    "Briefly introduce the book and what it is about, without giving away the ending.",
+    "Evaluate its strengths and weaknesses, for example the writing style, the characters or the arguments.",
+    "Explain how it changed your point of view and say who you would, or would not, recommend it to."
+  ],
+  "source": { "origin": "original", "author": "Claude Code" }
+}
