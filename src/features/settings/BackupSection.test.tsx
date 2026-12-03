@@ -8,6 +8,7 @@ import { createMemoryRepositories } from '../../data/memory/createMemoryReposito
 import { RepositoryProvider } from '../../data/RepositoryProvider';
 import type { Repositories } from '../../data/repositories';
 import { initI18n } from '../../i18n';
+import { makeMockExam } from '../../data/mockExamRepository.contract';
 import { makeOwnWord } from '../../data/vocabRepository.contract';
 import { BackupSection } from './BackupSection';
 
@@ -106,7 +107,7 @@ it('"Import" shows the summary per type and the deleted-words note, and applies 
   const table = await screen.findByRole('table');
   const row = (name: string) => within(table).getByRole('row', { name: new RegExp(`^${name}`) });
   expect(
-    within(row('Practice attempts'))
+    within(row('Attempts'))
       .getAllByRole('cell')
       .map((c) => c.textContent),
   ).toEqual(['1', '0']);
@@ -134,6 +135,26 @@ it('"Import" shows the summary per type and the deleted-words note, and applies 
   // The settings in use reflect the import (topics joined) without reloading the page.
   expect(screen.getByLabelText('active topics')).toHaveTextContent('work');
   expect(screen.queryByRole('table')).not.toBeInTheDocument();
+});
+
+it('warns when the import abandons the mock exam in progress on this device', async () => {
+  const repos = createMemoryRepositories();
+  await repos.mockExams.save(makeMockExam({ id: 'pc', startedAt: 1000 }));
+  setup(repos);
+  const phone = createMemoryRepositories();
+  await phone.mockExams.save(makeMockExam({ id: 'phone', startedAt: 5000 }));
+  await upload(backupText(await phone.backup.exportData()));
+  await screen.findByRole('table');
+  expect(
+    screen.getByText('Your mock exam in progress on this device will be abandoned.'),
+  ).toBeInTheDocument();
+});
+
+it('does not warn when no local mock exam is abandoned', async () => {
+  setup();
+  await upload(backupText(await otherDevice()));
+  await screen.findByRole('table');
+  expect(screen.queryByText(/will be abandoned/)).not.toBeInTheDocument();
 });
 
 it('"Cancel" leaves everything as it was', async () => {

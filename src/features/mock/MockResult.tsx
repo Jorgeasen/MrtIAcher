@@ -14,6 +14,13 @@ function formatMean(language: string, mean: number): string {
 
 const link = 'text-indigo-700 underline';
 
+const OUTCOME_CLASS: Record<ActivityOutcome, string> = {
+  passed: 'text-green-700',
+  failed: 'text-red-700',
+  absent: 'text-red-700',
+  pending: 'text-slate-500',
+};
+
 const OUTCOME_SYMBOL: Record<ActivityOutcome, string> = {
   passed: '✓',
   failed: '✗',
@@ -74,7 +81,7 @@ export function MockResult({ mock }: { mock: MockExam }) {
                 <td className="py-1">
                   <span
                     aria-label={t(`mock.result.activityOutcome.${outcome}`)}
-                    className={outcome === 'passed' ? 'text-green-700' : 'text-red-700'}
+                    className={OUTCOME_CLASS[outcome]}
                   >
                     {OUTCOME_SYMBOL[outcome]}
                   </span>

@@ -60,6 +60,16 @@ export function runMockExamRepositoryContract(
       expect(await repo.listRecent(0)).toEqual([]);
     });
 
+    it('listRecent can keep only one level, applying the limit after filtering', async () => {
+      const repo = await makeRepo();
+      await repo.save(makeMockExam({ id: 'b1-old', startedAt: 100 }));
+      await repo.save(makeMockExam({ id: 'b2-a', level: 'B2', startedAt: 200 }));
+      await repo.save(makeMockExam({ id: 'b2-b', level: 'B2', startedAt: 300 }));
+      await repo.save(makeMockExam({ id: 'b1-new', startedAt: 400 }));
+      expect((await repo.listRecent(10, 'B1')).map((m) => m.id)).toEqual(['b1-new', 'b1-old']);
+      expect((await repo.listRecent(1, 'B2')).map((m) => m.id)).toEqual(['b2-b']);
+    });
+
     it('returns copies, not live objects', async () => {
       const repo = await makeRepo();
       const mock = makeMockExam({ id: 'm1' });

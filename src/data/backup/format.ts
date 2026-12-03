@@ -45,6 +45,8 @@ export type BackupParseResult =
 export interface MergeSummary {
   added: Record<BackupTable, number>;
   updated: Record<BackupTable, number>;
+  /** Ids of the mock exams open on this device that the import abandons (only one stays open). */
+  closedLocalMocks: string[];
 }
 
 /** Reads and writes all the progress at once (export / import). */

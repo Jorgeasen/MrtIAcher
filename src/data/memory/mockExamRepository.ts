@@ -20,7 +20,14 @@ export function createMemoryMockExamRepository(
       const found = newestMocks([...mocks.values()].filter(isOpenMock), 1)[0];
       return Promise.resolve(found ? structuredClone(found) : undefined);
     },
-    listRecent: (limit) =>
-      Promise.resolve(structuredClone(newestMocks([...mocks.values()], limit))),
+    listRecent: (limit, level) =>
+      Promise.resolve(
+        structuredClone(
+          newestMocks(
+            [...mocks.values()].filter((m) => level === undefined || m.level === level),
+            limit,
+          ),
+        ),
+      ),
   };
 }

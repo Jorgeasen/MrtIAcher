@@ -39,6 +39,7 @@ it('lists the recent mock exams with date, status and result, linking to each', 
   expect(items[0]).toHaveTextContent('Written part');
   expect(items[1]).toHaveTextContent('Abandoned');
   expect(items[2]).toHaveTextContent('Finished');
+  for (const item of items) expect(item).toHaveTextContent('B1');
   expect(await within(items[2] as HTMLElement).findByText('Fail')).toBeInTheDocument();
   expect(within(items[1] as HTMLElement).queryByText('Fail')).not.toBeInTheDocument();
   expect(within(items[0] as HTMLElement).getByRole('link')).toHaveAttribute('href', '#/mock/open');

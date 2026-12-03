@@ -116,13 +116,14 @@ const isOpen = (mock: MockExam) => mock.status !== 'completed' && mock.status !=
 function closeExtraOpenMocks(
   mocks: MockExam[],
   attempts: Attempt[],
-): { mocks: MockExam[]; attempts: Attempt[] } {
+): { mocks: MockExam[]; attempts: Attempt[]; closed: Set<string> } {
   const open = mocks
     .filter(isOpen)
     .sort((a, b) => b.startedAt - a.startedAt || (a.id < b.id ? 1 : a.id > b.id ? -1 : 0));
-  if (open.length <= 1) return { mocks, attempts };
+  if (open.length <= 1) return { mocks, attempts, closed: new Set() };
   const closed = new Set(open.slice(1).map((mock) => mock.id));
   return {
+    closed,
     mocks: mocks.map((mock) =>
       closed.has(mock.id) ? { ...mock, status: 'abandoned' satisfies MockStatus } : mock,
     ),
@@ -134,6 +135,35 @@ function closeExtraOpenMocks(
         : attempt,
     ),
   };
+}
+
+/**
+ * Keeps at most one loose (not part of a mock exam) attempt in progress per activity: the local
+ * one stays (the newest local one if there were several), or the newest one when none is local;
+ * the others are abandoned. `finishedAt` is left as it was.
+ */
+function closeExtraLooseAttempts(attempts: Attempt[], local: Attempt[]): Attempt[] {
+  const localOpen = new Set(
+    local.filter((a) => a.status === 'in-progress' && a.mockExamId === undefined).map((a) => a.id),
+  );
+  const rank = (a: Attempt) => [localOpen.has(a.id) ? 1 : 0, a.startedAt];
+  const keep = new Map<Attempt['activity'], Attempt>();
+  for (const attempt of attempts) {
+    if (attempt.status !== 'in-progress' || attempt.mockExamId !== undefined) continue;
+    const best = keep.get(attempt.activity);
+    const diff = best === undefined ? 1 : compareKeys(rank(attempt), rank(best));
+    // ties by id, so the result does not depend on the order of the rows
+    if (diff > 0 || (diff === 0 && best !== undefined && attempt.id > best.id)) {
+      keep.set(attempt.activity, attempt);
+    }
+  }
+  return attempts.map((attempt) =>
+    attempt.status === 'in-progress' &&
+    attempt.mockExamId === undefined &&
+    keep.get(attempt.activity)?.id !== attempt.id
+      ? { ...attempt, status: 'abandoned' satisfies AttemptStatus }
+      : attempt,
+  );
 }
 
 function countRows<T extends { id: string }>(
@@ -165,9 +195,11 @@ export function mergeBackup(
     mergeRows(local.mockExams, incoming.mockExams, compareMocks),
     mergeRows(local.attempts, incoming.attempts, compareAttempts),
   );
+  const localOpenMocks = new Set(local.mockExams.filter(isOpen).map((mock) => mock.id));
+  const closedLocalMocks = [...closed.closed].filter((id) => localOpenMocks.has(id));
   const merged: BackupData = {
     settings: mergeSettings(local.settings, incoming.settings),
-    attempts: closed.attempts,
+    attempts: closeExtraLooseAttempts(closed.attempts, local.attempts),
     mockExams: closed.mocks,
     vocabCards: mergeRows(local.vocabCards, incoming.vocabCards, compareCards),
     ownWords: mergeRows(local.ownWords, incoming.ownWords, compareOwnWords),
@@ -190,6 +222,6 @@ export function mergeBackup(
   });
   return {
     merged: structuredClone(merged),
-    summary: { added: pick('added'), updated: pick('updated') },
+    summary: { added: pick('added'), updated: pick('updated'), closedLocalMocks },
   };
 }

@@ -31,8 +31,8 @@ export interface MockExamRepository {
   get(id: string): Promise<MockExam | undefined>;
   /** A mock exam whose status is neither `completed` nor `abandoned`. */
   getOpen(): Promise<MockExam | undefined>;
-  /** Newest first (by startedAt). */
-  listRecent(limit: number): Promise<MockExam[]>;
+  /** Newest first (by startedAt); only the given level when one is passed. */
+  listRecent(limit: number, level?: Level): Promise<MockExam[]>;
 }
 
 const STATUSES: readonly string[] = ['written', 'oral-pending', 'oral', 'completed', 'abandoned'];

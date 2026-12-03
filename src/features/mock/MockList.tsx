@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import type { MockExam } from '../../data/mockExams';
 import { useRepositories } from '../../data/RepositoryProvider';
+import type { Level } from '../../domain/types';
 import { mockPath } from './mockHelpers';
 import { useOutcomeLabel } from './mockResultHelpers';
 import { useMockResult } from './useMockResult';
@@ -18,9 +19,12 @@ function MockRow({ mock }: { mock: MockExam }) {
       : outcomeLabel(view.result.outcome);
   return (
     <li className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-      <Link to={mockPath(mock.id)} className="text-indigo-700 underline">
-        {date}
-      </Link>
+      <span>
+        <Link to={mockPath(mock.id)} className="text-indigo-700 underline">
+          {date}
+        </Link>{' '}
+        <span className="text-sm text-slate-600">{mock.level}</span>
+      </span>
       <span className="text-sm text-slate-600">{t(`mock.listStatus.${mock.status}`)}</span>
       {result && <span className="font-semibold">{result}</span>}
     </li>
@@ -28,7 +32,7 @@ function MockRow({ mock }: { mock: MockExam }) {
 }
 
 /** The most recent mock exams (newest first) with date, status and result; each links to its screen. */
-export function MockList({ limit = 5 }: { limit?: number }) {
+export function MockList({ limit = 5, level }: { limit?: number; level?: Level }) {
   const { t } = useTranslation();
   const repos = useRepositories();
   const [state, setState] = useState<
@@ -39,7 +43,7 @@ export function MockList({ limit = 5 }: { limit?: number }) {
 
   useEffect(() => {
     let active = true;
-    repos.mockExams.listRecent(limit).then(
+    repos.mockExams.listRecent(limit, level).then(
       (mocks) => {
         if (active) setState({ phase: 'ready', mocks });
       },
@@ -51,7 +55,7 @@ export function MockList({ limit = 5 }: { limit?: number }) {
     return () => {
       active = false;
     };
-  }, [repos, limit]);
+  }, [repos, limit, level]);
 
   return (
     <section className="space-y-2">

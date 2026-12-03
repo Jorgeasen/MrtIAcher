@@ -12,6 +12,10 @@ export function createDexieMockExamRepository(db: MrtIAcherDB): MockExamReposito
     },
     get: async (id) => sanitizeMockExam(await db.mockExams.get(id)),
     getOpen: async () => newestMocks((await all()).filter(isOpenMock), 1)[0],
-    listRecent: async (limit) => newestMocks(await all(), limit),
+    listRecent: async (limit, level) =>
+      newestMocks(
+        (await all()).filter((m) => level === undefined || m.level === level),
+        limit,
+      ),
   };
 }

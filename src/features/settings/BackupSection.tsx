@@ -188,6 +188,9 @@ export function BackupSection() {
           </table>
           <p className="text-sm text-slate-600">{t('backup.keepsLocal')}</p>
           <p className="text-sm text-amber-800">{t('backup.deletedNote')}</p>
+          {view.summary.closedLocalMocks.length > 0 && (
+            <p className="text-sm font-medium text-amber-800">{t('backup.closesLocalMock')}</p>
+          )}
           <div className="flex flex-wrap gap-2">
             <button
               type="button"

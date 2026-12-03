@@ -122,7 +122,7 @@
     "colUpdated": "Actualizados",
     "types": {
       "settings": "Ajustes (temas de vocabulario)",
-      "attempts": "Intentos de práctica",
+      "attempts": "Intentos",
       "mockExams": "Simulacros",
       "vocabCards": "Tarjetas de vocabulario",
       "ownWords": "Palabras propias",
@@ -130,6 +130,7 @@
     },
     "keepsLocal": "Se conservan el idioma, el nivel objetivo y los demás ajustes de este dispositivo; solo se unen los temas de vocabulario.",
     "deletedNote": "Las palabras propias que borraste en este dispositivo volverán si el archivo aún las tiene.",
+    "closesLocalMock": "Tu simulacro en curso en este dispositivo quedará abandonado.",
     "confirm": "Importar estos cambios",
     "cancel": "Cancelar",
     "applying": "Importando…",

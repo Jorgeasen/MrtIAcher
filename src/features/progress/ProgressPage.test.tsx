@@ -11,6 +11,7 @@ import { deckFixture } from '../../test/fixtures/vocabulary/decks';
 import { vocabularyOf } from '../../test/fixtures/vocabulary/vocabulary';
 import { attempt, CTX, gradedTask, pendingTask } from '../../test/progressFixtures';
 import { renderApp } from '../../test/renderApp';
+import { newMockExam } from '../mock/mockHelpers';
 import { EstimateCard } from './EstimateCard';
 import type { ProgressView } from './useProgress';
 
@@ -153,4 +154,21 @@ it('flags a section with newer marks pending', () => {
   expect(
     within(row('Writing')).getByText('There is a newer section waiting for its marks'),
   ).toBeInTheDocument();
+});
+
+it('lists only the mock exams of the target level, each showing its level', async () => {
+  const repos = createMemoryRepositories();
+  await repos.settings.update({ targetLevel: 'B2' });
+  await repos.mockExams.save({ ...newMockExam('B1', Date.UTC(2026, 10, 20, 12), 'b1') });
+  await repos.mockExams.save({
+    ...newMockExam('B2', Date.UTC(2026, 10, 21, 12), 'b2'),
+    status: 'abandoned',
+  });
+  window.location.hash = '#/progress';
+  renderApp({ repos, vocabulary: vocabularyOf(deckFixture()) });
+  const list = await screen.findByRole('list', { name: 'Recent mock exams' });
+  const items = within(list).getAllByRole('listitem');
+  expect(items).toHaveLength(1);
+  expect(items[0]).toHaveTextContent('B2');
+  expect(within(items[0] as HTMLElement).getByRole('link')).toHaveAttribute('href', '#/mock/b2');
 });

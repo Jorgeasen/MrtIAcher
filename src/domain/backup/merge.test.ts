@@ -109,7 +109,7 @@ describe('mergeBackup: attempts', () => {
       data({ attempts: [other] }),
     );
     expect(merged.attempts).toEqual([local]);
-    expect(summary).toEqual({ added: counts(), updated: counts() });
+    expect(summary).toEqual({ added: counts(), updated: counts(), closedLocalMocks: [] });
   });
 });
 
@@ -155,6 +155,68 @@ describe('mergeBackup: mock exams', () => {
     expect(merged.attempts).toEqual([{ ...step, status: 'abandoned' }]);
     expect(summary.added).toEqual(counts({ mockExams: 1 }));
     expect(summary.updated).toEqual(counts({ mockExams: 1, attempts: 1 }));
+    // The local open mock exam that was closed is reported, so the user can be warned.
+    expect(summary.closedLocalMocks).toEqual(['pc']);
+  });
+
+  it('does not report a closed mock exam that was only open in the file', () => {
+    const local = makeMockExam({ id: 'phone', status: 'written', startedAt: 5000 });
+    const incoming = makeMockExam({ id: 'pc', status: 'written', startedAt: 1000 });
+    const { merged, summary } = mergeBackup(
+      data({ mockExams: [local] }),
+      data({ mockExams: [incoming] }),
+    );
+    expect(Object.fromEntries(merged.mockExams.map((m) => [m.id, m.status]))).toEqual({
+      phone: 'written',
+      pc: 'abandoned',
+    });
+    expect(summary.closedLocalMocks).toEqual([]);
+  });
+});
+
+describe('mergeBackup: loose attempts in progress', () => {
+  const open = (id: string, activity: Attempt['activity'], startedAt: number, mockExamId?: string) =>
+    makeAttempt({
+      id,
+      activity,
+      status: 'in-progress',
+      startedAt,
+      finishedAt: undefined,
+      ...(mockExamId ? { mockExamId } : {}),
+    });
+  const statuses = (attempts: Attempt[]) =>
+    Object.fromEntries(attempts.map((a) => [a.id, a.status]));
+
+  it('keeps the local one per activity and abandons the others', () => {
+    const local = data({ attempts: [open('pc-r', 'reading', 1000)] });
+    const incoming = data({
+      attempts: [
+        open('phone-r', 'reading', 5000),
+        open('phone-l', 'listening', 5000),
+        open('mock-r', 'reading', 6000, 'm1'),
+      ],
+    });
+    const first = mergeBackup(local, incoming);
+    expect(statuses(first.merged.attempts)).toEqual({
+      'pc-r': 'in-progress',
+      'phone-r': 'abandoned',
+      'phone-l': 'in-progress',
+      // a step of a mock exam is not a loose attempt
+      'mock-r': 'in-progress',
+    });
+    const reread = JSON.parse(JSON.stringify(first.merged)) as BackupData;
+    const second = mergeBackup(reread, incoming);
+    expect(second.merged).toEqual(first.merged);
+    expect(second.summary.added).toEqual(counts());
+    expect(second.summary.updated).toEqual(counts());
+  });
+
+  it('keeps the newest when none of them is local', () => {
+    const incoming = data({
+      attempts: [open('a', 'writing', 1000), open('b', 'writing', 3000), open('c', 'writing', 2000)],
+    });
+    const { merged } = mergeBackup(data(), incoming);
+    expect(statuses(merged.attempts)).toEqual({ a: 'abandoned', b: 'in-progress', c: 'abandoned' });
   });
 });
 
@@ -260,11 +322,12 @@ describe('mergeBackup: idempotent', () => {
     const reread = JSON.parse(JSON.stringify(first.merged)) as BackupData;
     const second = mergeBackup(reread, incoming);
     expect(second.merged).toEqual(first.merged);
-    expect(second.summary).toEqual({ added: counts(), updated: counts() });
+    expect(second.summary).toEqual({ added: counts(), updated: counts(), closedLocalMocks: [] });
     // Importing your own export is a no-op too.
     expect(mergeBackup(local, structuredClone(local)).summary).toEqual({
       added: counts(),
       updated: counts(),
+      closedLocalMocks: [],
     });
   });
 

@@ -122,7 +122,7 @@
     "colUpdated": "Updated",
     "types": {
       "settings": "Settings (vocabulary topics)",
-      "attempts": "Practice attempts",
+      "attempts": "Attempts",
       "mockExams": "Mock exams",
       "vocabCards": "Vocabulary cards",
       "ownWords": "Own words",
@@ -130,6 +130,7 @@
     },
     "keepsLocal": "Your language, target level and other settings on this device are kept; only the vocabulary topics are joined.",
     "deletedNote": "Own words you deleted on this device will come back if the file still has them.",
+    "closesLocalMock": "Your mock exam in progress on this device will be abandoned.",
     "confirm": "Import these changes",
     "cancel": "Cancel",
     "applying": "Importing…",

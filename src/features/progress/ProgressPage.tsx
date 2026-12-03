@@ -20,7 +20,7 @@ export function ProgressPage() {
           <MarkChart view={view} />
           <StreakCalendar view={view} />
           <VocabSummary view={view} />
-          <MockList />
+          <MockList level={view.level} />
         </>
       )}
     </div>
