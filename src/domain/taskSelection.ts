@@ -1,4 +1,5 @@
 import type { ObjectiveTaskType, OralTaskType, WritingTaskType } from './types';
+import { normalizeTopic } from './topic';
 
 export interface TaskRef {
   id: string;
@@ -70,12 +71,13 @@ export function composeSection(
     const go = (i: number): boolean => {
       if (i === orders.length) return true;
       for (const t of orders[i] ?? []) {
-        if (topics.has(t.topic)) continue;
+        const topic = normalizeTopic(t.topic);
+        if (topics.has(topic)) continue;
         chosen.push(t);
-        topics.add(t.topic);
+        topics.add(topic);
         if (go(i + 1)) return true;
         chosen.pop();
-        topics.delete(t.topic);
+        topics.delete(topic);
       }
       return false;
     };

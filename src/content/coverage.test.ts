@@ -24,6 +24,10 @@ describe('slotCoverage', () => {
     ];
     expect(slotCoverage(refs, ['s1', 's2', 's3']).duplicateTopics).toEqual(['sport', 'travel']);
   });
+  it('treats hyphens as spaces and ignores case when finding duplicate topics', () => {
+    const refs = [ref('a', 's1', 'free-time'), ref('b', 's2', 'Free time')];
+    expect(slotCoverage(refs, ['s1', 's2']).duplicateTopics).toEqual(['free time']);
+  });
   it('reports no duplicates when every topic is distinct', () => {
     expect(
       slotCoverage([ref('a', 's1', 'x'), ref('b', 's1', 'y')], ['s1']).duplicateTopics,

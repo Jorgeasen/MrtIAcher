@@ -73,6 +73,14 @@ describe('composeSection', () => {
     const same = slots.map((s) => ref(`${s}-1`, s, 'same'));
     expect(composeSection(slots, same, [], () => 0)).toHaveLength(3);
   });
+  it('treats "free-time" and "Free time" as the same topic', () => {
+    const s2 = [ref('b', 's2', 'Free time'), ref('c', 's2', 'sport')];
+    for (const options of [s2, [...s2].reverse()]) {
+      const pool = [ref('a', 's1', 'free-time'), ...options];
+      const section = composeSection(['s1', 's2'], pool, [], () => 0);
+      expect(section?.map((t) => t.id)).toEqual(['a', 'c']);
+    }
+  });
   it('fallback picks the least recent per slot (recentIds newest first)', () => {
     const same = [ref('1a', 's1', 'same'), ref('1b', 's1', 'same'), ref('2a', 's2', 'same')];
     const section = composeSection(['s1', 's2'], same, ['1a', '2a', '1b'], () => 0);
