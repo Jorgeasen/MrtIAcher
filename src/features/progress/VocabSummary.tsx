@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
+import { LoadError } from '../../ui/LoadError';
 import type { ProgressView } from './useProgress';
 
 type Ready = Extract<ProgressView, { phase: 'ready' }>;
@@ -11,7 +12,11 @@ export function VocabSummary({ view }: { view: Ready }) {
   return (
     <section className="space-y-2">
       <h2 className="text-xl font-semibold">{t('progress.vocab.title')}</h2>
-      {!vocab.started ? (
+      {vocab.status === 'loading' ? (
+        <p>{t('common.loading')}</p>
+      ) : vocab.status === 'error' ? (
+        <LoadError onRetry={vocab.retry} />
+      ) : !vocab.started ? (
         <p className="text-slate-600">{t('progress.vocab.empty')}</p>
       ) : (
         <ul className="space-y-1">

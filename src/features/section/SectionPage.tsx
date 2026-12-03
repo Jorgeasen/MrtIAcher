@@ -110,8 +110,11 @@ function SectionFlow({ activity, mock }: { activity: ObjectiveActivity; mock?: M
   const button = 'rounded border border-slate-300 bg-white px-3 py-2 text-sm';
   const primary = 'rounded bg-indigo-600 px-3 py-2 text-sm text-white disabled:opacity-60';
 
-  if (sectionAttempt && loaded.status === 'loading') return <p>{t('common.loading')}</p>;
-  if (sectionAttempt && loaded.status === 'error') return <LoadError onRetry={loaded.retry} />;
+  // Running needs the tasks; resuming shows the problem but keeps "Discard" (see below).
+  if (view.phase === 'run' && loaded.status === 'loading') return <p>{t('common.loading')}</p>;
+  if (view.phase === 'run' && loaded.status === 'error') {
+    return <LoadError onRetry={loaded.retry} />;
+  }
 
   switch (view.phase) {
     case 'loading':
@@ -133,10 +136,17 @@ function SectionFlow({ activity, mock }: { activity: ObjectiveActivity; mock?: M
         </div>
       );
     case 'resume': {
-      const playable = resolveSectionTasks(view.existing, loaded.tasks) !== null;
+      const playable =
+        loaded.status === 'ready' && resolveSectionTasks(view.existing, loaded.tasks) !== null;
       return (
         <div className="space-y-3">
-          <p>{t(playable ? 'section.inProgress' : 'section.unavailableTasks')}</p>
+          {loaded.status === 'error' ? (
+            <LoadError onRetry={loaded.retry} />
+          ) : loaded.status === 'loading' ? (
+            <p>{t('common.loading')}</p>
+          ) : (
+            <p>{t(playable ? 'section.inProgress' : 'section.unavailableTasks')}</p>
+          )}
           <div className="flex flex-wrap gap-2">
             {playable && (
               <button

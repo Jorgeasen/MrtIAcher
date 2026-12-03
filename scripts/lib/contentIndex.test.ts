@@ -41,3 +41,26 @@ describe('buildContentIndex', () => {
     expect(() => buildContentIndex(tmp!)).toThrow(/b1-reading-matching-0001\.json: level/);
   });
 });
+
+describe('buildContentIndex validation', () => {
+  it('fails naming the file when an entry does not fit the app schema', () => {
+    tmp = mkdtempSync(join(tmpdir(), 'mrtiacher-index-'));
+    mkdirSync(join(tmp, 'b1', 'reading'), { recursive: true });
+    const bad = {
+      id: 'b1-reading-matching-0001',
+      level: 'B1',
+      activity: 'reading',
+      slot: 'reading-1',
+      type: 'crossword',
+      topic: 't',
+      title: 'T',
+    };
+    writeFileSync(join(tmp, 'b1', 'reading', `${bad.id}.json`), JSON.stringify(bad));
+    expect(() => buildContentIndex(tmp!)).toThrow(/b1-reading-matching-0001\.json: type/);
+    writeFileSync(
+      join(tmp, 'b1', 'reading', `${bad.id}.json`),
+      JSON.stringify({ ...bad, type: 'matching', level: 'C1' }),
+    );
+    expect(() => buildContentIndex(tmp!)).toThrow(/b1-reading-matching-0001\.json: level/);
+  });
+});

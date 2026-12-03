@@ -1,6 +1,12 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import type { Plugin } from 'vite';
+import type { z } from 'zod';
+import {
+  deckIndexEntrySchema,
+  taskIndexEntrySchema,
+  type ContentIndex,
+} from '../../src/content/contentIndexSchema.ts';
 
 /**
  * The content index: what the lists need (ids, slots, types, topics, titles; deck word counts)
@@ -8,41 +14,24 @@ import type { Plugin } from 'vite';
  * `content/` on every build (and kept up to date by the dev server), so it can never be stale.
  * The bodies load on demand, one chunk per JSON file (see `src/content/contentCatalog.ts`).
  */
-export interface ContentIndexTask {
-  id: string;
-  level: string;
-  activity: string;
-  slot: string;
-  type: string;
-  topic: string;
-  title: string;
-}
-
-export interface ContentIndexDeck {
-  id: string;
-  level: string;
-  topic: string;
-  title: string;
-  wordCount: number;
-}
-
-export interface ContentIndex {
-  tasks: ContentIndexTask[];
-  decks: ContentIndexDeck[];
-}
+export type ContentIndexTask = z.infer<typeof taskIndexEntrySchema>;
+export type ContentIndexDeck = z.infer<typeof deckIndexEntrySchema>;
+export type { ContentIndex };
 
 export const VIRTUAL_ID = 'virtual:content-index';
 const RESOLVED_ID = `\0${VIRTUAL_ID}`;
 const TASK_DIRS = ['reading', 'listening', 'writing', 'speaking', 'mediation'];
 const LEVEL_DIR = /^b\d$/;
 
-const stringField = (data: Record<string, unknown>, key: string, file: string): string => {
-  const value = data[key];
-  if (typeof value !== 'string') {
-    throw new Error(`${file}: ${key} — expected a string (run pnpm validate:content)`);
-  }
-  return value;
-};
+/** Validates one index entry with the app's schema, naming the file (fails the build or dev server). */
+function entry<T>(schema: z.ZodType<T>, data: unknown, file: string): T {
+  const parsed = schema.safeParse(data);
+  if (parsed.success) return parsed.data;
+  const details = parsed.error.issues
+    .map((i) => `${i.path.join('.') || '(root)'} — ${i.message}`)
+    .join('; ');
+  throw new Error(`${file}: ${details} (run pnpm validate:content)`);
+}
 
 const readObject = (file: string): Record<string, unknown> => {
   const data: unknown = JSON.parse(readFileSync(file, 'utf8'));
@@ -73,28 +62,19 @@ export function buildContentIndex(contentDir: string): ContentIndex {
     for (const activity of TASK_DIRS) {
       for (const file of jsonFiles(join(contentDir, levelDir, activity))) {
         const data = readObject(file);
-        tasks.push({
-          id: stringField(data, 'id', file),
-          level: stringField(data, 'level', file),
-          activity: stringField(data, 'activity', file),
-          slot: stringField(data, 'slot', file),
-          type: stringField(data, 'type', file),
-          topic: stringField(data, 'topic', file),
-          title: stringField(data, 'title', file),
-        });
+        const { id, level, activity, slot, type, topic, title } = data;
+        tasks.push(
+          entry(taskIndexEntrySchema, { id, level, activity, slot, type, topic, title }, file),
+        );
       }
     }
     for (const file of jsonFiles(join(contentDir, levelDir, 'vocabulary'))) {
       const data = readObject(file);
-      const words = data.words;
+      const { id, level, topic, title, words } = data;
       if (!Array.isArray(words)) throw new Error(`${file}: words — expected an array`);
-      decks.push({
-        id: stringField(data, 'id', file),
-        level: stringField(data, 'level', file),
-        topic: stringField(data, 'topic', file),
-        title: stringField(data, 'title', file),
-        wordCount: words.length,
-      });
+      decks.push(
+        entry(deckIndexEntrySchema, { id, level, topic, title, wordCount: words.length }, file),
+      );
     }
   }
   const byId = (a: { id: string }, b: { id: string }) => a.id.localeCompare(b.id);

@@ -180,9 +180,11 @@ const text = (data: unknown, key: string): string => {
 };
 
 /**
- * A catalog over in-memory files (tests): `files` maps a path
+ * Test-only: a catalog over in-memory fixture files (the app uses `createLazyContentCatalog` with
+ * the index validated at build time). `files` maps a path
  * (`/content/b1/reading/b1-reading-matching-0001.json`) to its parsed JSON. The index comes from
- * the path and the raw fields; each file is validated when it is loaded, as in the app.
+ * the path and the raw fields, unchecked; each file is validated when it is loaded, as in the app,
+ * so an invalid fixture is reported by `load`.
  */
 export function createContentCatalog(files: Record<string, unknown>): ContentCatalog {
   const index: TaskIndexEntry[] = [];
@@ -201,9 +203,11 @@ export function createContentCatalog(files: Record<string, unknown>): ContentCat
     const data = files[path];
     index.push({
       id,
+      // Level and activity come from the path, which PATH has checked.
       level: levelDir.toUpperCase() as Level,
       activity: activity as ContentActivity,
       slot: text(data, 'slot'),
+      // Unchecked on purpose (test fixtures): a wrong type only matters once `load` rejects it.
       type: text(data, 'type') as TaskRef['type'],
       topic: text(data, 'topic'),
       title: text(data, 'title'),

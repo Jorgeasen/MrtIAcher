@@ -147,8 +147,11 @@ export function SpeakingSectionPage({ mock }: { mock?: MockSectionMode } = {}) {
     }
   }
 
-  if (sectionAttempt && loaded.status === 'loading') return <p>{t('common.loading')}</p>;
-  if (sectionAttempt && loaded.status === 'error') return <LoadError onRetry={loaded.retry} />;
+  // Running needs the tasks; resuming shows the problem but keeps "Discard" (see below).
+  if (view.phase === 'run' && loaded.status === 'loading') return <p>{t('common.loading')}</p>;
+  if (view.phase === 'run' && loaded.status === 'error') {
+    return <LoadError onRetry={loaded.retry} />;
+  }
 
   switch (view.phase) {
     case 'loading':
@@ -171,11 +174,18 @@ export function SpeakingSectionPage({ mock }: { mock?: MockSectionMode } = {}) {
         </div>
       );
     case 'resume': {
-      const playable = resolveSpeakingTasks(view.existing, loaded.tasks) !== null;
+      const playable =
+        loaded.status === 'ready' && resolveSpeakingTasks(view.existing, loaded.tasks) !== null;
       return (
         <div className="space-y-3">
           <Title />
-          <p>{t(playable ? 'speaking.section.inProgress' : 'section.unavailableTasks')}</p>
+          {loaded.status === 'error' ? (
+            <LoadError onRetry={loaded.retry} />
+          ) : loaded.status === 'loading' ? (
+            <p>{t('common.loading')}</p>
+          ) : (
+            <p>{t(playable ? 'speaking.section.inProgress' : 'section.unavailableTasks')}</p>
+          )}
           <div className="flex flex-wrap gap-2">
             {playable && (
               <button

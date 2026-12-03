@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { deckFixture, wordAt } from '../test/fixtures/vocabulary/decks';
 import catalogSource from './contentCatalog.ts?raw';
-import { createLazyVocabulary, createVocabulary, defaultVocabulary } from './vocabulary';
+import {
+  createLazyVocabulary,
+  createVocabulary,
+  defaultVocabulary,
+  type DeckWord,
+} from './vocabulary';
 
 const path = (id: string, level = 'b1') => `/content/${level}/vocabulary/${id}.json`;
 const files = () => ({ [path('b1-vocabulary-deck-0001')]: deckFixture() });
@@ -157,5 +162,48 @@ describe('task catalog glob', () => {
   it('excludes content/<level>/vocabulary/ so decks are never read as tasks', () => {
     expect(catalogSource).toContain("'/content/*/*/*.json'");
     expect(catalogSource).toContain("'!/content/*/vocabulary/*.json'");
+  });
+});
+
+describe('findDeckWord (spelling variants)', () => {
+  const word = (id: string, w: string, answer: string, accepted: string[]): DeckWord => ({
+    id,
+    word: w,
+    partOfSpeech: 'noun',
+    definition: 'd',
+    translation: 't',
+    example: 'x ___ y',
+    answer,
+    accepted,
+  });
+  const vocabulary = () => {
+    const deck = deckFixture();
+    deck.words.push(
+      word('b1-word-neighbourhood-noun', 'neighbourhood', 'neighbourhood', ['neighborhood']),
+      word('b1-word-flavour-noun', 'flavour', 'flavour', ['flavor']),
+      word('b1-word-second-hand-adjective', 'second-hand', 'second-hand', ['secondhand', 'used']),
+      word('b1-word-checkout-noun', 'checkout', 'checkout', ['check-out', 'till']),
+      word('b1-word-resume-noun', 'resume', 'resume', ['résumé']),
+      word('b1-word-exchange-verb', 'exchange', 'exchange', ['change', 'swap']),
+      word('b1-word-elderly-adjective', 'elderly', 'elderly', ['old']),
+      word('b1-word-secondary-adjective', 'secondary', 'secondary', ['high']),
+    );
+    return createVocabulary({ [path(deck.id)]: deck });
+  };
+
+  it('recognises spelling variants of the card word (accents, hyphens, US/UK)', async () => {
+    const { findDeckWord } = vocabulary();
+    expect((await findDeckWord('B1', 'neighborhood'))?.id).toBe('b1-word-neighbourhood-noun');
+    expect((await findDeckWord('B1', 'Flavor'))?.id).toBe('b1-word-flavour-noun');
+    expect((await findDeckWord('B1', 'secondhand'))?.id).toBe('b1-word-second-hand-adjective');
+    expect((await findDeckWord('B1', 'check-out'))?.id).toBe('b1-word-checkout-noun');
+    expect((await findDeckWord('B1', 'résumé'))?.id).toBe('b1-word-resume-noun');
+  });
+
+  it('still ignores one-word synonyms, even close ones', async () => {
+    const { findDeckWord } = vocabulary();
+    for (const surface of ['used', 'till', 'change', 'swap', 'old', 'high']) {
+      expect(await findDeckWord('B1', surface)).toBeUndefined();
+    }
   });
 });

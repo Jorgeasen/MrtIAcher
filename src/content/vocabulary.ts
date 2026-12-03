@@ -76,10 +76,58 @@ function checkWordIds(decks: readonly VocabularyDeck[]): void {
 const deckPath = (deck: Pick<DeckSummary, 'id' | 'level'>): string =>
   `/content/${deck.level.toLowerCase()}/vocabulary/${deck.id}.json`;
 
-/** A variant of `answer`/`accepted` that may stand for the word on its own (see findDeckWord). */
+/** Lower case, without accents, spaces or hyphens: "Second-hand" and "secondhand" compare equal. */
+const squash = (text: string): string =>
+  text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[\s-]/g, '');
+
+/** Levenshtein distance (short words only). */
+function editDistance(a: string, b: string): number {
+  let previous = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const current = [i];
+    for (let j = 1; j <= b.length; j++) {
+      current[j] = Math.min(
+        (previous[j] ?? 0) + 1,
+        (current[j - 1] ?? 0) + 1,
+        (previous[j - 1] ?? 0) + (a[i - 1] === b[j - 1] ? 0 : 1),
+      );
+    }
+    previous = current;
+  }
+  return previous[b.length] ?? 0;
+}
+
+/** An inflection of `word` ("curtains" for curtain). */
+const inflects = (form: string, word: string): boolean =>
+  lemmaCandidates(form.toLowerCase()).includes(word.toLowerCase());
+
+/**
+ * A spelling of `target` rather than another word: equal once squashed ("check-out", "résumé"),
+ * or, from 5 letters, at most 2 edits away with the same first letter ("neighborhood", "flavor").
+ */
+function spells(form: string, target: string): boolean {
+  const a = squash(form);
+  const b = squash(target);
+  if (a === b) return true;
+  return a.length >= 5 && b.length >= 5 && a[0] === b[0] && editDistance(a, b) <= 2;
+}
+
+/**
+ * A variant of `answer`/`accepted` that may stand for the card on its own (see findDeckWord):
+ * several words, an inflection of the card's word, or a spelling of its word or of its answer
+ * (when the answer is itself the word or an inflection of it). A one-word synonym is not enough.
+ */
 function ownVariant(word: DeckWord, variant: string): boolean {
-  const lower = variant.toLowerCase();
-  return /\s/.test(lower.trim()) || lemmaCandidates(lower).includes(word.word.toLowerCase());
+  if (/\s/.test(variant.trim())) return true;
+  if (inflects(variant, word.word)) return true;
+  const own = [word.word];
+  if (
+    word.answer !== word.word &&
+    (inflects(word.answer, word.word) || spells(word.answer, word.word))
+  ) {
+    own.push(word.answer);
+  }
+  return own.some((target) => spells(variant, target));
 }
 
 export function matchDeckWord(words: readonly DeckWord[], surface: string): DeckWord | undefined {
@@ -91,7 +139,7 @@ export function matchDeckWord(words: readonly DeckWord[], surface: string): Deck
   }
   return words.find((w) =>
     [w.answer, ...(w.accepted ?? [])].some(
-      (variant) => variant.toLowerCase() === form && ownVariant(w, variant),
+      (variant) => squash(variant) === squash(form) && ownVariant(w, variant),
     ),
   );
 }
@@ -147,7 +195,8 @@ const field = (data: unknown, key: string): unknown =>
   typeof data === 'object' && data !== null ? (data as Record<string, unknown>)[key] : undefined;
 
 /**
- * Decks over in-memory files (tests): `files` maps a path
+ * Test-only: decks over in-memory fixture files (the app uses `createLazyVocabulary` with the
+ * index validated at build time): `files` maps a path
  * (`/content/b1/vocabulary/b1-vocabulary-deck-0001.json`) to its parsed JSON. The index comes from
  * the path and the raw fields; each deck is validated when its level is loaded, as in the app.
  */

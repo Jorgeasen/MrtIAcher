@@ -23,17 +23,23 @@ if (existsSync(path('manifest.webmanifest'))) {
   }
 }
 
-// ---- Content on demand: task and deck bodies stay out of the entry chunk, and every chunk
-// (content included) is precached so a task never opened before still opens offline.
+// ---- Content on demand: task and deck bodies stay out of the first load (the entry chunk and
+// the chunks it preloads), and every chunk (content included) is precached so a task never opened
+// before still opens offline.
 const assetsDir = path('assets');
 const jsAssets = existsSync(assetsDir)
   ? readdirSync(assetsDir).filter((name) => name.endsWith('.js'))
   : [];
+if (jsAssets.length === 0) errors.push('dist/assets has no JS chunks');
 const html = existsSync(path('index.html')) ? readFileSync(path('index.html'), 'utf8') : '';
 const entryName = /<script[^>]*type="module"[^>]*src="[^"]*assets\/([^"]+\.js)"/.exec(html)?.[1];
 if (!entryName) errors.push('dist/index.html has no entry script in assets/');
+const preloaded = [
+  ...html.matchAll(/<link[^>]*rel="modulepreload"[^>]*href="[^"]*assets\/([^"]+\.js)"/g),
+].map((m) => m[1]);
+const firstLoad = entryName ? [entryName, ...preloaded] : [];
 
-/** A run of 6+ plain words from the longest text of a JSON file: it survives bundling verbatim. */
+/** A run of 6 plain words from the longest texts of a JSON file: it survives bundling verbatim. */
 function sentinel(file) {
   const texts = [];
   const walk = (value) => {
@@ -51,35 +57,47 @@ function sentinel(file) {
   return undefined;
 }
 
-const firstJson = (dir) =>
+const jsonFiles = (dir) =>
   existsSync(dir)
     ? readdirSync(dir)
         .filter((name) => name.endsWith('.json'))
         .sort()
-        .map((name) => join(dir, name))[0]
-    : undefined;
+        .map((name) => join(dir, name))
+    : [];
+
+// One sample file per level and folder with content: each activity's tasks, and the decks.
+const samples = [];
+for (const level of readdirSync(content).filter((name) => /^b\d$/.test(name))) {
+  for (const folder of ['reading', 'listening', 'writing', 'speaking', 'mediation', 'vocabulary']) {
+    const [file] = jsonFiles(join(content, level, folder));
+    if (file) samples.push(file);
+  }
+}
+if (samples.length === 0) errors.push('content/ has no task or deck files to check');
 
 const sw = existsSync(path('sw.js')) ? readFileSync(path('sw.js'), 'utf8') : '';
 const precached = new Set([...sw.matchAll(/url:"([^"]+)"/g)].map((m) => m[1]));
 
-if (entryName && jsAssets.length > 0) {
-  const entry = readFileSync(join(assetsDir, entryName), 'utf8');
-  for (const dir of [join(content, 'b1', 'reading'), join(content, 'b1', 'vocabulary')]) {
-    const file = firstJson(dir);
-    const phrase = file && sentinel(file);
+if (firstLoad.length > 0 && jsAssets.length > 0) {
+  const source = new Map(
+    jsAssets.map((name) => [name, readFileSync(join(assetsDir, name), 'utf8')]),
+  );
+  for (const file of samples) {
+    const phrase = sentinel(file);
     if (!phrase) {
-      errors.push(`no sentinel phrase found in ${dir}`);
+      errors.push(`no sentinel phrase (6 plain words) found in ${file}`);
       continue;
     }
-    if (entry.includes(phrase)) {
-      errors.push(
-        `the entry chunk ${entryName} contains "${phrase}" (${file}): content must load on demand`,
-      );
+    for (const name of firstLoad) {
+      if (source.get(name)?.includes(phrase)) {
+        errors.push(
+          `${name} (first load) contains "${phrase}" (${file}): content must load on demand`,
+        );
+      }
     }
-    const holder = jsAssets.find((name) =>
-      readFileSync(join(assetsDir, name), 'utf8').includes(phrase),
-    );
-    if (!holder) errors.push(`no chunk contains "${phrase}" (${file})`);
+    if (![...source.values()].some((code) => code.includes(phrase))) {
+      errors.push(`no chunk contains "${phrase}" (${file})`);
+    }
   }
   for (const name of jsAssets) {
     if (!precached.has(`assets/${name}`)) {
