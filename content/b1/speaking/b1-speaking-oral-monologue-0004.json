@@ -1,0 +1,16 @@
+{
+  "id": "b1-speaking-oral-monologue-0004",
+  "level": "B1",
+  "activity": "speaking",
+  "type": "oral-monologue",
+  "slot": "speaking-1",
+  "topic": "holidays",
+  "title": "A holiday to remember",
+  "instructions": "Talk about holidays. Use the three questions below to help you: answer all of them and give reasons and examples.",
+  "questions": [
+    "Tell us about a holiday you remember well. Where did you go, who did you go with and what did you do there?",
+    "What kind of holiday do you prefer: the beach, the mountains, a city or staying at home? Explain why and describe your ideal holiday.",
+    "Some people prefer to organise everything before a trip, and others prefer to decide when they get there. Which is better, in your opinion? Why?"
+  ],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

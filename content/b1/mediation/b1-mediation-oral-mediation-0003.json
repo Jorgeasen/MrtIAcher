@@ -1,0 +1,62 @@
+{
+  "id": "b1-mediation-oral-mediation-0003",
+  "level": "B1",
+  "activity": "mediation",
+  "type": "oral-mediation",
+  "slot": "mediation-oral",
+  "topic": "museums",
+  "title": "A museum day for Mark and his children",
+  "instructions": "Look at the information about the museum. Leave a voice message for Mark of about two minutes. Start by saying who you are and why you are calling, give him the information he needs and end the message in a suitable way.",
+  "recipient": "Mark, an Irish friend who is coming to visit you next week.",
+  "situation": "Mark arrives on Monday evening with his two children, Ella (7) and Sam (12). On Tuesday you have to work, so he wants to take the children somewhere interesting for the day. They do not have a car and they are staying at a hotel near the train station. Mark asked you for an idea, and you have found this information.",
+  "infographic": {
+    "title": "Brookfield Science Museum: touch, try and discover",
+    "source": "Brookfield Science Museum visitor guide",
+    "sections": [
+      {
+        "heading": "Opening times",
+        "facts": [
+          "Tuesday to Sunday, from 10:00 am to 6:00 pm. Closed on Mondays.",
+          "Free entry for everyone on the first Sunday of every month."
+        ]
+      },
+      {
+        "heading": "Tickets",
+        "facts": [
+          "Adults: 9 euros.",
+          "Children from 5 to 15: 4 euros. Under 5: free.",
+          "Family ticket (2 adults and up to 3 children): 20 euros."
+        ]
+      },
+      {
+        "heading": "For families",
+        "facts": [
+          "Little Scientists room (ages 4 to 8): games and simple experiments, at 11:00 am and 4:00 pm, 45 minutes. Free with your ticket: book at the desk when you arrive.",
+          "Space Show in the planetarium: every hour from 11:00 am, 3 euros per person. Best for ages 10 and over.",
+          "Café on the top floor: children's menu for 6 euros."
+        ]
+      },
+      {
+        "heading": "Getting here",
+        "facts": [
+          "Bus 12 from the train station every 15 minutes. The trip takes about 20 minutes.",
+          "Car park next to the museum: 2 euros an hour."
+        ]
+      },
+      {
+        "heading": "Also at the museum",
+        "facts": [
+          "Evening talks for adults every Thursday at 7:00 pm.",
+          "Museum shop with books, games and presents."
+        ]
+      }
+    ]
+  },
+  "mediationFocus": "Tell Mark why the museum is a good plan for Tuesday with his children, how to get there and what it will cost. Choose only the information he needs.",
+  "mediationKey": "Expected selection: the museum is open on Tuesday from 10 am to 6 pm (closed on Mondays, so not the day he arrives); bus 12 from the train station, near his hotel, every 15 minutes, about 20 minutes; tickets: 9 euros for him and 4 euros for each child, 17 euros in total, which is cheaper than the family ticket (20 euros, for two adults); Ella (7) can go to the Little Scientists room (11 am or 4 pm, free with the ticket, book at the desk); Sam (12) will enjoy the Space Show in the planetarium (3 euros each; Mark can go with him while Ella is in the Little Scientists room, or all together); they can have lunch at the café (children's menu 6 euros). A good message compares the ticket options or works out the cost in its own words instead of reading the price list, and links each activity to the right child. Not needed: free entry on the first Sunday, the car park, the under-5 price, the Thursday evening talks. Optional: the museum shop as a short friendly extra.",
+  "properNouns": ["Mark", "Ella", "Sam", "Brookfield", "Little Scientists", "Space Show"],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

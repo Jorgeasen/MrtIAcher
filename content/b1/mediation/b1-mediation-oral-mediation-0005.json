@@ -1,0 +1,65 @@
+{
+  "id": "b1-mediation-oral-mediation-0005",
+  "level": "B1",
+  "activity": "mediation",
+  "type": "oral-mediation",
+  "slot": "mediation-oral",
+  "topic": "recycling",
+  "title": "New rubbish rules for Peter",
+  "instructions": "Look at the information about the new recycling rules. Leave a voice message for Peter of about two minutes. Start by saying who you are and why you are calling, give him the information he needs and end the message in a suitable way.",
+  "recipient": "Peter, an older English neighbour in your building.",
+  "situation": "Peter is 72 and moved into your building last month. He has a small garden, he does not drive, and he still has an old sofa and a broken fridge from the move that he wants to throw away. The town has sent a letter about new rules, but Peter cannot read it, so he asked you to explain what changes for him.",
+  "infographic": {
+    "title": "Greenvale recycles more: new rules from 1 March",
+    "source": "Greenvale Town Council",
+    "sections": [
+      {
+        "heading": "Which bin?",
+        "facts": [
+          "Yellow: plastic, cans and drink cartons.",
+          "Blue: paper and cardboard.",
+          "Green: glass bottles and jars.",
+          "NEW Brown: food waste (fruit, vegetables, coffee, eggshells, meat and fish).",
+          "Grey: everything else."
+        ]
+      },
+      {
+        "heading": "When?",
+        "facts": [
+          "Put your rubbish out only after 8:00 pm.",
+          "Brown and grey bins are emptied every night. Yellow and blue: Monday, Wednesday and Friday. Green: Tuesday.",
+          "Bags left next to the bins: 100 euros fine."
+        ]
+      },
+      {
+        "heading": "Get your brown bin",
+        "facts": [
+          "Every home gets a free brown bin and a small kitchen box.",
+          "Collect them at the Town Hall, Monday to Friday, from 9:00 am to 2:00 pm. Bring your ID card or passport."
+        ]
+      },
+      {
+        "heading": "Big things",
+        "facts": [
+          "Old furniture and machines: free collection at your door on Thursdays. Book by phone or online at least two days before.",
+          "Or take them yourself to the recycling centre on Mill Road, Monday to Saturday, from 8:00 am to 8:00 pm.",
+          "Garden waste: free green bags at the Town Hall, collected every Monday."
+        ]
+      },
+      {
+        "heading": "Also",
+        "facts": [
+          "Download the Greenvale Bins app to get a reminder the day before each collection.",
+          "Schools: join our recycling competition and win a trip to the zoo."
+        ]
+      }
+    ]
+  },
+  "mediationFocus": "Tell Peter what he must do differently from now on and how he can get rid of his old sofa and fridge. Choose only the information he needs.",
+  "mediationKey": "Expected selection: from 1 March food waste goes in a new brown bin; he can get a free brown bin and kitchen box at the Town Hall (Monday to Friday, 9 am to 2 pm) and must bring his passport or ID card; rubbish goes out only after 8 pm, and he must not leave bags next to the bins (100 euros fine); the sofa and the fridge can be collected for free at his door on a Thursday, booking by phone or online at least two days before (the recycling centre is not a good option because he does not drive); for his garden he can get free green bags at the Town Hall, collected on Mondays, at the same time as he collects the brown bin. A good message groups the information (what is new, what to do with the sofa and fridge, the garden) and may offer help, for example to make the booking for him or to go to the Town Hall together. Optional: a short reminder of which bin is for what, or that the brown and grey bins are emptied every night. Not needed: the schools competition, the full collection timetable for every bin. The app is optional (he may not use one; offering to set it up is good mediation).",
+  "properNouns": ["Peter", "Greenvale", "Town Hall", "Mill Road"],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

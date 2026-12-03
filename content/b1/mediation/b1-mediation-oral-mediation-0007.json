@@ -1,0 +1,60 @@
+{
+  "id": "b1-mediation-oral-mediation-0007",
+  "level": "B1",
+  "activity": "mediation",
+  "type": "oral-mediation",
+  "slot": "mediation-oral",
+  "topic": "festivals",
+  "title": "The spring festival for James",
+  "instructions": "Look at the information about the festival. Leave a voice message for James of about two minutes. Start by saying who you are and why you are calling, give him the information he needs and end the message in a suitable way.",
+  "recipient": "James, a colleague from Australia who is in your town for work next week.",
+  "situation": "James is coming for meetings from Wednesday to Friday next week, and his meetings finish late on Thursday. He is free from Friday at 6:00 pm until Sunday, when his plane leaves at 12:00 noon. He is staying at a hotel outside the town centre and has no car. He loves trying local traditions, and he asked you what he can do at the festival.",
+  "infographic": {
+    "title": "Linton Spring Festival, 14 to 17 May",
+    "source": "Linton Tourist Office",
+    "sections": [
+      {
+        "heading": "Thursday 14",
+        "facts": ["Opening parade through the old town, 8:00 pm."]
+      },
+      {
+        "heading": "Friday 15",
+        "facts": [
+          "Flower market in the main square, all day.",
+          "Free concert of traditional music in the main square, 10:00 pm."
+        ]
+      },
+      {
+        "heading": "Saturday 16",
+        "facts": [
+          "Horse show at the sports ground, 5:00 pm to 7:00 pm. Tickets: 12 euros, online or at the Tourist Office.",
+          "Free traditional dance class for beginners in the main square, 6:00 pm.",
+          "Fireworks over the river, 12:00 midnight."
+        ]
+      },
+      {
+        "heading": "Sunday 17",
+        "facts": [
+          "Games for children in the park, 10:00 am to 1:00 pm.",
+          "Big closing lunch in the main square, 2:00 pm: 15 euros."
+        ]
+      },
+      {
+        "heading": "Useful information",
+        "facts": [
+          "The town centre is closed to cars during the festival.",
+          "Buses from all hotels to the centre run all night on Friday and Saturday.",
+          "Taxis are hard to find after 10:00 pm.",
+          "Wear comfortable shoes: the old town streets are very narrow and busy."
+        ]
+      }
+    ]
+  },
+  "mediationFocus": "Tell James which festival events he can go to with the time he has, and how he can get to the centre and back. Choose only the information he needs.",
+  "mediationKey": "Expected selection: on Friday evening he can see the flower market (if he gets there early enough) and the free concert of traditional music at 10 pm in the main square; on Saturday he has to choose between the horse show (5 to 7 pm, 12 euros, tickets online or at the Tourist Office) and the free dance class at 6 pm, because they are at the same time; the fireworks over the river are at midnight on Saturday; buses from all hotels run all night on Friday and Saturday, which is better than a taxi (hard to find after 10 pm) and he has no car anyway; comfortable shoes are a good tip. A good message organises the events by day, notices the time clash on Saturday and gives a personal recommendation. Not needed: the Thursday parade (his meetings finish late), the Sunday events (he flies at noon, and the children's games are not for him), the town centre closed to cars (he has no car). A short mention of the Sunday lunch as something he will miss is acceptable.",
+  "properNouns": ["James", "Linton", "Tourist Office"],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

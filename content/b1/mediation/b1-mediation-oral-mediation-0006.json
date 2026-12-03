@@ -1,0 +1,70 @@
+{
+  "id": "b1-mediation-oral-mediation-0006",
+  "level": "B1",
+  "activity": "mediation",
+  "type": "oral-mediation",
+  "slot": "mediation-oral",
+  "topic": "libraries",
+  "title": "The library for Anna and her son",
+  "instructions": "Look at the information about the library. Leave a voice message for Anna of about two minutes. Start by saying who you are and why you are calling, give her the information she needs and end the message in a suitable way.",
+  "recipient": "Anna, an American friend who has just moved to your town.",
+  "situation": "Anna moved here last week with her son, Leo (9). She works from home as a translator and often has video calls, but the internet in her new flat will not be ready for three weeks. Leo misses reading in English. Anna has a rental contract for the flat but no bills yet. She asked you about the public library, and you have found this information.",
+  "infographic": {
+    "title": "Eastwood Public Library: welcome!",
+    "source": "Eastwood Public Library",
+    "sections": [
+      {
+        "heading": "Opening times",
+        "facts": [
+          "Monday to Friday: 9:00 am to 9:00 pm.",
+          "Saturday: 10:00 am to 2:00 pm. Closed on Sundays.",
+          "In August: mornings only."
+        ]
+      },
+      {
+        "heading": "Your free library card",
+        "facts": [
+          "Bring your ID or passport and something that shows your address, such as a bill or a rental contract.",
+          "Children under 14 can get a card with a parent."
+        ]
+      },
+      {
+        "heading": "Borrowing",
+        "facts": [
+          "Up to 6 books for 3 weeks.",
+          "DVDs: up to 2 for one week.",
+          "Books in 12 languages, with a large section in English for adults and children."
+        ]
+      },
+      {
+        "heading": "Places to work",
+        "facts": [
+          "Study room with 40 desks, free wifi and plugs. Please do not use your phone here.",
+          "Small meeting rooms for 1 to 4 people, with free wifi: book at the desk, up to 2 hours a day.",
+          "Computers for the public: 1 hour a day."
+        ]
+      },
+      {
+        "heading": "For children and families",
+        "facts": [
+          "Story time in English for ages 6 to 10: Saturday at 11:00 am.",
+          "Homework club (ages 8 to 14): Monday to Thursday, 5:00 pm to 7:00 pm."
+        ]
+      },
+      {
+        "heading": "Also",
+        "facts": [
+          "Book club for adults: last Thursday of the month at 7:00 pm.",
+          "Photocopies: 10 cents a page."
+        ]
+      }
+    ]
+  },
+  "mediationFocus": "Tell Anna how the library can help her to work until her internet is ready, what it offers Leo and how they can get a card. Choose only the information she needs.",
+  "mediationKey": "Expected selection: the library is open Monday to Friday from 9 am to 9 pm, so she can work there on weekdays; the study room has free wifi and plugs, but phone use is not allowed there, so for her video calls she should book a small meeting room at the desk (up to 2 hours a day); the library card is free: she must bring her passport and her rental contract (no bill is needed), and Leo can get his own card with her; there is a large English section for children, and they can borrow up to 6 books for 3 weeks; there is story time in English for Leo's age on Saturdays at 11 am. A good message connects each service to Anna's or Leo's needs instead of listing everything. Optional: the Saturday opening hours, the homework club for Leo (he is 9), the book club for adults as a friendly extra. Not needed: the August times, the DVDs, the public computers, the photocopies.",
+  "properNouns": ["Anna", "Leo", "Eastwood"],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

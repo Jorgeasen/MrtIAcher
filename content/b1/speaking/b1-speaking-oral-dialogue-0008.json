@@ -1,0 +1,24 @@
+{
+  "id": "b1-speaking-oral-dialogue-0008",
+  "level": "B1",
+  "activity": "speaking",
+  "type": "oral-dialogue",
+  "slot": "speaking-2",
+  "topic": "neighbourhood",
+  "title": "An empty space in our street",
+  "instructions": "Talk with your partner about an empty space in your neighbourhood. Give your ideas, listen to your partner's ideas and try to reach an agreement on every point below.",
+  "situation": "The town council has given your neighbourhood group an empty piece of land next to the park for the next two years, and 2,000 euros to do something with it. You are both members of the group, and you have to make a plan to present at the next meeting.",
+  "roles": {
+    "candidateA": "You want to make a garden where neighbours can grow vegetables and flowers. Each family could have a small piece of land, and older people and children could learn from each other. The money could pay for a fence, tools, a water tap and some benches. You think it would make the street greener and quieter.",
+    "candidateB": "Prefers a small sports area with a basketball net and some table tennis tables, because teenagers in the neighbourhood have nowhere to meet and often sit in the street with nothing to do. Thinks a garden needs a lot of work every day, only a few families will really use it, and the water costs money every month. Accepts the garden only if part of the land is for young people, for example a garden on one side and a table tennis area on the other, and if a group of neighbours agrees to take turns looking after the garden."
+  },
+  "goals": [
+    "Decide what to do with the land.",
+    "Agree how to spend the 2,000 euros.",
+    "Decide who will look after the space."
+  ],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "b1-speaking-oral-dialogue-0005",
+  "level": "B1",
+  "activity": "speaking",
+  "type": "oral-dialogue",
+  "slot": "speaking-2",
+  "topic": "volunteering",
+  "title": "A day to help others",
+  "instructions": "Talk with your partner about a volunteering day. Give your ideas, listen to your partner's ideas and try to reach an agreement on every point below.",
+  "situation": "Your language school wants all its students to spend one day in May helping people or the environment in your town. Your class has to choose one activity, and the two of you have been asked to decide for the whole class.",
+  "roles": {
+    "candidateA": "You want to help at the town food bank: putting food into boxes and giving them to families who need them. You think it is the most useful thing to do, because many families are having problems at the moment. The food bank needs help from Monday to Friday, from 10 am to 2 pm, and you think the school should let students go during class time.",
+    "candidateB": "Prefers cleaning the river park and planting trees with a local environmental group, because the whole class can work together outdoors, it is fun and everyone can see the result for years. Thinks the food bank only needs about six people at a time, so the class would be divided, and that many students work and cannot go on a weekday. The tree planting is on Saturday and Sunday mornings. Accepts the food bank only if the class can go on different days in small groups and also does something together; otherwise suggests the park on a Saturday, with a food collection at the school the week before for the food bank."
+  },
+  "goals": [
+    "Choose the activity.",
+    "Decide the day and time.",
+    "Agree how to get as many classmates as possible to take part."
+  ],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "b1-speaking-oral-monologue-0007",
+  "level": "B1",
+  "activity": "speaking",
+  "type": "oral-monologue",
+  "slot": "speaking-1",
+  "topic": "sport and keeping fit",
+  "title": "Staying active",
+  "instructions": "Talk about sport and keeping fit. Use the three questions below to help you: answer all of them and give reasons and examples.",
+  "questions": [
+    "Do you do any sport or exercise? Describe what you do, how often and where, or explain why you do not do any.",
+    "Tell us about a sports event you watched or took part in. What happened, and how did you feel?",
+    "Should schools and companies do more to help people stay fit? Give your opinion and some ideas."
+  ],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

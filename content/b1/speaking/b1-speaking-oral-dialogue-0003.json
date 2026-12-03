@@ -1,0 +1,25 @@
+{
+  "id": "b1-speaking-oral-dialogue-0003",
+  "level": "B1",
+  "activity": "speaking",
+  "type": "oral-dialogue",
+  "slot": "speaking-2",
+  "topic": "day trips",
+  "title": "A Saturday trip for the class",
+  "instructions": "Talk with your partner about a day trip for your class. Give your ideas, listen to your partner's ideas and try to reach an agreement on every point below.",
+  "situation": "Your English class (12 students) is going on a day trip on a Saturday in June. The school pays for a minibus with a driver from 9 am to 7 pm, and each student can spend about 15 euros. The two of you have to choose where to go and plan the day.",
+  "roles": {
+    "candidateA": "You want to go to Sandy Bay, a beach one hour away by minibus. You think everyone needs to relax after the exams: people can swim, play games on the sand and have a picnic, so it is almost free. In the afternoon there is a small café by the sea where you could all have an ice cream.",
+    "candidateB": "Prefers Hillford, a mountain village one and a half hours away, with a guided walk to an old castle (5 euros) and a famous restaurant with a lunch menu for 10 euros. Thinks the beach will be very hot and crowded in June, that not everyone likes swimming, and that the class can go to the beach any weekend on their own. Accepts the beach only if the class does something together there, for example a boat trip or a walk along the coast; otherwise suggests Hillford in the morning and the lake with a small beach near the village in the afternoon, with a picnic to save money."
+  },
+  "goals": [
+    "Choose where to go.",
+    "Plan the activities and decide what to do about food.",
+    "Agree what each student needs to bring and how much money."
+  ],
+  "properNouns": ["Sandy Bay", "Hillford"],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

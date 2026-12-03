@@ -1,0 +1,62 @@
+{
+  "id": "b1-mediation-oral-mediation-0004",
+  "level": "B1",
+  "activity": "mediation",
+  "type": "oral-mediation",
+  "slot": "mediation-oral",
+  "topic": "learning languages",
+  "title": "Spanish lessons for Olivia",
+  "instructions": "Look at the information about the language school. Leave a voice message for Olivia of about two minutes. Start by saying who you are and why you are calling, give her the information she needs and end the message in a suitable way.",
+  "recipient": "Olivia, a new colleague from Scotland.",
+  "situation": "Olivia started working in your office a month ago. She works from Monday to Friday, from 9:00 am to 5:00 pm. She does not speak any Spanish yet and would like to be able to chat with her neighbours by the summer. She does not want to spend too much money. She asked you about a language school near the office, and you have found this information.",
+  "infographic": {
+    "title": "Learn Spanish at Lingua Centre",
+    "source": "Lingua Centre, Westbury",
+    "sections": [
+      {
+        "heading": "Courses",
+        "facts": [
+          "Beginners: Monday and Wednesday, from 6:30 pm to 8:00 pm. 80 euros a month.",
+          "Intermediate: Tuesday and Thursday, from 6:30 pm to 8:00 pm. 80 euros a month.",
+          "Intensive course (all levels): Monday to Friday, from 10:00 am to 1:00 pm. 250 euros a month.",
+          "Groups of 8 students or fewer."
+        ]
+      },
+      {
+        "heading": "Starting dates",
+        "facts": [
+          "New groups start on the first Monday of every month.",
+          "Not sure about your level? Take our free test online before you join."
+        ]
+      },
+      {
+        "heading": "Save money",
+        "facts": [
+          "Pay for three months at once and get 10% off.",
+          "Bring a friend: you both get 20 euros off your first month."
+        ]
+      },
+      {
+        "heading": "Practise outside the classroom",
+        "facts": [
+          "Conversation club every Friday at 7:00 pm in our café: free for our students, 5 euros for others.",
+          "Weekend trips to nearby towns with a teacher, once a month (from 30 euros)."
+        ]
+      },
+      {
+        "heading": "Also at Lingua Centre",
+        "facts": [
+          "English and French courses for Spanish speakers.",
+          "Summer courses in July and August."
+        ]
+      }
+    ]
+  },
+  "mediationFocus": "Tell Olivia which course suits her level and her working hours, how much it will cost and how she can practise outside class. Choose only the information she needs.",
+  "mediationKey": "Expected selection: the beginners course is the right one for her, on Monday and Wednesday evenings from 6:30 to 8 pm, after work; it costs 80 euros a month, or 216 euros for three months if she pays at once (10% off), which is enough time to be ready to chat by the summer; new groups start on the first Monday of every month; the groups are small (8 students or fewer); she can practise at the free conversation club on Fridays at 7 pm. A good message explains why the other courses do not suit her (intermediate is too high; the intensive course is in the morning, when she works, and more expensive) and works out or compares the cost in its own words. Optional: the bring-a-friend offer (the candidate may offer to join her, or say they know someone), the weekend trips as an extra, the free online test (not really needed for a complete beginner). Not needed: the English and French courses, the summer courses.",
+  "properNouns": ["Olivia", "Lingua Centre", "Westbury"],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}
