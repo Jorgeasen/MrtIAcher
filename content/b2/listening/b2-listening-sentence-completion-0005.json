@@ -50,7 +50,7 @@
     },
     {
       "id": "7",
-      "prompt": "The sound of horses is made with ___ shells.",
+      "prompt": "The sound of horses' hooves comes from the hard outer parts of a ___.",
       "answers": ["coconut"],
       "explanation": "\"We use coconut shells, which is a very old technique\"."
     },

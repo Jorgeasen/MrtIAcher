@@ -198,7 +198,7 @@
       "options": [
         {
           "id": "A",
-          "text": "In some ways she prefers them to experts."
+          "text": "She worries that they might damage the plants."
         },
         {
           "id": "B",
@@ -206,10 +206,10 @@
         },
         {
           "id": "C",
-          "text": "She worries that they might damage the plants."
+          "text": "In some ways she prefers them to experts."
         }
       ],
-      "answer": "A",
+      "answer": "C",
       "explanation": "\"They're exactly the kind of person we want. Honestly, the people who arrive knowing everything are often harder work.\""
     }
   ],

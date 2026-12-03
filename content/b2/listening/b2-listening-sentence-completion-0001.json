@@ -32,7 +32,7 @@
     },
     {
       "id": "4",
-      "prompt": "She heard about the fox from a security ___.",
+      "prompt": "She first learned about the fox from a ___ who worked in security.",
       "answers": ["guard"],
       "explanation": "\"I'd heard from a security guard that a fox had been seen near the public library\"."
     },
@@ -44,13 +44,13 @@
     },
     {
       "id": "6",
-      "prompt": "The fox ran away when a garbage ___ appeared.",
+      "prompt": "The fox ran off when a large ___ collecting rubbish came round the corner.",
       "answers": ["truck"],
       "explanation": "\"I had maybe forty seconds before a garbage truck came round the corner and she ran off.\""
     },
     {
       "id": "7",
-      "prompt": "Feeding wild animals is dangerous for them because they learn to connect people with ___.",
+      "prompt": "Animals that are fed by people start to expect ___ from humans.",
       "answers": ["food"],
       "explanation": "\"They start to connect humans with food, and in a city that can get them killed.\""
     },
@@ -68,7 +68,7 @@
     },
     {
       "id": "10",
-      "prompt": "Her advice to beginners is to get to know the habits of a single ___ very well.",
+      "prompt": "She recommends getting to know the habits of one ___ in depth.",
       "answers": ["species"],
       "explanation": "\"Learn the habits of one species really well.\""
     }

@@ -20,7 +20,7 @@
     },
     {
       "id": "2",
-      "prompt": "He discovered he owned several tennis ___, although he never plays.",
+      "prompt": "He found he owned four ___ for a sport he never plays.",
       "answers": ["rackets"],
       "explanation": "\"There were three kettles, four tennis rackets, and I don't play tennis.\""
     },

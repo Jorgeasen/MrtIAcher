@@ -38,19 +38,19 @@
     },
     {
       "id": "5",
-      "prompt": "Every piece of wood that is taken off is numbered and ___.",
+      "prompt": "Every piece of wood that is removed is ___ before it is numbered.",
       "answers": ["photographed"],
       "explanation": "\"Every piece of wood we remove is photographed, numbered and, where possible, repaired and put back.\""
     },
     {
       "id": "6",
-      "prompt": "Original wood is only replaced if it is completely ___.",
+      "prompt": "Original wood is only replaced when it is too ___ to save.",
       "answers": ["rotten"],
       "explanation": "\"Only when something is completely rotten do we replace it\"."
     },
     {
       "id": "7",
-      "prompt": "The greatest danger for a wooden ship is air that is too ___.",
+      "prompt": "Wood is damaged more by ___ air than by water.",
       "answers": ["dry"],
       "explanation": "\"The biggest enemy of a wooden ship isn't water, surprisingly, it's air that's too dry.\""
     },

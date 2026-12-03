@@ -38,18 +38,18 @@
       "options": [
         {
           "id": "A",
-          "text": "Her children will fall behind pupils at other schools."
+          "text": "Children will not learn how to study without help."
         },
         {
           "id": "B",
-          "text": "Children will not learn how to study without help."
+          "text": "Her children will fall behind pupils at other schools."
         },
         {
           "id": "C",
           "text": "Teachers will be paid for doing less work."
         }
       ],
-      "answer": "B",
+      "answer": "A",
       "explanation": "\"Homework teaches children to organise themselves, to work without a teacher standing over them ... how are they supposed to know how to study on their own?\""
     },
     {
@@ -102,14 +102,14 @@
         },
         {
           "id": "B",
-          "text": "The fact that teachers from other schools support the change."
+          "text": "The way they were told about the decision."
         },
         {
           "id": "C",
-          "text": "The way they were told about the decision."
+          "text": "The fact that teachers from other schools support the change."
         }
       ],
-      "answer": "C",
+      "answer": "B",
       "explanation": "\"What upsets people most is that we weren't consulted. We found out from a letter, a week before the summer holidays.\""
     },
     {
@@ -178,19 +178,19 @@
       "options": [
         {
           "id": "A",
-          "text": "Reading at home will now become compulsory."
+          "text": "Their views are not as different as they appear."
         },
         {
           "id": "B",
-          "text": "Their views are not as different as they appear."
+          "text": "Reading at home will now become compulsory."
         },
         {
           "id": "C",
           "text": "The school is now likely to change its policy because of the petition."
         }
       ],
-      "answer": "B",
-      "explanation": "\"I think Lisa and I are closer than this debate makes it sound.\" A is wrong: the school has \"chosen not to make it compulsory\"."
+      "answer": "A",
+      "explanation": "\"I think Lisa and I are closer than this debate makes it sound.\" B is wrong: the school has \"chosen not to make it compulsory\"."
     },
     {
       "id": "10",
@@ -198,18 +198,18 @@
       "options": [
         {
           "id": "A",
-          "text": "Parents being involved in future decisions."
+          "text": "The school bringing back homework."
         },
         {
           "id": "B",
-          "text": "The school bringing back homework."
+          "text": "Parents being involved in future decisions."
         },
         {
           "id": "C",
           "text": "Her children being happier at school."
         }
       ],
-      "answer": "A",
+      "answer": "B",
       "explanation": "\"I just want parents to have a voice in decisions that affect their families. If that happens, I'll stop the petition tomorrow.\" C is wrong: her children are already happy there."
     }
   ],

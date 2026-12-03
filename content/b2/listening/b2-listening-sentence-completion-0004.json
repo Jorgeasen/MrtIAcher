@@ -50,7 +50,7 @@
     },
     {
       "id": "7",
-      "prompt": "A taxi ___ helped her to get her stolen bike back.",
+      "prompt": "A ___ who saw the theft helped her find the bike by driving her around the town.",
       "answers": ["driver"],
       "explanation": "\"A taxi driver had seen what happened, and he drove me around the town until we found the teenager who'd taken it.\""
     },
@@ -98,7 +98,7 @@
       },
       {
         "speaker": "Erin",
-        "voice": "en_GB-vctk-medium:p297",
+        "voice": "en_GB-vctk-medium:p233",
         "text": "Thanks, Ryan. It still feels strange sleeping in the same bed every night."
       },
       {
@@ -108,7 +108,7 @@
       },
       {
         "speaker": "Erin",
-        "voice": "en_GB-vctk-medium:p297",
+        "voice": "en_GB-vctk-medium:p233",
         "text": "Partly because of a book. When I was at university, a flatmate lent me a book written by a woman who'd ridden a horse along the Andes in the nineteen twenties, and it stayed with me. I'd always said I'd do something similar one day, but a bicycle seemed more practical than a horse."
       },
       {
@@ -118,7 +118,7 @@
       },
       {
         "speaker": "Erin",
-        "voice": "en_GB-vctk-medium:p297",
+        "voice": "en_GB-vctk-medium:p233",
         "text": "Less than I should have, to be honest. I did a lot of cycling at home, but nothing prepares you for the altitude. The first time I rode over a pass at four thousand metres, I had a headache for three days. The other thing I wish I'd done was learn more Spanish. I could order food and ask for directions, but I couldn't have a real conversation for the first two months, and I missed out on so much because of that."
       },
       {
@@ -128,7 +128,7 @@
       },
       {
         "speaker": "Erin",
-        "voice": "en_GB-vctk-medium:p297",
+        "voice": "en_GB-vctk-medium:p233",
         "text": "I'd get up at first light, because by early afternoon the wind in Patagonia gets so strong it can literally push you off the road. I averaged about ninety kilometres a day, but on bad days it was twenty. In the north I usually camped, but further south I often stayed with local families. People were incredibly generous. I'd stop to ask for water and end up staying for dinner."
       },
       {
@@ -138,7 +138,7 @@
       },
       {
         "speaker": "Erin",
-        "voice": "en_GB-vctk-medium:p297",
+        "voice": "en_GB-vctk-medium:p233",
         "text": "My bike was stolen in Peru. I'd left it outside a market for literally two minutes. I was heartbroken, because it wasn't just a bike, it was my home. But the story ended well. A taxi driver had seen what happened, and he drove me around the town until we found the teenager who'd taken it. His mother made him give it back and say sorry."
       },
       {
@@ -148,7 +148,7 @@
       },
       {
         "speaker": "Erin",
-        "voice": "en_GB-vctk-medium:p297",
+        "voice": "en_GB-vctk-medium:p233",
         "text": "Strange. I'd imagined crying with joy, but actually I just sat in a café feeling empty. And coming home has been harder than the trip in some ways. Everything here is so fast. Everyone's in a hurry."
       },
       {
@@ -158,12 +158,12 @@
       },
       {
         "speaker": "Erin",
-        "voice": "en_GB-vctk-medium:p297",
+        "voice": "en_GB-vctk-medium:p233",
         "text": "My plan now is to write a guidebook for women who want to cycle alone. When I was planning, I found very little practical information aimed at them, and I got a lot of messages on the way from women asking for advice. So it seems like the obvious next step."
       }
     ],
     "audio": "content-audio/b2/b2-listening-sentence-completion-0004.opus",
-    "durationSeconds": 166.1,
-    "scriptHash": "184af261b88e4fd2e0e654a0d5ccc76a6886b3596686b2ee44d7a1d0918e56b7"
+    "durationSeconds": 162.1,
+    "scriptHash": "6e21ebf3a792df9cd2b4667eebcd4e1ed26545d36789784d3039159f5a2b132a"
   }
 }

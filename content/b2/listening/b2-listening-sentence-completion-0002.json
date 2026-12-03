@@ -20,7 +20,7 @@
     },
     {
       "id": "2",
-      "prompt": "Scientists watch for small changes in the shape of the ___ before an eruption.",
+      "prompt": "Tiny movements in the ___ beneath their feet can warn scientists of an eruption.",
       "answers": ["ground"],
       "explanation": "\"The most useful information often comes from tiny changes in the shape of the ground.\""
     },
@@ -32,13 +32,13 @@
     },
     {
       "id": "4",
-      "prompt": "After a false alarm, people are less likely to ___ the scientists.",
+      "prompt": "After an unnecessary evacuation, people may not ___ the scientists' warnings next time.",
       "answers": ["trust"],
       "explanation": "\"If we tell thousands of people to leave their homes and nothing happens, they're less likely to trust us the next time.\""
     },
     {
       "id": "5",
-      "prompt": "In Indonesia, the team was in danger because the ___ changed direction.",
+      "prompt": "The team had to escape when the ___ suddenly started blowing the other way.",
       "answers": ["wind"],
       "explanation": "\"We were collecting gas samples in Indonesia when the wind changed direction suddenly.\""
     },

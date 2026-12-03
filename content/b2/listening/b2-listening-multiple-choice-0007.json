@@ -62,7 +62,7 @@
         },
         {
           "id": "B",
-          "text": "A larger bedroom."
+          "text": "A larger bedroom with space for her things."
         },
         {
           "id": "C",
@@ -166,7 +166,7 @@
         },
         {
           "id": "C",
-          "text": "It has real possibilities once the legal problems are dealt with."
+          "text": "It could work well if residents' rights were better protected."
         }
       ],
       "answer": "C",
@@ -186,7 +186,7 @@
         },
         {
           "id": "C",
-          "text": "Go back to the city she came from."
+          "text": "Go back to the city she came from and live with her parents again."
         }
       ],
       "answer": "B",
@@ -206,7 +206,7 @@
         },
         {
           "id": "C",
-          "text": "The real issue is that there are not enough homes people can afford."
+          "text": "The underlying problem is a shortage of housing at prices people can pay."
         }
       ],
       "answer": "C",

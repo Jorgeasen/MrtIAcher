@@ -18,7 +18,7 @@
       "options": [
         {
           "id": "A",
-          "text": "They have not had a good education."
+          "text": "They have not had enough education to judge what they read."
         },
         {
           "id": "B",
@@ -142,7 +142,7 @@
         },
         {
           "id": "B",
-          "text": "They cannot be blamed for what users share."
+          "text": "They cannot be held responsible for the things that their users decide to share."
         },
         {
           "id": "C",

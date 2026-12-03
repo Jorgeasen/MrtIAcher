@@ -87,7 +87,7 @@ Acentos de VCTK en el segundo lote (según la ficha de hablantes del corpus): au
 | `b2-listening-sentence-completion-0001` | `en_US-libritts_r-medium:278`, `en_US-libritts_r-medium:329`                                                                                               |
 | `b2-listening-sentence-completion-0002` | `en_GB-vctk-medium:p234`, `en_GB-vctk-medium:p286`                                                                                                         |
 | `b2-listening-sentence-completion-0003` | `en_GB-vctk-medium:p241`                                                                                                                                   |
-| `b2-listening-sentence-completion-0004` | `en_GB-vctk-medium:p297`, `en_GB-vctk-medium:p316`                                                                                                         |
+| `b2-listening-sentence-completion-0004` | `en_GB-vctk-medium:p233`, `en_GB-vctk-medium:p316`                                                                                                         |
 | `b2-listening-sentence-completion-0005` | `en_GB-vctk-medium:p294`, `en_GB-vctk-medium:p311`                                                                                                         |
 | `b2-listening-sentence-completion-0006` | `en_GB-vctk-medium:p314`                                                                                                                                   |
 | `b2-listening-sentence-completion-0007` | `en_GB-vctk-medium:p259`, `en_GB-vctk-medium:p268`                                                                                                         |

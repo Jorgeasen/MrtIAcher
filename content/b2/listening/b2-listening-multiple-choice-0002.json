@@ -138,7 +138,7 @@
       "options": [
         {
           "id": "A",
-          "text": "Older people are simply not interested in buying new kinds of technology for their homes."
+          "text": "The people who design them are thinking mainly of users like themselves."
         },
         {
           "id": "B",
@@ -146,10 +146,10 @@
         },
         {
           "id": "C",
-          "text": "The people who design them are thinking mainly of users like themselves."
+          "text": "Older people are simply not interested in buying new kinds of technology for their homes."
         }
       ],
-      "answer": "C",
+      "answer": "A",
       "explanation": "\"The products are designed by young engineers for people like themselves, people who enjoy setting things up.\""
     },
     {

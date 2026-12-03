@@ -50,13 +50,13 @@
     },
     {
       "id": "7",
-      "prompt": "According to Anjali, success in competitions depends on ___ rather than intelligence.",
+      "prompt": "Anjali believes regular ___ matters more than being clever.",
       "answers": ["practice"],
       "explanation": "\"What matters is practice, not intelligence.\""
     },
     {
       "id": "8",
-      "prompt": "Forgetting where you put your phone is a problem of ___, not of memory.",
+      "prompt": "You lose your phone because you weren't paying ___ when you put it down.",
       "answers": ["attention"],
       "explanation": "\"That's a problem of attention, not memory. You weren't concentrating when you put it down.\""
     },

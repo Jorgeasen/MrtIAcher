@@ -58,7 +58,7 @@
       "options": [
         {
           "id": "A",
-          "text": "Being of a similar age."
+          "text": "Being roughly the same age as each other."
         },
         {
           "id": "B",
@@ -66,7 +66,7 @@
         },
         {
           "id": "C",
-          "text": "Living in the same area."
+          "text": "Living in the same part of the country."
         }
       ],
       "answer": "B",
@@ -86,7 +86,7 @@
         },
         {
           "id": "C",
-          "text": "Many of them gain as much as the people they call."
+          "text": "Many of them benefit personally from taking part."
         }
       ],
       "answer": "C",
@@ -138,18 +138,18 @@
       "options": [
         {
           "id": "A",
-          "text": "People spend too much time on technology."
+          "text": "Local communities have changed in important ways."
         },
         {
           "id": "B",
-          "text": "Local communities have changed in important ways."
+          "text": "People spend too much time on technology."
         },
         {
           "id": "C",
           "text": "Older people refuse to learn how to use the internet and video calls."
         }
       ],
-      "answer": "B",
+      "answer": "A",
       "explanation": "\"It's too simple to blame technology ... The problem is more that our communities have changed.\""
     },
     {
@@ -198,11 +198,11 @@
       "options": [
         {
           "id": "A",
-          "text": "She feels more embarrassed in public."
+          "text": "She feels more embarrassed than before when she is out in public."
         },
         {
           "id": "B",
-          "text": "She is more ready to chat to people she doesn't know."
+          "text": "She chats to strangers more readily."
         },
         {
           "id": "C",
