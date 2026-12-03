@@ -1,7 +1,9 @@
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ACTIVITIES, type Activity } from '../../domain/types';
+import { Card } from '../../ui/Card';
 import { formatMark } from '../../ui/formatMark';
+import { LINK_CLASS } from '../../ui/linkClass';
 import type { ProgressView } from './useProgress';
 
 type Ready = Extract<ProgressView, { phase: 'ready' }>;
@@ -15,13 +17,32 @@ const RIGHT = 8;
 const TOP = 8;
 const BOTTOM = 24;
 
-/** Colour and dash per activity, so the lines differ even without colour vision. */
-const STYLE: Record<Activity, { color: string; dash?: string }> = {
-  reading: { color: '#1d4ed8' },
-  listening: { color: '#c2410c', dash: '6 3' },
-  writing: { color: '#15803d', dash: '2 3' },
-  speaking: { color: '#7e22ce', dash: '8 3 2 3' },
-  mediation: { color: '#be123c', dash: '1 4' },
+/**
+ * The skill's accent colour (as Tailwind stroke and fill classes) and a dash per activity, so the
+ * lines differ even without colour vision.
+ */
+const STYLE: Record<Activity, { stroke: string; fill: string; dash?: string }> = {
+  reading: { stroke: 'stroke-skill-reading-accent', fill: 'fill-skill-reading-accent' },
+  listening: {
+    stroke: 'stroke-skill-listening-accent',
+    fill: 'fill-skill-listening-accent',
+    dash: '6 3',
+  },
+  writing: {
+    stroke: 'stroke-skill-writing-accent',
+    fill: 'fill-skill-writing-accent',
+    dash: '2 3',
+  },
+  speaking: {
+    stroke: 'stroke-skill-speaking-accent',
+    fill: 'fill-skill-speaking-accent',
+    dash: '8 3 2 3',
+  },
+  mediation: {
+    stroke: 'stroke-skill-mediation-accent',
+    fill: 'fill-skill-mediation-accent',
+    dash: '1 4',
+  },
 };
 
 /** Marks over the last weeks: one SVG line per activity plus a data table as alternative. */
@@ -44,10 +65,10 @@ export function MarkChart({ view }: { view: Ready }) {
   const title = t('progress.chart.title', { weeks: WEEKS });
 
   return (
-    <section className="space-y-2">
-      <h2 className="text-xl font-semibold">{title}</h2>
+    <Card as="section" className="space-y-2">
+      <h2 className="text-lg leading-snug font-extrabold">{title}</h2>
       {rows.length === 0 ? (
-        <p className="text-slate-600">{t('progress.chart.empty')}</p>
+        <p className="text-ink/75">{t('progress.chart.empty')}</p>
       ) : (
         <>
           <svg
@@ -55,7 +76,7 @@ export function MarkChart({ view }: { view: Ready }) {
             width="100%"
             role="img"
             aria-labelledby={titleId}
-            className="h-auto max-w-full rounded border border-slate-200 bg-white"
+            className="h-auto max-w-full"
           >
             <title id={titleId}>{title}</title>
             {[0, rule.minPerActivity, rule.minMean, rule.scale].map((value) => {
@@ -67,20 +88,26 @@ export function MarkChart({ view }: { view: Ready }) {
                     x2={W - RIGHT}
                     y1={y(value)}
                     y2={y(value)}
-                    stroke={reference ? '#64748b' : '#cbd5e1'}
+                    className={reference ? 'stroke-cobalt' : 'stroke-line'}
                     strokeDasharray={reference ? '4 2' : undefined}
                     strokeWidth={1}
                   />
-                  <text x={LEFT - 4} y={y(value) + 3} textAnchor="end" fontSize="9" fill="#334155">
+                  <text
+                    x={LEFT - 4}
+                    y={y(value) + 3}
+                    textAnchor="end"
+                    fontSize="9"
+                    className="fill-ink"
+                  >
                     {formatMark(i18n.language, value)}
                   </text>
                 </g>
               );
             })}
-            <text x={LEFT} y={H - 8} fontSize="9" fill="#334155">
+            <text x={LEFT} y={H - 8} fontSize="9" className="fill-ink">
               {date(from)}
             </text>
-            <text x={W - RIGHT} y={H - 8} fontSize="9" fill="#334155" textAnchor="end">
+            <text x={W - RIGHT} y={H - 8} fontSize="9" className="fill-ink" textAnchor="end">
               {date(view.now)}
             </text>
             {series.map(({ activity, points }) => (
@@ -88,7 +115,7 @@ export function MarkChart({ view }: { view: Ready }) {
                 {points.length > 1 && (
                   <polyline
                     fill="none"
-                    stroke={STYLE[activity].color}
+                    className={STYLE[activity].stroke}
                     strokeWidth={2}
                     strokeDasharray={STYLE[activity].dash}
                     points={points.map((p) => `${x(p.at)},${y(p.mark)}`).join(' ')}
@@ -100,7 +127,7 @@ export function MarkChart({ view }: { view: Ready }) {
                     cx={x(p.at)}
                     cy={y(p.mark)}
                     r={3}
-                    fill={STYLE[activity].color}
+                    className={STYLE[activity].fill}
                   />
                 ))}
               </g>
@@ -118,7 +145,7 @@ export function MarkChart({ view }: { view: Ready }) {
                     x2="22"
                     y1="4"
                     y2="4"
-                    stroke={STYLE[activity].color}
+                    className={STYLE[activity].stroke}
                     strokeWidth={2}
                     strokeDasharray={STYLE[activity].dash}
                   />
@@ -128,12 +155,12 @@ export function MarkChart({ view }: { view: Ready }) {
             ))}
           </ul>
           <details>
-            <summary className="cursor-pointer text-indigo-700 underline">
+            <summary className={`cursor-pointer ${LINK_CLASS}`}>
               {t('progress.chart.table')}
             </summary>
             <table className="mt-2 w-full text-left text-sm">
               <thead>
-                <tr className="text-slate-600">
+                <tr className="text-ink/75">
                   <th scope="col" className="py-1 pr-2 font-normal">
                     {t('progress.chart.date')}
                   </th>
@@ -147,7 +174,7 @@ export function MarkChart({ view }: { view: Ready }) {
               </thead>
               <tbody>
                 {rows.map((r) => (
-                  <tr key={`${r.activity}-${r.at}`} className="border-t border-slate-200">
+                  <tr key={`${r.activity}-${r.at}`} className="border-t border-line">
                     <td className="py-1 pr-2">{date(r.at)}</td>
                     <td className="py-1 pr-2">{t(`nav.${r.activity}`)}</td>
                     <td className="py-1">{formatMark(i18n.language, r.mark)}</td>
@@ -158,6 +185,6 @@ export function MarkChart({ view }: { view: Ready }) {
           </details>
         </>
       )}
-    </section>
+    </Card>
   );
 }

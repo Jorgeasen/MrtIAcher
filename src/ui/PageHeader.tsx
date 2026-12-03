@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { useSettings } from '../app/settings/SettingsProvider';
 import type { Activity } from '../domain/types';
 import { Chip } from './Chip';
@@ -30,10 +30,12 @@ function colours(skill: HeaderSkill): { strip: string; accent: string } {
 
 function SettingsLink({ className }: { className: string }) {
   const { t } = useTranslation();
+  const { pathname } = useLocation();
   return (
     <Link
       to="/settings"
       aria-label={t('nav.settings')}
+      aria-current={pathname === '/settings' ? 'page' : undefined}
       className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${className}`}
     >
       <IconSettings className="h-6 w-6" />

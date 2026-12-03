@@ -2,6 +2,9 @@ import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { checkTypedAnswer } from '../../domain/vocab/answer';
 import type { Rating } from '../../domain/vocab/types';
+import { Button } from '../../ui/Button';
+import { Card } from '../../ui/Card';
+import { FIELD_BASE_CLASS } from '../../ui/fieldClass';
 import { RatingButtons } from './RatingButtons';
 import { fillGap, type VocabWord } from './vocabData';
 
@@ -51,12 +54,12 @@ export function ProduceCard({
   }
 
   return (
-    <div className="space-y-4">
+    <Card elevated className="space-y-4 border-t-4 border-cobalt">
       <div className="space-y-2">
         <h2
           ref={headingRef}
           tabIndex={-1}
-          className="font-medium break-words"
+          className="text-lg font-semibold break-words"
           lang={word.definition ? 'en' : 'es'}
         >
           {hint}
@@ -64,7 +67,7 @@ export function ProduceCard({
         <p className="break-words">{word.example}</p>
       </div>
       <form className="space-y-2" onSubmit={check}>
-        <label htmlFor={inputId} className="block text-sm font-medium">
+        <label htmlFor={inputId} className="block text-sm font-semibold">
           {t('vocabulary.typeWord')}
         </label>
         <div className="flex gap-2">
@@ -79,13 +82,9 @@ export function ProduceCard({
             autoCorrect="off"
             spellCheck={false}
             lang="en"
-            className="min-w-0 flex-1 rounded border border-slate-300 px-2 py-2"
+            className={`min-w-0 flex-1 px-3 py-2 ${FIELD_BASE_CLASS}`}
           />
-          {result === undefined && (
-            <button type="submit" className="rounded bg-indigo-600 px-4 py-2 text-white">
-              {t('vocabulary.check')}
-            </button>
-          )}
+          {result === undefined && <Button type="submit">{t('vocabulary.check')}</Button>}
         </div>
       </form>
       {result !== undefined && (
@@ -95,11 +94,13 @@ export function ProduceCard({
             tabIndex={-1}
             role="status"
             aria-live="polite"
-            className={`space-y-1 rounded border p-3 ${
-              result === 'right' ? 'border-emerald-300 bg-emerald-50' : 'border-red-300 bg-red-50'
+            className={`space-y-1 rounded-xl border p-3 ${
+              result === 'right'
+                ? 'border-success/30 bg-success-soft'
+                : 'border-danger/30 bg-danger-soft'
             }`}
           >
-            <p className="font-medium">
+            <p className={`font-extrabold ${result === 'right' ? 'text-success' : 'text-danger'}`}>
               {result === 'right' ? t('vocabulary.correct') : t('vocabulary.wrong', { answer })}
             </p>
             {word.example && <p className="break-words">{fillGap(word.example, answer)}</p>}
@@ -116,6 +117,6 @@ export function ProduceCard({
           )}
         </div>
       )}
-    </div>
+    </Card>
   );
 }

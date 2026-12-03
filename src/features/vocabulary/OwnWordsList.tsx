@@ -2,6 +2,8 @@ import { useId, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useRepositories } from '../../data/RepositoryProvider';
 import type { OwnWord } from '../../data/vocab';
+import { Button } from '../../ui/Button';
+import { FIELD_BASE_CLASS } from '../../ui/fieldClass';
 import { DiscardButton } from '../writing/WritingChrome';
 
 function OwnWordItem({ word, onChanged }: { word: OwnWord; onChanged: () => void }) {
@@ -55,14 +57,14 @@ function OwnWordItem({ word, onChanged }: { word: OwnWord; onChanged: () => void
   }
 
   return (
-    <li className="space-y-2 rounded border border-slate-200 bg-white p-3">
+    <li className="space-y-2 rounded-xl border border-line bg-surface p-3">
       {editing ? (
         <form className="space-y-2" onSubmit={(e) => void save(e)}>
-          <p className="font-medium break-words" lang="en">
+          <p className="font-extrabold break-words" lang="en">
             {word.word}
           </p>
           <div className="flex flex-col gap-1">
-            <label htmlFor={`${id}-translation`} className="text-sm font-medium">
+            <label htmlFor={`${id}-translation`} className="text-sm font-semibold">
               {t('vocabulary.translation')}
             </label>
             <input
@@ -71,11 +73,11 @@ function OwnWordItem({ word, onChanged }: { word: OwnWord; onChanged: () => void
               lang="es"
               value={translation}
               onChange={(e) => setTranslation(e.target.value)}
-              className="rounded border border-slate-300 px-2 py-2"
+              className={`${FIELD_BASE_CLASS} px-3 py-2`}
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label htmlFor={`${id}-definition`} className="text-sm font-medium">
+            <label htmlFor={`${id}-definition`} className="text-sm font-semibold">
               {t('vocabulary.definition')}
             </label>
             <input
@@ -84,43 +86,35 @@ function OwnWordItem({ word, onChanged }: { word: OwnWord; onChanged: () => void
               lang="en"
               value={definition}
               onChange={(e) => setDefinition(e.target.value)}
-              className="rounded border border-slate-300 px-2 py-2"
+              className={`${FIELD_BASE_CLASS} px-3 py-2`}
             />
           </div>
           <div className="flex flex-wrap gap-2">
-            <button type="submit" className="rounded bg-indigo-600 px-3 py-2 text-sm text-white">
+            <Button type="submit" variant="secondary" size="sm">
               {t('vocabulary.save')}
-            </button>
-            <button
-              type="button"
-              className="rounded border border-slate-300 bg-white px-3 py-2 text-sm"
-              onClick={() => setEditing(false)}
-            >
+            </Button>
+            <Button variant="secondary" size="sm" onClick={() => setEditing(false)}>
               {t('vocabulary.cancel')}
-            </button>
+            </Button>
           </div>
         </form>
       ) : (
         <>
           <div className="min-w-0 break-words">
-            <p className="font-medium" lang="en">
+            <p className="font-extrabold" lang="en">
               {word.word}
             </p>
             <p lang="es">{word.translation}</p>
             {word.definition && (
-              <p className="text-sm text-slate-600" lang="en">
+              <p className="text-sm text-ink/75" lang="en">
                 {word.definition}
               </p>
             )}
           </div>
           <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              className="rounded border border-slate-300 bg-white px-3 py-2 text-sm"
-              onClick={startEditing}
-            >
+            <Button variant="secondary" size="sm" onClick={startEditing}>
               {t('vocabulary.edit')}
-            </button>
+            </Button>
             <DiscardButton
               onConfirm={() => void remove()}
               confirmKey="vocabulary.deleteConfirm"
@@ -133,7 +127,7 @@ function OwnWordItem({ word, onChanged }: { word: OwnWord; onChanged: () => void
         </>
       )}
       {problem && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm font-semibold text-danger">
           {problem === 'required' ? t('vocabulary.translationRequired') : t('vocabulary.saveError')}
         </p>
       )}
@@ -152,11 +146,11 @@ export function OwnWordsList({
   const { t } = useTranslation();
   return (
     <section aria-labelledby="own-words" className="space-y-2">
-      <h2 id="own-words" className="text-lg font-semibold">
+      <h2 id="own-words" className="text-lg leading-snug font-extrabold">
         {t('vocabulary.ownWordsTitle')}
       </h2>
       {words.length === 0 ? (
-        <p className="text-sm text-slate-600">{t('vocabulary.noOwnWords')}</p>
+        <p className="text-sm text-ink/75">{t('vocabulary.noOwnWords')}</p>
       ) : (
         <ul aria-labelledby="own-words" className="space-y-2">
           {words.map((word) => (

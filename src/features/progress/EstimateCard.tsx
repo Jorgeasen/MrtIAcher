@@ -1,7 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import type { Activity } from '../../domain/types';
 import { ACTIVITIES } from '../../domain/types';
+import { Card } from '../../ui/Card';
 import { formatMark } from '../../ui/formatMark';
+import { MarkBar } from '../../ui/MarkBar';
 import { useOutcomeLabel } from '../mock/mockResultHelpers';
 import { distanceTo, holdingBack } from './progressHelpers';
 import type { ProgressView } from './useProgress';
@@ -39,21 +41,21 @@ export function EstimateCard({ view }: { view: Ready }) {
   const name = (a: Activity) => t(`nav.${a}`);
 
   return (
-    <section className="space-y-2">
-      <h2 className="text-xl font-semibold">
+    <Card as="section" elevated className="space-y-2">
+      <h2 className="text-lg leading-snug font-extrabold">
         {t('progress.estimate.title', { level: view.level })}
       </h2>
       {view.attemptCount === 0 ? (
-        <p className="text-slate-600">{t('progress.estimate.empty')}</p>
+        <p className="text-ink/75">{t('progress.estimate.empty')}</p>
       ) : (
         <>
-          <p className="font-semibold">
+          <p className="font-extrabold">
             {t('progress.estimate.today', { outcome: outcomeLabel(result.outcome) })}
           </p>
           {back && <p>{t(BACK_LABEL[back.kind], { activity: name(back.activity) })}</p>}
           <table className="w-full text-left">
             <thead>
-              <tr className="text-sm text-slate-600">
+              <tr className="text-sm text-ink/75">
                 <th scope="col" className="py-1 pr-2 font-normal">
                   {t('mock.result.activity')}
                 </th>
@@ -76,26 +78,35 @@ export function EstimateCard({ view }: { view: Ready }) {
               {ACTIVITIES.map((activity) => {
                 const { mark } = result.activities[activity];
                 return (
-                  <tr key={activity} className="border-t border-slate-200">
-                    <th scope="row" className="py-1 pr-2 font-normal">
-                      {name(activity)}
+                  <tr key={activity} className="border-t border-line align-top">
+                    <th scope="row" className="py-2 pr-3 font-normal">
+                      <span className="block font-narrow font-bold">{name(activity)}</span>
+                      <span className="mt-1.5 block">
+                        <MarkBar
+                          mark={
+                            typeof mark === 'number' ? mark : untried[activity] ? null : 'pending'
+                          }
+                          min={rule.minPerActivity}
+                          hidePendingText
+                        />
+                      </span>
                       {newerPending[activity] && (
-                        <span className="block text-xs text-amber-800">
+                        <span className="mt-1 block text-xs font-semibold text-warning">
                           {t('progress.estimate.newerPending')}
                         </span>
                       )}
                     </th>
-                    <td className="py-1 pr-2">
+                    <td className="py-2 pr-2">
                       {typeof mark === 'number'
                         ? formatMark(i18n.language, mark)
                         : untried[activity]
                           ? t('progress.estimate.untried')
                           : t('progress.estimate.pending')}
                     </td>
-                    <td className="py-1 pr-2">
+                    <td className="py-2 pr-2">
                       <Distance mark={mark} target={rule.minPerActivity} />
                     </td>
-                    <td className="py-1">
+                    <td className="py-2">
                       <Distance mark={mark} target={rule.minMean} />
                     </td>
                   </tr>
@@ -104,7 +115,7 @@ export function EstimateCard({ view }: { view: Ready }) {
             </tbody>
           </table>
           {result.mean !== null && (
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-ink/75">
               {t('mock.result.mean')}:{' '}
               {new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 2 }).format(
                 result.mean,
@@ -113,6 +124,6 @@ export function EstimateCard({ view }: { view: Ready }) {
           )}
         </>
       )}
-    </section>
+    </Card>
   );
 }

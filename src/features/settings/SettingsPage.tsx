@@ -15,9 +15,15 @@ import { LEVELS } from '../../domain/types';
 import { initI18n } from '../../i18n';
 import { resolveInitialLanguage } from '../../i18n/resolveInitialLanguage';
 import { useSpeech } from '../../speech/SpeechProvider';
+import { Card } from '../../ui/Card';
+import { FIELD_BASE_CLASS } from '../../ui/fieldClass';
+import { LINK_CLASS } from '../../ui/linkClass';
+import { PageHeader } from '../../ui/PageHeader';
 import { BackupSection } from './BackupSection';
 
 const AUTO = 'auto';
+
+const FIELD = `${FIELD_BASE_CLASS} min-h-11 px-3 py-2`;
 
 const NEW_PER_DAY_OPTIONS = Array.from(
   { length: VOCAB_NEW_PER_DAY_MAX - VOCAB_NEW_PER_DAY_MIN + 1 },
@@ -74,7 +80,7 @@ function DisplayNameInput() {
       type="text"
       maxLength={DISPLAY_NAME_MAX_LENGTH}
       aria-describedby="personal-hint"
-      className="rounded border border-slate-300 bg-white px-2 py-2"
+      className={FIELD}
       value={name}
       onChange={(e) => {
         setName(e.target.value);
@@ -113,7 +119,7 @@ function ExamDateInput() {
       min={`${EXAM_YEAR_MIN}-01-01`}
       max={`${EXAM_YEAR_MAX}-12-31`}
       aria-describedby="personal-hint"
-      className="rounded border border-slate-300 bg-white px-2 py-2"
+      className={FIELD}
       value={value}
       onChange={(e) => {
         const next = e.target.value;
@@ -150,112 +156,126 @@ export function SettingsPage() {
   };
 
   return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-bold">{t('nav.settings')}</h1>
-      <div className="flex flex-col gap-1">
-        <label htmlFor="display-name" className="text-sm font-medium">
-          {t('settings.displayName')}
-        </label>
-        <DisplayNameInput />
-      </div>
-      <div className="flex flex-col gap-1">
-        <label htmlFor="exam-date" className="text-sm font-medium">
-          {t('settings.examDate')}
-        </label>
-        <ExamDateInput />
-        <p id="personal-hint" className="text-sm text-slate-600">
-          {t('settings.personalHint')}
-        </p>
-      </div>
-      <div className="flex flex-col gap-1">
-        <label htmlFor="ui-language" className="text-sm font-medium">
-          {t('settings.language')}
-        </label>
-        <select
-          id="ui-language"
-          className="rounded border border-slate-300 bg-white px-2 py-2"
-          value={settings.uiLanguage ?? AUTO}
-          onChange={(e) => void changeLanguage(e.target.value)}
+    <div>
+      <PageHeader variant="compact" title={t('nav.settings')} />
+      <div className="space-y-4">
+        <Card className="space-y-4">
+          <div className="flex flex-col gap-1">
+            <label htmlFor="display-name" className="text-sm font-semibold">
+              {t('settings.displayName')}
+            </label>
+            <DisplayNameInput />
+          </div>
+          <div className="flex flex-col gap-1">
+            <label htmlFor="exam-date" className="text-sm font-semibold">
+              {t('settings.examDate')}
+            </label>
+            <ExamDateInput />
+            <p id="personal-hint" className="text-sm text-ink/75">
+              {t('settings.personalHint')}
+            </p>
+          </div>
+        </Card>
+        <Card className="space-y-4">
+          <div className="flex flex-col gap-1">
+            <label htmlFor="ui-language" className="text-sm font-semibold">
+              {t('settings.language')}
+            </label>
+            <select
+              id="ui-language"
+              className={FIELD}
+              value={settings.uiLanguage ?? AUTO}
+              onChange={(e) => void changeLanguage(e.target.value)}
+            >
+              <option value={AUTO}>{t('settings.languageAuto')}</option>
+              {UI_LANGUAGES.map((l) => (
+                <option key={l} value={l}>
+                  {labels[l]}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="flex flex-col gap-1">
+            <label htmlFor="target-level" className="text-sm font-semibold">
+              {t('settings.targetLevel')}
+            </label>
+            <select
+              id="target-level"
+              className={FIELD}
+              value={settings.targetLevel}
+              onChange={(e) => void changeLevel(e.target.value)}
+            >
+              {LEVELS.map((l) => (
+                <option key={l} value={l}>
+                  {l}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="flex flex-col gap-1">
+            <label htmlFor="new-per-day" className="text-sm font-semibold">
+              {t('settings.newPerDay')}
+            </label>
+            <select
+              id="new-per-day"
+              aria-describedby="new-per-day-hint"
+              className={FIELD}
+              value={settings.vocab.newPerDay}
+              onChange={(e) => void persist({ vocab: { newPerDay: Number(e.target.value) } })}
+            >
+              {NEW_PER_DAY_OPTIONS.map((n) => (
+                <option key={n} value={n}>
+                  {n}
+                </option>
+              ))}
+            </select>
+            <p id="new-per-day-hint" className="text-sm text-ink/75">
+              {t('settings.newPerDayHint')}
+            </p>
+          </div>
+          <div className="space-y-1">
+            <label className="flex min-h-11 items-center gap-2 font-semibold">
+              <input
+                type="checkbox"
+                checked={settings.transcription}
+                onChange={(e) => void persist({ transcription: e.target.checked })}
+                className="h-5 w-5 shrink-0 accent-cobalt"
+              />
+              {t('settings.transcription')}
+            </label>
+            <p className="text-sm text-ink/75">{t('settings.transcriptionNotice')}</p>
+            {!transcriptionSupported && (
+              <p className="text-sm font-semibold text-warning">
+                {t('settings.transcriptionUnsupported')}
+              </p>
+            )}
+          </div>
+        </Card>
+        <Card>
+          <BackupSection />
+        </Card>
+        <Card
+          as="section"
+          aria-labelledby="credits-title"
+          className="space-y-1 text-sm text-ink/75"
         >
-          <option value={AUTO}>{t('settings.languageAuto')}</option>
-          {UI_LANGUAGES.map((l) => (
-            <option key={l} value={l}>
-              {labels[l]}
-            </option>
-          ))}
-        </select>
+          <h2 id="credits-title" className="text-base leading-snug font-extrabold text-ink">
+            {t('settings.creditsTitle')}
+          </h2>
+          <p>{t('settings.creditsVoices')}</p>
+          <p>{t('settings.creditsVocabulary')}</p>
+          <p>{t('settings.creditsFonts')}</p>
+          <ul className="flex flex-wrap gap-x-4 gap-y-1 pt-1">
+            {CREDIT_LINKS.map(({ key, href }) => (
+              <li key={key}>
+                <a href={href} target="_blank" rel="noreferrer" className={LINK_CLASS}>
+                  {t(key)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Card>
       </div>
-      <div className="flex flex-col gap-1">
-        <label htmlFor="target-level" className="text-sm font-medium">
-          {t('settings.targetLevel')}
-        </label>
-        <select
-          id="target-level"
-          className="rounded border border-slate-300 bg-white px-2 py-2"
-          value={settings.targetLevel}
-          onChange={(e) => void changeLevel(e.target.value)}
-        >
-          {LEVELS.map((l) => (
-            <option key={l} value={l}>
-              {l}
-            </option>
-          ))}
-        </select>
-      </div>
-      <div className="flex flex-col gap-1">
-        <label htmlFor="new-per-day" className="text-sm font-medium">
-          {t('settings.newPerDay')}
-        </label>
-        <select
-          id="new-per-day"
-          aria-describedby="new-per-day-hint"
-          className="rounded border border-slate-300 bg-white px-2 py-2"
-          value={settings.vocab.newPerDay}
-          onChange={(e) => void persist({ vocab: { newPerDay: Number(e.target.value) } })}
-        >
-          {NEW_PER_DAY_OPTIONS.map((n) => (
-            <option key={n} value={n}>
-              {n}
-            </option>
-          ))}
-        </select>
-        <p id="new-per-day-hint" className="text-sm text-slate-600">
-          {t('settings.newPerDayHint')}
-        </p>
-      </div>
-      <div className="space-y-1">
-        <label className="flex items-center gap-2 font-medium">
-          <input
-            type="checkbox"
-            checked={settings.transcription}
-            onChange={(e) => void persist({ transcription: e.target.checked })}
-            className="h-5 w-5"
-          />
-          {t('settings.transcription')}
-        </label>
-        <p className="text-sm text-slate-600">{t('settings.transcriptionNotice')}</p>
-        {!transcriptionSupported && (
-          <p className="text-sm text-amber-800">{t('settings.transcriptionUnsupported')}</p>
-        )}
-      </div>
-      <BackupSection />
-      <section aria-labelledby="credits-title" className="space-y-1 text-sm text-slate-600">
-        <h2 id="credits-title" className="text-base font-semibold text-slate-900">
-          {t('settings.creditsTitle')}
-        </h2>
-        <p>{t('settings.creditsVoices')}</p>
-        <p>{t('settings.creditsVocabulary')}</p>
-        <p>{t('settings.creditsFonts')}</p>
-        <ul className="flex flex-wrap gap-x-4 gap-y-1 underline">
-          {CREDIT_LINKS.map(({ key, href }) => (
-            <li key={key}>
-              <a href={href} target="_blank" rel="noreferrer">
-                {t(key)}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
     </div>
   );
 }

@@ -5,6 +5,7 @@ import { useSettings } from '../../app/settings/SettingsProvider';
 import { useContent } from '../../content/ContentProvider';
 import { useRepositories } from '../../data/RepositoryProvider';
 import { latestMediation } from '../../domain/progress/marks';
+import { IconChevronRight } from '../../ui/icons';
 import { SkillFrame } from '../../ui/SkillFrame';
 import { skillTheme } from '../../ui/skills';
 import { buildMarkContext } from '../progress/markContext';
@@ -64,18 +65,14 @@ export function MediationHub() {
             <span className="block font-narrow text-lg font-bold">{t('mediation.written')}</span>
             <span className="block text-sm">{t('mediation.writtenHint')}</span>
           </span>
-          <span aria-hidden="true" className="ml-auto text-xl font-extrabold opacity-60">
-            ›
-          </span>
+          <IconChevronRight className="ml-auto h-5 w-5 shrink-0 opacity-60" />
         </Link>
         <Link to="/speaking" className={row(skillTheme('speaking').bg)}>
           <span className="min-w-0">
             <span className="block font-narrow text-lg font-bold">{t('mediation.oral')}</span>
             <span className="block text-sm">{t('mediation.oralHint')}</span>
           </span>
-          <span aria-hidden="true" className="ml-auto text-xl font-extrabold opacity-60">
-            ›
-          </span>
+          <IconChevronRight className="ml-auto h-5 w-5 shrink-0 opacity-60" />
         </Link>
       </div>
       {latest.phase === 'loading' && <p>{t('practice.loading')}</p>}

@@ -2,15 +2,18 @@ import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router';
 import type { Attempt } from '../../data/attempts';
 import { isOpenMock, type MockExam } from '../../data/mockExams';
+import { buttonClass } from '../../ui/buttonClass';
+import { Card } from '../../ui/Card';
+import { LINK_CLASS } from '../../ui/linkClass';
+import { SkillFrame } from '../../ui/SkillFrame';
 import { DiscardButton } from '../writing/WritingChrome';
 import { AbandonButton } from './AbandonButton';
 import { mockStepPath, stepState } from './mockHelpers';
 import { MockResult } from './MockResult';
 import { useMockExam } from './useMockExam';
 
-const primary = 'inline-block rounded bg-indigo-600 px-4 py-2 text-white disabled:opacity-60';
-const secondary = 'rounded border border-slate-300 bg-white px-3 py-2 text-sm';
-const link = 'text-indigo-700 underline';
+const primary = buttonClass('primary');
+const secondary = buttonClass('secondary');
 
 type StepLabel = 'done' | 'absent' | 'inProgress' | 'interrupted' | 'next' | 'pending';
 
@@ -32,16 +35,21 @@ export function MockStepScreen() {
   const { mockId } = useParams();
   const { view, failed, countAbsent, startOral, abandon } = useMockExam(mockId);
 
-  if (view.phase === 'loading') return <p>{t('practice.loading')}</p>;
+  if (view.phase === 'loading') {
+    return (
+      <SkillFrame title={t('mock.title')} skill="mock">
+        <p>{t('practice.loading')}</p>
+      </SkillFrame>
+    );
+  }
   if (view.phase !== 'ready') {
     return (
-      <div className="space-y-3">
-        <h1 className="text-2xl font-bold">{t('mock.title')}</h1>
+      <SkillFrame title={t('mock.title')} skill="mock">
         <p>{t(view.phase === 'notFound' ? 'mock.notFound' : 'practice.loadError')}</p>
-        <Link to="/mock" className={link}>
+        <Link to="/mock" className={LINK_CLASS}>
           {t('practice.back')}
         </Link>
-      </div>
+      </SkillFrame>
     );
   }
 
@@ -53,26 +61,36 @@ export function MockStepScreen() {
     (mock.status === 'written' || mock.status === 'oral') && state !== 'interrupted';
 
   return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-bold">{t('mock.title')}</h1>
-      <ol aria-label={t('mock.stepsLabel')} className="space-y-1">
-        {mock.steps.map((step, i) => {
-          const label = stepLabel(mock, i, stepAttempt);
-          return (
-            <li key={step.activity} className="flex flex-wrap justify-between gap-2">
-              <span>{`${i + 1}. ${t(`nav.${step.activity}`)}`}</span>
-              <span
-                className={label === 'done' ? 'font-semibold text-green-700' : 'text-slate-600'}
+    <SkillFrame title={t('mock.title')} skill="mock">
+      <Card>
+        <ol aria-label={t('mock.stepsLabel')} className="divide-y divide-line">
+          {mock.steps.map((step, i) => {
+            const label = stepLabel(mock, i, stepAttempt);
+            return (
+              <li
+                key={step.activity}
+                className="flex flex-wrap justify-between gap-2 py-2 first:pt-0 last:pb-0"
               >
-                {t(`mock.status.${label}`)}
-              </span>
-            </li>
-          );
-        })}
-      </ol>
+                <span className="font-narrow font-bold">{`${i + 1}. ${t(`nav.${step.activity}`)}`}</span>
+                <span
+                  className={
+                    label === 'done'
+                      ? 'font-extrabold text-success'
+                      : label === 'next' || label === 'inProgress'
+                        ? 'font-extrabold text-cobalt'
+                        : 'text-ink/75'
+                  }
+                >
+                  {t(`mock.status.${label}`)}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+      </Card>
 
       {failed && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm font-semibold text-danger">
           {t('mock.saveError')}
         </p>
       )}
@@ -148,10 +166,10 @@ export function MockStepScreen() {
       {isOpenMock(mock) ? (
         <AbandonButton onConfirm={() => void abandon()} />
       ) : (
-        <Link to="/mock" className={link}>
+        <Link to="/mock" className={LINK_CLASS}>
           {t('mock.toHome')}
         </Link>
       )}
-    </div>
+    </SkillFrame>
   );
 }

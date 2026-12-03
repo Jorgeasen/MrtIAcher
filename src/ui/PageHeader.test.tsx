@@ -76,3 +76,11 @@ it('names the Settings link in Spanish', async () => {
   });
   expect(screen.getByRole('link', { name: 'Ajustes' })).toHaveAttribute('href', '/settings');
 });
+
+it('marks the Settings link as the current page on Settings', () => {
+  renderRoute({
+    path: '/settings',
+    routes: { '/settings': <PageHeader variant="compact" title="Settings" /> },
+  });
+  expect(screen.getByRole('link', { name: 'Settings' })).toHaveAttribute('aria-current', 'page');
+});

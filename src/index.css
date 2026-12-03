@@ -49,7 +49,9 @@
  */
 :root {
   --page-pad: 1rem;
-  /* The bottom bar is 4rem tall; 1rem more of air under the last element. */
+  /* The bottom bar is at least 4rem tall (min-h-16 in AppLayout); 1rem more of air under the
+     last element. A label wrapped to two lines (large text) still fits in 4rem; a third line
+     grows the bar into that air, never past it. */
   --bottom-bar-clearance: 5rem;
 }
 

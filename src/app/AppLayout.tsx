@@ -8,7 +8,7 @@ import { useTypingOnMobile } from './useTypingOnMobile';
 
 // Mobile: icon over label in a fixed bottom bar. md+: icon beside label in the sidebar.
 const ITEM =
-  'relative h-16 flex-col items-center justify-center gap-0.5 px-1 text-center text-xs leading-tight md:h-auto md:flex-row md:justify-start md:gap-3 md:rounded-xl md:px-3 md:py-2.5 md:text-left md:text-base';
+  'relative min-h-16 flex-col items-center justify-center gap-0.5 px-1 py-1 text-center text-xs leading-tight md:min-h-0 md:flex-row md:justify-start md:gap-3 md:rounded-xl md:px-3 md:py-2.5 md:text-left md:text-base';
 const IDLE = 'font-semibold text-ink/75 hover:text-cobalt md:hover:bg-canvas';
 const ACTIVE = 'font-extrabold text-cobalt md:bg-canvas';
 
@@ -61,7 +61,7 @@ export function AppLayout() {
           event.preventDefault();
           document.getElementById('main')?.focus();
         }}
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-xl focus:bg-cobalt focus:px-4 focus:py-2 focus:font-bold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-xl focus:bg-cobalt focus:px-4 focus:py-2 focus:font-extrabold focus:text-white"
       >
         {t('nav.skipToContent')}
       </a>
