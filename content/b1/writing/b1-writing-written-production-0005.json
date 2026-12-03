@@ -1,0 +1,16 @@
+{
+  "id": "b1-writing-written-production-0005",
+  "level": "B1",
+  "activity": "writing",
+  "type": "written-production",
+  "slot": "writing-1",
+  "topic": "technology",
+  "title": "A week without a phone",
+  "instructions": "You have seen this question on an English-language forum for students: 'Could you live without your mobile phone for a week?' Write a post for the forum giving your opinion.",
+  "points": [
+    "Explain how and when you use your phone on a normal day.",
+    "Describe a time when you did not have your phone and say how you felt.",
+    "Say whether a week without a phone would be a good idea for you, and give your reasons."
+  ],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "b1-writing-written-coproduction-mediation-0008",
+  "level": "B1",
+  "activity": "writing",
+  "type": "written-coproduction-mediation",
+  "slot": "writing-2",
+  "topic": "pets",
+  "title": "A holiday for the dog",
+  "instructions": "Your friend Chris needs somebody to look after his dog while he is on holiday and has sent you an email. Read his email and the leaflet from a dog hotel in your town. Then write an email to Chris.",
+  "points": [
+    "Explain why you cannot look after his dog this time.",
+    "Tell Chris about a place where his dog can stay and what he must do before his holiday.",
+    "Offer to help him in another way."
+  ],
+  "input": {
+    "kind": "email",
+    "from": "Chris",
+    "subject": "A favour",
+    "body": "Hi! I'm going to Italy with my girlfriend from 10 to 17 August, and we can't take Max with us. Could you look after him for the week? If you can't, do you know a good place for him? He's three years old, he loves other dogs and long walks. The problem is that I haven't got a car and our flight leaves very early. Thanks! Chris"
+  },
+  "infographic": {
+    "title": "Happy Paws Dog Hotel",
+    "source": "Happy Paws Dog Hotel",
+    "sections": [
+      {
+        "heading": "What we offer",
+        "facts": [
+          "Day care: 15 euros a day, from 8:00 to 19:00.",
+          "Stays of one night or more: 25 euros a night, with two long walks every day.",
+          "Dog taxi: we collect your dog from your home and take it back for 10 euros."
+        ]
+      },
+      {
+        "heading": "Before the first stay",
+        "facts": [
+          "Every dog must come for a free one-hour visit to meet our team and the other dogs.",
+          "Please bring your dog's usual food.",
+          "Book at least two weeks before, especially in summer."
+        ]
+      },
+      {
+        "heading": "Sorry!",
+        "facts": ["We cannot take dogs that do not get on with other dogs."]
+      }
+    ]
+  },
+  "mediationFocus": "Chris needs to know if the dog hotel is right for Max and what he has to do to book a stay. Pass on only the information from the leaflet that is useful for him, in your own words.",
+  "mediationKey": "Expected selection: stays cost 25 euros a night (seven nights, about 175 euros) with two long walks every day, which Max loves; Max gets on with other dogs, so the hotel can take him; the dog taxi collects Max from home for 10 euros, which solves the problem of the car and the early flight; before the stay Max must go for a free one-hour visit; Chris must bring Max's usual food and book at least two weeks before (by about 27 July), because it is summer. Not relevant: day care (he needs a whole week). For point 3, the candidate may offer to take Max to the free visit or to collect him when Chris comes back.",
+  "properNouns": ["Chris", "Italy", "Max", "Happy", "Paws"],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

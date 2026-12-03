@@ -1,0 +1,55 @@
+{
+  "id": "b1-writing-written-coproduction-mediation-0004",
+  "level": "B1",
+  "activity": "writing",
+  "type": "written-coproduction-mediation",
+  "slot": "writing-2",
+  "topic": "languages",
+  "title": "Learning Spanish in my city",
+  "instructions": "Your friend Anna, from Ireland, is coming to work in your city and has sent you an email. Read her email and the advert for a language school. Then write an email to Anna.",
+  "points": [
+    "Tell Anna how you feel about her coming to work in your city.",
+    "Recommend a Spanish course that suits her and tell her what she needs to know about it.",
+    "Offer to help her practise her Spanish and suggest how."
+  ],
+  "input": {
+    "kind": "email",
+    "from": "Anna",
+    "subject": "Guess what!",
+    "body": "Hi! Good news: my company is sending me to work in your city from September to December! I really want to learn some Spanish while I'm there, but I'm a complete beginner. I work from nine to five, Monday to Friday, and I want to keep my weekends free to travel. My company will pay for a course, but only if I get a certificate at the end. Do you know a good school? Love, Anna"
+  },
+  "infographic": {
+    "title": "Spanish for visitors at Sol Language School",
+    "source": "Sol Language School",
+    "sections": [
+      {
+        "heading": "Courses",
+        "facts": [
+          "Beginners: Monday and Wednesday, 18:30 to 20:00.",
+          "Intermediate: Tuesday and Thursday, 18:30 to 20:00.",
+          "Weekend course for all levels: Saturday, 10:00 to 14:00."
+        ]
+      },
+      {
+        "heading": "Dates and prices",
+        "facts": [
+          "Autumn term: 15 September to 15 December.",
+          "Evening courses: 240 euros a term. Weekend course: 300 euros a term.",
+          "Books are included in the price."
+        ]
+      },
+      {
+        "heading": "Extras",
+        "facts": [
+          "Students get a certificate at the end of the term if they go to 80% of the classes.",
+          "Free conversation evening with local people every Friday at 19:00.",
+          "Not sure about your level? Do the free test on our website."
+        ]
+      }
+    ]
+  },
+  "mediationFocus": "Anna needs to know which course is right for her and what she has to do to get what her company asks for. Pass on only the information from the advert that is useful for her, in your own words.",
+  "mediationKey": "Expected selection: the beginners course on Monday and Wednesday from 18:30 to 20:00, which fits after work; the autumn term from 15 September to 15 December fits her dates; it costs 240 euros a term with books included (her company pays); she gets the certificate only if she goes to 80% of the classes, which matters for her company; the free conversation evening on Fridays at 19:00 is a useful extra. Not relevant: the intermediate course (she is a beginner), the weekend course (she wants her weekends free) and the level test (she already knows she is a complete beginner). For point 3, the candidate may offer to go with her to the Friday conversation evening or to meet for coffee and speak Spanish.",
+  "properNouns": ["Anna", "Ireland", "Sol"],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

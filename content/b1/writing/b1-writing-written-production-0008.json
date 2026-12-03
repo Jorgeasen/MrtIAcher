@@ -1,0 +1,16 @@
+{
+  "id": "b1-writing-written-production-0008",
+  "level": "B1",
+  "activity": "writing",
+  "type": "written-production",
+  "slot": "writing-1",
+  "topic": "environment",
+  "title": "Is it easy to be green?",
+  "instructions": "Your English teacher has asked the class to write opinion texts for the school website. The title is 'Is it easy to be green in my town?' Write your text.",
+  "points": [
+    "Describe what people in your town do to protect the environment, for example with rubbish, water or transport.",
+    "Explain what you do in your daily life and what you find difficult.",
+    "Suggest two or three changes that would help your town to become greener."
+  ],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

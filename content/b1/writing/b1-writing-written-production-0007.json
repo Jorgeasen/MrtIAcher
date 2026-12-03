@@ -1,0 +1,17 @@
+{
+  "id": "b1-writing-written-production-0007",
+  "level": "B1",
+  "activity": "writing",
+  "type": "written-production",
+  "slot": "writing-1",
+  "topic": "home",
+  "title": "My new home",
+  "instructions": "Your English friend Sam lives in Manchester and does not know that you have moved to a new home. Write an email to Sam to tell him about it.",
+  "points": [
+    "Describe your new home and the area around it.",
+    "Explain why you decided to move and tell Sam how the moving day went.",
+    "Invite Sam to stay with you and suggest some things you could do together."
+  ],
+  "properNouns": ["Sam", "Manchester"],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

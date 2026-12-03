@@ -1,0 +1,55 @@
+{
+  "id": "b1-writing-written-coproduction-mediation-0006",
+  "level": "B1",
+  "activity": "writing",
+  "type": "written-coproduction-mediation",
+  "slot": "writing-2",
+  "topic": "health",
+  "title": "Seeing a doctor",
+  "instructions": "Your friend Emma, from Scotland, is studying at the university in your town this year. She is ill and has sent you an email. Read her email and the notice from the health centre near her flat. Then write an email to Emma.",
+  "points": [
+    "Show Emma that you understand how she feels.",
+    "Tell her what she should do to see a doctor today and what she needs to take with her.",
+    "Offer to help her in some way and explain how."
+  ],
+  "input": {
+    "kind": "email",
+    "from": "Emma",
+    "subject": "Help!",
+    "body": "Hi, I feel terrible. I've had a sore throat and a high temperature since Tuesday and I can't sleep. It's eight o'clock on Friday morning now and I don't know what to do. I've never been to a doctor in Spain. Do I need an appointment? What do I need to take with me? I'm sorry to ask, but you're the only person I know here! Emma"
+  },
+  "infographic": {
+    "title": "Information for patients",
+    "source": "San Pedro Health Centre",
+    "sections": [
+      {
+        "heading": "Opening hours",
+        "facts": [
+          "Monday to Friday: 8:00 to 20:00.",
+          "Saturday: 9:00 to 14:00.",
+          "Closed on Sundays. Please go to the hospital if it is urgent."
+        ]
+      },
+      {
+        "heading": "Seeing a doctor",
+        "facts": [
+          "Call us or use our app to make an appointment.",
+          "If you are very ill, you can come without an appointment from 8:00 to 10:00.",
+          "Visitors from other European countries must bring their European health card and their passport."
+        ]
+      },
+      {
+        "heading": "Other services",
+        "facts": [
+          "Children's doctor: Tuesday and Thursday mornings.",
+          "Free flu injections for people over 65 from October.",
+          "The chemist's next door is open every day until 22:00."
+        ]
+      }
+    ]
+  },
+  "mediationFocus": "Emma needs to know how she can see a doctor today and what she must take. Pass on only the information from the notice that is useful for her, in your own words.",
+  "mediationKey": "Expected selection: she can go to the health centre this morning without an appointment between 8:00 and 10:00 because she is very ill (or call or use the app to make an appointment); she must take her European health card and her passport; the chemist's next door is open every day until 22:00 if the doctor gives her medicine. Not relevant: the Saturday and Sunday information (it is Friday and the centre is open), the children's doctor and the flu injections for people over 65. For point 3, the candidate may offer to go with her, to collect her medicine or to bring her some food.",
+  "properNouns": ["Emma", "Scotland", "San", "Pedro"],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

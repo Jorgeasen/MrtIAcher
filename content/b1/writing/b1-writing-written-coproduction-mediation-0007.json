@@ -1,0 +1,52 @@
+{
+  "id": "b1-writing-written-coproduction-mediation-0007",
+  "level": "B1",
+  "activity": "writing",
+  "type": "written-coproduction-mediation",
+  "slot": "writing-2",
+  "topic": "shopping",
+  "title": "Selling things before a move",
+  "instructions": "Your English friend Lucy, who lives in your town, is moving abroad and has sent you a message. Read her message and the poster about a second-hand market. Then write a reply to Lucy's message.",
+  "points": [
+    "React to Lucy's news and say how you feel about it.",
+    "Tell her about the market and what she can and cannot sell there.",
+    "Offer to share a table with her and say what you would like to sell."
+  ],
+  "input": {
+    "kind": "chat",
+    "from": "Lucy",
+    "body": "Hi! Big news: I've got a job in Canada and I'm moving at the end of May! Before I go, I need to sell lots of things: clothes, books, my bike and my old TV. Someone told me about a market where people sell their old things. Do you know anything about it? I don't want to spend much money on it. Love, Lucy"
+  },
+  "infographic": {
+    "title": "Green Hill Second-hand Market",
+    "source": "Green Hill Shopping Centre",
+    "sections": [
+      {
+        "heading": "When and where",
+        "facts": [
+          "The first Sunday of every month, 9:00 to 14:00.",
+          "In the car park of the Green Hill Shopping Centre.",
+          "Next market: Sunday 4 May."
+        ]
+      },
+      {
+        "heading": "Selling at the market",
+        "facts": [
+          "A table costs 10 euros, or 5 euros each if you share it with a friend.",
+          "Book your table on our website at least one week before the market.",
+          "You can sell clothes, books, toys and small things for the home.",
+          "We do not allow food, animals or electrical things like TVs and computers.",
+          "Selling a bike? Use our special bike area. It is free."
+        ]
+      },
+      {
+        "heading": "Visitors",
+        "facts": ["Free entry and free parking.", "Coffee and cakes at the café until 13:00."]
+      }
+    ]
+  },
+  "mediationFocus": "Lucy needs to know when the market is, what she can sell there and how to get a table without spending much. Pass on only the information from the poster that is useful for her, in your own words.",
+  "mediationKey": "Expected selection: the next market is on Sunday 4 May (before she leaves) from 9:00 to 14:00 in the car park of the Green Hill Shopping Centre; she must book a table on the website at least one week before; a table costs 10 euros, but only 5 euros each if two friends share it (this links with point 3); she can sell her clothes and books, and the bike in the free bike area; she cannot sell her TV because electrical things are not allowed. Not relevant: the information for visitors (entry, parking, café) and the rule about food and animals.",
+  "properNouns": ["Lucy", "Canada", "Green", "Hill"],
+  "source": { "origin": "original", "author": "Claude Code" }
+}
