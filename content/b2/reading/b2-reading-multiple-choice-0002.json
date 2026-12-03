@@ -43,9 +43,18 @@
       "id": "1",
       "prompt": "The writer tells the story about the lake to show that",
       "options": [
-        { "id": "A", "text": "two people can sincerely hold different memories of one event." },
-        { "id": "B", "text": "the writer's brother has always had a poor memory." },
-        { "id": "C", "text": "family stories usually become more exciting over time." }
+        {
+          "id": "A",
+          "text": "two people can sincerely remember one event differently."
+        },
+        {
+          "id": "B",
+          "text": "the writer's brother has always had a weaker memory than the writer."
+        },
+        {
+          "id": "C",
+          "text": "family stories usually become more exciting over time."
+        }
       ],
       "answer": "A",
       "explanation": "\"Neither of us is lying\", yet each remembers the other falling in; the writer realises \"we might both be wrong\". B is wrong: the writer only \"assumed\" one of them had a bad memory and later changed this view."
@@ -54,9 +63,18 @@
       "id": "2",
       "prompt": "What happened in the experiments described in paragraph 2?",
       "options": [
-        { "id": "A", "text": "Most volunteers could not recall real events from their childhood." },
-        { "id": "B", "text": "Relatives disagreed about what had happened to the volunteers." },
-        { "id": "C", "text": "Some volunteers came to remember an event that had not taken place." }
+        {
+          "id": "A",
+          "text": "Most volunteers could not recall real events from their childhood."
+        },
+        {
+          "id": "B",
+          "text": "Relatives disagreed about what had happened to the volunteers."
+        },
+        {
+          "id": "C",
+          "text": "Some came to recall an event that never happened."
+        }
       ],
       "answer": "C",
       "explanation": "Getting lost in a shopping centre \"had never actually happened\", but \"around a quarter of the participants said they remembered it\". Relatives provided the descriptions; nothing says they disagreed (B)."
@@ -65,9 +83,18 @@
       "id": "3",
       "prompt": "According to paragraph 3, the brain stores",
       "options": [
-        { "id": "A", "text": "a complete version of important experiences only." },
-        { "id": "B", "text": "the main features of an event and some memorable details." },
-        { "id": "C", "text": "mainly what other people tell us about events." }
+        {
+          "id": "A",
+          "text": "a complete version of important experiences only."
+        },
+        {
+          "id": "B",
+          "text": "the main features of an event and some memorable details."
+        },
+        {
+          "id": "C",
+          "text": "mainly what other people tell us about events."
+        }
       ],
       "answer": "B",
       "explanation": "\"the brain stores the general outline and a few striking details.\" A is wrong: it does not keep \"a complete copy\". Other people's information is used when we rebuild a memory, not as the main thing stored (C)."
@@ -76,9 +103,18 @@
       "id": "4",
       "prompt": "What benefit of this kind of memory does the writer mention?",
       "options": [
-        { "id": "A", "text": "It makes us more honest about the past." },
-        { "id": "B", "text": "It helps us recognise faces more quickly." },
-        { "id": "C", "text": "It allows us to think about events in the future." }
+        {
+          "id": "A",
+          "text": "It makes us more honest about the past."
+        },
+        {
+          "id": "B",
+          "text": "It helps us recognise faces and places more quickly."
+        },
+        {
+          "id": "C",
+          "text": "It allows us to think about events in the future."
+        }
       ],
       "answer": "C",
       "explanation": "\"the same system that rebuilds the past allows us to imagine and plan for situations that have not happened yet.\""
@@ -87,20 +123,38 @@
       "id": "5",
       "prompt": "The re-examined criminal cases suggest that",
       "options": [
-        { "id": "A", "text": "a witness who feels certain can still be mistaken." },
-        { "id": "B", "text": "many witnesses had deliberately lied in court." },
-        { "id": "C", "text": "DNA evidence is less reliable than people think." }
+        {
+          "id": "A",
+          "text": "many witnesses had deliberately lied in court to help the police."
+        },
+        {
+          "id": "B",
+          "text": "DNA evidence is less reliable than people think."
+        },
+        {
+          "id": "C",
+          "text": "a witness who feels certain can still be mistaken."
+        }
       ],
-      "answer": "A",
-      "explanation": "Many innocent people \"had been identified by confident eyewitnesses\"; \"how sure we feel about a memory tells us surprisingly little about whether it is accurate.\" B is wrong: \"These witnesses were not dishonest.\""
+      "answer": "C",
+      "explanation": "Many innocent people \"had been identified by confident eyewitnesses\"; \"how sure we feel about a memory tells us surprisingly little about whether it is accurate.\" A is wrong: \"These witnesses were not dishonest.\" DNA evidence was used to re-examine the cases, not criticised (B)."
     },
     {
       "id": "6",
       "prompt": "Why is the officer showing the suspects often someone who does not know the case?",
       "options": [
-        { "id": "A", "text": "So that the witness's choice is not affected by small signals." },
-        { "id": "B", "text": "So that the suspects feel they are being treated fairly." },
-        { "id": "C", "text": "Because experienced officers are needed for other tasks." }
+        {
+          "id": "A",
+          "text": "So that the witness's choice is not affected by small signals."
+        },
+        {
+          "id": "B",
+          "text": "So that the suspects feel they are being treated fairly."
+        },
+        {
+          "id": "C",
+          "text": "Because experienced officers are needed for other tasks."
+        }
       ],
       "answer": "A",
       "explanation": "\"so that they cannot influence the witness, even unconsciously, through a look or a tone of voice.\""
@@ -109,9 +163,18 @@
       "id": "7",
       "prompt": "Witnesses are asked about their confidence immediately because",
       "options": [
-        { "id": "A", "text": "they often forget the suspect's face after a few weeks." },
-        { "id": "B", "text": "their certainty tends to increase later." },
-        { "id": "C", "text": "courts do not accept statements made later." }
+        {
+          "id": "A",
+          "text": "they often forget the suspect's face after a few weeks."
+        },
+        {
+          "id": "B",
+          "text": "their certainty tends to increase later."
+        },
+        {
+          "id": "C",
+          "text": "courts do not accept statements made later."
+        }
       ],
       "answer": "B",
       "explanation": "\"confidence tends to rise over the following weeks, especially if a witness is told that they picked the 'right' person.\""
@@ -120,20 +183,38 @@
       "id": "8",
       "prompt": "Some researchers believe that taking many photos",
       "options": [
-        { "id": "A", "text": "helps us to notice more details at the time." },
-        { "id": "B", "text": "has no effect on what we remember." },
-        { "id": "C", "text": "can replace our memory of the actual experience with the image." }
+        {
+          "id": "A",
+          "text": "may make us remember the picture, not the event."
+        },
+        {
+          "id": "B",
+          "text": "helps us to notice more details at the time it happens."
+        },
+        {
+          "id": "C",
+          "text": "has no effect at all on what we remember later."
+        }
       ],
-      "answer": "C",
-      "explanation": "\"later we may remember the photo rather than the moment.\" A is the opposite: \"we pay less attention ourselves\"."
+      "answer": "A",
+      "explanation": "\"later we may remember the photo rather than the moment.\" B is the opposite: \"we pay less attention ourselves\". C is not what these researchers believe."
     },
     {
       "id": "9",
       "prompt": "What is the current state of research on photos and memory?",
       "options": [
-        { "id": "A", "text": "It has proved that photos damage our memory." },
-        { "id": "B", "text": "The results so far are mixed." },
-        { "id": "C", "text": "Very few studies have been done." }
+        {
+          "id": "A",
+          "text": "It has proved that photos damage our memory."
+        },
+        {
+          "id": "B",
+          "text": "The results so far are mixed."
+        },
+        {
+          "id": "C",
+          "text": "Very few studies have been done."
+        }
       ],
       "answer": "B",
       "explanation": "\"The evidence so far points in both directions, and the debate is far from settled.\" A is wrong: that is only what \"some researchers believe\"."
@@ -142,9 +223,18 @@
       "id": "10",
       "prompt": "In the future, the writer intends to",
       "options": [
-        { "id": "A", "text": "accept that the memory of the lake may not be completely reliable." },
-        { "id": "B", "text": "stop discussing the lake with the brother." },
-        { "id": "C", "text": "ask other relatives who is right about the lake." }
+        {
+          "id": "A",
+          "text": "accept that the memory of the lake may not be completely reliable."
+        },
+        {
+          "id": "B",
+          "text": "stop discussing the lake with the brother."
+        },
+        {
+          "id": "C",
+          "text": "ask other relatives who is right about the lake."
+        }
       ],
       "answer": "A",
       "explanation": "\"I intend to admit that my vivid picture of him dripping on the shore may be partly my own invention.\" The writer expects to argue again (\"The next time my brother and I argue\"), so B is wrong."

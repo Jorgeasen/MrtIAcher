@@ -43,14 +43,17 @@
       "id": "1",
       "prompt": "In the first paragraph, the writer's main point is that",
       "options": [
-        { "id": "A", "text": "children today spend more time watching cartoons than in the past." },
+        {
+          "id": "A",
+          "text": "children today spend more time watching cartoons than in the past."
+        },
         {
           "id": "B",
           "text": "it is now harder for children to know when they are being sold something."
         },
         {
           "id": "C",
-          "text": "parents used to protect children from television advertising more carefully."
+          "text": "parents used to protect children from advertising more."
         }
       ],
       "answer": "B",
@@ -60,20 +63,38 @@
       "id": "2",
       "prompt": "According to the study in paragraph 2, many ten-year-olds",
       "options": [
-        { "id": "A", "text": "did not realise that a presenter's recommendation might be paid." },
-        { "id": "B", "text": "could not recognise a traditional television advert." },
-        { "id": "C", "text": "noticed the label but decided to ignore it." }
+        {
+          "id": "A",
+          "text": "did not see that the praise might be paid for."
+        },
+        {
+          "id": "B",
+          "text": "could not recognise a traditional television advert."
+        },
+        {
+          "id": "C",
+          "text": "noticed the label but decided to ignore it."
+        }
       ],
       "answer": "A",
-      "explanation": "Most ten-year-olds \"believed she recommended a game simply because she liked it\", although the video was sponsored. B is wrong: older children \"can usually identify a traditional television commercial\". Nothing suggests they noticed the label, so C is wrong."
+      "explanation": "Most ten-year-olds \"believed she recommended a game simply because she liked it\", although the video was sponsored, so they did not see that she was paid. B is wrong: older children \"can usually identify a traditional television commercial\". Nothing suggests they noticed the label, so C is wrong."
     },
     {
       "id": "3",
       "prompt": "What does the writer say about the labels on sponsored videos?",
       "options": [
-        { "id": "A", "text": "They are not required by law in most countries." },
-        { "id": "B", "text": "Most children understand them perfectly well." },
-        { "id": "C", "text": "They are frequently presented in a way that children will miss." }
+        {
+          "id": "A",
+          "text": "They are not required by law in most countries."
+        },
+        {
+          "id": "B",
+          "text": "Most children understand them perfectly well."
+        },
+        {
+          "id": "C",
+          "text": "They are frequently presented in a way that children will miss."
+        }
       ],
       "answer": "C",
       "explanation": "\"the warning is often tiny, appears for a couple of seconds, or is hidden among a long list of hashtags\". A is wrong: influencers are \"required by law\" to show them in many countries."
@@ -82,20 +103,38 @@
       "id": "4",
       "prompt": "Regulators, according to the writer,",
       "options": [
-        { "id": "A", "text": "regularly check large numbers of videos." },
-        { "id": "B", "text": "are planning stricter laws for influencers." },
-        { "id": "C", "text": "usually react only when they are told about a problem." }
+        {
+          "id": "A",
+          "text": "mostly wait for complaints before acting."
+        },
+        {
+          "id": "B",
+          "text": "regularly check large numbers of the videos uploaded each day."
+        },
+        {
+          "id": "C",
+          "text": "are planning stricter laws for influencers."
+        }
       ],
-      "answer": "C",
-      "explanation": "\"they tend to act only when someone makes a formal complaint.\" A is wrong: they \"cannot possibly check the millions of videos\". No new laws are mentioned."
+      "answer": "A",
+      "explanation": "\"they tend to act only when someone makes a formal complaint.\" B is wrong: they \"cannot possibly check the millions of videos\". No new laws are mentioned (C)."
     },
     {
       "id": "5",
       "prompt": "The story of the twelve-year-old boy shows",
       "options": [
-        { "id": "A", "text": "that popular games are expensive to download." },
-        { "id": "B", "text": "how easily large sums can be spent inside a game." },
-        { "id": "C", "text": "that the boy had been given permission to use the card." }
+        {
+          "id": "A",
+          "text": "that popular games are expensive to download."
+        },
+        {
+          "id": "B",
+          "text": "how easily large sums can be spent inside a game."
+        },
+        {
+          "id": "C",
+          "text": "that the boy had been given permission to use the card."
+        }
       ],
       "answer": "B",
       "explanation": "He spent \"almost two hundred euros in a single afternoon\" because the card was saved on the tablet. A is wrong: the games are \"free to download\". The mother \"discovered\" what had happened, so he had not been given permission."
@@ -104,9 +143,18 @@
       "id": "6",
       "prompt": "Why, according to the writer, do children feel pressure to buy virtual items?",
       "options": [
-        { "id": "A", "text": "The items disappear soon and give social prestige at school." },
-        { "id": "B", "text": "The games stop working unless something is bought." },
-        { "id": "C", "text": "Influencers give them discount codes." }
+        {
+          "id": "A",
+          "text": "They are only on sale briefly and bring status."
+        },
+        {
+          "id": "B",
+          "text": "The games stop working properly unless something is bought."
+        },
+        {
+          "id": "C",
+          "text": "Influencers give them discount codes."
+        }
       ],
       "answer": "A",
       "explanation": "The items are \"offered for a limited time only\" and classmates who have them \"enjoy a certain status\". Nothing says the games stop working or that there are discount codes."
@@ -115,20 +163,38 @@
       "id": "7",
       "prompt": "How does the writer respond to the industry's arguments?",
       "options": [
-        { "id": "A", "text": "They are simply false." },
-        { "id": "B", "text": "They are convincing on the whole." },
-        { "id": "C", "text": "They are partly true but ignore an unfair contest." }
+        {
+          "id": "A",
+          "text": "The writer dismisses them as dishonest marketing."
+        },
+        {
+          "id": "B",
+          "text": "The writer believes children can easily resist advertising techniques."
+        },
+        {
+          "id": "C",
+          "text": "The writer accepts some points but sees the contest as unfair."
+        }
       ],
       "answer": "C",
-      "explanation": "\"There is some truth in all of this. But it seems unreasonable to expect a ten-year-old to resist methods ... developed by teams of psychologists.\" The writer neither rejects them completely (A) nor accepts them (B)."
+      "explanation": "\"There is some truth in all of this. But it seems unreasonable to expect a ten-year-old to resist methods ... developed by teams of psychologists.\" The writer does not dismiss the arguments (A), and B is the opposite of \"unreasonable to expect a ten-year-old to resist\"."
     },
     {
       "id": "8",
       "prompt": "What effect does teaching children about advertising seem to have?",
       "options": [
-        { "id": "A", "text": "It makes them more critical fairly quickly." },
-        { "id": "B", "text": "It only works if lessons continue for several years." },
-        { "id": "C", "text": "It makes them less interested in watching videos." }
+        {
+          "id": "A",
+          "text": "It makes them more critical fairly quickly."
+        },
+        {
+          "id": "B",
+          "text": "It only works if lessons continue for several years."
+        },
+        {
+          "id": "C",
+          "text": "It makes them less interested in watching videos."
+        }
       ],
       "answer": "A",
       "explanation": "Children \"become noticeably more critical, even after just a few lessons.\" This contradicts B; C is not mentioned."
@@ -137,20 +203,38 @@
       "id": "9",
       "prompt": "At home, the writer",
       "options": [
-        { "id": "A", "text": "does not allow the children to watch sponsored videos." },
-        { "id": "B", "text": "encourages the children to identify who is behind a video." },
-        { "id": "C", "text": "checks every video before the children see it." }
+        {
+          "id": "A",
+          "text": "does not let the children watch any sponsored videos."
+        },
+        {
+          "id": "B",
+          "text": "checks each video before the children are allowed to see it."
+        },
+        {
+          "id": "C",
+          "text": "turns spotting paid content into a game."
+        }
       ],
-      "answer": "B",
-      "explanation": "\"we pause and ask a simple question: who paid for this?\" They watch videos together, so sponsored videos are not banned (A), and nothing says she checks them in advance (C)."
+      "answer": "C",
+      "explanation": "\"we have turned it into something of a game ... we pause and ask a simple question: who paid for this?\" They watch videos together, so sponsored videos are not banned (A), and nothing says the writer checks them in advance (B)."
     },
     {
       "id": "10",
       "prompt": "In the final paragraph, the writer concludes that",
       "options": [
-        { "id": "A", "text": "online advertising for children should be banned." },
-        { "id": "B", "text": "a combination of measures by different groups is needed." },
-        { "id": "C", "text": "parents should take full responsibility for the problem." }
+        {
+          "id": "A",
+          "text": "online advertising for children should be banned."
+        },
+        {
+          "id": "B",
+          "text": "several groups need to act together, as no single measure is enough."
+        },
+        {
+          "id": "C",
+          "text": "parents should take full responsibility for the problem."
+        }
       ],
       "answer": "B",
       "explanation": "\"None of these measures is enough on its own; together, they might give children a fairer chance.\" A is wrong: a ban is \"probably impossible\" and perhaps not \"desirable\"; parents are only one of three groups, so C is wrong."

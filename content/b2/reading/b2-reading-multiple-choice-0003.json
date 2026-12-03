@@ -43,9 +43,18 @@
       "id": "1",
       "prompt": "What does the writer say about the first commercial space flights?",
       "options": [
-        { "id": "A", "text": "They take passengers on journeys lasting several days." },
-        { "id": "B", "text": "They are cheaper than the writer had expected." },
-        { "id": "C", "text": "They offer a very brief experience at an enormous price." }
+        {
+          "id": "A",
+          "text": "They take passengers on journeys lasting several days or weeks."
+        },
+        {
+          "id": "B",
+          "text": "They are cheaper than the writer had expected."
+        },
+        {
+          "id": "C",
+          "text": "They offer a very brief experience at an enormous price."
+        }
       ],
       "answer": "C",
       "explanation": "\"The whole trip lasts less than a quarter of an hour, and a ticket costs several hundred thousand dollars.\""
@@ -54,10 +63,13 @@
       "id": "2",
       "prompt": "Why do supporters of space tourism mention the early days of aviation?",
       "options": [
-        { "id": "A", "text": "To show that new forms of transport are always dangerous at first." },
+        {
+          "id": "A",
+          "text": "To show that new forms of transport are always dangerous at first."
+        },
         {
           "id": "B",
-          "text": "To suggest that something only the rich can do now may later benefit many others."
+          "text": "To suggest that a luxury today may benefit many later."
         },
         {
           "id": "C",
@@ -71,9 +83,18 @@
       "id": "3",
       "prompt": "Why does the writer think the comparison with aviation is weak?",
       "options": [
-        { "id": "A", "text": "The first aeroplane tickets were much cheaper than space flights." },
-        { "id": "B", "text": "Aeroplanes met a practical need that space tourism does not." },
-        { "id": "C", "text": "Space flights are safer than the first aeroplanes were." }
+        {
+          "id": "A",
+          "text": "The first aeroplane tickets were much cheaper than space flights."
+        },
+        {
+          "id": "B",
+          "text": "Aeroplanes met a practical need that space tourism does not."
+        },
+        {
+          "id": "C",
+          "text": "Space flights are safer than the first aeroplanes were."
+        }
       ],
       "answer": "B",
       "explanation": "Planes \"did something useful: they took people and goods from one city to another\", while a trip to space \"takes you nowhere\"."
@@ -82,9 +103,18 @@
       "id": "4",
       "prompt": "According to the writer, the particles released by some rockets are a particular concern because",
       "options": [
-        { "id": "A", "text": "they stay in the upper atmosphere for a long time." },
-        { "id": "B", "text": "they fall back to the ground near the launch sites." },
-        { "id": "C", "text": "they are produced in larger amounts than by all aeroplanes." }
+        {
+          "id": "A",
+          "text": "they stay in the upper atmosphere for a long time."
+        },
+        {
+          "id": "B",
+          "text": "they fall back to the ground near the launch sites."
+        },
+        {
+          "id": "C",
+          "text": "they are produced in larger amounts than by all aeroplanes."
+        }
       ],
       "answer": "A",
       "explanation": "The particles go \"high into the atmosphere, where, unlike pollution near the ground, they can remain for years\". C is wrong: the comparison with flights is per passenger, not in total."
@@ -93,9 +123,18 @@
       "id": "5",
       "prompt": "The writer mentions the companies' plans in order to suggest that",
       "options": [
-        { "id": "A", "text": "the industry is not making as much money as it claims." },
-        { "id": "B", "text": "the total climate impact is already very large." },
-        { "id": "C", "text": "a currently small problem could become much bigger." }
+        {
+          "id": "A",
+          "text": "the industry is earning less than it claims."
+        },
+        {
+          "id": "B",
+          "text": "the total climate impact is already very large."
+        },
+        {
+          "id": "C",
+          "text": "a currently small problem could become much bigger."
+        }
       ],
       "answer": "C",
       "explanation": "\"With only a few launches a year, the total effect is still small\", but the companies plan \"to offer flights every day\". B contradicts \"still small\"."
@@ -104,9 +143,18 @@
       "id": "6",
       "prompt": "The 'overview effect' refers to",
       "options": [
-        { "id": "A", "text": "a new way of seeing the planet after observing it from space." },
-        { "id": "B", "text": "the physical effects of floating for a long time." },
-        { "id": "C", "text": "the training astronauts receive before a mission." }
+        {
+          "id": "A",
+          "text": "a new way of seeing the planet after observing it from space."
+        },
+        {
+          "id": "B",
+          "text": "the physical effects of floating for a long time."
+        },
+        {
+          "id": "C",
+          "text": "the training astronauts receive before a mission."
+        }
       ],
       "answer": "A",
       "explanation": "Astronauts describe \"a profound change in the way they see the world after looking at it from above\"; this is called the overview effect."
@@ -115,42 +163,78 @@
       "id": "7",
       "prompt": "What is the writer's opinion of the 'overview effect' argument?",
       "options": [
-        { "id": "A", "text": "It proves that space tourism is good for the environment." },
-        { "id": "B", "text": "It is not based on what astronauts have actually said." },
-        { "id": "C", "text": "It may not apply to short trips taken by wealthy tourists." }
+        {
+          "id": "A",
+          "text": "Its relevance to brief tourist flights is doubtful."
+        },
+        {
+          "id": "B",
+          "text": "It proves that space tourism is good for the environment."
+        },
+        {
+          "id": "C",
+          "text": "It is not based on what astronauts have actually said."
+        }
       ],
-      "answer": "C",
-      "explanation": "\"Whether a few minutes of floating can have the same effect is far from clear\", and those who can pay \"are hardly a typical sample of humanity\". B is wrong: the writer accepts that many astronauts describe the effect."
+      "answer": "A",
+      "explanation": "\"Whether a few minutes of floating can have the same effect is far from clear\", and those who can pay \"are hardly a typical sample of humanity\". C is wrong: the writer accepts that many astronauts describe the effect, and B goes far beyond the writer's \"Perhaps\"."
     },
     {
       "id": "8",
       "prompt": "What does the writer say about the rules for commercial space flights?",
       "options": [
-        { "id": "A", "text": "They are stricter than those for passenger aircraft." },
-        { "id": "B", "text": "They have been kept limited on purpose." },
-        { "id": "C", "text": "They were changed after a serious accident." }
+        {
+          "id": "A",
+          "text": "They are stricter than those for passenger aircraft."
+        },
+        {
+          "id": "B",
+          "text": "They have been kept limited on purpose."
+        },
+        {
+          "id": "C",
+          "text": "They were changed after a serious accident."
+        }
       ],
       "answer": "B",
       "explanation": "\"the authorities have deliberately chosen to keep the rules ... to a minimum\". A is the opposite, and C is wrong: critics fear an accident may be needed before the rules change; none has happened."
     },
     {
       "id": "9",
-      "prompt": "Before flying, passengers have to",
+      "prompt": "What does the writer suggest about the way passengers are protected?",
       "options": [
-        { "id": "A", "text": "confirm in writing that they accept the dangers." },
-        { "id": "B", "text": "pass the same checks as airline pilots." },
-        { "id": "C", "text": "take out special insurance." }
+        {
+          "id": "A",
+          "text": "It relies mainly on the passengers' own consent."
+        },
+        {
+          "id": "B",
+          "text": "It is the same as for passengers on ordinary aircraft."
+        },
+        {
+          "id": "C",
+          "text": "It has improved since an accident on an early flight."
+        }
       ],
       "answer": "A",
-      "explanation": "\"travellers are simply asked to sign a document stating that they understand the risks and accept them.\""
+      "explanation": "Instead of strict checks, \"travellers are simply asked to sign a document stating that they understand the risks and accept them.\" B is wrong: the strict checks of \"passenger aircraft\" are not applied. C is wrong: critics fear an accident may happen; none is mentioned."
     },
     {
       "id": "10",
       "prompt": "What does the writer propose in the final paragraph?",
       "options": [
-        { "id": "A", "text": "Space tourism should be banned." },
-        { "id": "B", "text": "The number of flights should be limited each year." },
-        { "id": "C", "text": "Passengers should pay an extra charge to fund climate research." }
+        {
+          "id": "A",
+          "text": "Space tourism should be banned."
+        },
+        {
+          "id": "B",
+          "text": "The number of flights should be limited each year."
+        },
+        {
+          "id": "C",
+          "text": "Passengers should pay an extra charge to fund climate research."
+        }
       ],
       "answer": "C",
       "explanation": "\"they can also afford a tax that reflects the true environmental cost of the flight, with the money going directly into climate research.\" A is wrong: \"I would not ban space tourism.\""

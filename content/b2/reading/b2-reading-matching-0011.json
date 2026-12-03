@@ -40,11 +40,26 @@
   "type": "matching",
   "reusableOptions": true,
   "options": [
-    { "id": "A", "text": "Daniel" },
-    { "id": "B", "text": "Grace" },
-    { "id": "C", "text": "Omar" },
-    { "id": "D", "text": "Nuria" },
-    { "id": "E", "text": "Kate" }
+    {
+      "id": "A",
+      "text": "Daniel"
+    },
+    {
+      "id": "B",
+      "text": "Grace"
+    },
+    {
+      "id": "C",
+      "text": "Omar"
+    },
+    {
+      "id": "D",
+      "text": "Nuria"
+    },
+    {
+      "id": "E",
+      "text": "Kate"
+    }
   ],
   "items": [
     {
@@ -79,9 +94,9 @@
     },
     {
       "id": "6",
-      "prompt": "Which person no longer relies on a written text when speaking?",
+      "prompt": "Which person has given up using any written support when speaking?",
       "answer": "D",
-      "explanation": "Nuria: \"I also stopped reading from paper. I learn the structure of the talk, not the words.\" Daniel still uses cards, even if he hardly looks at them."
+      "explanation": "Nuria: \"I also stopped reading from paper. I learn the structure of the talk, not the words, and speak freely.\" Daniel still takes his cards with key words on stage, even if he hardly looks at them."
     },
     {
       "id": "7",

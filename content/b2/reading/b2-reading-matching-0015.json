@@ -40,11 +40,26 @@
   "type": "matching",
   "reusableOptions": true,
   "options": [
-    { "id": "A", "text": "Pablo" },
-    { "id": "B", "text": "Hannah" },
-    { "id": "C", "text": "Yusuf" },
-    { "id": "D", "text": "Elena" },
-    { "id": "E", "text": "Greg" }
+    {
+      "id": "A",
+      "text": "Pablo"
+    },
+    {
+      "id": "B",
+      "text": "Hannah"
+    },
+    {
+      "id": "C",
+      "text": "Yusuf"
+    },
+    {
+      "id": "D",
+      "text": "Elena"
+    },
+    {
+      "id": "E",
+      "text": "Greg"
+    }
   ],
   "items": [
     {
@@ -103,7 +118,7 @@
     },
     {
       "id": "10",
-      "prompt": "Which person visits museums to relax after work?",
+      "prompt": "Which person uses museum visits to cope with the pressure of their job?",
       "answer": "B",
       "explanation": "Hannah: \"My job is extremely stressful, and museums are where I recover\" and \"I always leave calmer\"."
     }

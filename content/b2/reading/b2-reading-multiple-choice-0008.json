@@ -45,20 +45,38 @@
       "id": "1",
       "prompt": "What happened after Tomás stopped farming his fields?",
       "options": [
-        { "id": "A", "text": "Wild plants and animals came back on their own." },
-        { "id": "B", "text": "He planted oak trees to protect the slopes." },
-        { "id": "C", "text": "The land became untidy and useless, as he had feared." }
+        {
+          "id": "A",
+          "text": "Wild plants and animals came back on their own."
+        },
+        {
+          "id": "B",
+          "text": "He planted oak trees to protect the slopes."
+        },
+        {
+          "id": "C",
+          "text": "Trees grew back quickly, but most wild animals stayed away."
+        }
       ],
       "answer": "A",
-      "explanation": "\"I didn't plant a single tree ... I just stopped interfering.\" Oak trees, boar, deer and birds returned. C is what he \"expected\", but \"Instead, something remarkable happened.\""
+      "explanation": "\"I didn't plant a single tree ... I just stopped interfering.\" Oak trees grew, and boar, deer and birds returned, so C is wrong. B is wrong: he did not plant anything."
     },
     {
       "id": "2",
       "prompt": "How is rewilding different from traditional conservation?",
       "options": [
-        { "id": "A", "text": "It only protects particular species." },
-        { "id": "B", "text": "It involves less human control of the landscape." },
-        { "id": "C", "text": "It requires constant management of habitats." }
+        {
+          "id": "A",
+          "text": "It only protects particular species."
+        },
+        {
+          "id": "B",
+          "text": "It involves less human control of the landscape."
+        },
+        {
+          "id": "C",
+          "text": "It requires constant management of habitats."
+        }
       ],
       "answer": "B",
       "explanation": "Rewilding \"aims to reduce human intervention\". A and C describe traditional conservation."
@@ -67,9 +85,18 @@
       "id": "3",
       "prompt": "Some rewilding projects also",
       "options": [
-        { "id": "A", "text": "return animals that used to live in the area." },
-        { "id": "B", "text": "remove predators to protect grazing animals." },
-        { "id": "C", "text": "plant forests on land that was never farmed." }
+        {
+          "id": "A",
+          "text": "return animals that used to live in the area."
+        },
+        {
+          "id": "B",
+          "text": "remove predators in order to protect grazing animals."
+        },
+        {
+          "id": "C",
+          "text": "plant forests on land that was never farmed."
+        }
       ],
       "answer": "A",
       "explanation": "\"this also means bringing back animals that once lived in the area but disappeared long ago\"."
@@ -78,9 +105,18 @@
       "id": "4",
       "prompt": "What does the writer say about the story of the wolves in the United States?",
       "options": [
-        { "id": "A", "text": "It has been proved false by recent research." },
-        { "id": "B", "text": "It shows that wolves are dangerous to other animals." },
-        { "id": "C", "text": "Some experts think it is more complicated than the popular version." }
+        {
+          "id": "A",
+          "text": "It has been proved false by recent research."
+        },
+        {
+          "id": "B",
+          "text": "It shows that wolves are dangerous to other animals."
+        },
+        {
+          "id": "C",
+          "text": "Some experts think it is more complicated than the popular version."
+        }
       ],
       "answer": "C",
       "explanation": "\"Some ecologists, however, believe it has been simplified, and that other factors ... also played an important part.\" They do not say it is false (A)."
@@ -89,9 +125,18 @@
       "id": "5",
       "prompt": "Why is there a growing opportunity for rewilding in Europe?",
       "options": [
-        { "id": "A", "text": "Farming in mountain areas has become more profitable." },
-        { "id": "B", "text": "Large areas of farmland are no longer being used." },
-        { "id": "C", "text": "Governments are buying land from farmers." }
+        {
+          "id": "A",
+          "text": "Farming in mountain areas has become more profitable."
+        },
+        {
+          "id": "B",
+          "text": "Large areas of farmland are no longer being used."
+        },
+        {
+          "id": "C",
+          "text": "Governments are buying land from farmers."
+        }
       ],
       "answer": "B",
       "explanation": "\"millions of hectares of farmland are being abandoned\" as young people move to the cities."
@@ -100,9 +145,18 @@
       "id": "6",
       "prompt": "One reason why some rural people oppose rewilding is that they",
       "options": [
-        { "id": "A", "text": "want more tourists to visit their villages." },
-        { "id": "B", "text": "think that wolves have no effect on farming." },
-        { "id": "C", "text": "feel it is being decided by outsiders." }
+        {
+          "id": "A",
+          "text": "want more tourists to visit their villages."
+        },
+        {
+          "id": "B",
+          "text": "think that wolves have no effect on farming."
+        },
+        {
+          "id": "C",
+          "text": "feel it is being decided by outsiders."
+        }
       ],
       "answer": "C",
       "explanation": "\"Some feel that rewilding is a project designed by city-based environmental groups who will never have to live with its consequences.\" B is the opposite: wolves mean \"dead sheep\"."
@@ -111,20 +165,38 @@
       "id": "7",
       "prompt": "What practical danger of abandoned land does the writer mention?",
       "options": [
-        { "id": "A", "text": "Rivers can flood more easily." },
-        { "id": "B", "text": "Fires can become much more serious." },
-        { "id": "C", "text": "The soil becomes too dry for trees." }
+        {
+          "id": "A",
+          "text": "Fires can become much more serious."
+        },
+        {
+          "id": "B",
+          "text": "Rivers can flood more easily."
+        },
+        {
+          "id": "C",
+          "text": "The soil becomes too dry for young trees to grow."
+        }
       ],
-      "answer": "B",
+      "answer": "A",
       "explanation": "\"this vegetation can turn small fires into enormous ones.\""
     },
     {
       "id": "8",
       "prompt": "The example of the mountain village shows that",
       "options": [
-        { "id": "A", "text": "wild animals can create new ways of making a living." },
-        { "id": "B", "text": "former shepherds have returned to keeping sheep." },
-        { "id": "C", "text": "most young people still leave for the cities." }
+        {
+          "id": "A",
+          "text": "wild animals can create new ways of making a living."
+        },
+        {
+          "id": "B",
+          "text": "former shepherds have returned to keeping sheep."
+        },
+        {
+          "id": "C",
+          "text": "most young people still leave for the cities."
+        }
       ],
       "answer": "A",
       "explanation": "Former shepherds \"earn a living by guiding visitors to watch vultures and bears\" and young people \"are staying to work in tourism\", so C is wrong."
@@ -133,9 +205,18 @@
       "id": "9",
       "prompt": "What warning does the recent report give?",
       "options": [
-        { "id": "A", "text": "Tourism always damages wildlife." },
-        { "id": "B", "text": "Hotels should not be built in remote valleys." },
-        { "id": "C", "text": "Tourism cannot support every remote community." }
+        {
+          "id": "A",
+          "text": "Tourism always damages wildlife."
+        },
+        {
+          "id": "B",
+          "text": "Hotels should never be built in remote mountain valleys."
+        },
+        {
+          "id": "C",
+          "text": "Tourism cannot support every remote community."
+        }
       ],
       "answer": "C",
       "explanation": "\"not every remote valley can attract enough visitors to support a community\". The report says tourism \"brings its own pressures\", not that it always damages wildlife (A)."
@@ -144,12 +225,21 @@
       "id": "10",
       "prompt": "According to the writer, the most successful rewilding projects",
       "options": [
-        { "id": "A", "text": "included local people in decisions and benefits." },
-        { "id": "B", "text": "replaced farming completely." },
-        { "id": "C", "text": "were introduced quickly, without long discussions." }
+        {
+          "id": "A",
+          "text": "replaced farming completely in the areas concerned."
+        },
+        {
+          "id": "B",
+          "text": "were introduced quickly, without long discussions."
+        },
+        {
+          "id": "C",
+          "text": "included local people in decisions and benefits."
+        }
       ],
-      "answer": "A",
-      "explanation": "\"local people were involved from the start, helped to decide what should happen and received a fair share of the benefits.\" B is wrong: \"Rewilding is not a replacement for farming\"."
+      "answer": "C",
+      "explanation": "\"local people were involved from the start, helped to decide what should happen and received a fair share of the benefits.\" A is wrong: \"Rewilding is not a replacement for farming\"."
     }
   ]
 }

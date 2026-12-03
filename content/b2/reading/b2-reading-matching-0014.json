@@ -40,11 +40,26 @@
   "type": "matching",
   "reusableOptions": true,
   "options": [
-    { "id": "A", "text": "Paula" },
-    { "id": "B", "text": "Ahmed" },
-    { "id": "C", "text": "Irene" },
-    { "id": "D", "text": "Lukas" },
-    { "id": "E", "text": "Clara" }
+    {
+      "id": "A",
+      "text": "Paula"
+    },
+    {
+      "id": "B",
+      "text": "Ahmed"
+    },
+    {
+      "id": "C",
+      "text": "Irene"
+    },
+    {
+      "id": "D",
+      "text": "Lukas"
+    },
+    {
+      "id": "E",
+      "text": "Clara"
+    }
   ],
   "items": [
     {
@@ -85,15 +100,15 @@
     },
     {
       "id": "7",
-      "prompt": "Which person insists that important decisions must remain in human hands?",
-      "answer": "C",
-      "explanation": "Irene: \"the responsibility for a diagnosis must always stay with a doctor\". Clara writes important messages herself, but she is talking about customer relations, not responsibility for decisions."
-    },
-    {
-      "id": "8",
       "prompt": "Which person has changed the services they offer to survive?",
       "answer": "B",
       "explanation": "Ahmed now concentrates \"on novels and advertising\" and offers \"a service checking and improving texts that a machine has translated first\"."
+    },
+    {
+      "id": "8",
+      "prompt": "Which person insists that important decisions must remain in human hands?",
+      "answer": "C",
+      "explanation": "Irene: \"the responsibility for a diagnosis must always stay with a doctor\". Clara writes important messages herself, but she is talking about customer relations, not responsibility for decisions."
     },
     {
       "id": "9",

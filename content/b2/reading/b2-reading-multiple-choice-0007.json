@@ -43,9 +43,18 @@
       "id": "1",
       "prompt": "What does the story of the bridge show?",
       "options": [
-        { "id": "A", "text": "Neighbourhood groups are usually controlled by trolls." },
-        { "id": "B", "text": "People who spread false information may be trying to help." },
-        { "id": "C", "text": "The bridge had been damaged in an earlier storm." }
+        {
+          "id": "A",
+          "text": "Neighbourhood groups are usually controlled by trolls."
+        },
+        {
+          "id": "B",
+          "text": "Those who share false news may mean well."
+        },
+        {
+          "id": "C",
+          "text": "The bridge had been damaged in an earlier storm."
+        }
       ],
       "answer": "B",
       "explanation": "The message was shared by \"worried parents, kind neighbours and my own aunt, all trying to protect the people they cared about.\" A is wrong: it was \"Not internet trolls\". The bridge \"was perfectly fine\" (C)."
@@ -54,9 +63,18 @@
       "id": "2",
       "prompt": "According to research, why do false stories spread so widely?",
       "options": [
-        { "id": "A", "text": "They are mostly shared by automatic accounts." },
-        { "id": "B", "text": "They usually come from official sources." },
-        { "id": "C", "text": "They are often unexpected and provoke strong feelings." }
+        {
+          "id": "A",
+          "text": "They are mostly shared by automatic accounts."
+        },
+        {
+          "id": "B",
+          "text": "They usually come from official sources."
+        },
+        {
+          "id": "C",
+          "text": "They are often unexpected and provoke strong feelings."
+        }
       ],
       "answer": "C",
       "explanation": "\"False stories are often more surprising, and they tend to provoke strong emotions.\" A is wrong: \"automatic accounts were not the main reason.\""
@@ -65,9 +83,18 @@
       "id": "3",
       "prompt": "What do studies of online behaviour show?",
       "options": [
-        { "id": "A", "text": "Most false stories are shared by poorly educated people." },
-        { "id": "B", "text": "People read articles more carefully on their phones." },
-        { "id": "C", "text": "Many people share articles after reading only the title." }
+        {
+          "id": "A",
+          "text": "Most false stories are shared by poorly educated people online."
+        },
+        {
+          "id": "B",
+          "text": "People read articles more carefully on their phones."
+        },
+        {
+          "id": "C",
+          "text": "Many people share articles after reading only the title."
+        }
       ],
       "answer": "C",
       "explanation": "\"a large proportion of articles are shared by people who have read nothing but the headline.\" A is the belief that \"The evidence suggests otherwise\"."
@@ -76,9 +103,18 @@
       "id": "4",
       "prompt": "According to researchers, the main problem is that people",
       "options": [
-        { "id": "A", "text": "do not stop to consider whether a story is true." },
-        { "id": "B", "text": "are unable to tell true headlines from false ones." },
-        { "id": "C", "text": "deliberately share stories they know are false." }
+        {
+          "id": "A",
+          "text": "do not stop to consider whether a story is true."
+        },
+        {
+          "id": "B",
+          "text": "are unable to tell true headlines from false ones."
+        },
+        {
+          "id": "C",
+          "text": "deliberately share stories they know are false."
+        }
       ],
       "answer": "A",
       "explanation": "\"the problem ... is not so much that people cannot judge accuracy, but that ... they simply do not stop to think about it.\" B is wrong: when asked, people \"are usually quite good at telling the difference\"."
@@ -87,9 +123,18 @@
       "id": "5",
       "prompt": "What is one limitation of fact-checking?",
       "options": [
-        { "id": "A", "text": "Fact-checkers often make mistakes themselves." },
-        { "id": "B", "text": "Corrections are seen by a smaller audience than the false story." },
-        { "id": "C", "text": "Fact-checking is too expensive for most organisations." }
+        {
+          "id": "A",
+          "text": "Fact-checkers often make mistakes themselves."
+        },
+        {
+          "id": "B",
+          "text": "Fewer people see the correction than the original."
+        },
+        {
+          "id": "C",
+          "text": "Fact-checking is too expensive for most organisations."
+        }
       ],
       "answer": "B",
       "explanation": "\"Corrections also tend to reach far fewer people than the original story, because they are less exciting.\""
@@ -98,11 +143,20 @@
       "id": "6",
       "prompt": "When can a correction make things worse?",
       "options": [
-        { "id": "A", "text": "When it gives the false claim too much prominence." },
-        { "id": "B", "text": "When it is published too quickly." },
-        { "id": "C", "text": "When it uses too many emotional words." }
+        {
+          "id": "A",
+          "text": "When it is published too quickly."
+        },
+        {
+          "id": "B",
+          "text": "When it gives the false claim too much prominence."
+        },
+        {
+          "id": "C",
+          "text": "When it uses too many emotional words."
+        }
       ],
-      "answer": "A",
+      "answer": "B",
       "explanation": "\"if a correction repeats the false claim in large letters, for example in its title, some readers may remember the claim and forget that it was false.\""
     },
     {
@@ -111,10 +165,16 @@
       "options": [
         {
           "id": "A",
-          "text": "It teaches people common tricks before they meet false information."
+          "text": "It prepares people to recognise tricks in advance."
         },
-        { "id": "B", "text": "It removes misleading posts before anyone can see them." },
-        { "id": "C", "text": "It corrects false stories as soon as they appear." }
+        {
+          "id": "B",
+          "text": "It removes misleading posts before anyone can see them."
+        },
+        {
+          "id": "C",
+          "text": "It corrects false stories as soon as they appear."
+        }
       ],
       "answer": "A",
       "explanation": "\"People are shown, in advance, the techniques commonly used to mislead.\" C describes fact-checking, the \"cure\" that prebunking is meant to replace with \"prevention\"."
@@ -123,9 +183,18 @@
       "id": "8",
       "prompt": "What did the experiments show about the effect of prebunking?",
       "options": [
-        { "id": "A", "text": "It only worked for people who already used social media carefully." },
-        { "id": "B", "text": "It had no measurable effect on behaviour." },
-        { "id": "C", "text": "It became weaker over time without a reminder." }
+        {
+          "id": "A",
+          "text": "It only worked for people who already used social media carefully."
+        },
+        {
+          "id": "B",
+          "text": "It had no measurable effect on behaviour."
+        },
+        {
+          "id": "C",
+          "text": "It became weaker over time without a reminder."
+        }
       ],
       "answer": "C",
       "explanation": "\"The protection does fade ... After a few weeks, most of the effect had gone unless people received a reminder.\" B is wrong: the videos \"noticeably improved\" viewers' ability."
@@ -134,9 +203,18 @@
       "id": "9",
       "prompt": "In the study described in paragraph 6, people shared fewer false stories after",
       "options": [
-        { "id": "A", "text": "being warned about the dangers of false news." },
-        { "id": "B", "text": "thinking about whether one headline was accurate." },
-        { "id": "C", "text": "having some posts blocked by the platform." }
+        {
+          "id": "A",
+          "text": "being warned about the dangers of false news."
+        },
+        {
+          "id": "B",
+          "text": "thinking about whether one headline was accurate."
+        },
+        {
+          "id": "C",
+          "text": "having some posts blocked by the platform."
+        }
       ],
       "answer": "B",
       "explanation": "They were \"asked to rate the accuracy of a single neutral headline\". \"Nobody had lectured them or blocked anything\", so A and C are wrong."
@@ -145,12 +223,21 @@
       "id": "10",
       "prompt": "What personal lesson has the writer learned?",
       "options": [
-        { "id": "A", "text": "Only messages from the council should be trusted." },
-        { "id": "B", "text": "It is better not to use neighbourhood groups at all." },
-        { "id": "C", "text": "A strong emotional reaction is a reason to pause before sharing." }
+        {
+          "id": "A",
+          "text": "Official channels have solved the problem of rumours."
+        },
+        {
+          "id": "B",
+          "text": "It is better not to use neighbourhood groups at all."
+        },
+        {
+          "id": "C",
+          "text": "Strong feelings should make us stop and think."
+        }
       ],
       "answer": "C",
-      "explanation": "\"When a message makes me feel a sudden rush of fear or anger, I now treat that feeling as a signal to slow down.\" The council channel \"helps\", but the writer does not say only it can be trusted (A)."
+      "explanation": "\"When a message makes me feel a sudden rush of fear or anger, I now treat that feeling as a signal to slow down.\" The council channel only \"helps\" (A), and the writer does not say to stop using the groups (B)."
     }
   ]
 }

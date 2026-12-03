@@ -40,11 +40,26 @@
   "type": "matching",
   "reusableOptions": true,
   "options": [
-    { "id": "A", "text": "Martin" },
-    { "id": "B", "text": "Sofia" },
-    { "id": "C", "text": "Raj" },
-    { "id": "D", "text": "Agnes" },
-    { "id": "E", "text": "Pedro" }
+    {
+      "id": "A",
+      "text": "Martin"
+    },
+    {
+      "id": "B",
+      "text": "Sofia"
+    },
+    {
+      "id": "C",
+      "text": "Raj"
+    },
+    {
+      "id": "D",
+      "text": "Agnes"
+    },
+    {
+      "id": "E",
+      "text": "Pedro"
+    }
   ],
   "items": [
     {
@@ -61,7 +76,7 @@
     },
     {
       "id": "3",
-      "prompt": "Which person wishes they had tried the car for longer before buying it?",
+      "prompt": "Which person regrets not testing the car properly before buying it?",
       "answer": "B",
       "explanation": "Sofia: \"I should have borrowed one for a weekend before deciding.\""
     },

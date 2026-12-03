@@ -52,11 +52,26 @@
   "type": "matching",
   "reusableOptions": true,
   "options": [
-    { "id": "A", "text": "Leo" },
-    { "id": "B", "text": "Mei" },
-    { "id": "C", "text": "Javier" },
-    { "id": "D", "text": "Ingrid" },
-    { "id": "E", "text": "Faisal" }
+    {
+      "id": "A",
+      "text": "Leo"
+    },
+    {
+      "id": "B",
+      "text": "Mei"
+    },
+    {
+      "id": "C",
+      "text": "Javier"
+    },
+    {
+      "id": "D",
+      "text": "Ingrid"
+    },
+    {
+      "id": "E",
+      "text": "Faisal"
+    }
   ],
   "items": [
     {
@@ -85,15 +100,15 @@
     },
     {
       "id": "5",
-      "prompt": "Which person found the official procedures slow and complicated?",
-      "answer": "C",
-      "explanation": "Javier: \"Getting a residence permit took nearly eight months and endless visits to different offices.\" For Ingrid it was easy: \"I just registered my address\"."
-    },
-    {
-      "id": "6",
       "prompt": "Which person intends to return to their home country?",
       "answer": "D",
       "explanation": "Ingrid: \"in a couple of years I expect to go back\"."
+    },
+    {
+      "id": "6",
+      "prompt": "Which person found the official procedures slow and complicated?",
+      "answer": "C",
+      "explanation": "Javier: \"Getting a residence permit took nearly eight months and endless visits to different offices.\" For Ingrid it was easy: \"I just registered my address\"."
     },
     {
       "id": "7",

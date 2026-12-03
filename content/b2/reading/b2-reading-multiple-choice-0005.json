@@ -46,10 +46,16 @@
       "options": [
         {
           "id": "A",
-          "text": "To contrast visible pollution with a problem that is harder to see."
+          "text": "To contrast visible pollution with a hidden problem."
         },
-        { "id": "B", "text": "To show that bans on plastic bags have failed." },
-        { "id": "C", "text": "To suggest that the images have exaggerated the problem." }
+        {
+          "id": "B",
+          "text": "To show that bans on plastic bags have failed."
+        },
+        {
+          "id": "C",
+          "text": "To suggest that the images have exaggerated the problem."
+        }
       ],
       "answer": "A",
       "explanation": "After the images, the writer says scientists are \"more worried about something that no camera can capture\": microplastics. B is wrong: the images helped bring bans; nothing says the bans failed."
@@ -58,9 +64,18 @@
       "id": "2",
       "prompt": "According to the first paragraph, microplastics have been found",
       "options": [
-        { "id": "A", "text": "mainly in the seas close to big cities." },
-        { "id": "B", "text": "even in remote places and in falling rain and snow." },
-        { "id": "C", "text": "only in water, not on land." }
+        {
+          "id": "A",
+          "text": "mainly in the seas close to big cities."
+        },
+        {
+          "id": "B",
+          "text": "even in remote places and in falling rain and snow."
+        },
+        {
+          "id": "C",
+          "text": "only in water, not on land."
+        }
       ],
       "answer": "B",
       "explanation": "They have been found \"from the ice of the Arctic to the deepest parts of the ocean\" and \"in rain and snow falling on mountains far from any city\"."
@@ -69,9 +84,18 @@
       "id": "3",
       "prompt": "What does the writer find unexpected about the sources of microplastics?",
       "options": [
-        { "id": "A", "text": "Bottles in the sea do not break apart at all." },
-        { "id": "B", "text": "Ordinary driving is one of the causes." },
-        { "id": "C", "text": "Natural fabrics release more fibres than synthetic ones." }
+        {
+          "id": "A",
+          "text": "Bottles in the sea do not break apart at all."
+        },
+        {
+          "id": "B",
+          "text": "Ordinary driving is one of the causes."
+        },
+        {
+          "id": "C",
+          "text": "Natural fabrics release more fibres than synthetic ones."
+        }
       ],
       "answer": "B",
       "explanation": "\"a surprising share comes from sources we rarely think about. Every time a car brakes or turns, its tyres lose a thin layer of material.\" A is wrong: bottles breaking apart are \"part of the story\". Only synthetic fabrics are mentioned (C)."
@@ -80,9 +104,18 @@
       "id": "4",
       "prompt": "What does the writer say about bottled water?",
       "options": [
-        { "id": "A", "text": "It is safer than tap water in most countries." },
-        { "id": "B", "text": "It is the main way that microplastics enter the body." },
-        { "id": "C", "text": "It may contain more particles than water from the tap." }
+        {
+          "id": "A",
+          "text": "It is safer than tap water in most countries."
+        },
+        {
+          "id": "B",
+          "text": "It is the main way that microplastics enter the human body."
+        },
+        {
+          "id": "C",
+          "text": "It may contain more particles than water from the tap."
+        }
       ],
       "answer": "C",
       "explanation": "\"bottled water often contains considerably more particles than tap water\". The text lists several ways particles enter the body, so B is wrong."
@@ -91,9 +124,18 @@
       "id": "5",
       "prompt": "Why is it difficult to study the effects of microplastics on people?",
       "options": [
-        { "id": "A", "text": "Everyone has already been exposed to them." },
-        { "id": "B", "text": "The particles cannot be found in the human body." },
-        { "id": "C", "text": "Scientists are not allowed to do experiments on humans." }
+        {
+          "id": "A",
+          "text": "Nobody can be found who has never been exposed to them."
+        },
+        {
+          "id": "B",
+          "text": "The particles cannot be found in the human body."
+        },
+        {
+          "id": "C",
+          "text": "Experiments on humans are not allowed."
+        }
       ],
       "answer": "A",
       "explanation": "Researchers normally compare exposed people with people who have not been exposed, but \"there is nobody left who has not.\" B contradicts paragraph 3."
@@ -102,23 +144,41 @@
       "id": "6",
       "prompt": "What does the writer say about the experiments on animals?",
       "options": [
-        { "id": "A", "text": "They found no harmful effects at all." },
-        { "id": "B", "text": "They prove that microplastics are dangerous for humans." },
-        { "id": "C", "text": "They used larger amounts than people normally take in." }
+        {
+          "id": "A",
+          "text": "They found no harmful effects at all."
+        },
+        {
+          "id": "B",
+          "text": "They prove that microplastics harm humans."
+        },
+        {
+          "id": "C",
+          "text": "They used larger amounts than people normally take in."
+        }
       ],
       "answer": "C",
       "explanation": "\"the quantities used in these studies were often much higher than those most people are exposed to.\" A is wrong: they showed \"inflammation and other harmful effects\"; B goes further than the writer, who says the meaning for health \"is still unclear\"."
     },
     {
       "id": "7",
-      "prompt": "Which measure has one country made compulsory?",
+      "prompt": "What does the writer suggest about the solutions described in paragraph 5?",
       "options": [
-        { "id": "A", "text": "New types of tyre that wear down more slowly." },
-        { "id": "B", "text": "A filter in every new washing machine." },
-        { "id": "C", "text": "More frequent cleaning of roads." }
+        {
+          "id": "A",
+          "text": "They are too expensive for most cities to introduce."
+        },
+        {
+          "id": "B",
+          "text": "They are affordable but must be used widely to work."
+        },
+        {
+          "id": "C",
+          "text": "They are already being used in every European country."
+        }
       ],
       "answer": "B",
-      "explanation": "\"at least one European country has decided that all new machines sold there must include one.\" Tyre makers are only \"testing\" new materials (A), and some cities clean roads more, but this is not a law (C)."
+      "explanation": "\"None of these measures is expensive, but they need to be applied on a large scale to make a real difference.\" A contradicts this, and only \"at least one European country\" requires filters (C)."
     },
     {
       "id": "8",
@@ -126,21 +186,36 @@
       "options": [
         {
           "id": "A",
-          "text": "Some countries that depend on fossil fuels resist limits on production."
+          "text": "Scientists disagree about how much plastic is produced each year."
         },
-        { "id": "B", "text": "Scientists disagree about how much plastic is produced." },
-        { "id": "C", "text": "Most countries prefer to invest in recycling." }
+        {
+          "id": "B",
+          "text": "Certain countries fear for their energy industries."
+        },
+        {
+          "id": "C",
+          "text": "Most countries would rather invest more money in recycling."
+        }
       ],
-      "answer": "A",
-      "explanation": "Progress has been slow \"largely because some countries whose economies depend on oil and gas have opposed any limit on production.\""
+      "answer": "B",
+      "explanation": "Progress has been slow \"largely because some countries whose economies depend on oil and gas have opposed any limit on production\": they want to protect those industries. Nothing is said about scientists disagreeing (A) or a preference for recycling (C)."
     },
     {
       "id": "9",
       "prompt": "According to the writer, recycling",
       "options": [
-        { "id": "A", "text": "is the most important long-term answer." },
-        { "id": "B", "text": "can be repeated many times without losing quality." },
-        { "id": "C", "text": "is not enough on its own to deal with the problem." }
+        {
+          "id": "A",
+          "text": "is the most important long-term answer."
+        },
+        {
+          "id": "B",
+          "text": "can be repeated many times without losing quality."
+        },
+        {
+          "id": "C",
+          "text": "cannot solve the problem alone."
+        }
       ],
       "answer": "C",
       "explanation": "\"Recycling, unfortunately, cannot solve the problem by itself.\" A is wrong: the \"only lasting answer\" is to produce less plastic; B is wrong: plastic can be recycled \"only once or twice\"."
@@ -151,13 +226,19 @@
       "options": [
         {
           "id": "A",
-          "text": "They help slightly, but the main responsibility lies with industry and politicians."
+          "text": "They help, but the real power lies elsewhere."
         },
-        { "id": "B", "text": "They are pointless and people should stop worrying about them." },
-        { "id": "C", "text": "They are the most effective way to reduce microplastics." }
+        {
+          "id": "B",
+          "text": "They are pointless and people should stop worrying about them."
+        },
+        {
+          "id": "C",
+          "text": "They are the most effective way to reduce microplastics."
+        }
       ],
       "answer": "A",
-      "explanation": "Individual choices \"all help a little\", but \"The scale of the problem is set by decisions taken in factories and parliaments, not in our kitchens.\" B is too strong: the writer says they help."
+      "explanation": "Individual choices \"all help a little\", but \"The scale of the problem is set by decisions taken in factories and parliaments, not in our kitchens.\" B is too strong: the writer says they help. C is wrong: the writer is \"wary of messages that place the burden on consumers\"."
     }
   ]
 }

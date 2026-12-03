@@ -43,23 +43,38 @@
       "id": "1",
       "prompt": "Why does the writer mention cleaning the oven?",
       "options": [
-        { "id": "A", "text": "To show that the writer enjoys housework." },
-        { "id": "B", "text": "To explain why the article was finished early." },
+        {
+          "id": "A",
+          "text": "To show that writing at home leads to many distractions."
+        },
+        {
+          "id": "B",
+          "text": "To explain why the article was finished earlier than planned."
+        },
         {
           "id": "C",
-          "text": "As an example of doing an unpleasant job to avoid a more important one."
+          "text": "To illustrate avoiding one task by doing another."
         }
       ],
       "answer": "C",
-      "explanation": "\"None of these jobs is pleasant, yet each of them seemed strangely attractive compared with the one I was supposed to be doing.\" B is wrong: the article \"was due a week ago\"."
+      "explanation": "\"None of these jobs is pleasant, yet each of them seemed strangely attractive compared with the one I was supposed to be doing.\" B is wrong: the article \"was due a week ago\". A is wrong: the jobs were chosen to avoid the article, not because home is distracting."
     },
     {
       "id": "2",
       "prompt": "According to psychologists, procrastination is mainly",
       "options": [
-        { "id": "A", "text": "a way of escaping uncomfortable feelings." },
-        { "id": "B", "text": "the result of poor planning." },
-        { "id": "C", "text": "a sign that a person is lazy." }
+        {
+          "id": "A",
+          "text": "a way of escaping uncomfortable feelings."
+        },
+        {
+          "id": "B",
+          "text": "the result of poor planning."
+        },
+        {
+          "id": "C",
+          "text": "a sign that a person is lazy."
+        }
       ],
       "answer": "A",
       "explanation": "\"Procrastination, they argue, is primarily a way of managing emotions. We put off tasks that make us feel bad.\" B and C are the common explanations that psychologists reject."
@@ -68,9 +83,18 @@
       "id": "3",
       "prompt": "What happens when we turn to another activity instead of the task?",
       "options": [
-        { "id": "A", "text": "We forget about the task completely." },
-        { "id": "B", "text": "We feel guilty immediately." },
-        { "id": "C", "text": "We feel better for a short time only." }
+        {
+          "id": "A",
+          "text": "We forget about the original task completely."
+        },
+        {
+          "id": "B",
+          "text": "We feel guilty immediately."
+        },
+        {
+          "id": "C",
+          "text": "We feel better for a short time only."
+        }
       ],
       "answer": "C",
       "explanation": "It \"brings a quick sense of relief. The trouble is that the relief does not last\". The guilt grows later, so B is wrong, and \"the task ... is still waiting\" (A)."
@@ -79,9 +103,18 @@
       "id": "4",
       "prompt": "The study of university students found that those who delayed their work",
       "options": [
-        { "id": "A", "text": "were more stressed than others throughout the term." },
-        { "id": "B", "text": "felt calmer at first but suffered more later." },
-        { "id": "C", "text": "obtained better marks because they worked under pressure." }
+        {
+          "id": "A",
+          "text": "were more stressed than others throughout the term."
+        },
+        {
+          "id": "B",
+          "text": "felt calmer at first but suffered more later."
+        },
+        {
+          "id": "C",
+          "text": "obtained better marks because they worked under pressure."
+        }
       ],
       "answer": "B",
       "explanation": "Early on they \"reported less stress\", but by the end they \"were more stressed, had more health complaints and obtained lower marks.\""
@@ -90,9 +123,18 @@
       "id": "5",
       "prompt": "Why do some perfectionists find it hard to start a task?",
       "options": [
-        { "id": "A", "text": "They do not care enough about the result." },
-        { "id": "B", "text": "They fear the result might reflect badly on them." },
-        { "id": "C", "text": "They prefer to plan every detail first." }
+        {
+          "id": "A",
+          "text": "They do not care enough about the result."
+        },
+        {
+          "id": "B",
+          "text": "They fear the result might reflect badly on them."
+        },
+        {
+          "id": "C",
+          "text": "They prefer to plan every detail first."
+        }
       ],
       "answer": "B",
       "explanation": "Whatever they produce \"might not be good enough, and that might say something unflattering about them.\" A is the opposite: they \"care too much\"."
@@ -101,9 +143,18 @@
       "id": "6",
       "prompt": "What does the writer recommend about getting started?",
       "options": [
-        { "id": "A", "text": "Making the first step extremely easy." },
-        { "id": "B", "text": "Writing a detailed plan of the whole task." },
-        { "id": "C", "text": "Waiting until you feel motivated." }
+        {
+          "id": "A",
+          "text": "Making the first step extremely easy."
+        },
+        {
+          "id": "B",
+          "text": "Writing a detailed plan of the whole task."
+        },
+        {
+          "id": "C",
+          "text": "Waiting until you feel motivated."
+        }
       ],
       "answer": "A",
       "explanation": "\"make the first step ridiculously small ... 'open the document and write one sentence'.\""
@@ -112,9 +163,18 @@
       "id": "7",
       "prompt": "The study of students preparing for two exams suggests that",
       "options": [
-        { "id": "A", "text": "students who revise early get better results." },
-        { "id": "B", "text": "the second exam is usually easier than the first." },
-        { "id": "C", "text": "being kind to yourself can reduce later delays." }
+        {
+          "id": "A",
+          "text": "students who revise early get better results."
+        },
+        {
+          "id": "B",
+          "text": "the second exam is usually easier than the first."
+        },
+        {
+          "id": "C",
+          "text": "being kind to yourself can reduce later delays."
+        }
       ],
       "answer": "C",
       "explanation": "Students \"who forgave themselves for delaying ... procrastinated significantly less before the second.\""
@@ -123,20 +183,38 @@
       "id": "8",
       "prompt": "According to the writer, being harsh with yourself",
       "options": [
-        { "id": "A", "text": "is likely to make you avoid the task again." },
-        { "id": "B", "text": "helps for a short time." },
-        { "id": "C", "text": "works well for perfectionists." }
+        {
+          "id": "A",
+          "text": "helps for a short time but not in the long run."
+        },
+        {
+          "id": "B",
+          "text": "is likely to make you avoid the task again."
+        },
+        {
+          "id": "C",
+          "text": "works well for people who are perfectionists."
+        }
       ],
-      "answer": "A",
-      "explanation": "It \"makes the task feel more unpleasant, which ... makes us even more likely to avoid it next time.\""
+      "answer": "B",
+      "explanation": "It \"makes the task feel more unpleasant, which ... makes us even more likely to avoid it next time.\" The writer does not say it helps at all (A), and perfectionists are not mentioned here (C)."
     },
     {
       "id": "9",
       "prompt": "What risk of productivity apps does the writer mention?",
       "options": [
-        { "id": "A", "text": "They are too expensive for most people." },
-        { "id": "B", "text": "They send too many reminders." },
-        { "id": "C", "text": "Using them can become another way of not working." }
+        {
+          "id": "A",
+          "text": "They are too expensive for most people."
+        },
+        {
+          "id": "B",
+          "text": "They send too many reminders."
+        },
+        {
+          "id": "C",
+          "text": "Using them can become another way of not working."
+        }
       ],
       "answer": "C",
       "explanation": "\"it is remarkably easy to spend an entire morning organising lists of tasks ... without completing a single item on the list.\" Setting reminders is part of that, but the problem is not their number (B)."
@@ -145,15 +223,21 @@
       "id": "10",
       "prompt": "What is the writer's main conclusion?",
       "options": [
-        { "id": "A", "text": "Procrastination can be cured completely with the right method." },
+        {
+          "id": "A",
+          "text": "Procrastination can be cured completely with the right method."
+        },
         {
           "id": "B",
-          "text": "It is more useful to look at what we are avoiding than to blame ourselves."
+          "text": "Asking what we are avoiding beats blaming ourselves."
         },
-        { "id": "C", "text": "People who procrastinate have a weak character." }
+        {
+          "id": "C",
+          "text": "Seeing it as an emotional habit will make it go away."
+        }
       ],
       "answer": "B",
-      "explanation": "Instead of asking \"Why am I so lazy?\", we can ask \"What is it about this task that I am trying to avoid?\" A is wrong: understanding it \"does not make it disappear\"; C is what the writer rejects."
+      "explanation": "Instead of asking \"Why am I so lazy?\", we can ask \"What is it about this task that I am trying to avoid?\" A and C are wrong: understanding it as an emotional habit \"does not make it disappear\"."
     }
   ]
 }
