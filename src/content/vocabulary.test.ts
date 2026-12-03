@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { deckFixture, wordAt } from '../test/fixtures/vocabulary/decks';
 import catalogSource from './contentCatalog.ts?raw';
-import { createVocabulary } from './vocabulary';
+import { createVocabulary, getDecks } from './vocabulary';
 
 const path = (id: string, level = 'b1') => `/content/${level}/vocabulary/${id}.json`;
 const files = () => ({ [path('b1-vocabulary-deck-0001')]: deckFixture() });
@@ -85,6 +85,14 @@ describe('findDeckWord (answer and accepted forms)', () => {
 
   it('matches an accepted form, ignoring case', () => {
     expect(withForms().findDeckWord('B1', 'trustworthy')?.id).toBe('b1-word-reliable-adjective');
+  });
+});
+
+describe('B1 content decks', () => {
+  it('B1 has 16 decks with distinct topics', () => {
+    const decks = getDecks('B1');
+    expect(decks).toHaveLength(16);
+    expect(new Set(decks.map((d) => d.topic)).size).toBe(16);
   });
 });
 

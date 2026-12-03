@@ -1,0 +1,242 @@
+{
+  "id": "b1-vocabulary-deck-0012",
+  "level": "B1",
+  "topic": "family",
+  "title": "Family and relationships",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "words": [
+    {
+      "id": "b1-word-relative-noun",
+      "word": "relative",
+      "partOfSpeech": "noun",
+      "definition": "a member of your family",
+      "translation": "pariente, familiar",
+      "example": "We invited all our ___ to the party: uncles, aunts and cousins.",
+      "answer": "relatives"
+    },
+    {
+      "id": "b1-word-nephew-noun",
+      "word": "nephew",
+      "partOfSpeech": "noun",
+      "definition": "the son of your brother or sister",
+      "translation": "sobrino",
+      "example": "My sister's son is my ___.",
+      "answer": "nephew"
+    },
+    {
+      "id": "b1-word-niece-noun",
+      "word": "niece",
+      "partOfSpeech": "noun",
+      "definition": "the daughter of your brother or sister",
+      "translation": "sobrina",
+      "example": "My brother's daughter, my ___, is starting school this year.",
+      "answer": "niece"
+    },
+    {
+      "id": "b1-word-twin-noun",
+      "word": "twin",
+      "partOfSpeech": "noun",
+      "definition": "one of two children born to the same mother at the same time",
+      "translation": "gemelo/a, mellizo/a",
+      "example": "Laura and her ___ look so alike that I can't tell them apart.",
+      "answer": "twin"
+    },
+    {
+      "id": "b1-word-only-child-noun",
+      "word": "only child",
+      "partOfSpeech": "noun",
+      "definition": "a child who has no brothers or sisters",
+      "translation": "hijo/a único/a",
+      "example": "As an ___, I never had to share my toys with anyone.",
+      "answer": "only child"
+    },
+    {
+      "id": "b1-word-bring-up-phrase",
+      "word": "bring up",
+      "partOfSpeech": "phrase",
+      "definition": "to look after a child until he or she is an adult",
+      "translation": "criar, educar",
+      "example": "She was ___ by her grandparents in a small village.",
+      "answer": "brought up",
+      "accepted": ["raised"]
+    },
+    {
+      "id": "b1-word-grow-up-phrase",
+      "word": "grow up",
+      "partOfSpeech": "phrase",
+      "definition": "to change from a child into an adult",
+      "translation": "crecer, criarse",
+      "example": "I ___ in Cádiz, but now I live in Madrid.",
+      "answer": "grew up"
+    },
+    {
+      "id": "b1-word-take-after-phrase",
+      "word": "take after",
+      "partOfSpeech": "phrase",
+      "definition": "to look or behave like an older member of your family",
+      "translation": "parecerse a (un familiar)",
+      "example": "Lucía really ___ her mother: they are both very funny.",
+      "answer": "takes after"
+    },
+    {
+      "id": "b1-word-look-after-phrase",
+      "word": "look after",
+      "partOfSpeech": "phrase",
+      "definition": "to take care of someone or something",
+      "translation": "cuidar (de)",
+      "example": "My mum ___ my children when I'm at work.",
+      "answer": "looks after",
+      "accepted": ["takes care of"]
+    },
+    {
+      "id": "b1-word-fall-out-phrase",
+      "word": "fall out",
+      "partOfSpeech": "phrase",
+      "definition": "to argue with someone and stop being friendly with them",
+      "translation": "pelearse, enfadarse (con alguien)",
+      "example": "I ___ with my best friend because she told my secret to everyone.",
+      "answer": "fell out"
+    },
+    {
+      "id": "b1-word-break-up-phrase",
+      "word": "break up",
+      "partOfSpeech": "phrase",
+      "definition": "(of a couple) to end a romantic relationship",
+      "translation": "romper, cortar (una relación)",
+      "example": "After five years together, Ana and Pablo ___ last month.",
+      "answer": "broke up",
+      "accepted": ["split up"]
+    },
+    {
+      "id": "b1-word-get-married-phrase",
+      "word": "get married",
+      "partOfSpeech": "phrase",
+      "definition": "to become husband and wife",
+      "translation": "casarse",
+      "example": "They met at university and ___ two years later.",
+      "answer": "got married"
+    },
+    {
+      "id": "b1-word-engaged-adj",
+      "word": "engaged",
+      "partOfSpeech": "adjective",
+      "definition": "having agreed to marry someone",
+      "translation": "prometido/a",
+      "example": "Tom and Sara got ___ last summer, and the wedding is next June.",
+      "answer": "engaged"
+    },
+    {
+      "id": "b1-word-divorced-adj",
+      "word": "divorced",
+      "partOfSpeech": "adjective",
+      "definition": "no longer married because the marriage has officially ended",
+      "translation": "divorciado/a",
+      "example": "My parents are ___, so I spend the weekends at my dad's house.",
+      "answer": "divorced"
+    },
+    {
+      "id": "b1-word-single-adj",
+      "word": "single",
+      "partOfSpeech": "adjective",
+      "definition": "not married or not in a romantic relationship",
+      "translation": "soltero/a",
+      "example": "Is your brother ___, or does he have a girlfriend?",
+      "answer": "single"
+    },
+    {
+      "id": "b1-word-wedding-noun",
+      "word": "wedding",
+      "partOfSpeech": "noun",
+      "definition": "a ceremony at which two people get married, and the party after it",
+      "translation": "boda",
+      "example": "We had the ___ in a church and the party in a hotel.",
+      "answer": "wedding"
+    },
+    {
+      "id": "b1-word-couple-noun",
+      "word": "couple",
+      "partOfSpeech": "noun",
+      "definition": "two people who are married or in a romantic relationship",
+      "translation": "pareja",
+      "example": "A young ___ with a baby moved into the flat next door.",
+      "answer": "couple"
+    },
+    {
+      "id": "b1-word-childhood-noun",
+      "word": "childhood",
+      "partOfSpeech": "noun",
+      "definition": "the time when you are a child",
+      "translation": "infancia, niñez",
+      "example": "I spent my ___ in a small village near the sea.",
+      "answer": "childhood"
+    },
+    {
+      "id": "b1-word-elderly-adj",
+      "word": "elderly",
+      "partOfSpeech": "adjective",
+      "definition": "a polite word for old (used about people)",
+      "translation": "mayor, anciano/a",
+      "example": "My grandmother is ___ and needs help with the shopping.",
+      "answer": "elderly",
+      "accepted": ["old"]
+    },
+    {
+      "id": "b1-word-generation-noun",
+      "word": "generation",
+      "partOfSpeech": "noun",
+      "definition": "all the people who were born at about the same time",
+      "translation": "generación",
+      "example": "Three ___ of my family live in the same house: my grandparents, my parents and me.",
+      "answer": "generations"
+    },
+    {
+      "id": "b1-word-argue-verb",
+      "word": "argue",
+      "partOfSpeech": "verb",
+      "definition": "to speak angrily to someone because you do not agree",
+      "translation": "discutir",
+      "example": "My brother and I often ___ about silly things, but we love each other.",
+      "answer": "argue",
+      "accepted": ["quarrel"]
+    },
+    {
+      "id": "b1-word-trust-verb",
+      "word": "trust",
+      "partOfSpeech": "verb",
+      "definition": "to believe that someone is honest and will not hurt you",
+      "translation": "confiar en",
+      "example": "I ___ my best friend completely; I tell her everything.",
+      "answer": "trust"
+    },
+    {
+      "id": "b1-word-respect-verb",
+      "word": "respect",
+      "partOfSpeech": "verb",
+      "definition": "to have a good opinion of someone because of their qualities or ideas",
+      "translation": "respetar",
+      "example": "Even when we disagree, I ___ my father's opinions.",
+      "answer": "respect"
+    },
+    {
+      "id": "b1-word-acquaintance-noun",
+      "word": "acquaintance",
+      "partOfSpeech": "noun",
+      "definition": "a person you know a little, but who is not a close friend",
+      "translation": "conocido/a",
+      "example": "She's not really a friend, just an ___ from work.",
+      "answer": "acquaintance"
+    },
+    {
+      "id": "b1-word-close-adj",
+      "word": "close",
+      "partOfSpeech": "adjective",
+      "definition": "(of people) knowing each other very well and liking each other a lot",
+      "translation": "unido/a, íntimo/a",
+      "example": "I'm very ___ to my sister; we talk every day.",
+      "answer": "close"
+    }
+  ]
+}

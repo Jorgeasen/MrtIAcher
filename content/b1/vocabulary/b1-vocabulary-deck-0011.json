@@ -1,0 +1,244 @@
+{
+  "id": "b1-vocabulary-deck-0011",
+  "level": "B1",
+  "topic": "money",
+  "title": "Money and banking",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "words": [
+    {
+      "id": "b1-word-afford-verb",
+      "word": "afford",
+      "partOfSpeech": "verb",
+      "definition": "to have enough money to buy or pay for something",
+      "translation": "permitirse (pagar)",
+      "example": "We can't ___ a new car this year, so we'll keep the old one.",
+      "answer": "afford"
+    },
+    {
+      "id": "b1-word-owe-verb",
+      "word": "owe",
+      "partOfSpeech": "verb",
+      "definition": "to have to pay back money that someone lent you",
+      "translation": "deber (dinero)",
+      "example": "I still ___ my sister 50 euros for the concert ticket.",
+      "answer": "owe"
+    },
+    {
+      "id": "b1-word-debt-noun",
+      "word": "debt",
+      "partOfSpeech": "noun",
+      "definition": "money that you owe to someone",
+      "translation": "deuda",
+      "example": "He borrowed too much money and now he is in ___.",
+      "answer": "debt"
+    },
+    {
+      "id": "b1-word-tax-noun",
+      "word": "tax",
+      "partOfSpeech": "noun",
+      "definition": "money that you have to pay to the government, for example from your salary",
+      "translation": "impuesto",
+      "example": "Part of your salary goes to the government as income ___.",
+      "answer": "tax"
+    },
+    {
+      "id": "b1-word-invest-verb",
+      "word": "invest",
+      "partOfSpeech": "verb",
+      "definition": "to put money into a business or property because you hope to make more money",
+      "translation": "invertir",
+      "example": "She decided to ___ her savings in a small restaurant.",
+      "answer": "invest"
+    },
+    {
+      "id": "b1-word-worth-adj",
+      "word": "worth",
+      "partOfSpeech": "adjective",
+      "definition": "having a particular value in money",
+      "translation": "que vale (una cantidad)",
+      "example": "This old painting might be ___ thousands of euros.",
+      "answer": "worth"
+    },
+    {
+      "id": "b1-word-wallet-noun",
+      "word": "wallet",
+      "partOfSpeech": "noun",
+      "definition": "a small flat case for paper money and cards, usually carried in a pocket or bag",
+      "translation": "cartera, billetera",
+      "example": "He took his credit card out of his ___ and paid for the meal.",
+      "answer": "wallet",
+      "accepted": ["purse"]
+    },
+    {
+      "id": "b1-word-account-noun",
+      "word": "account",
+      "partOfSpeech": "noun",
+      "definition": "an arrangement with a bank to keep your money there and take it out when you need it",
+      "translation": "cuenta (bancaria)",
+      "example": "My salary is paid into my bank ___ at the end of each month.",
+      "answer": "account"
+    },
+    {
+      "id": "b1-word-borrow-verb",
+      "word": "borrow",
+      "partOfSpeech": "verb",
+      "definition": "to take money or something from someone and give it back later",
+      "translation": "pedir prestado",
+      "example": "Can I ___ ten euros? I'll pay you back tomorrow.",
+      "answer": "borrow"
+    },
+    {
+      "id": "b1-word-lend-verb",
+      "word": "lend",
+      "partOfSpeech": "verb",
+      "definition": "to give someone money or something for a short time, and they give it back later",
+      "translation": "prestar",
+      "example": "My parents ___ me the money for the deposit on my flat.",
+      "answer": "lent"
+    },
+    {
+      "id": "b1-word-pay-back-phrase",
+      "word": "pay back",
+      "partOfSpeech": "phrase",
+      "definition": "to give back money that you borrowed",
+      "translation": "devolver (dinero)",
+      "example": "Don't worry, I'll ___ the money next week.",
+      "answer": "pay back",
+      "accepted": ["return", "repay"]
+    },
+    {
+      "id": "b1-word-budget-noun",
+      "word": "budget",
+      "partOfSpeech": "noun",
+      "definition": "a plan of how much money you have and how you will spend it",
+      "translation": "presupuesto",
+      "example": "We're on a tight ___ this month, so we're cooking at home.",
+      "answer": "budget"
+    },
+    {
+      "id": "b1-word-coin-noun",
+      "word": "coin",
+      "partOfSpeech": "noun",
+      "definition": "a small, flat, round piece of metal used as money",
+      "translation": "moneda",
+      "example": "The parking machine only takes ___, not notes.",
+      "answer": "coins"
+    },
+    {
+      "id": "b1-word-note-noun",
+      "word": "note",
+      "partOfSpeech": "noun",
+      "definition": "a piece of paper money",
+      "translation": "billete",
+      "example": "Have you got change for a 50-euro ___?",
+      "answer": "note",
+      "accepted": ["banknote", "bill"]
+    },
+    {
+      "id": "b1-word-cash-noun",
+      "word": "cash",
+      "partOfSpeech": "noun",
+      "definition": "money in coins and notes, not cards",
+      "translation": "dinero en efectivo",
+      "example": "Do you want to pay in ___ or by card?",
+      "answer": "cash"
+    },
+    {
+      "id": "b1-word-cashpoint-noun",
+      "word": "cashpoint",
+      "partOfSpeech": "noun",
+      "definition": "a machine, usually in a wall, where you can take money out of your bank account",
+      "translation": "cajero automático",
+      "example": "I need to stop at a ___ and get some money for the taxi.",
+      "answer": "cashpoint",
+      "accepted": ["cash point", "cash machine", "ATM"]
+    },
+    {
+      "id": "b1-word-take-out-phrase",
+      "word": "take out",
+      "partOfSpeech": "phrase",
+      "definition": "to get money from your bank account",
+      "translation": "sacar (dinero)",
+      "example": "I ___ 100 euros from the cash machine yesterday.",
+      "answer": "took out",
+      "accepted": ["withdrew"]
+    },
+    {
+      "id": "b1-word-interest-noun",
+      "word": "interest",
+      "partOfSpeech": "noun",
+      "definition": "extra money that you pay when you borrow money, or that a bank pays you on your savings",
+      "translation": "intereses",
+      "example": "The bank charges 5% ___ on the loan.",
+      "answer": "interest"
+    },
+    {
+      "id": "b1-word-fee-noun",
+      "word": "fee",
+      "partOfSpeech": "noun",
+      "definition": "an amount of money you pay for a professional service or to join an organisation or course",
+      "translation": "tarifa, cuota, matrícula",
+      "example": "The course ___ is 300 euros, including books.",
+      "answer": "fee"
+    },
+    {
+      "id": "b1-word-charge-verb",
+      "word": "charge",
+      "partOfSpeech": "verb",
+      "definition": "to ask someone to pay a particular amount of money for something",
+      "translation": "cobrar",
+      "example": "The hotel ___ us 15 euros a night for parking.",
+      "answer": "charged"
+    },
+    {
+      "id": "b1-word-pocket-money-noun",
+      "word": "pocket money",
+      "partOfSpeech": "noun",
+      "definition": "money that parents give their children regularly to spend",
+      "translation": "paga (semanal)",
+      "example": "My parents give me ten euros a week as ___.",
+      "answer": "pocket money",
+      "accepted": ["allowance"]
+    },
+    {
+      "id": "b1-word-save-up-phrase",
+      "word": "save up",
+      "partOfSpeech": "phrase",
+      "definition": "to keep money for some time so that you can buy something",
+      "translation": "ahorrar (para algo)",
+      "example": "I'm ___ for a new laptop, so I'm not going out much.",
+      "answer": "saving up",
+      "accepted": ["saving"]
+    },
+    {
+      "id": "b1-word-lottery-noun",
+      "word": "lottery",
+      "partOfSpeech": "noun",
+      "definition": "a game in which people buy tickets with numbers, and the winning numbers get prizes",
+      "translation": "lotería",
+      "example": "If I won the ___, I would travel round the world.",
+      "answer": "lottery"
+    },
+    {
+      "id": "b1-word-credit-card-noun",
+      "word": "credit card",
+      "partOfSpeech": "noun",
+      "definition": "a plastic card that lets you buy things now and pay for them later",
+      "translation": "tarjeta de crédito",
+      "example": "I don't have the money now, so I'll pay with my ___ and pay it off next month.",
+      "answer": "credit card"
+    },
+    {
+      "id": "b1-word-cost-of-living-phrase",
+      "word": "cost of living",
+      "partOfSpeech": "phrase",
+      "definition": "the amount of money that people need to pay for basic things like food and housing",
+      "translation": "coste de la vida",
+      "example": "The ___ in big cities like Madrid is much higher than in small towns.",
+      "answer": "cost of living"
+    }
+  ]
+}

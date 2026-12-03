@@ -1,0 +1,250 @@
+{
+  "id": "b1-vocabulary-deck-0010",
+  "level": "B1",
+  "topic": "shopping",
+  "title": "Shopping",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "words": [
+    {
+      "id": "b1-word-discount-noun",
+      "word": "discount",
+      "partOfSpeech": "noun",
+      "definition": "an amount of money that is taken off the usual price",
+      "translation": "descuento",
+      "example": "Students get a 10% ___ if they show their student card.",
+      "answer": "discount"
+    },
+    {
+      "id": "b1-word-receipt-noun",
+      "word": "receipt",
+      "partOfSpeech": "noun",
+      "definition": "a piece of paper that shows you have paid for something",
+      "translation": "tique, recibo",
+      "example": "Keep the ___ in case you need to take the jacket back.",
+      "answer": "receipt"
+    },
+    {
+      "id": "b1-word-refund-noun",
+      "word": "refund",
+      "partOfSpeech": "noun",
+      "definition": "money that a shop gives back to you when you return something you bought",
+      "translation": "reembolso, devolución del dinero",
+      "example": "The shoes broke after a week, so I took them back and asked for a ___.",
+      "answer": "refund"
+    },
+    {
+      "id": "b1-word-bargain-noun",
+      "word": "bargain",
+      "partOfSpeech": "noun",
+      "definition": "something you buy for much less than its usual price",
+      "translation": "ganga, chollo",
+      "example": "This coat was only 20 euros in the sales. What a ___!",
+      "answer": "bargain"
+    },
+    {
+      "id": "b1-word-checkout-noun",
+      "word": "checkout",
+      "partOfSpeech": "noun",
+      "definition": "the place in a supermarket where you pay for the things you buy",
+      "translation": "caja (de supermercado)",
+      "example": "There was a long queue at the ___, so I used the self-service machine.",
+      "answer": "checkout",
+      "accepted": ["check-out", "till"]
+    },
+    {
+      "id": "b1-word-brand-noun",
+      "word": "brand",
+      "partOfSpeech": "noun",
+      "definition": "the name of a product made by a particular company",
+      "translation": "marca",
+      "example": "Which ___ of shampoo do you usually buy?",
+      "answer": "brand"
+    },
+    {
+      "id": "b1-word-guarantee-noun",
+      "word": "guarantee",
+      "partOfSpeech": "noun",
+      "definition": "a written promise that a company will repair or change a product if it breaks within a certain time",
+      "translation": "garantía",
+      "example": "The washing machine has a two-year ___, so the repair will be free.",
+      "answer": "guarantee",
+      "accepted": ["warranty"]
+    },
+    {
+      "id": "b1-word-deliver-verb",
+      "word": "deliver",
+      "partOfSpeech": "verb",
+      "definition": "to take things that people have bought to their home or office",
+      "translation": "entregar, repartir (a domicilio)",
+      "example": "The shop will ___ the new sofa to your home on Tuesday.",
+      "answer": "deliver"
+    },
+    {
+      "id": "b1-word-sold-out-phrase",
+      "word": "sold out",
+      "partOfSpeech": "phrase",
+      "definition": "(of a product or tickets) all sold, so there are none left",
+      "translation": "agotado",
+      "example": "I wanted to buy tickets for the concert, but they were ___.",
+      "answer": "sold out"
+    },
+    {
+      "id": "b1-word-take-back-phrase",
+      "word": "take back",
+      "partOfSpeech": "phrase",
+      "definition": "to return something you bought to the shop where you bought it",
+      "translation": "devolver (a la tienda)",
+      "example": "I need to ___ the shoes I bought yesterday; they're the wrong size.",
+      "answer": "take back",
+      "accepted": ["return"]
+    },
+    {
+      "id": "b1-word-shop-assistant-noun",
+      "word": "shop assistant",
+      "partOfSpeech": "noun",
+      "definition": "a person whose job is to help customers and sell things in a shop",
+      "translation": "dependiente/a",
+      "example": "I asked the ___ if they had the shirt in a bigger size.",
+      "answer": "shop assistant",
+      "accepted": ["sales assistant", "assistant", "shop clerk", "salesperson"]
+    },
+    {
+      "id": "b1-word-shopping-centre-noun",
+      "word": "shopping centre",
+      "partOfSpeech": "noun",
+      "definition": "a large building with a lot of shops, cafés and sometimes a cinema",
+      "translation": "centro comercial",
+      "example": "On rainy days we go to the ___ and walk around the shops.",
+      "answer": "shopping centre",
+      "accepted": ["shopping center", "shopping mall", "mall"]
+    },
+    {
+      "id": "b1-word-second-hand-adj",
+      "word": "second-hand",
+      "partOfSpeech": "adjective",
+      "definition": "not new; owned by someone else before",
+      "translation": "de segunda mano",
+      "example": "I bought a ___ bike online; it's five years old but it works perfectly.",
+      "answer": "second-hand",
+      "accepted": ["secondhand", "second hand", "used"]
+    },
+    {
+      "id": "b1-word-sale-noun",
+      "word": "sale",
+      "partOfSpeech": "noun",
+      "definition": "a time when shops sell things at lower prices than usual",
+      "translation": "rebajas",
+      "example": "I bought this coat in the January ___ for half the price.",
+      "answer": "sales",
+      "accepted": ["sale"]
+    },
+    {
+      "id": "b1-word-wrap-verb",
+      "word": "wrap",
+      "partOfSpeech": "verb",
+      "definition": "to cover something in paper, for example a present",
+      "translation": "envolver",
+      "example": "It's a birthday present. Could you ___ it for me, please?",
+      "answer": "wrap",
+      "accepted": ["gift-wrap", "giftwrap"]
+    },
+    {
+      "id": "b1-word-order-verb",
+      "word": "order",
+      "partOfSpeech": "verb",
+      "definition": "to ask for something to be sent to you, for example from a website",
+      "translation": "pedir, encargar",
+      "example": "I ___ a new phone case online and it arrived the next day.",
+      "answer": "ordered"
+    },
+    {
+      "id": "b1-word-customer-noun",
+      "word": "customer",
+      "partOfSpeech": "noun",
+      "definition": "a person who buys things from a shop or a business",
+      "translation": "cliente/a",
+      "example": "The shop was full of ___ looking for presents before Christmas.",
+      "answer": "customers",
+      "accepted": ["shoppers"]
+    },
+    {
+      "id": "b1-word-exchange-verb",
+      "word": "exchange",
+      "partOfSpeech": "verb",
+      "definition": "to take something back to a shop and get a different thing instead",
+      "translation": "cambiar (un producto)",
+      "example": "These shoes are too big. Can I ___ them for a smaller size?",
+      "answer": "exchange",
+      "accepted": ["change", "swap"]
+    },
+    {
+      "id": "b1-word-basket-noun",
+      "word": "basket",
+      "partOfSpeech": "noun",
+      "definition": "a container that you carry in a shop and put the things you want to buy in",
+      "translation": "cesta",
+      "example": "If you only need a few things, take a ___ instead of a trolley.",
+      "answer": "basket"
+    },
+    {
+      "id": "b1-word-aisle-noun",
+      "word": "aisle",
+      "partOfSpeech": "noun",
+      "definition": "a long, narrow space between the shelves in a supermarket",
+      "translation": "pasillo (de supermercado)",
+      "example": "Excuse me, which ___ is the rice in?",
+      "answer": "aisle"
+    },
+    {
+      "id": "b1-word-offer-noun",
+      "word": "offer",
+      "partOfSpeech": "noun",
+      "definition": "a lower price or something extra that a shop gives for a short time",
+      "translation": "oferta",
+      "example": "There's a special ___ this week: buy two and get one free.",
+      "answer": "offer",
+      "accepted": ["deal"]
+    },
+    {
+      "id": "b1-word-window-shopping-noun",
+      "word": "window-shopping",
+      "partOfSpeech": "noun",
+      "definition": "looking at things in shop windows without buying anything",
+      "translation": "mirar escaparates",
+      "example": "We didn't have any money, so we just went ___ in the city centre.",
+      "answer": "window-shopping",
+      "accepted": ["window shopping"]
+    },
+    {
+      "id": "b1-word-change-noun",
+      "word": "change",
+      "partOfSpeech": "noun",
+      "definition": "the money you get back when you pay more than the price of something",
+      "translation": "cambio, vuelta",
+      "example": "The coffee was 2.50 euros. I paid with a 5-euro note and got 2.50 in ___.",
+      "answer": "change"
+    },
+    {
+      "id": "b1-word-stall-noun",
+      "word": "stall",
+      "partOfSpeech": "noun",
+      "definition": "a table or small open shop where things are sold, for example in a market",
+      "translation": "puesto (de mercado)",
+      "example": "My uncle has a fruit ___ in the market, next to the fish sellers.",
+      "answer": "stall"
+    },
+    {
+      "id": "b1-word-loyalty-card-noun",
+      "word": "loyalty card",
+      "partOfSpeech": "noun",
+      "definition": "a card from a shop that gives you points or discounts every time you buy something there",
+      "translation": "tarjeta de cliente",
+      "example": "If you show your ___ when you pay, you get points every time you shop here.",
+      "answer": "loyalty card",
+      "accepted": ["store card", "club card", "reward card"]
+    }
+  ]
+}

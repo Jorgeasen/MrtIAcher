@@ -1,0 +1,247 @@
+{
+  "id": "b1-vocabulary-deck-0009",
+  "level": "B1",
+  "topic": "education",
+  "title": "Education and studying",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "allowedWords": ["certificate"],
+  "words": [
+    {
+      "id": "b1-word-term-noun",
+      "word": "term",
+      "partOfSpeech": "noun",
+      "definition": "one of the periods of time that the school or university year is divided into",
+      "translation": "trimestre (del curso escolar)",
+      "example": "The autumn ___ starts in September and finishes just before Christmas.",
+      "answer": "term"
+    },
+    {
+      "id": "b1-word-lecture-noun",
+      "word": "lecture",
+      "partOfSpeech": "noun",
+      "definition": "a talk on a subject that a teacher gives to a large group of students, especially at university",
+      "translation": "clase magistral, conferencia",
+      "example": "More than two hundred students went to the professor's ___ on modern history.",
+      "answer": "lecture"
+    },
+    {
+      "id": "b1-word-assignment-noun",
+      "word": "assignment",
+      "partOfSpeech": "noun",
+      "definition": "a piece of work that a teacher gives a student to do",
+      "translation": "tarea, trabajo (de clase)",
+      "example": "The teacher gave us an ___ on climate change, and we have two weeks to finish it.",
+      "answer": "assignment"
+    },
+    {
+      "id": "b1-word-revise-verb",
+      "word": "revise",
+      "partOfSpeech": "verb",
+      "definition": "to study again things you have learned, to prepare for an exam",
+      "translation": "repasar (para un examen)",
+      "example": "I need to ___ for my maths exam tomorrow, so I can't go out tonight.",
+      "answer": "revise",
+      "accepted": ["review"]
+    },
+    {
+      "id": "b1-word-fail-verb",
+      "word": "fail",
+      "partOfSpeech": "verb",
+      "definition": "to not pass an exam or a test",
+      "translation": "suspender (un examen)",
+      "example": "He didn't study at all, so he ___ the exam and has to take it again in September.",
+      "answer": "failed"
+    },
+    {
+      "id": "b1-word-pass-verb",
+      "word": "pass",
+      "partOfSpeech": "verb",
+      "definition": "to be successful in an exam or a test",
+      "translation": "aprobar (un examen)",
+      "example": "She was very happy when she found out that she had ___ all her exams.",
+      "answer": "passed"
+    },
+    {
+      "id": "b1-word-mark-noun",
+      "word": "mark",
+      "partOfSpeech": "noun",
+      "definition": "a number or letter that shows how good a piece of work or an exam is",
+      "translation": "nota (calificación)",
+      "example": "I got a really good ___ in my English exam: nine out of ten!",
+      "answer": "mark",
+      "accepted": ["grade"]
+    },
+    {
+      "id": "b1-word-scholarship-noun",
+      "word": "scholarship",
+      "partOfSpeech": "noun",
+      "definition": "money that a university or an organisation gives a student to help pay for their studies",
+      "translation": "beca",
+      "example": "She won a ___ to study in London, so she doesn't have to pay for the course.",
+      "answer": "scholarship",
+      "accepted": ["grant"]
+    },
+    {
+      "id": "b1-word-attend-verb",
+      "word": "attend",
+      "partOfSpeech": "verb",
+      "definition": "to go to a class, a school, a meeting or an event",
+      "translation": "asistir a",
+      "example": "Students must ___ at least 80% of the classes to take the final exam.",
+      "answer": "attend"
+    },
+    {
+      "id": "b1-word-primary-adj",
+      "word": "primary",
+      "partOfSpeech": "adjective",
+      "definition": "connected with the education of children from about 6 to 12 years old",
+      "translation": "primaria (educación)",
+      "example": "My little brother is seven and goes to the ___ school near our house.",
+      "answer": "primary",
+      "accepted": ["elementary"]
+    },
+    {
+      "id": "b1-word-secondary-adj",
+      "word": "secondary",
+      "partOfSpeech": "adjective",
+      "definition": "connected with the education of young people from about 12 to 18 years old",
+      "translation": "secundaria (educación)",
+      "example": "After ___ school, she wants to go to university to study law.",
+      "answer": "secondary",
+      "accepted": ["high"]
+    },
+    {
+      "id": "b1-word-absent-adj",
+      "word": "absent",
+      "partOfSpeech": "adjective",
+      "definition": "not in the place where you should be, for example at school or at work",
+      "translation": "ausente",
+      "example": "Three students were ___ today because they had the flu.",
+      "answer": "absent"
+    },
+    {
+      "id": "b1-word-degree-noun",
+      "word": "degree",
+      "partOfSpeech": "noun",
+      "definition": "the qualification you get when you finish a course at university",
+      "translation": "título universitario, grado",
+      "example": "She has a ___ in biology from the University of Seville.",
+      "answer": "degree"
+    },
+    {
+      "id": "b1-word-graduate-verb",
+      "word": "graduate",
+      "partOfSpeech": "verb",
+      "definition": "to finish your studies at a university or college and get a degree",
+      "translation": "graduarse, licenciarse",
+      "example": "After he ___ from university, he got a job in a big company.",
+      "answer": "graduated"
+    },
+    {
+      "id": "b1-word-take-notes-phrase",
+      "word": "take notes",
+      "partOfSpeech": "phrase",
+      "definition": "to write down the important points of what someone is saying",
+      "translation": "tomar apuntes",
+      "example": "Students should ___ during the lecture so they can revise later.",
+      "answer": "take notes",
+      "accepted": ["make notes"]
+    },
+    {
+      "id": "b1-word-hand-in-phrase",
+      "word": "hand in",
+      "partOfSpeech": "phrase",
+      "definition": "to give a piece of work to a teacher",
+      "translation": "entregar (un trabajo)",
+      "example": "Please ___ your essays by Friday at the latest.",
+      "answer": "hand in",
+      "accepted": ["turn in", "give in"]
+    },
+    {
+      "id": "b1-word-catch-up-phrase",
+      "word": "catch up",
+      "partOfSpeech": "phrase",
+      "definition": "to reach the same level as other people after you have missed some work",
+      "translation": "ponerse al día",
+      "example": "I was ill for two weeks, so now I have to ___ with the rest of the class.",
+      "answer": "catch up"
+    },
+    {
+      "id": "b1-word-by-heart-phrase",
+      "word": "by heart",
+      "partOfSpeech": "phrase",
+      "definition": "(to learn or know something) so well that you can say it without reading it",
+      "translation": "de memoria",
+      "example": "We had to learn the whole poem ___ and say it in front of the class.",
+      "answer": "by heart"
+    },
+    {
+      "id": "b1-word-playground-noun",
+      "word": "playground",
+      "partOfSpeech": "noun",
+      "definition": "an area outside a school where children play during their breaks",
+      "translation": "patio (de recreo)",
+      "example": "During the break, the children play football in the ___.",
+      "answer": "playground"
+    },
+    {
+      "id": "b1-word-uniform-noun",
+      "word": "uniform",
+      "partOfSpeech": "noun",
+      "definition": "special clothes that all the students of a school have to wear",
+      "translation": "uniforme",
+      "example": "At my school we had to wear a ___: a blue jumper and grey trousers.",
+      "answer": "uniform"
+    },
+    {
+      "id": "b1-word-knowledge-noun",
+      "word": "knowledge",
+      "partOfSpeech": "noun",
+      "definition": "the information and understanding that you get from studying or from experience",
+      "translation": "conocimiento(s)",
+      "example": "She has a very good ___ of European history.",
+      "answer": "knowledge"
+    },
+    {
+      "id": "b1-word-skill-noun",
+      "word": "skill",
+      "partOfSpeech": "noun",
+      "definition": "the ability to do something well, because you have learned and practised it",
+      "translation": "habilidad, destreza",
+      "example": "Reading, writing, listening and speaking are the four language ___ we practise in class.",
+      "answer": "skills"
+    },
+    {
+      "id": "b1-word-headteacher-noun",
+      "word": "headteacher",
+      "partOfSpeech": "noun",
+      "definition": "the teacher who is in charge of a school",
+      "translation": "director/a (de colegio)",
+      "example": "If you behave badly, you will be sent to the ___'s office.",
+      "answer": "headteacher",
+      "accepted": ["head teacher", "head", "principal"]
+    },
+    {
+      "id": "b1-word-essay-noun",
+      "word": "essay",
+      "partOfSpeech": "noun",
+      "definition": "a short piece of writing about a particular subject, written by a student",
+      "translation": "redacción, ensayo",
+      "example": "For homework, we have to write a 200-word ___ about our favourite film.",
+      "answer": "essay",
+      "accepted": ["composition"]
+    },
+    {
+      "id": "b1-word-certificate-noun",
+      "word": "certificate",
+      "partOfSpeech": "noun",
+      "definition": "an official document that shows you have passed an exam or finished a course",
+      "translation": "certificado, título",
+      "example": "If you pass all the parts of the exam, you get a B1 ___.",
+      "answer": "certificate"
+    }
+  ]
+}
