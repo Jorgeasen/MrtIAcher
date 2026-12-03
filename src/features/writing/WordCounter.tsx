@@ -3,9 +3,9 @@ import { countWords } from '../../domain/wordCount';
 import { wordRangeState } from './writingHelpers';
 
 const STATE_CLASS = {
-  below: 'text-amber-800',
-  within: 'text-emerald-800',
-  above: 'text-amber-800',
+  below: 'text-warning',
+  within: 'text-success',
+  above: 'text-warning',
 } as const;
 
 /** Live word count against the slot's range: guidance only, it never blocks. */
@@ -27,7 +27,7 @@ export function WordCounter({
     <p
       id={id}
       data-state={state}
-      className={`flex flex-wrap gap-x-2 text-sm tabular-nums ${STATE_CLASS[state]}`}
+      className={`flex flex-wrap gap-x-2 text-sm font-semibold tabular-nums ${STATE_CLASS[state]}`}
     >
       <span>{t('writing.counter', { count, min, max })}</span>
       {/* Only the state is announced, when it changes; the count would speak on every keystroke. */}

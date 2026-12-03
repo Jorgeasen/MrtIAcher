@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
 import { useSettings } from '../../app/settings/SettingsProvider';
@@ -9,7 +9,13 @@ import type { Attempt } from '../../data/attempts';
 import { requestPersistentStorage } from '../../data/requestPersistentStorage';
 import { useRepositories } from '../../data/RepositoryProvider';
 import { useSpeech } from '../../speech/SpeechProvider';
+import { Button } from '../../ui/Button';
+import { buttonClass } from '../../ui/buttonClass';
+import { FIELD_BASE_CLASS } from '../../ui/fieldClass';
 import { LoadError } from '../../ui/LoadError';
+import { LINK_CLASS } from '../../ui/linkClass';
+import type { HeaderSkill } from '../../ui/PageHeader';
+import { SkillFrame } from '../../ui/SkillFrame';
 import { CopyPackage } from '../grading/CopyPackage';
 import { abandoned, resumePath } from '../practice/attemptHelpers';
 import { forMock, sectionInProgress, type MockSectionMode } from '../section/sectionMock';
@@ -39,24 +45,32 @@ type View =
   | { phase: 'resume'; existing: Attempt }
   | { phase: 'run'; attempt: Attempt };
 
-const primary = 'rounded bg-indigo-600 px-4 py-2 text-white disabled:opacity-60';
-const secondary = 'rounded border border-slate-300 bg-white px-3 py-2 text-sm';
+interface HeaderProps {
+  /** The header's strip: speaking's colour, or cobalt in a mock exam. */
+  skill: HeaderSkill;
+  /** In a mock exam: where the step sits («Mock exam · activity 4 of 4»). */
+  crumb?: string | undefined;
+}
 
-function Title() {
+/** Every screen of the section: its header (the page's only h1) and the content below. */
+function SectionFrame({ skill, crumb, children }: HeaderProps & { children: ReactNode }) {
   const { t } = useTranslation();
-  return <h1 className="text-2xl font-bold">{t('speaking.section.title')}</h1>;
+  return (
+    <SkillFrame title={t('speaking.section.title')} skill={skill} crumb={crumb}>
+      {children}
+    </SkillFrame>
+  );
 }
 
 function Message({ text, backPath }: { text: string; backPath: string }) {
   const { t } = useTranslation();
   return (
-    <div className="space-y-3">
-      <Title />
+    <>
       <p>{text}</p>
-      <Link to={backPath} className="text-indigo-700 underline">
+      <Link to={backPath} className={LINK_CLASS}>
         {t('practice.back')}
       </Link>
-    </div>
+    </>
   );
 }
 
@@ -147,104 +161,107 @@ export function SpeakingSectionPage({ mock }: { mock?: MockSectionMode } = {}) {
     }
   }
 
-  // Running needs the tasks; resuming shows the problem but keeps "Discard" (see below).
-  if (view.phase === 'run' && loaded.status === 'loading') return <p>{t('common.loading')}</p>;
-  if (view.phase === 'run' && loaded.status === 'error') {
-    return <LoadError onRetry={loaded.retry} />;
-  }
+  // A section of a mock exam takes the mock's cobalt strip.
+  const header: HeaderProps = { skill: mock ? 'mock' : 'speaking', crumb: mock?.crumb };
 
-  switch (view.phase) {
-    case 'loading':
-      return <p>{t('practice.loading')}</p>;
-    case 'error':
-      return <Message text={t('practice.loadError')} backPath={backPath} />;
-    case 'conflict':
-      return (
-        <div className="space-y-3">
-          <Title />
-          <p>{t('practice.conflict')}</p>
-          <div className="flex flex-wrap gap-2">
-            <Link to={resumePath(view.existing)} className={secondary}>
-              {t('practice.continueCurrent')}
-            </Link>
-            <DiscardButton onConfirm={() => void discard(view.existing)}>
-              {t('practice.discardAndStart')}
-            </DiscardButton>
-          </div>
-        </div>
-      );
-    case 'resume': {
-      const playable =
-        loaded.status === 'ready' && resolveSpeakingTasks(view.existing, loaded.tasks) !== null;
-      return (
-        <div className="space-y-3">
-          <Title />
-          {loaded.status === 'error' ? (
-            <LoadError onRetry={loaded.retry} />
-          ) : loaded.status === 'loading' ? (
-            <p>{t('common.loading')}</p>
-          ) : (
-            <p>{t(playable ? 'speaking.section.inProgress' : 'section.unavailableTasks')}</p>
-          )}
-          <div className="flex flex-wrap gap-2">
-            {playable && (
-              <button
-                type="button"
-                className={primary}
-                onClick={() => setView({ phase: 'run', attempt: view.existing })}
-              >
-                {t('section.continue')}
-              </button>
-            )}
-            <DiscardButton onConfirm={() => void discard(view.existing)}>
-              {t('section.discard')}
-            </DiscardButton>
-          </div>
-        </div>
-      );
-    }
-    case 'run': {
-      const tasks = resolveSpeakingTasks(view.attempt, loaded.tasks);
-      if (!tasks) return <Message text={t('section.unavailableTasks')} backPath={backPath} />;
+  if (view.phase === 'run' && loaded.status === 'ready') {
+    const tasks = resolveSpeakingTasks(view.attempt, loaded.tasks);
+    if (tasks) {
       return (
         <SectionRunner
           key={view.attempt.id}
           attempt={view.attempt}
           tasks={tasks}
+          header={header}
           onFinished={mock?.onFinished}
         />
       );
     }
-    case 'idle':
-      return (
-        <div className="space-y-4">
-          <Title />
-          <p>{t('speaking.section.intro', { minutes: speakingSectionPrepMinutes(level) })}</p>
-          {problem && (
-            <p role="alert" className="text-sm text-red-700">
-              {t(problem === 'noContent' ? 'section.noContent' : 'section.startError')}
-            </p>
-          )}
-          <button
-            type="button"
-            disabled={starting}
-            className={primary}
-            onClick={() => void start()}
-          >
-            {starting ? t('speaking.section.starting') : t('speaking.section.start')}
-          </button>
-        </div>
-      );
   }
+
+  const body = ((): ReactNode => {
+    // Running needs the tasks; resuming shows the problem but keeps "Discard" (see below).
+    if (view.phase === 'run' && loaded.status === 'loading') return <p>{t('common.loading')}</p>;
+    if (view.phase === 'run' && loaded.status === 'error') {
+      return <LoadError onRetry={loaded.retry} />;
+    }
+
+    switch (view.phase) {
+      case 'loading':
+        return <p>{t('practice.loading')}</p>;
+      case 'error':
+        return <Message text={t('practice.loadError')} backPath={backPath} />;
+      case 'conflict':
+        return (
+          <>
+            <p>{t('practice.conflict')}</p>
+            <div className="flex flex-wrap items-start gap-2">
+              <Link to={resumePath(view.existing)} className={buttonClass('secondary', 'sm')}>
+                {t('practice.continueCurrent')}
+              </Link>
+              <DiscardButton onConfirm={() => void discard(view.existing)}>
+                {t('practice.discardAndStart')}
+              </DiscardButton>
+            </div>
+          </>
+        );
+      case 'resume': {
+        const playable =
+          loaded.status === 'ready' && resolveSpeakingTasks(view.existing, loaded.tasks) !== null;
+        return (
+          <>
+            {loaded.status === 'error' ? (
+              <LoadError onRetry={loaded.retry} />
+            ) : loaded.status === 'loading' ? (
+              <p>{t('common.loading')}</p>
+            ) : (
+              <p>{t(playable ? 'speaking.section.inProgress' : 'section.unavailableTasks')}</p>
+            )}
+            <div className="flex flex-wrap items-start gap-2">
+              {playable && (
+                <Button onClick={() => setView({ phase: 'run', attempt: view.existing })}>
+                  {t('section.continue')}
+                </Button>
+              )}
+              <DiscardButton onConfirm={() => void discard(view.existing)}>
+                {t('section.discard')}
+              </DiscardButton>
+            </div>
+          </>
+        );
+      }
+      case 'run':
+        // With its tasks it returned above: here only tasks that are gone.
+        return <Message text={t('section.unavailableTasks')} backPath={backPath} />;
+      case 'idle':
+        return (
+          <>
+            <p>{t('speaking.section.intro', { minutes: speakingSectionPrepMinutes(level) })}</p>
+            {problem && (
+              <p role="alert" className="text-sm font-semibold text-danger">
+                {t(problem === 'noContent' ? 'section.noContent' : 'section.startError')}
+              </p>
+            )}
+            <Button disabled={starting} className="w-full sm:w-auto" onClick={() => void start()}>
+              {starting ? t('speaking.section.starting') : t('speaking.section.start')}
+            </Button>
+          </>
+        );
+    }
+  })();
+
+  return <SectionFrame {...header}>{body}</SectionFrame>;
 }
 
 function SectionRunner({
   attempt,
   tasks,
+  header,
   onFinished,
 }: {
   attempt: Attempt;
   tasks: ResolvedSpeakingTask[];
+  header: HeaderProps;
   /** Mock mode: called once instead of going to the marks. */
   onFinished?: (attempt: Attempt) => void;
 }) {
@@ -297,12 +314,12 @@ function SectionRunner({
 
   const pass =
     voicePass === undefined ? (
-      <p className="text-sm text-slate-600">
+      <p className="text-sm text-warning">
         {t('speaking.rubricMissing', { level: attempt.level })}
       </p>
     ) : (
       <div className="space-y-1">
-        <p className="text-sm text-slate-600">{t('speaking.section.passHint')}</p>
+        <p className="text-sm text-ink/75">{t('speaking.section.passHint')}</p>
         <CopyPackage
           text={voicePass}
           label={t('speaking.copyPass')}
@@ -314,39 +331,38 @@ function SectionRunner({
   const notes = (
     <section className="space-y-1">
       <label className="block space-y-1">
-        <span className="font-medium">{t('speaking.notes')}</span>
+        <span className="font-semibold">{t('speaking.notes')}</span>
         <textarea
           value={session.notes}
           onChange={(e) => session.setNotes(e.target.value)}
           rows={5}
-          className="block w-full rounded border border-slate-300 p-2"
+          className={`${FIELD_BASE_CLASS} block w-full p-2`}
         />
       </label>
-      <p className="text-sm text-slate-600">{t('speaking.notesHint')}</p>
+      <p className="text-sm text-ink/75">{t('speaking.notesHint')}</p>
     </section>
   );
 
   if (phase === 'prep') {
     return (
-      <div className="space-y-4">
-        <Title />
+      <SectionFrame {...header}>
         <div className="flex flex-wrap items-center gap-3">
           {session.prepRemainingMs > 0 ? (
             <>
-              <p role="timer" className="text-lg font-semibold tabular-nums">
+              <p role="timer" className="text-lg font-extrabold tabular-nums">
                 {t('speaking.prepTime', { time: formatClock(session.prepRemainingMs) })}
               </p>
-              <button type="button" className={secondary} onClick={session.skipPrep}>
+              <Button variant="secondary" size="sm" onClick={session.skipPrep}>
                 {t('speaking.skipPrep')}
-              </button>
+              </Button>
             </>
           ) : (
-            <p className="font-medium">{t('speaking.prepOver')}</p>
+            <p className="font-semibold">{t('speaking.prepOver')}</p>
           )}
         </div>
         {tasks.map(({ task, spec }, i) => (
           <section key={task.id} aria-labelledby={`section-card-${i}`} className="space-y-2">
-            <h2 id={`section-card-${i}`} className="text-lg font-semibold">
+            <h2 id={`section-card-${i}`} className="text-lg leading-snug font-extrabold">
               {t('speaking.section.cardHeading', { n: i + 1, title: task.title })}
             </h2>
             <SpeakingCard task={task} spec={spec} />
@@ -356,7 +372,7 @@ function SectionRunner({
         {pass}
         <section className="space-y-2">
           <div className="space-y-1">
-            <label className="flex items-center gap-2">
+            <label className="flex min-h-11 items-center gap-2">
               <input
                 type="checkbox"
                 checked={record}
@@ -365,21 +381,21 @@ function SectionRunner({
               />
               {t('speaking.record')}
             </label>
-            <p className="text-sm text-amber-800">{t('speaking.recordWarning')}</p>
+            <p className="text-sm text-warning">{t('speaking.recordWarning')}</p>
           </div>
           {record && !recordingSupported && (
-            <p className="text-sm text-amber-800">{t('speaking.recordingUnsupported')}</p>
+            <p className="text-sm text-warning">{t('speaking.recordingUnsupported')}</p>
           )}
           {session.prepRemainingMs === 0 && (
             <>
-              <button type="button" className={primary} onClick={startConversation}>
+              <Button className="w-full sm:w-auto" onClick={startConversation}>
                 {t('speaking.section.startConversation')}
-              </button>
-              <p className="text-sm text-slate-600">{t('speaking.section.startHint')}</p>
+              </Button>
+              <p className="text-sm text-ink/75">{t('speaking.section.startHint')}</p>
             </>
           )}
         </section>
-      </div>
+      </SectionFrame>
     );
   }
 
@@ -389,10 +405,9 @@ function SectionRunner({
     const guideMs = (entry.spec.speakingMinutesMax ?? 0) * MINUTE_MS;
     const remaining = Math.min(guideMs, Math.max(0, guideMs - (session.now - taskStartedAt)));
     return (
-      <div className="space-y-4">
-        <Title />
+      <SectionFrame {...header}>
         <section aria-labelledby="section-current" className="space-y-3">
-          <h2 id="section-current" className="text-xl font-semibold">
+          <h2 id="section-current" className="text-xl leading-snug font-extrabold">
             {t('speaking.section.current', {
               n: current + 1,
               total: tasks.length,
@@ -400,48 +415,45 @@ function SectionRunner({
             })}
           </h2>
           <div className="flex flex-wrap items-center gap-3">
-            <p role="timer" className="text-lg font-semibold tabular-nums">
+            <p role="timer" className="text-lg font-extrabold tabular-nums">
               {t('speaking.section.guide', { time: formatClock(remaining) })}
             </p>
             <RecordingIndicator state={recordingState} transcribing={false} />
           </div>
           {remaining === 0 && (
-            <p role="status" className="text-sm text-amber-800">
+            <p role="status" className="text-sm font-semibold text-warning">
               {t('speaking.section.guideOver')}
             </p>
           )}
           <SpeakingProblems recordingState={recordingState} transcriptState="off" />
-          <p className="font-medium">{entry.task.title}</p>
+          <p className="font-semibold">{entry.task.title}</p>
           <SpeakingCard task={entry.task} spec={entry.spec} />
         </section>
         {notes}
         <div className="flex flex-wrap gap-2">
           {current < tasks.length - 1 && (
-            <button type="button" className={secondary} onClick={nextTask}>
+            <Button variant="secondary" onClick={nextTask}>
               {t('speaking.section.next')}
-            </button>
+            </Button>
           )}
-          <button
-            type="button"
-            className={primary}
-            disabled={session.stopping}
-            onClick={() => void session.stopSpeaking()}
-          >
+          <Button disabled={session.stopping} onClick={() => void session.stopSpeaking()}>
             {session.stopping ? t('speaking.stopping') : t('speaking.section.finish')}
-          </button>
+          </Button>
         </div>
         {pass}
-      </div>
+      </SectionFrame>
     );
   }
 
   return (
-    <div className="space-y-4">
-      <Title />
-      <h2 className="text-xl font-semibold">{t('speaking.section.done')}</h2>
+    <SectionFrame {...header}>
+      <h2 className="text-xl font-extrabold">{t('speaking.section.done')}</h2>
       {keepScreen && (
-        <div role="alert" className="space-y-2 rounded border border-red-300 bg-red-50 p-3">
-          <p className="text-sm text-red-800">{t('speaking.saveFailed')}</p>
+        <div
+          role="alert"
+          className="space-y-2 rounded-xl border border-danger/30 bg-danger-soft p-3"
+        >
+          <p className="text-sm font-semibold text-danger">{t('speaking.saveFailed')}</p>
           {session.downloadUrl && (
             <a
               href={session.downloadUrl}
@@ -449,7 +461,7 @@ function SectionRunner({
                 attempt.tasks[0]?.taskId ?? attempt.id,
                 session.recording?.mimeType ?? '',
               )}
-              className="inline-block text-indigo-700 underline"
+              className={`inline-block ${LINK_CLASS}`}
             >
               {t('speaking.download')}
             </a>
@@ -458,17 +470,17 @@ function SectionRunner({
       )}
       {session.saveFailed && (
         <div role="alert" className="space-y-2">
-          <p className="text-sm text-red-700">{t('speaking.attemptSaveError')}</p>
-          <button type="button" className={secondary} onClick={session.retrySave}>
+          <p className="text-sm font-semibold text-danger">{t('speaking.attemptSaveError')}</p>
+          <Button variant="secondary" size="sm" onClick={session.retrySave}>
             {t('speaking.retry')}
-          </button>
+          </Button>
         </div>
       )}
       {finished && (
-        <button type="button" className={primary} onClick={() => leave(finished)}>
+        <Button className="w-full sm:w-auto" onClick={() => leave(finished)}>
           {t(onFinished ? 'mock.backToMock' : 'speaking.toMarks')}
-        </button>
+        </Button>
       )}
-    </div>
+    </SectionFrame>
   );
 }

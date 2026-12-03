@@ -107,7 +107,7 @@ test('section: time runs out, the text is handed in as it was and the grade is p
   await page.clock.install();
   await page.goto('#/writing/section');
   await page.getByRole('button', { name: 'Start section' }).click();
-  await expect(page.getByText('Task 1 of 2')).toBeVisible();
+  await expect(page.getByText(/Task 1 of 2/)).toBeVisible();
   await expect(page.getByRole('timer')).toBeVisible();
 
   await answerBox(page).fill(SAMPLE);

@@ -2,11 +2,16 @@ import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TaskSpec } from '../../content/examSpec';
 import type { WritingTaskContent } from '../../content/writingContent';
+import { Card } from '../../ui/Card';
+import { FIELD_BASE_CLASS } from '../../ui/fieldClass';
 import { InfographicCard } from './InfographicCard';
 import { WordCounter } from './WordCounter';
 import type { WritingMedium } from './writingHelpers';
 
-/** One writing task: instructions, points, (coproduction) message and infographic, answer area. */
+/**
+ * One writing task: instructions, points, (coproduction) message and infographic, answer area.
+ * The task's title is in the page header.
+ */
 export function WritingTaskView({
   task,
   spec,
@@ -27,37 +32,39 @@ export function WritingTaskView({
   const counterId = useId();
   const min = spec.wordsMin ?? 0;
   const max = spec.wordsMax ?? 0;
-  const block = 'rounded border border-slate-200 bg-white p-3';
-  const summary = 'cursor-pointer font-semibold';
+  const summary = 'cursor-pointer font-extrabold';
 
   return (
     <div className="space-y-4">
-      <h2 className="text-lg font-semibold">{task.title}</h2>
-      <p>{task.instructions}</p>
-      <ul className="list-disc space-y-1 pl-5">
-        {task.points.map((point) => (
-          <li key={point}>{point}</li>
-        ))}
-      </ul>
+      <Card className="space-y-3">
+        <p>{task.instructions}</p>
+        <ul className="list-disc space-y-1 pl-5">
+          {task.points.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+      </Card>
 
       {task.type === 'written-coproduction-mediation' && (
         <>
-          <p className="text-sm text-slate-700">{task.mediationFocus}</p>
-          <details open className={block}>
-            <summary className={summary}>{t('writing.message')}</summary>
-            <div className="mt-2 space-y-1 break-words">
-              <p className="text-sm text-slate-600">
-                {t('writing.messageFrom', { from: task.input.from })}
-              </p>
-              {task.input.subject && (
-                <p className="text-sm text-slate-600">
-                  {t('writing.messageSubject', { subject: task.input.subject })}
+          <p className="text-sm text-ink/75">{task.mediationFocus}</p>
+          <Card>
+            <details open>
+              <summary className={summary}>{t('writing.message')}</summary>
+              <div className="mt-2 space-y-1 break-words">
+                <p className="text-sm text-ink/75">
+                  {t('writing.messageFrom', { from: task.input.from })}
                 </p>
-              )}
-              <p className="whitespace-pre-line">{task.input.body}</p>
-            </div>
-          </details>
-          <details open className={block}>
+                {task.input.subject && (
+                  <p className="text-sm text-ink/75">
+                    {t('writing.messageSubject', { subject: task.input.subject })}
+                  </p>
+                )}
+                <p className="whitespace-pre-line">{task.input.body}</p>
+              </div>
+            </details>
+          </Card>
+          <details open>
             <summary className={summary}>{t('writing.infographic')}</summary>
             <div className="mt-2">
               <InfographicCard infographic={task.infographic} />
@@ -67,13 +74,13 @@ export function WritingTaskView({
       )}
 
       {medium === 'paper' ? (
-        <div className="space-y-1 rounded border border-amber-300 bg-amber-50 p-3">
+        <div className="space-y-1 rounded-xl border border-warning/30 bg-warning-soft p-4">
           <p>{t('writing.paperNotice')}</p>
           <p className="text-sm">{t('writing.paperTarget', { min, max })}</p>
         </div>
       ) : (
         <div className="space-y-1">
-          <label htmlFor={answerId} className="font-medium">
+          <label htmlFor={answerId} className="font-semibold">
             {t('writing.answer')}
           </label>
           <textarea
@@ -87,7 +94,7 @@ export function WritingTaskView({
             autoCapitalize="off"
             autoComplete="off"
             rows={12}
-            className="block min-h-[50vh] w-full rounded border border-slate-300 p-2 text-base disabled:bg-slate-100"
+            className={`${FIELD_BASE_CLASS} block min-h-[50vh] w-full p-3 text-base`}
           />
           <WordCounter id={counterId} text={text} min={min} max={max} />
         </div>

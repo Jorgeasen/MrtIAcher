@@ -11,7 +11,9 @@ import {
   SPEAKING_SECTION_MAX,
   speakingSectionMark,
 } from '../../domain/speakingScore';
+import { Card } from '../../ui/Card';
 import { formatMark } from '../../ui/formatMark';
+import { MarkBar } from '../../ui/MarkBar';
 import { BandList } from '../grading/PasteMarks';
 import { MEDIATION_PART_MAX, MediationMark } from '../mediation/MediationMark';
 import { buildMarkContext } from '../progress/markContext';
@@ -60,19 +62,17 @@ export function SpeakingResults({
         const headingId = `${id}-task-${i}`;
         const max = task.criteria.length * BAND_MAX;
         return (
-          <section
-            key={task.taskId}
-            aria-labelledby={headingId}
-            className="space-y-2 rounded border border-slate-200 p-3"
-          >
-            <h2 id={headingId} className="text-lg font-semibold">
+          <Card as="section" key={task.taskId} aria-labelledby={headingId} className="space-y-2">
+            <h2 id={headingId} className="text-lg leading-snug font-extrabold">
               {task.title}
             </h2>
             {points === undefined || !grading ? (
               <>
-                <p className="text-slate-600">{t('writing.grading.pending')}</p>
+                <p className="text-ink/75">{t('writing.grading.pending')}</p>
                 {waitsForSelf(task, grading) && (
-                  <p className="text-sm text-amber-800">{t('speaking.grading.pendingSelf')}</p>
+                  <p className="text-sm font-semibold text-warning">
+                    {t('speaking.grading.pendingSelf')}
+                  </p>
                 )}
               </>
             ) : (
@@ -83,7 +83,7 @@ export function SpeakingResults({
                 />
                 <SelfAssessedList task={task} grading={grading} />
                 {task.type === 'oral-mediation' ? (
-                  <p className="font-medium">
+                  <p className="font-extrabold">
                     {t('speaking.results.oralMediation', {
                       points: number(points),
                       max: MEDIATION_PART_MAX,
@@ -91,10 +91,10 @@ export function SpeakingResults({
                   </p>
                 ) : (
                   <>
-                    <p className="font-medium">
+                    <p className="font-extrabold">
                       {t('writing.grading.total', { points: number(points), max })}
                     </p>
-                    <p className="font-medium">
+                    <p className="font-semibold">
                       {t('speaking.results.doubled', {
                         points: number(points * SPEAKING_MARKERS),
                         max: max * SPEAKING_MARKERS,
@@ -103,8 +103,8 @@ export function SpeakingResults({
                   </>
                 )}
                 {grading.feedback && (
-                  <details className="rounded border border-slate-200 p-2">
-                    <summary className="cursor-pointer font-medium">
+                  <details className="rounded-lg bg-canvas p-3">
+                    <summary className="cursor-pointer font-semibold">
                       {t('writing.grading.feedback')}
                     </summary>
                     <p className="mt-2 text-sm break-words whitespace-pre-wrap">
@@ -114,14 +114,17 @@ export function SpeakingResults({
                 )}
               </>
             )}
-          </section>
+          </Card>
         );
       })}
 
       {speakingMark !== undefined && monologue && dialogue && (
-        <div className="space-y-1 rounded border border-slate-300 bg-slate-50 p-3">
+        <Card elevated className="space-y-2">
           {speakingMark === 'pending' ? (
-            <p className="text-lg font-semibold">{t('speaking.results.speakingPending')}</p>
+            <>
+              <p className="text-lg font-extrabold">{t('speaking.results.speakingPending')}</p>
+              <MarkBar mark="pending" min={min} />
+            </>
           ) : (
             <>
               <p>
@@ -132,17 +135,20 @@ export function SpeakingResults({
                   max: SPEAKING_SECTION_MAX,
                 })}
               </p>
-              <p className="text-lg font-semibold">
+              <p className="text-lg font-extrabold">
                 {t('speaking.results.speakingMark', { mark: number(speakingMark) })}
               </p>
-              <p className={speakingMark >= min ? 'text-green-800' : 'text-red-700'}>
+              <MarkBar mark={speakingMark} min={min} />
+              <p
+                className={`font-extrabold ${speakingMark >= min ? 'text-success' : 'text-danger'}`}
+              >
                 {speakingMark >= min
                   ? t('writing.grading.passed', { min: number(min) })
                   : t('writing.grading.failed', { min: number(min) })}
               </p>
             </>
           )}
-        </div>
+        </Card>
       )}
 
       {mediation && <CombinedMediation level={attempt.level} oral={mediation.points} />}

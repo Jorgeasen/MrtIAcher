@@ -1,17 +1,21 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import type { TaskSpec } from '../../content/examSpec';
 import { getExamSpec } from '../../content/examSpecs';
 import { useTaskContent } from '../../content/useTaskContent';
 import type { WritingTaskContent } from '../../content/writingContent';
+import { buttonClass } from '../../ui/buttonClass';
 import { LoadError } from '../../ui/LoadError';
+import { LINK_CLASS } from '../../ui/linkClass';
+import { SkillFrame } from '../../ui/SkillFrame';
 import type { Attempt } from '../../data/attempts';
 import { requestPersistentStorage } from '../../data/requestPersistentStorage';
 import { useRepositories } from '../../data/RepositoryProvider';
 import { abandoned, resumePath } from '../practice/attemptHelpers';
 import { ClockBadge, SubmitProblem } from '../section/SectionChrome';
 import { useSectionClock } from '../section/useSectionClock';
+import { taskCrumb, writingChips } from '../tasks/taskHeader';
 import { useWritingAttempt } from './useWritingAttempt';
 import { DiscardButton, HandInButton, TextSaveWarning } from './WritingChrome';
 import {
@@ -22,15 +26,25 @@ import {
 } from './writingHelpers';
 import { WritingTaskView } from './WritingTaskView';
 
+/** A screen of the writing practice without its task on show (loading, conflict, a problem). */
+function Frame({ children }: { children: ReactNode }) {
+  const { t } = useTranslation();
+  return (
+    <SkillFrame title={t('nav.writing')} skill="writing">
+      {children}
+    </SkillFrame>
+  );
+}
+
 function Message({ text }: { text: string }) {
   const { t } = useTranslation();
   return (
-    <div className="space-y-3">
+    <Frame>
       <p>{text}</p>
-      <Link to="/writing" className="text-indigo-700 underline">
+      <Link to="/writing" className={LINK_CLASS}>
         {t('practice.back')}
       </Link>
-    </div>
+    </Frame>
   );
 }
 
@@ -39,8 +53,20 @@ export function WritingPracticePage() {
   const { taskId } = useParams();
   const [search] = useSearchParams();
   const loaded = useTaskContent(taskId ? [taskId] : []);
-  if (loaded.status === 'loading') return <p>{t('common.loading')}</p>;
-  if (loaded.status === 'error') return <LoadError onRetry={loaded.retry} />;
+  if (loaded.status === 'loading') {
+    return (
+      <Frame>
+        <p>{t('common.loading')}</p>
+      </Frame>
+    );
+  }
+  if (loaded.status === 'error') {
+    return (
+      <Frame>
+        <LoadError onRetry={loaded.retry} />
+      </Frame>
+    );
+  }
   const task = taskId ? loaded.tasks.getWriting(taskId) : undefined;
   const spec = task && writingTaskSpec(task.level, task.slot);
   if (!task || !spec) return <Message text={t('practice.notFound')} />;
@@ -112,25 +138,28 @@ function PracticeRunner({
     }
   }
 
-  if (!start) return <p>{t('practice.loading')}</p>;
+  if (!start) {
+    return (
+      <Frame>
+        <p>{t('practice.loading')}</p>
+      </Frame>
+    );
+  }
   if (start.phase === 'error') return <Message text={t('practice.loadError')} />;
   if (start.phase === 'conflict') {
     const { existing } = start;
     return (
-      <div className="space-y-3">
+      <Frame>
         <p>{t('practice.conflict')}</p>
-        <div className="flex flex-wrap gap-2">
-          <Link
-            to={resumePath(existing)}
-            className="rounded border border-slate-300 bg-white px-3 py-2 text-sm"
-          >
+        <div className="flex flex-wrap items-start gap-2">
+          <Link to={resumePath(existing)} className={buttonClass('secondary', 'sm')}>
             {t('practice.continueCurrent')}
           </Link>
           <DiscardButton onConfirm={() => void discardAndStart(existing)}>
             {t('practice.discardAndStart')}
           </DiscardButton>
         </div>
-      </div>
+      </Frame>
     );
   }
   return (
@@ -166,9 +195,14 @@ function PracticeBody({
   const minutes = (getExamSpec(attempt.level).activities.writing.durationMinutes ?? 0) / 2;
 
   return (
-    <div className="space-y-4">
+    <SkillFrame
+      skill="writing"
+      crumb={taskCrumb(task, t)}
+      title={task.title}
+      chips={writingChips(task, spec, t)}
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <label className="flex items-center gap-2">
+        <label className="flex min-h-11 items-center gap-2">
           <input
             type="checkbox"
             checked={timerStart !== undefined}
@@ -190,7 +224,7 @@ function PracticeBody({
       <TextSaveWarning visible={saveFailed} />
       <SubmitProblem visible={submitFailed} disabled={submitting} onRetry={() => void submit()} />
       <HandInButton submitting={submitting} onConfirm={() => void submit()} />
-    </div>
+    </SkillFrame>
   );
 }
 
@@ -200,7 +234,9 @@ function PracticeClock({ startedAt, minutes }: { startedAt: number; minutes: num
   return (
     <div className="space-y-1">
       <ClockBadge clock={clock} />
-      {clock.expired && <p className="text-sm text-amber-800">{t('writing.practiceTimeUp')}</p>}
+      {clock.expired && (
+        <p className="text-sm font-semibold text-warning">{t('writing.practiceTimeUp')}</p>
+      )}
     </div>
   );
 }

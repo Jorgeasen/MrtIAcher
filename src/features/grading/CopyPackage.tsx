@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Button } from '../../ui/Button';
+import { FIELD_BASE_CLASS } from '../../ui/fieldClass';
 
 type CopyState = 'idle' | 'copied' | 'failed';
 
@@ -37,23 +39,17 @@ export function CopyPackage({
 
   return (
     <div className="space-y-2">
-      <button
-        type="button"
-        className="rounded bg-indigo-600 px-4 py-2 text-white"
-        onClick={() => void copy()}
-      >
-        {label ?? t('writing.grading.copy')}
-      </button>
+      <Button onClick={() => void copy()}>{label ?? t('writing.grading.copy')}</Button>
       {state === 'copied' && (
-        <p role="status" className="text-sm text-green-800">
+        <p role="status" className="text-sm font-semibold text-success">
           {t('writing.grading.copied')}
         </p>
       )}
       {state === 'failed' && (
         <div className="space-y-2">
-          <p className="text-sm text-amber-800">{t('writing.grading.copyFailed')}</p>
+          <p className="text-sm font-semibold text-warning">{t('writing.grading.copyFailed')}</p>
           <label className="block space-y-1">
-            <span className="text-sm font-medium">
+            <span className="text-sm font-semibold">
               {boxLabel ?? t('writing.grading.packageLabel')}
             </span>
             <textarea
@@ -61,12 +57,12 @@ export function CopyPackage({
               readOnly
               value={text}
               rows={8}
-              className="block w-full rounded border border-slate-300 p-2 font-mono text-xs"
+              className={`${FIELD_BASE_CLASS} block w-full p-2 font-mono text-xs`}
             />
           </label>
-          <button
-            type="button"
-            className="rounded border border-slate-300 bg-white px-3 py-2 text-sm"
+          <Button
+            variant="secondary"
+            size="sm"
             onClick={() => {
               box.current?.focus();
               box.current?.select();
@@ -75,7 +71,7 @@ export function CopyPackage({
             }}
           >
             {t('writing.grading.selectAll')}
-          </button>
+          </Button>
         </div>
       )}
     </div>

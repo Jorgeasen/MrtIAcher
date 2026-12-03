@@ -314,6 +314,7 @@
     "infographicSource": "Fuente: {{source}}",
     "answer": "Tu respuesta",
     "paperNotice": "Escribe tu respuesta a mano en papel. Al entregarla, el paquete de corrección te pedirá que adjuntes una foto.",
+    "wordsChip": "{{min}}–{{max}} palabras",
     "paperTarget": "Objetivo: {{min}}–{{max}} palabras",
     "paper": "Lo escribo a mano",
     "paperHint": "En la sección completa se aplica a las dos tareas.",

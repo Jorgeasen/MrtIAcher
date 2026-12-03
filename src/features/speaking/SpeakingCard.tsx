@@ -1,6 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import type { TaskSpec } from '../../content/examSpec';
 import type { SpeakingTaskContent } from '../../content/speakingContent';
+import { Card } from '../../ui/Card';
+import { Chip } from '../../ui/Chip';
+import { skillTheme } from '../../ui/skills';
 import { speakingMinutesRange } from './speakingHelpers';
 import { InfographicCard } from '../writing/InfographicCard';
 
@@ -12,13 +15,15 @@ import { InfographicCard } from '../writing/InfographicCard';
 export function SpeakingCard({ task, spec }: { task: SpeakingTaskContent; spec?: TaskSpec }) {
   const { t, i18n } = useTranslation();
   const minutes = spec ? speakingMinutesRange(spec, i18n.language) : null;
-  const label = 'text-sm font-semibold text-slate-700';
+  const theme = skillTheme(task.activity);
+  const label = `text-sm font-extrabold ${theme.accent}`;
   return (
-    <section className="min-w-0 space-y-3 break-words rounded border border-slate-200 bg-white p-3">
-      <p className="text-sm text-slate-600">{t(`taskType.${task.type}`)}</p>
-      {minutes && (
-        <p className="text-sm font-medium">{t('speaking.card.speakingTime', { minutes })}</p>
-      )}
+    <Card as="section" className="min-w-0 space-y-3 overflow-hidden break-words">
+      <div aria-hidden="true" className={`-mx-4 -mt-4 h-1.5 ${theme.strip}`} />
+      <div className="flex flex-wrap items-center gap-1.5">
+        <Chip>{t(`taskType.${task.type}`)}</Chip>
+        {minutes && <Chip>{t('speaking.card.speakingTime', { minutes })}</Chip>}
+      </div>
       <p>{task.instructions}</p>
       {task.type === 'oral-monologue' && (
         <div className="space-y-1">
@@ -67,6 +72,6 @@ export function SpeakingCard({ task, spec }: { task: SpeakingTaskContent; spec?:
           <InfographicCard infographic={task.infographic} />
         </>
       )}
-    </section>
+    </Card>
   );
 }

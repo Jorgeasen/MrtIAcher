@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import type { WritingCoproductionContent } from '../../content/writingContent';
+import { Card } from '../../ui/Card';
 
+/** The infographic of a mediation task: a card with the mediation strip on top. */
 export function InfographicCard({
   infographic,
 }: {
@@ -8,12 +10,13 @@ export function InfographicCard({
 }) {
   const { t } = useTranslation();
   return (
-    <div className="min-w-0 space-y-3 break-words rounded border border-sky-200 bg-sky-50 p-3">
-      <h3 className="text-base font-semibold">{infographic.title}</h3>
+    <Card className="min-w-0 space-y-3 overflow-hidden break-words">
+      <div aria-hidden="true" className="-mx-4 -mt-4 h-1.5 bg-skill-mediation-accent" />
+      <h3 className="text-base font-extrabold">{infographic.title}</h3>
       <div className="grid gap-3 sm:grid-cols-2">
         {infographic.sections.map((section) => (
-          <section key={section.heading} className="rounded bg-white p-2">
-            <h4 className="font-medium">{section.heading}</h4>
+          <section key={section.heading} className="rounded-lg bg-skill-mediation/40 p-3">
+            <h4 className="font-semibold">{section.heading}</h4>
             <ul className="list-disc space-y-1 pl-5 text-sm">
               {section.facts.map((fact) => (
                 <li key={fact}>{fact}</li>
@@ -22,9 +25,9 @@ export function InfographicCard({
           </section>
         ))}
       </div>
-      <p className="text-xs text-slate-600">
+      <p className="text-xs text-ink/75">
         {t('writing.infographicSource', { source: infographic.source })}
       </p>
-    </div>
+    </Card>
   );
 }

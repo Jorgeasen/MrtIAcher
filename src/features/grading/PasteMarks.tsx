@@ -2,6 +2,9 @@ import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CriterionId } from '../../domain/grading';
 import { parseMarksBlocks, type MarksError, type ParsedTask } from '../../prompts/marksBlock';
+import { Button } from '../../ui/Button';
+import { Card } from '../../ui/Card';
+import { FIELD_BASE_CLASS } from '../../ui/fieldClass';
 import { formatMark } from '../../ui/formatMark';
 import type { GradingSource } from './gradingHelpers';
 import { ManualMarks, type BandMarks } from './ManualMarks';
@@ -105,7 +108,7 @@ export function PasteMarks({ tasks, onSave }: { tasks: GradingTaskInfo[]; onSave
   return (
     <div className="space-y-3">
       <label className="block space-y-1">
-        <span className="font-medium">{t('writing.grading.answer')}</span>
+        <span className="font-semibold">{t('writing.grading.answer')}</span>
         <textarea
           value={text}
           onChange={(e) => {
@@ -113,22 +116,17 @@ export function PasteMarks({ tasks, onSave }: { tasks: GradingTaskInfo[]; onSave
             setReading(undefined);
           }}
           rows={8}
-          className="block w-full rounded border border-slate-300 p-2 text-sm"
+          className={`${FIELD_BASE_CLASS} block w-full p-2 text-sm`}
         />
       </label>
-      <button
-        type="button"
-        disabled={text.trim() === ''}
-        className="rounded border border-slate-300 bg-white px-3 py-2 text-sm disabled:opacity-60"
-        onClick={read}
-      >
+      <Button variant="secondary" disabled={text.trim() === ''} onClick={read}>
         {t('writing.grading.read')}
-      </button>
+      </Button>
 
       {reading && (
         <div className="space-y-3">
           {reading.foreignTaskIds.length > 0 && (
-            <p role="status" className="text-sm text-amber-800">
+            <p role="status" className="text-sm font-semibold text-warning">
               {t('writing.grading.foreign', { ids: reading.foreignTaskIds.join(', ') })}
             </p>
           )}
@@ -137,12 +135,13 @@ export function PasteMarks({ tasks, onSave }: { tasks: GradingTaskInfo[]; onSave
             if (!task) return null;
             const headingId = `${id}-task-${i}`;
             return (
-              <section
+              <Card
+                as="section"
                 key={task.taskId}
                 aria-labelledby={headingId}
-                className="space-y-2 rounded border border-slate-200 p-3"
+                className="space-y-2"
               >
-                <h3 id={headingId} className="font-semibold">
+                <h3 id={headingId} className="font-extrabold">
                   {task.title}
                 </h3>
                 {parsed.ok ? (
@@ -152,8 +151,10 @@ export function PasteMarks({ tasks, onSave }: { tasks: GradingTaskInfo[]; onSave
                   </>
                 ) : (
                   <>
-                    <p className="text-sm text-amber-800">{t('writing.grading.notReadCleanly')}</p>
-                    <ul className="list-disc space-y-1 pl-5 text-sm text-red-700">
+                    <p className="text-sm font-semibold text-warning">
+                      {t('writing.grading.notReadCleanly')}
+                    </p>
+                    <ul className="list-disc space-y-1 pl-5 text-sm text-danger">
                       {parsed.errors.map((error) => (
                         <li key={errorKey(error)}>
                           <ErrorText error={error} />
@@ -161,7 +162,7 @@ export function PasteMarks({ tasks, onSave }: { tasks: GradingTaskInfo[]; onSave
                       ))}
                     </ul>
                     {saved.has(task.taskId) ? (
-                      <p role="status" className="text-sm text-green-800">
+                      <p role="status" className="text-sm font-semibold text-success">
                         {t('writing.grading.saved')}
                       </p>
                     ) : (
@@ -185,26 +186,21 @@ export function PasteMarks({ tasks, onSave }: { tasks: GradingTaskInfo[]; onSave
                     )}
                   </>
                 )}
-              </section>
+              </Card>
             );
           })}
           {parsedEntries.length > 0 &&
             (parsedSaved ? (
-              <p role="status" className="text-sm text-green-800">
+              <p role="status" className="text-sm font-semibold text-success">
                 {t('writing.grading.saved')}
               </p>
             ) : (
-              <button
-                type="button"
-                disabled={saving}
-                className="rounded bg-indigo-600 px-4 py-2 text-white disabled:opacity-60"
-                onClick={() => void saveParsed(parsedEntries)}
-              >
+              <Button disabled={saving} onClick={() => void saveParsed(parsedEntries)}>
                 {saving ? t('writing.grading.saving') : t('writing.grading.save')}
-              </button>
+              </Button>
             ))}
           {saveFailed && (
-            <p role="alert" className="text-sm text-red-700">
+            <p role="alert" className="text-sm font-semibold text-danger">
               {t('writing.grading.saveError')}
             </p>
           )}
@@ -220,7 +216,7 @@ function SuggestedList({ task, marks }: { task: GradingTaskInfo; marks: BandMark
   const { suggested } = splitBands(task, marks);
   if (!suggested) return null;
   return (
-    <ul className="space-y-1 text-sm text-slate-700">
+    <ul className="space-y-1 text-sm text-ink/75">
       {Object.entries(suggested).map(([criterion, band]) => (
         <li key={criterion}>
           {t('writing.grading.suggested', {

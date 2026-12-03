@@ -314,6 +314,7 @@
     "infographicSource": "Source: {{source}}",
     "answer": "Your answer",
     "paperNotice": "Write your answer by hand on paper. When you hand it in, the correction package will ask you to attach a photo of it.",
+    "wordsChip": "{{min}}–{{max}} words",
     "paperTarget": "Target: {{min}}–{{max}} words",
     "paper": "I'll write on paper",
     "paperHint": "In a full section this applies to both tasks.",

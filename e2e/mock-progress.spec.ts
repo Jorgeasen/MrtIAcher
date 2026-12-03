@@ -44,7 +44,7 @@ test('mock exam with a break, a writing not taken, progress, and a backup round 
   // Writing: started, then discarded and counted as not taken.
   await page.getByRole('link', { name: 'Continue' }).click();
   await page.getByRole('button', { name: 'Start section' }).click();
-  await expect(page.getByText('Task 1 of 2')).toBeVisible();
+  await expect(page.getByText(/Task 1 of 2/)).toBeVisible();
   await page.reload();
   await page.getByRole('button', { name: 'Discard' }).click();
   await page.getByRole('button', { name: 'Yes, discard' }).click();

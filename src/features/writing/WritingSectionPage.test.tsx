@@ -40,7 +40,7 @@ async function start(paper = false) {
   expect(await screen.findByText(/60 minutes, 2 tasks/)).toBeInTheDocument();
   if (paper) await userEvent.click(screen.getByRole('checkbox', { name: "I'll write on paper" }));
   await userEvent.click(screen.getByRole('button', { name: 'Start section' }));
-  await screen.findByText('Task 1 of 2');
+  await screen.findByText(/Task 1 of 2/);
   return view;
 }
 

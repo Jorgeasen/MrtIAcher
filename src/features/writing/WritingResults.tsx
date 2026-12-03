@@ -3,7 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { getExamSpec } from '../../content/examSpecs';
 import type { Attempt } from '../../data/attempts';
 import { pointsFor, sectionMarkFromPoints } from '../../domain/grading';
+import { Card } from '../../ui/Card';
 import { formatMark } from '../../ui/formatMark';
+import { MarkBar } from '../../ui/MarkBar';
 import type { GradingTask } from '../grading/gradingHelpers';
 import { BandList } from '../grading/PasteMarks';
 
@@ -39,25 +41,21 @@ export function WritingResults({ attempt, tasks }: { attempt: Attempt; tasks: Gr
         const mediation =
           task.mediation.length > 0 ? pointsFor(grading, task.mediation) : undefined;
         return (
-          <section
-            key={task.taskId}
-            aria-labelledby={headingId}
-            className="space-y-2 rounded border border-slate-200 p-3"
-          >
-            <h2 id={headingId} className="text-lg font-semibold">
+          <Card as="section" key={task.taskId} aria-labelledby={headingId} className="space-y-2">
+            <h2 id={headingId} className="text-lg leading-snug font-extrabold">
               {task.title}
             </h2>
             {!grading || own === undefined ? (
-              <p className="text-slate-600">{t('writing.grading.pending')}</p>
+              <p className="text-ink/75">{t('writing.grading.pending')}</p>
             ) : (
               <>
                 <BandList criteria={[...task.own, ...task.mediation]} marks={grading.marks} />
-                <p className="font-medium">
+                <p className="font-extrabold">
                   {t('writing.grading.total', { points: number(own), max: task.ownMax })}
                 </p>
                 {task.mediation.length > 0 && (
                   <div className="space-y-1">
-                    <p className="font-medium">
+                    <p className="font-semibold">
                       {mediation === undefined
                         ? t('writing.grading.pending')
                         : t('writing.grading.mediation', {
@@ -65,14 +63,12 @@ export function WritingResults({ attempt, tasks }: { attempt: Attempt; tasks: Gr
                             max: task.mediationMax,
                           })}
                     </p>
-                    <p className="text-sm text-slate-600">
-                      {t('writing.grading.mediationPending')}
-                    </p>
+                    <p className="text-sm text-ink/75">{t('writing.grading.mediationPending')}</p>
                   </div>
                 )}
                 {grading.feedback && (
-                  <details className="rounded border border-slate-200 p-2">
-                    <summary className="cursor-pointer font-medium">
+                  <details className="rounded-lg bg-canvas p-3">
+                    <summary className="cursor-pointer font-semibold">
                       {t('writing.grading.feedback')}
                     </summary>
                     <p className="mt-2 text-sm break-words whitespace-pre-wrap">
@@ -82,26 +78,30 @@ export function WritingResults({ attempt, tasks }: { attempt: Attempt; tasks: Gr
                 )}
               </>
             )}
-          </section>
+          </Card>
         );
       })}
       {mark !== undefined && (
-        <div className="space-y-1 rounded border border-slate-300 bg-slate-50 p-3">
+        <Card elevated className="space-y-2">
           {mark === 'pending' ? (
-            <p className="text-lg font-semibold">{t('writing.grading.sectionPending')}</p>
+            <>
+              <p className="text-lg font-extrabold">{t('writing.grading.sectionPending')}</p>
+              <MarkBar mark="pending" min={min} />
+            </>
           ) : (
             <>
-              <p className="text-lg font-semibold">
+              <p className="text-lg font-extrabold">
                 {t('writing.grading.sectionMark', { mark: number(mark) })}
               </p>
-              <p className={mark >= min ? 'text-green-800' : 'text-red-700'}>
+              <MarkBar mark={mark} min={min} />
+              <p className={`font-extrabold ${mark >= min ? 'text-success' : 'text-danger'}`}>
                 {mark >= min
                   ? t('writing.grading.passed', { min: number(min) })
                   : t('writing.grading.failed', { min: number(min) })}
               </p>
             </>
           )}
-        </div>
+        </Card>
       )}
     </div>
   );

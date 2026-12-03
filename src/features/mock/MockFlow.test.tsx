@@ -226,8 +226,12 @@ it('counts a step that was not started as not taken, after confirming', async ()
 it('after writing offers the oral part now or another day, then completes with speaking', async () => {
   const repos = await seed({ current: 2 });
   open('/mock/m1/step/2', repos);
+  const crumb = await screen.findByText('Mock exam · activity 3 of 4');
+  expect(crumb.closest('header')).not.toBeNull();
+  expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
   await userEvent.click(await screen.findByRole('button', { name: 'Start section' }));
-  await screen.findByText('Task 1 of 2');
+  await screen.findByText('Mock exam · activity 3 of 4 · Task 1 of 2');
+  expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
   await userEvent.click(screen.getByRole('button', { name: 'Hand in' }));
   await userEvent.click(screen.getByRole('button', { name: 'Yes, hand in' }));
 

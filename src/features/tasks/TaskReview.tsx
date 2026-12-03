@@ -72,6 +72,12 @@ const STATUS_EDGE = {
   unanswered: 'border-l-ink/30',
 } as const;
 
+const STATUS_TEXT = {
+  correct: 'text-success',
+  incorrect: 'text-danger',
+  unanswered: 'text-ink/75',
+} as const;
+
 export function TaskReview({
   task,
   score,
@@ -187,9 +193,7 @@ export function TaskReview({
                   ) : (
                     `. ${row.prompt}`
                   ))}{' '}
-                <span
-                  className={`text-sm font-extrabold ${status === 'correct' ? 'text-success' : 'text-danger'}`}
-                >
+                <span className={`text-sm font-extrabold ${STATUS_TEXT[status]}`}>
                   {t(`review.${status}`)}
                 </span>
               </p>

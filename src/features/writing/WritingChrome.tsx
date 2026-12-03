@@ -1,12 +1,14 @@
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Button } from '../../ui/Button';
+import { buttonClass } from '../../ui/buttonClass';
 
 /** Failed autosave: the text is still in memory and is saved again with the next change. */
 export function TextSaveWarning({ visible }: { visible: boolean }) {
   const { t } = useTranslation();
   if (!visible) return null;
   return (
-    <p role="alert" className="text-sm text-red-700">
+    <p role="alert" className="text-sm font-semibold text-danger">
       {t('writing.saveError')}
     </p>
   );
@@ -36,9 +38,7 @@ export function DiscardButton({
     return (
       <button
         type="button"
-        className={
-          className ?? 'rounded border border-red-300 bg-white px-3 py-2 text-sm text-red-800'
-        }
+        className={className ?? buttonClass('secondary', 'sm')}
         onClick={() => setConfirming(true)}
       >
         {children}
@@ -46,26 +46,22 @@ export function DiscardButton({
     );
   }
   return (
-    <div role="group" className="space-y-2 rounded border border-red-300 bg-red-50 p-3">
+    <div role="group" className="space-y-2 rounded-xl border border-danger/30 bg-danger-soft p-3">
       <p>{t(confirmKey)}</p>
       <div className="flex flex-wrap gap-2">
-        <button
-          type="button"
-          className="rounded bg-red-700 px-3 py-2 text-sm text-white"
+        <Button
+          variant="danger"
+          size="sm"
           onClick={() => {
             setConfirming(false);
             onConfirm();
           }}
         >
           {t(yesKey)}
-        </button>
-        <button
-          type="button"
-          className="rounded border border-slate-300 bg-white px-3 py-2 text-sm"
-          onClick={() => setConfirming(false)}
-        >
+        </Button>
+        <Button variant="secondary" size="sm" onClick={() => setConfirming(false)}>
           {t(noKey)}
-        </button>
+        </Button>
       </div>
     </div>
   );
@@ -81,42 +77,34 @@ export function HandInButton({
 }) {
   const { t } = useTranslation();
   const [confirming, setConfirming] = useState(false);
-  const primary = 'rounded bg-indigo-600 px-4 py-2 text-white disabled:opacity-60';
 
   if (!confirming) {
     return (
-      <button
-        type="button"
+      <Button
         disabled={submitting}
-        className={primary}
+        className="w-full sm:w-auto"
         onClick={() => setConfirming(true)}
       >
         {submitting ? t('writing.submitting') : t('writing.submit')}
-      </button>
+      </Button>
     );
   }
   return (
-    <div className="space-y-2 rounded border border-amber-300 bg-amber-50 p-3">
+    <div className="space-y-2 rounded-xl border border-warning/30 bg-warning-soft p-3">
       <p>{t('writing.confirm')}</p>
       <div className="flex flex-wrap gap-2">
-        <button
-          type="button"
+        <Button
           disabled={submitting}
-          className={primary}
           onClick={() => {
             setConfirming(false);
             onConfirm();
           }}
         >
           {t('writing.confirmYes')}
-        </button>
-        <button
-          type="button"
-          className="rounded border border-slate-300 bg-white px-3 py-2 text-sm"
-          onClick={() => setConfirming(false)}
-        >
+        </Button>
+        <Button variant="secondary" onClick={() => setConfirming(false)}>
           {t('writing.confirmNo')}
-        </button>
+        </Button>
       </div>
     </div>
   );
