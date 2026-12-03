@@ -1,0 +1,175 @@
+{
+  "id": "b1-listening-sentence-completion-0003",
+  "level": "B1",
+  "activity": "listening",
+  "slot": "listening-3",
+  "topic": "sailing",
+  "title": "Sailing around Britain alone",
+  "instructions": "You will hear a radio interview with a woman who has just sailed around Britain on her own. Complete the sentences (1-10) with ONE word from the recording. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "sentence-completion",
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Jenny first went out in a boat with her ___, who caught fish for a living.",
+      "answers": ["grandfather"],
+      "explanation": "\"My grandfather was a fisherman, and when I was seven he took me out on his little boat for the first time.\""
+    },
+    {
+      "id": "2",
+      "prompt": "She painted her boat ___ so that other people could see it easily.",
+      "answers": ["yellow"],
+      "explanation": "\"I painted her bright yellow, so other boats could see me easily\"."
+    },
+    {
+      "id": "3",
+      "prompt": "Pepper, the name of the boat, was also the name of her ___.",
+      "answers": ["cat"],
+      "explanation": "\"I called her Pepper, after my cat.\""
+    },
+    {
+      "id": "4",
+      "prompt": "Because she was alone, she could only ___ for short periods.",
+      "answers": ["sleep"],
+      "explanation": "\"I was alone, so I could never sleep for more than twenty minutes.\""
+    },
+    {
+      "id": "5",
+      "prompt": "She mainly ate ___ because it was simple to prepare.",
+      "answers": ["pasta"],
+      "explanation": "\"I ate mostly pasta. You only need hot water\". Fruit is wrong: \"it didn't last long.\""
+    },
+    {
+      "id": "6",
+      "prompt": "During a storm she could not contact other boats because her ___ was broken.",
+      "answers": ["radio"],
+      "explanation": "\"In the middle of it my radio broke, so I couldn't speak to anyone on the other boats.\" Her phone did not break; it just \"didn't work that far from land\"."
+    },
+    {
+      "id": "7",
+      "prompt": "Near Wales, she saw a group of ___ that stayed with her for almost an hour.",
+      "answers": ["dolphins"],
+      "explanation": "\"About twenty dolphins swam beside the boat for nearly an hour.\""
+    },
+    {
+      "id": "8",
+      "prompt": "Every night she wrote a ___, which her sister shared on the internet.",
+      "answers": ["diary"],
+      "explanation": "\"Every evening I wrote a diary about what had happened that day ... and she put it online\"."
+    },
+    {
+      "id": "9",
+      "prompt": "One of the people who met her at the end was a ___ from her school days.",
+      "answers": ["teacher"],
+      "explanation": "\"Even my old school teacher, who used to tell me I'd never finish anything.\""
+    },
+    {
+      "id": "10",
+      "prompt": "In the future, she wants to give sailing lessons to ___.",
+      "answers": ["teenagers"],
+      "explanation": "\"I want to teach teenagers how to sail.\""
+    }
+  ],
+  "properNouns": [
+    "Jenny",
+    "Walsh",
+    "Mark",
+    "Pepper",
+    "Britain",
+    "New",
+    "Zealand",
+    "Scotland",
+    "Wales"
+  ],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Mark",
+        "voice": "en_GB-vctk-medium:p254",
+        "text": "On today's programme I'm talking to Jenny Walsh, who has just sailed all the way around Britain on her own. Jenny, welcome."
+      },
+      {
+        "speaker": "Jenny",
+        "voice": "en_GB-vctk-medium:p244",
+        "text": "Thanks, Mark. It's nice to be on dry land!"
+      },
+      {
+        "speaker": "Mark",
+        "voice": "en_GB-vctk-medium:p254",
+        "text": "Where did your love of sailing begin?"
+      },
+      {
+        "speaker": "Jenny",
+        "voice": "en_GB-vctk-medium:p244",
+        "text": "In New Zealand, where I grew up. My grandfather was a fisherman, and when I was seven he took me out on his little boat for the first time. I loved it from that day. As for my boat, she's ten metres long and twenty years old. I bought her second-hand and spent a whole winter repairing her. I painted her bright yellow, so other boats could see me easily, and I called her Pepper, after my cat."
+      },
+      {
+        "speaker": "Mark",
+        "voice": "en_GB-vctk-medium:p254",
+        "text": "How long did the trip take?"
+      },
+      {
+        "speaker": "Jenny",
+        "voice": "en_GB-vctk-medium:p244",
+        "text": "Just over three months. People think the storms must be the worst thing, but honestly, it was being tired all the time. I was alone, so I could never sleep for more than twenty minutes. I had an alarm that woke me up so I could check everything was OK. Food was simple. I ate mostly pasta. You only need hot water, and when the boat is moving a lot, you don't want to cook anything difficult. I had some fruit at the start, but it didn't last long."
+      },
+      {
+        "speaker": "Mark",
+        "voice": "en_GB-vctk-medium:p254",
+        "text": "Was there a moment when you were really scared?"
+      },
+      {
+        "speaker": "Jenny",
+        "voice": "en_GB-vctk-medium:p244",
+        "text": "Yes, off the north coast of Scotland. There was a terrible storm, and in the middle of it my radio broke, so I couldn't speak to anyone on the other boats. My mobile phone didn't work that far from land either. I just had to wait until morning."
+      },
+      {
+        "speaker": "Mark",
+        "voice": "en_GB-vctk-medium:p254",
+        "text": "And the best moment?"
+      },
+      {
+        "speaker": "Jenny",
+        "voice": "en_GB-vctk-medium:p244",
+        "text": "Oh, that's easy. Near Wales, about twenty dolphins swam beside the boat for nearly an hour. They were jumping out of the water and playing. I'll never forget it."
+      },
+      {
+        "speaker": "Mark",
+        "voice": "en_GB-vctk-medium:p254",
+        "text": "How did you stay in touch with your family?"
+      },
+      {
+        "speaker": "Jenny",
+        "voice": "en_GB-vctk-medium:p244",
+        "text": "Every evening I wrote a diary about what had happened that day. Whenever I had internet, I sent it to my sister, and she put it online for my friends to read."
+      },
+      {
+        "speaker": "Mark",
+        "voice": "en_GB-vctk-medium:p254",
+        "text": "There were lots of people waiting for you when you got back."
+      },
+      {
+        "speaker": "Jenny",
+        "voice": "en_GB-vctk-medium:p244",
+        "text": "There were! My parents, my friends, and even my old school teacher, who used to tell me I'd never finish anything. She was crying more than me!"
+      },
+      {
+        "speaker": "Mark",
+        "voice": "en_GB-vctk-medium:p254",
+        "text": "So what's next?"
+      },
+      {
+        "speaker": "Jenny",
+        "voice": "en_GB-vctk-medium:p244",
+        "text": "I want to teach teenagers how to sail. I'm starting a club at the harbour in the spring."
+      }
+    ],
+    "audio": "content-audio/b1/b1-listening-sentence-completion-0003.opus",
+    "durationSeconds": 144.6,
+    "scriptHash": "68379ae7f012c426c6d783e4cecf0e446e38921694b5d8ededfdcecc749c1bf5"
+  }
+}

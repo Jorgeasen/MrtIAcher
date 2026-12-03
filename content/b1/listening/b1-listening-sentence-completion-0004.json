@@ -1,0 +1,135 @@
+{
+  "id": "b1-listening-sentence-completion-0004",
+  "level": "B1",
+  "activity": "listening",
+  "slot": "listening-3",
+  "topic": "astronomy",
+  "title": "Looking at the night sky",
+  "instructions": "You will hear a man giving a talk at a library about looking at the stars. Complete the sentences (1-10) with ONE word from the recording. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "sentence-completion",
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Richard's interest in the stars began with a present from his ___.",
+      "answers": ["uncle"],
+      "explanation": "\"It all started on my tenth birthday, when my uncle gave me a small telescope.\""
+    },
+    {
+      "id": "2",
+      "prompt": "He tells beginners to use ___ for the first few months instead of a telescope.",
+      "answers": ["binoculars"],
+      "explanation": "\"Leave the telescope at home for the first few months and use a pair of binoculars instead.\""
+    },
+    {
+      "id": "3",
+      "prompt": "In towns, it is difficult to see most stars because of the ___.",
+      "answers": ["light", "lights"],
+      "explanation": "\"The biggest problem for anyone who lives in a town is the light.\""
+    },
+    {
+      "id": "4",
+      "prompt": "The club often goes to a ___ outside the town where the sky is very dark.",
+      "answers": ["farm"],
+      "explanation": "\"Our club often drives up to a farm about thirty kilometres north of here, where it's really dark.\""
+    },
+    {
+      "id": "5",
+      "prompt": "While your eyes get used to the dark, you should not look at your ___.",
+      "answers": ["phone"],
+      "explanation": "\"Don't look at your phone, because even a few seconds of that bright screen will undo all that waiting.\""
+    },
+    {
+      "id": "6",
+      "prompt": "To read a map at night, cover your torch with red ___.",
+      "answers": ["paper"],
+      "explanation": "\"If you need light to read a map, cover your torch with red paper.\""
+    },
+    {
+      "id": "7",
+      "prompt": "Richard always takes some hot ___ with him.",
+      "answers": ["soup"],
+      "explanation": "\"Take a flask of something hot. I always take soup.\""
+    },
+    {
+      "id": "8",
+      "prompt": "When the moon is half full, the mountains are easier to see because of the ___.",
+      "answers": ["shadows"],
+      "explanation": "\"When it's half full, the shadows make the mountains much easier to see.\""
+    },
+    {
+      "id": "9",
+      "prompt": "In August, the best way to watch the shooting stars is lying on a ___.",
+      "answers": ["blanket"],
+      "explanation": "\"Just lie on a blanket, look up and count.\""
+    },
+    {
+      "id": "10",
+      "prompt": "The club meets on the first ___ of each month.",
+      "answers": ["Tuesday"],
+      "explanation": "\"Our club meets on the first Tuesday of every month here at the library.\""
+    }
+  ],
+  "properNouns": ["Richard", "Jupiter", "August", "Tuesday"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Richard",
+        "voice": "en_GB-vctk-medium:p270",
+        "text": "Good evening, everyone, and thank you for coming to the library tonight. My name's Richard, and I've been looking at the stars for over forty years."
+      },
+      {
+        "speaker": "Richard",
+        "voice": "en_GB-vctk-medium:p270",
+        "text": "It all started on my tenth birthday, when my uncle gave me a small telescope. That night I pointed it at the moon, and I couldn't believe how many mountains and holes I could see. I've been out there on clear nights ever since."
+      },
+      {
+        "speaker": "Richard",
+        "voice": "en_GB-vctk-medium:p270",
+        "text": "Now, the first thing I want to say is that you don't need expensive equipment to start. In fact, I always tell beginners to leave the telescope at home for the first few months and use a pair of binoculars instead. They're cheaper, lighter and much easier to point at the right part of the sky."
+      },
+      {
+        "speaker": "Richard",
+        "voice": "en_GB-vctk-medium:p270",
+        "text": "The biggest problem for anyone who lives in a town is the light. Street lamps, shops and houses make the sky orange, and you can only see the brightest stars. So try to get out into the countryside. Our club often drives up to a farm about thirty kilometres north of here, where it's really dark."
+      },
+      {
+        "speaker": "Richard",
+        "voice": "en_GB-vctk-medium:p270",
+        "text": "When you get there, be patient. Your eyes need about twenty minutes to get used to the dark. And don't look at your phone, because even a few seconds of that bright screen will undo all that waiting. If you need light to read a map, cover your torch with red paper."
+      },
+      {
+        "speaker": "Richard",
+        "voice": "en_GB-vctk-medium:p270",
+        "text": "What should you wear? Even in summer, it gets cold when you're standing still for hours. Wear a hat, bring gloves, and take a flask of something hot. I always take soup."
+      },
+      {
+        "speaker": "Richard",
+        "voice": "en_GB-vctk-medium:p270",
+        "text": "What can you see? Well, start with the moon, of course. But the best time to look at it isn't when it's full. When it's half full, the shadows make the mountains much easier to see."
+      },
+      {
+        "speaker": "Richard",
+        "voice": "en_GB-vctk-medium:p270",
+        "text": "You can also see planets. Jupiter is a good one for beginners, because it's very bright, and with binoculars you can even see some of its moons, which look like tiny stars in a line."
+      },
+      {
+        "speaker": "Richard",
+        "voice": "en_GB-vctk-medium:p270",
+        "text": "And then there are shooting stars. Every August there's a night when you can see up to a hundred in an hour. Just lie on a blanket, look up and count."
+      },
+      {
+        "speaker": "Richard",
+        "voice": "en_GB-vctk-medium:p270",
+        "text": "Finally, if you'd like to join us, our club meets on the first Tuesday of every month here at the library. New members are always welcome, and the first year is free. Thank you."
+      }
+    ],
+    "audio": "content-audio/b1/b1-listening-sentence-completion-0004.opus",
+    "durationSeconds": 153.5,
+    "scriptHash": "fa9e586937f48627a8301476efeba77c6cac70cb844a8e44d8df618c35693299"
+  }
+}

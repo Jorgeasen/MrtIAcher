@@ -1,0 +1,192 @@
+{
+  "id": "b1-listening-matching-0014",
+  "level": "B1",
+  "activity": "listening",
+  "slot": "listening-2",
+  "topic": "science",
+  "title": "Discovery House science museum",
+  "instructions": "You will hear two people from a science museum talking about ten places in the museum. Match each place (1-10) with the sentence (A-K) that is true about it. There is one sentence you do not need. Use each sentence only once. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    {
+      "id": "A",
+      "text": "Children below a certain age cannot go in."
+    },
+    {
+      "id": "B",
+      "text": "It is only open at weekends."
+    },
+    {
+      "id": "C",
+      "text": "Visitors have to pay extra for it."
+    },
+    {
+      "id": "D",
+      "text": "It is the newest part of the museum."
+    },
+    {
+      "id": "E",
+      "text": "Visitors can take home something they made."
+    },
+    {
+      "id": "F",
+      "text": "Visitors cannot see anything inside."
+    },
+    {
+      "id": "G",
+      "text": "Visitors may get wet."
+    },
+    {
+      "id": "H",
+      "text": "Visitors need to book in advance."
+    },
+    {
+      "id": "I",
+      "text": "Something special happens there at fixed times."
+    },
+    {
+      "id": "J",
+      "text": "Visitors can handle the things on show."
+    },
+    {
+      "id": "K",
+      "text": "It is in the open air."
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "The space room",
+      "answer": "D",
+      "explanation": "\"It only opened four weeks ago, so everything in there is brand new.\""
+    },
+    {
+      "id": "2",
+      "prompt": "The body gallery",
+      "answer": "A",
+      "explanation": "\"We don't let anyone under twelve go in, even with their parents.\""
+    },
+    {
+      "id": "3",
+      "prompt": "The weather lab",
+      "answer": "I",
+      "explanation": "\"At quarter past every hour one of our scientists makes a small storm ... right in front of you.\""
+    },
+    {
+      "id": "4",
+      "prompt": "The dark tunnel",
+      "answer": "F",
+      "explanation": "\"As soon as you step inside, you can't see anything at all.\""
+    },
+    {
+      "id": "5",
+      "prompt": "The robot workshop",
+      "answer": "E",
+      "explanation": "\"You build a small robot ... and then it's yours to keep.\" H is wrong: \"You don't need to book\"."
+    },
+    {
+      "id": "6",
+      "prompt": "The dinosaur hall",
+      "answer": "J",
+      "explanation": "\"Here you're welcome to hold the teeth and pick up the bones.\""
+    },
+    {
+      "id": "7",
+      "prompt": "The water play area",
+      "answer": "G",
+      "explanation": "\"Bring a towel or a change of clothes, because you'll probably need them.\""
+    },
+    {
+      "id": "8",
+      "prompt": "The sound room",
+      "answer": "B",
+      "explanation": "\"It's open to the public on Saturdays and Sundays only.\""
+    },
+    {
+      "id": "9",
+      "prompt": "The flight simulator",
+      "answer": "C",
+      "explanation": "\"Your normal museum ticket doesn't cover it, I'm afraid; it's four pounds more per person.\""
+    },
+    {
+      "id": "10",
+      "prompt": "The wind and sun zone",
+      "answer": "K",
+      "explanation": "\"It's in the yard behind the cafe ... On a sunny day it's a great place to be.\""
+    }
+  ],
+  "properNouns": ["Amy", "Nick", "Discovery", "House"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Amy",
+        "voice": "en_GB-vctk-medium:p231",
+        "text": "Hello! I'm Amy, and this is Nick. We work at Discovery House, the city's science museum, and today we want to tell you about ten places you can visit there."
+      },
+      {
+        "speaker": "Nick",
+        "voice": "en_GB-vctk-medium:p374",
+        "text": "First, the space room. It only opened four weeks ago, so everything in there is brand new. You can see a real piece of the moon and find out how people eat and sleep in space."
+      },
+      {
+        "speaker": "Amy",
+        "voice": "en_GB-vctk-medium:p231",
+        "text": "Second, the body gallery, which shows how the human body works, from the heart to the brain. Some of the photos and models are quite shocking, so we don't let anyone under twelve go in, even with their parents."
+      },
+      {
+        "speaker": "Nick",
+        "voice": "en_GB-vctk-medium:p374",
+        "text": "Number three is the weather lab. You can learn how clouds form, and at quarter past every hour one of our scientists makes a small storm, with rain and wind, right in front of you. Don't be late, as it only lasts ten minutes."
+      },
+      {
+        "speaker": "Amy",
+        "voice": "en_GB-vctk-medium:p231",
+        "text": "Next, the dark tunnel. As soon as you step inside, you can't see anything at all. You find your way by touching the walls and listening, which teaches you a lot about how blind people move around."
+      },
+      {
+        "speaker": "Nick",
+        "voice": "en_GB-vctk-medium:p374",
+        "text": "Number five is the robot workshop. With help from our staff, you build a small robot that can move and make noises, and then it's yours to keep. You don't need to book; just join the next group."
+      },
+      {
+        "speaker": "Amy",
+        "voice": "en_GB-vctk-medium:p231",
+        "text": "Then there's the dinosaur hall. Most museums keep their bones behind glass, but here you're welcome to hold the teeth and pick up the bones. Every one of them is real, too."
+      },
+      {
+        "speaker": "Nick",
+        "voice": "en_GB-vctk-medium:p374",
+        "text": "Number seven is the water play area, where children can build walls in the water and move boats along little rivers. Bring a towel or a change of clothes, because you'll probably need them."
+      },
+      {
+        "speaker": "Amy",
+        "voice": "en_GB-vctk-medium:p231",
+        "text": "Number eight is the sound room. You can hear your own voice played back in strange ways, and play instruments made from rubbish. During the week it's used by school groups, so it's open to the public on Saturdays and Sundays only."
+      },
+      {
+        "speaker": "Nick",
+        "voice": "en_GB-vctk-medium:p374",
+        "text": "Then there's the flight simulator, where you can see what it's like to fly a plane. Your normal museum ticket doesn't cover it, I'm afraid; it's four pounds more per person."
+      },
+      {
+        "speaker": "Amy",
+        "voice": "en_GB-vctk-medium:p231",
+        "text": "And finally, the wind and sun zone. It's in the yard behind the cafe, where we have small windmills and solar panels that you can move to see how much energy they make. On a sunny day it's a great place to be."
+      },
+      {
+        "speaker": "Nick",
+        "voice": "en_GB-vctk-medium:p374",
+        "text": "Discovery House is open every day from ten till six. See you there!"
+      }
+    ],
+    "audio": "content-audio/b1/b1-listening-matching-0014.opus",
+    "durationSeconds": 151.4,
+    "scriptHash": "a3280c7834f86b5128205e17f4ec41295e4de86e3682c286afb9dc4d6e9a202b"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "id": "b1-listening-matching-0010",
+  "level": "B1",
+  "activity": "listening",
+  "slot": "listening-1",
+  "topic": "driving",
+  "title": "Learning to drive",
+  "instructions": "You will hear six people talking about learning to drive. Match each speaker (1-6) with the sentence (A-H) that is true about them. There are two sentences you do not need. Use each sentence only once. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    {
+      "id": "A",
+      "text": "They passed the test the first time."
+    },
+    {
+      "id": "B",
+      "text": "Someone in their family taught them."
+    },
+    {
+      "id": "C",
+      "text": "They still feel nervous when they drive."
+    },
+    {
+      "id": "D",
+      "text": "They learned to drive in another country."
+    },
+    {
+      "id": "E",
+      "text": "They have decided not to own a car."
+    },
+    {
+      "id": "F",
+      "text": "They failed because of a small mistake."
+    },
+    {
+      "id": "G",
+      "text": "They learned very quickly."
+    },
+    {
+      "id": "H",
+      "text": "They started driving later in life."
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Speaker 1",
+      "answer": "F",
+      "explanation": "\"Right at the end, I forgot to look in the mirror before I parked ... and the examiner said that was enough to fail me.\""
+    },
+    {
+      "id": "2",
+      "prompt": "Speaker 2",
+      "answer": "H",
+      "explanation": "\"I didn't learn until I was fifty-two.\""
+    },
+    {
+      "id": "3",
+      "prompt": "Speaker 3",
+      "answer": "B",
+      "explanation": "\"My mum gave me all my lessons in her old car.\""
+    },
+    {
+      "id": "4",
+      "prompt": "Speaker 4",
+      "answer": "E",
+      "explanation": "\"I've never owned a car ... Buying one just isn't worth it for me.\""
+    },
+    {
+      "id": "5",
+      "prompt": "Speaker 5",
+      "answer": "C",
+      "explanation": "\"I'm still not comfortable behind the wheel. My hands get hot when I drive on the motorway\"."
+    },
+    {
+      "id": "6",
+      "prompt": "Speaker 6",
+      "answer": "A",
+      "explanation": "\"I got through at my first attempt.\" G is wrong: \"it took me nearly a year of lessons\"."
+    }
+  ],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Speaker 1",
+        "voice": "en_GB-vctk-medium:p254",
+        "text": "My first test still annoys me. Everything went perfectly for forty minutes. Then, right at the end, I forgot to look in the mirror before I parked outside the test centre, and the examiner said that was enough to fail me. I passed six weeks later, but I'll never forget that mirror."
+      },
+      {
+        "speaker": "Speaker 2",
+        "voice": "en_GB-vctk-medium:p240",
+        "text": "I didn't learn until I was fifty-two. I'd always lived in the city and taken the bus everywhere. But when we moved to a village, I didn't have a choice. My teacher was very patient. Most of his students are teenagers, so I was a bit of a surprise for him!"
+      },
+      {
+        "speaker": "Speaker 3",
+        "voice": "en_GB-vctk-medium:p298",
+        "text": "My mum gave me all my lessons in her old car. We practised in the supermarket car park on Sunday mornings, when it was empty. We argued a lot, but she was a good teacher, and it saved us lots of money."
+      },
+      {
+        "speaker": "Speaker 4",
+        "voice": "en_GB-vctk-medium:p314",
+        "text": "I got my licence when I was eighteen, but I've never owned a car. I live in the centre of town, I cycle to work, and when I need a car for a weekend, I rent one. Buying one just isn't worth it for me."
+      },
+      {
+        "speaker": "Speaker 5",
+        "voice": "en_GB-vctk-medium:p360",
+        "text": "I've had my licence for ten years, but to be honest, I'm still not comfortable behind the wheel. My hands get hot when I drive on the motorway, and I hate driving at night. My wife does most of the driving on long trips."
+      },
+      {
+        "speaker": "Speaker 6",
+        "voice": "en_US-libritts_r-medium:278",
+        "text": "I'd heard so many stories about people failing two or three times, but I got through at my first attempt. It was raining and I was very nervous, but I didn't make a single mistake. Before that, though, it took me nearly a year of lessons, so it wasn't easy."
+      }
+    ],
+    "audio": "content-audio/b1/b1-listening-matching-0010.opus",
+    "durationSeconds": 104.3,
+    "scriptHash": "210d23e2a140efe4876a7ff9ea53fddcdecc0b2200c8cd905a7fae1efebedc28"
+  }
+}

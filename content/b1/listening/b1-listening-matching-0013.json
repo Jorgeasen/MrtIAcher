@@ -1,0 +1,198 @@
+{
+  "id": "b1-listening-matching-0013",
+  "level": "B1",
+  "activity": "listening",
+  "slot": "listening-2",
+  "topic": "sightseeing",
+  "title": "The Kingsford city bus tour",
+  "instructions": "You will hear a guide on a city bus tour talking about ten places. Match each place (1-10) with the sentence (A-K) that is true about it. There is one sentence you do not need. Use each sentence only once. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    {
+      "id": "A",
+      "text": "It is closed to visitors at the moment."
+    },
+    {
+      "id": "B",
+      "text": "It looks best when it is dark."
+    },
+    {
+      "id": "C",
+      "text": "It was built in less than a year."
+    },
+    {
+      "id": "D",
+      "text": "It is used for something different now."
+    },
+    {
+      "id": "E",
+      "text": "You do not have to pay to go there."
+    },
+    {
+      "id": "F",
+      "text": "You need to book a visit before you go."
+    },
+    {
+      "id": "G",
+      "text": "It gives the best view of the city."
+    },
+    {
+      "id": "H",
+      "text": "It is where a famous person was born."
+    },
+    {
+      "id": "I",
+      "text": "Part of it had to be built again after a fire."
+    },
+    {
+      "id": "J",
+      "text": "Something happens there once a week."
+    },
+    {
+      "id": "K",
+      "text": "It is the oldest building in the city."
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "The cathedral",
+      "answer": "K",
+      "explanation": "\"Work started on it nine hundred years ago, and nothing else in Kingsford has been standing for so long.\""
+    },
+    {
+      "id": "2",
+      "prompt": "The King's Bridge",
+      "answer": "B",
+      "explanation": "\"Come back after dark, when hundreds of small lights come on ... That's when it's really at its most beautiful.\" C is wrong: \"It took twelve years to build\"."
+    },
+    {
+      "id": "3",
+      "prompt": "The town hall",
+      "answer": "I",
+      "explanation": "\"A fire started in the kitchen and destroyed almost the whole roof and the top floor, so what you see today was rebuilt afterwards.\""
+    },
+    {
+      "id": "4",
+      "prompt": "The old prison",
+      "answer": "D",
+      "explanation": "\"The last prisoners left fifty years ago, and these days it's a hotel.\""
+    },
+    {
+      "id": "5",
+      "prompt": "Queen's Park",
+      "answer": "E",
+      "explanation": "\"You don't need a ticket or any money to enjoy it.\""
+    },
+    {
+      "id": "6",
+      "prompt": "The Royal Theatre",
+      "answer": "A",
+      "explanation": "\"You can't go inside at the moment. The roof needs repairing\"."
+    },
+    {
+      "id": "7",
+      "prompt": "The clock tower",
+      "answer": "G",
+      "explanation": "\"From the top you can see the whole city ... No other place in Kingsford gives you a picture like that.\""
+    },
+    {
+      "id": "8",
+      "prompt": "The market hall",
+      "answer": "J",
+      "explanation": "\"Every Sunday morning it fills with stalls selling old furniture, books and records.\""
+    },
+    {
+      "id": "9",
+      "prompt": "The football stadium",
+      "answer": "F",
+      "explanation": "\"You can't just turn up. You have to reserve a place on their website first.\""
+    },
+    {
+      "id": "10",
+      "prompt": "The house on Hill Street",
+      "answer": "H",
+      "explanation": "\"This is where the writer Mary Shaw came into the world\"."
+    }
+  ],
+  "properNouns": [
+    "Kingsford",
+    "Laura",
+    "King",
+    "Queen",
+    "Royal",
+    "Theatre",
+    "United",
+    "Hill",
+    "Mary",
+    "Shaw"
+  ],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Guide",
+        "voice": "en_GB-vctk-medium:p236",
+        "text": "Good morning, everyone, and welcome to the Kingsford city bus tour. My name's Laura, and over the next hour I'll tell you about ten of our most interesting places. You can get off at any stop and get back on later with the same ticket."
+      },
+      {
+        "speaker": "Guide",
+        "voice": "en_GB-vctk-medium:p236",
+        "text": "On your left you can see the cathedral. Work started on it nine hundred years ago, and nothing else in Kingsford has been standing for so long. The towers were added later, but the main part is from the twelfth century."
+      },
+      {
+        "speaker": "Guide",
+        "voice": "en_GB-vctk-medium:p236",
+        "text": "We're now crossing the King's Bridge. It took twelve years to build, which was a very long time in those days. It looks quite ordinary in the daytime, but come back after dark, when hundreds of small lights come on and shine on the river. That's when it's really at its most beautiful."
+      },
+      {
+        "speaker": "Guide",
+        "voice": "en_GB-vctk-medium:p236",
+        "text": "Here is the town hall. It looks old, but most of it is quite new. About a hundred and thirty years ago, a fire started in the kitchen and destroyed almost the whole roof and the top floor, so what you see today was rebuilt afterwards."
+      },
+      {
+        "speaker": "Guide",
+        "voice": "en_GB-vctk-medium:p236",
+        "text": "That grey building with the small windows was once the city prison. The last prisoners left fifty years ago, and these days it's a hotel. You can even sleep in one of the old cells, if you like!"
+      },
+      {
+        "speaker": "Guide",
+        "voice": "en_GB-vctk-medium:p236",
+        "text": "Coming up on the right is Queen's Park. It has a lake, a rose garden and a children's playground, and you don't need a ticket or any money to enjoy it. It's open from early morning until it gets dark."
+      },
+      {
+        "speaker": "Guide",
+        "voice": "en_GB-vctk-medium:p236",
+        "text": "This is the Royal Theatre. I'm sorry to say that you can't go inside at the moment. The roof needs repairing, and it won't open again until next spring."
+      },
+      {
+        "speaker": "Guide",
+        "voice": "en_GB-vctk-medium:p236",
+        "text": "Next is the clock tower. There's a lift inside, and from the top you can see the whole city, the river and the hills beyond. No other place in Kingsford gives you a picture like that."
+      },
+      {
+        "speaker": "Guide",
+        "voice": "en_GB-vctk-medium:p236",
+        "text": "Now, the market hall. During the week it's just a car park, but every Sunday morning it fills with stalls selling old furniture, books and records. It's very popular, so get there early."
+      },
+      {
+        "speaker": "Guide",
+        "voice": "en_GB-vctk-medium:p236",
+        "text": "On our left is the football stadium, home of Kingsford United. They do tours of the changing rooms and the pitch, but you can't just turn up. You have to reserve a place on their website first."
+      },
+      {
+        "speaker": "Guide",
+        "voice": "en_GB-vctk-medium:p236",
+        "text": "And finally, the small house on Hill Street with the blue door. This is where the writer Mary Shaw came into the world, more than two hundred years ago. Her novels are still read all over the world. That is the end of our tour. Thank you for joining us!"
+      }
+    ],
+    "audio": "content-audio/b1/b1-listening-matching-0013.opus",
+    "durationSeconds": 162.9,
+    "scriptHash": "8e956279d07a2250283dbce5dd72d2a06681dab375a20dfc58d535b80b5a17da"
+  }
+}

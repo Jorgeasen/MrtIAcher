@@ -1,0 +1,131 @@
+{
+  "id": "b1-listening-matching-0006",
+  "level": "B1",
+  "activity": "listening",
+  "slot": "listening-1",
+  "topic": "weather",
+  "title": "The weather for the week",
+  "instructions": "You will hear a weather forecast for the coming week. Match each day (1-6) with the sentence (A-H) that is true about it. There are two sentences you do not need. Use each sentence only once. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    {
+      "id": "A",
+      "text": "The morning will be better than the afternoon."
+    },
+    {
+      "id": "B",
+      "text": "It will be the hottest day of the week."
+    },
+    {
+      "id": "C",
+      "text": "There will be snow in high places."
+    },
+    {
+      "id": "D",
+      "text": "It will be hard to see in the early morning."
+    },
+    {
+      "id": "E",
+      "text": "It will be a good day to go to the coast."
+    },
+    {
+      "id": "F",
+      "text": "It will be dangerous to leave things outside."
+    },
+    {
+      "id": "G",
+      "text": "It will rain all day."
+    },
+    {
+      "id": "H",
+      "text": "It will be very cold after dark."
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Monday",
+      "answer": "D",
+      "explanation": "\"There'll be thick fog in most areas until about ten o'clock ... you won't see very far.\""
+    },
+    {
+      "id": "2",
+      "prompt": "Tuesday",
+      "answer": "A",
+      "explanation": "It will be \"bright and sunny until lunchtime\", then \"there'll be heavy showers\". G is wrong: \"It won't rain all day\"."
+    },
+    {
+      "id": "3",
+      "prompt": "Wednesday",
+      "answer": "F",
+      "explanation": "It will be very windy: \"Make sure your bins and garden chairs are safe, or you may find them in your neighbour's garden.\""
+    },
+    {
+      "id": "4",
+      "prompt": "Thursday",
+      "answer": "H",
+      "explanation": "\"Temperatures will fall quickly after dark, and it'll drop below zero in many places.\""
+    },
+    {
+      "id": "5",
+      "prompt": "Friday",
+      "answer": "C",
+      "explanation": "\"In the mountains the rain will turn to snow above about six hundred metres\"."
+    },
+    {
+      "id": "6",
+      "prompt": "Saturday",
+      "answer": "E",
+      "explanation": "\"It'll be warm and sunny ... perfect for a trip to the beach\". B is wrong: \"Sunday will be even warmer\"."
+    }
+  ],
+  "properNouns": ["Jack", "Moore"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Jack",
+        "voice": "en_GB-vctk-medium:p326",
+        "text": "Hello, I'm Jack Moore, and here's the weather for the coming week. It's going to be a mixed week, so keep your umbrella close."
+      },
+      {
+        "speaker": "Jack",
+        "voice": "en_GB-vctk-medium:p326",
+        "text": "Monday starts grey and still. There'll be thick fog in most areas until about ten o'clock, so if you're driving to work, go slowly and use your lights, because you won't see very far. The fog will clear later, and the afternoon will be dry but cloudy."
+      },
+      {
+        "speaker": "Jack",
+        "voice": "en_GB-vctk-medium:p326",
+        "text": "On Tuesday, enjoy the morning while it lasts. It will be bright and sunny until lunchtime, but clouds will come in from the west, and by three o'clock there'll be heavy showers. It won't rain all day, but you'll want to be indoors by the time people leave work."
+      },
+      {
+        "speaker": "Jack",
+        "voice": "en_GB-vctk-medium:p326",
+        "text": "Wednesday will be dry, but don't try to use an umbrella, because it'll be very windy. Along the coast the wind could reach eighty kilometres an hour. Make sure your bins and garden chairs are safe, or you may find them in your neighbour's garden."
+      },
+      {
+        "speaker": "Jack",
+        "voice": "en_GB-vctk-medium:p326",
+        "text": "Thursday will be calm and clear, with lots of sunshine during the day. But with no clouds at all, temperatures will fall quickly after dark, and it'll drop below zero in many places. Cover any young plants, and give yourself time to clean the ice off the car on Friday morning."
+      },
+      {
+        "speaker": "Jack",
+        "voice": "en_GB-vctk-medium:p326",
+        "text": "On Friday, the towns will feel a little warmer than on Thursday, with grey skies and some light rain. But in the mountains the rain will turn to snow above about six hundred metres, so if you're planning a walk up there, take warm clothes and good boots."
+      },
+      {
+        "speaker": "Jack",
+        "voice": "en_GB-vctk-medium:p326",
+        "text": "And finally, the weekend. Saturday will be a lovely day. It'll be warm and sunny, with light winds, perfect for a trip to the beach, or a swim if you're brave. Sunday will be even warmer, but more about that later in the week. Have a good one!"
+      }
+    ],
+    "audio": "content-audio/b1/b1-listening-matching-0006.opus",
+    "durationSeconds": 116.3,
+    "scriptHash": "a582bed8b22196b0c7d5f4defabb7f0410c6f4c62ca87360a50b8f2140e6ee88"
+  }
+}

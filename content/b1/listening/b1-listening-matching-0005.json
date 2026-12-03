@@ -1,0 +1,121 @@
+{
+  "id": "b1-listening-matching-0005",
+  "level": "B1",
+  "activity": "listening",
+  "slot": "listening-1",
+  "topic": "transport",
+  "title": "Travel news for the week",
+  "instructions": "You will hear a local radio travel report about changes to transport this week. Match each type of transport (1-6) with the sentence (A-H) that is true about it. There are two sentences you do not need. Use each sentence only once. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    {
+      "id": "A",
+      "text": "Some people can use it without paying this week."
+    },
+    {
+      "id": "B",
+      "text": "It will leave from a different place."
+    },
+    {
+      "id": "C",
+      "text": "Passengers must buy a ticket before they get on."
+    },
+    {
+      "id": "D",
+      "text": "People cannot use it late at night."
+    },
+    {
+      "id": "E",
+      "text": "Journeys will take longer than usual."
+    },
+    {
+      "id": "F",
+      "text": "Passengers can now take bicycles on it."
+    },
+    {
+      "id": "G",
+      "text": "It may stop running if the weather is bad."
+    },
+    {
+      "id": "H",
+      "text": "There are more of them than before."
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Buses",
+      "answer": "E",
+      "explanation": "David says there will only be one lane open on Park Road, \"so expect your journey to take about twenty minutes more than normal.\" C is wrong: \"You can still pay the driver when you get on.\""
+    },
+    {
+      "id": "2",
+      "prompt": "Trains",
+      "answer": "B",
+      "explanation": "The main station is closed, \"So all trains will depart from the old station on King Street instead.\""
+    },
+    {
+      "id": "3",
+      "prompt": "The ferry",
+      "answer": "G",
+      "explanation": "Strong winds are expected, and \"if the sea gets too rough, the boat will stay in the harbour.\""
+    },
+    {
+      "id": "4",
+      "prompt": "Trams",
+      "answer": "A",
+      "explanation": "\"Anyone over sixty-five can travel without paying until Sunday.\" F is wrong: \"bicycles are still not allowed on the trams\"."
+    },
+    {
+      "id": "5",
+      "prompt": "Taxis",
+      "answer": "H",
+      "explanation": "\"Last month the town council gave permission to twenty new drivers, so from this week you should find it much easier to get one.\""
+    },
+    {
+      "id": "6",
+      "prompt": "City bikes",
+      "answer": "D",
+      "explanation": "\"From now on, you can only take a bike between six in the morning and eleven at night.\" A is wrong: the first half hour is free for everyone, not only for some people this week."
+    }
+  ],
+  "properNouns": ["Kate", "David", "Lane", "Park", "King"],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Kate",
+        "voice": "en_GB-vctk-medium:p240",
+        "text": "Good morning. It's eight o'clock, and here is the travel news for the week ahead with David Lane. David, there are quite a few changes this week, aren't there?"
+      },
+      {
+        "speaker": "David",
+        "voice": "en_GB-vctk-medium:p287",
+        "text": "There are, Kate. Let's start with the buses. Work on Park Road begins on Monday and will go on until Friday. The buses will still follow their normal routes, but there'll only be one lane open, so expect your journey to take about twenty minutes more than normal. Some people have asked if they need to buy tickets in advance. You don't. You can still pay the driver when you get on. Now, the trains. The main station is closed until next Sunday while they repair the roof. So all trains will depart from the old station on King Street instead. It's a ten-minute walk from the town centre, and there are signs to help you find it. The times of the trains haven't changed. Next, the ferry to the island. It's running normally at the moment, every two hours from the harbour. However, strong winds are expected later in the week, and the company says that if the sea gets too rough, the boat will stay in the harbour. So please check their website before you set off."
+      },
+      {
+        "speaker": "Kate",
+        "voice": "en_GB-vctk-medium:p240",
+        "text": "Now, I hear there's good news for people who use the trams."
+      },
+      {
+        "speaker": "David",
+        "voice": "en_GB-vctk-medium:p287",
+        "text": "That's right. The trams are ten years old this week. To say thank you, anyone over sixty-five can travel without paying until Sunday. Everyone else pays the normal price. And just to remind you, bicycles are still not allowed on the trams, although many people have asked for this. Now, taxis. It's been difficult to find a taxi in town recently, especially on Friday and Saturday nights. But last month the town council gave permission to twenty new drivers, so from this week you should find it much easier to get one. Prices stay the same. And finally, the city bikes. You can still hire the green bikes from any of the fifteen stations in town, and the first half hour is free. But after some problems with bikes going missing, they've changed the rules. From now on, you can only take a bike between six in the morning and eleven at night."
+      },
+      {
+        "speaker": "Kate",
+        "voice": "en_GB-vctk-medium:p240",
+        "text": "Thanks, David. That's all the travel news for now. We'll be back with more at nine."
+      }
+    ],
+    "audio": "content-audio/b1/b1-listening-matching-0005.opus",
+    "durationSeconds": 150.4,
+    "scriptHash": "b91b80ac8e34a2f80e4becc65deef182cf7035196ca95d114506bcff44772ec1"
+  }
+}

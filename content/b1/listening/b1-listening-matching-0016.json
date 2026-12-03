@@ -1,0 +1,215 @@
+{
+  "id": "b1-listening-matching-0016",
+  "level": "B1",
+  "activity": "listening",
+  "slot": "listening-2",
+  "topic": "theme parks",
+  "title": "A day at Adventure Land",
+  "instructions": "You will hear two radio presenters talking about ten attractions at a theme park. Match each attraction (1-10) with the sentence (A-K) that is true about it. There is one sentence you do not need. Use each sentence only once. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    {
+      "id": "A",
+      "text": "Children have to be tall enough to go on it."
+    },
+    {
+      "id": "B",
+      "text": "Visitors usually have to wait a long time to get on."
+    },
+    {
+      "id": "C",
+      "text": "It is best for very young visitors."
+    },
+    {
+      "id": "D",
+      "text": "There is a view of the sea from it."
+    },
+    {
+      "id": "E",
+      "text": "You will probably get very wet."
+    },
+    {
+      "id": "F",
+      "text": "It stops when the weather is bad."
+    },
+    {
+      "id": "G",
+      "text": "It is the most recent attraction."
+    },
+    {
+      "id": "H",
+      "text": "Even grown-ups may find it frightening."
+    },
+    {
+      "id": "I",
+      "text": "Visitors can buy a photo of themselves."
+    },
+    {
+      "id": "J",
+      "text": "It is very fast but very short."
+    },
+    {
+      "id": "K",
+      "text": "It finishes earlier than the rest of the park."
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "The Dragon",
+      "answer": "B",
+      "explanation": "\"Everyone wants to go on it. We stood in the queue for an hour and a half.\" J is wrong: \"it lasts nearly three minutes, which is long for a ride like that.\""
+    },
+    {
+      "id": "2",
+      "prompt": "The Pirate Ship",
+      "answer": "I",
+      "explanation": "\"There's a camera at the top, and as you get off you can buy a picture of your face at the scariest moment.\""
+    },
+    {
+      "id": "3",
+      "prompt": "The Ghost House",
+      "answer": "H",
+      "explanation": "\"My brother is thirty-five and he ran out after two minutes.\""
+    },
+    {
+      "id": "4",
+      "prompt": "The big wheel",
+      "answer": "D",
+      "explanation": "\"From the highest point you can see across the fields all the way to the coast and the boats on the water.\""
+    },
+    {
+      "id": "5",
+      "prompt": "Splash River",
+      "answer": "E",
+      "explanation": "\"Don't wear your best clothes, because you'll come off with water running from your hair and your clothes\"."
+    },
+    {
+      "id": "6",
+      "prompt": "The Jungle Train",
+      "answer": "C",
+      "explanation": "\"Children up to about six think it's wonderful.\""
+    },
+    {
+      "id": "7",
+      "prompt": "Space Drop",
+      "answer": "A",
+      "explanation": "\"You must be at least one metre forty to go on it, and staff measure every child at the entrance.\""
+    },
+    {
+      "id": "8",
+      "prompt": "The Teacups",
+      "answer": "F",
+      "explanation": "\"When it rains they stop the ride until it's dry again.\""
+    },
+    {
+      "id": "9",
+      "prompt": "Dino Valley",
+      "answer": "G",
+      "explanation": "\"It only opened in May, so it's the latest addition to the park.\""
+    },
+    {
+      "id": "10",
+      "prompt": "The Magic Show",
+      "answer": "K",
+      "explanation": "\"The last show starts at four, although the rest of the park stays open until seven.\""
+    }
+  ],
+  "properNouns": [
+    "Josh",
+    "Megan",
+    "Weekend",
+    "Out",
+    "Adventure",
+    "Land",
+    "Dragon",
+    "Pirate",
+    "Ship",
+    "Ghost",
+    "House",
+    "Splash",
+    "River",
+    "Jungle",
+    "Train",
+    "Space",
+    "Drop",
+    "Teacups",
+    "Dino",
+    "Valley",
+    "Magic",
+    "Show"
+  ],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Josh",
+        "voice": "en_GB-vctk-medium:p345",
+        "text": "Welcome back to Weekend Out. Megan and I spent last Saturday at Adventure Land, and we've got ten attractions to tell you about."
+      },
+      {
+        "speaker": "Megan",
+        "voice": "en_GB-vctk-medium:p294",
+        "text": "Let's start with the Dragon, the biggest roller coaster in the park. It's brilliant, and it lasts nearly three minutes, which is long for a ride like that. The problem is that everyone wants to go on it. We stood in the queue for an hour and a half."
+      },
+      {
+        "speaker": "Josh",
+        "voice": "en_GB-vctk-medium:p345",
+        "text": "Number two, the Pirate Ship. It swings higher and higher, like a giant swing. There's a camera at the top, and as you get off you can buy a picture of your face at the scariest moment. Mine was terrible!"
+      },
+      {
+        "speaker": "Megan",
+        "voice": "en_GB-vctk-medium:p294",
+        "text": "Then there's the Ghost House. You walk through dark rooms while actors jump out at you. The park says it's for ages eight and up, but honestly, my brother is thirty-five and he ran out after two minutes."
+      },
+      {
+        "speaker": "Josh",
+        "voice": "en_GB-vctk-medium:p345",
+        "text": "Number four is the big wheel. It goes round very slowly, so it's relaxing, and from the highest point you can see across the fields all the way to the coast and the boats on the water."
+      },
+      {
+        "speaker": "Megan",
+        "voice": "en_GB-vctk-medium:p294",
+        "text": "Next, Splash River. You sit in a little boat that goes down a very steep slide into the water. Don't wear your best clothes, because you'll come off with water running from your hair and your clothes, believe me."
+      },
+      {
+        "speaker": "Josh",
+        "voice": "en_GB-vctk-medium:p345",
+        "text": "The Jungle Train is gentle. It goes round the park past plastic lions and elephants. Teenagers might find it a bit boring, but children up to about six think it's wonderful."
+      },
+      {
+        "speaker": "Megan",
+        "voice": "en_GB-vctk-medium:p294",
+        "text": "Number seven, Space Drop. It takes you up fifty metres and then drops you. You must be at least one metre forty to go on it, and staff measure every child at the entrance."
+      },
+      {
+        "speaker": "Josh",
+        "voice": "en_GB-vctk-medium:p345",
+        "text": "Then there are the Teacups, which spin round and round. Great fun, but they're outside and the floor gets slippery, so when it rains they stop the ride until it's dry again."
+      },
+      {
+        "speaker": "Megan",
+        "voice": "en_GB-vctk-medium:p294",
+        "text": "Number nine is Dino Valley. It only opened in May, so it's the latest addition to the park. You walk among dinosaurs that are as big as real ones, and they move and make noises."
+      },
+      {
+        "speaker": "Josh",
+        "voice": "en_GB-vctk-medium:p345",
+        "text": "And finally, the Magic Show in the big tent. It's very funny, and the kids loved it. Just remember that the last show starts at four, although the rest of the park stays open until seven."
+      },
+      {
+        "speaker": "Megan",
+        "voice": "en_GB-vctk-medium:p294",
+        "text": "So, would we go back? Definitely!"
+      }
+    ],
+    "audio": "content-audio/b1/b1-listening-matching-0016.opus",
+    "durationSeconds": 154.7,
+    "scriptHash": "9e8bec6c808e8c721d43dc0651d1b5ead68e32de16af3c37859e0d961ec6b841"
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "id": "b1-listening-matching-0012",
+  "level": "B1",
+  "activity": "listening",
+  "slot": "listening-2",
+  "topic": "nature",
+  "title": "A guide to Greenhill National Park",
+  "instructions": "You will hear a park ranger talking about ten places in a national park. Match each place (1-10) with the sentence (A-K) that is true about it. There is one sentence you do not need. Use each sentence only once. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    {
+      "id": "A",
+      "text": "Visitors cannot go there without a member of staff."
+    },
+    {
+      "id": "B",
+      "text": "It is a good place to have lunch."
+    },
+    {
+      "id": "C",
+      "text": "It can be dangerous after bad weather."
+    },
+    {
+      "id": "D",
+      "text": "You can swim there in summer."
+    },
+    {
+      "id": "E",
+      "text": "It is suitable for people who cannot walk far."
+    },
+    {
+      "id": "F",
+      "text": "You may see unusual animals if you go early."
+    },
+    {
+      "id": "G",
+      "text": "It closes earlier at one time of year."
+    },
+    {
+      "id": "H",
+      "text": "There is no higher place in the park."
+    },
+    {
+      "id": "I",
+      "text": "Visitors must not leave the path."
+    },
+    {
+      "id": "J",
+      "text": "You can learn about life in the past there."
+    },
+    {
+      "id": "K",
+      "text": "Visitors should not touch the water."
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "The visitor centre",
+      "answer": "G",
+      "explanation": "\"In summer we're open until seven, but from November to March we close at four\"."
+    },
+    {
+      "id": "2",
+      "prompt": "The caves",
+      "answer": "A",
+      "explanation": "\"You can't go in on your own. One of our team takes small groups in at eleven and at two every day.\""
+    },
+    {
+      "id": "3",
+      "prompt": "The old forest",
+      "answer": "F",
+      "explanation": "\"If you arrive before eight in the morning and stay very quiet, you might see red squirrels and even wild cats, which are very hard to find\"."
+    },
+    {
+      "id": "4",
+      "prompt": "Black Lake",
+      "answer": "D",
+      "explanation": "\"In July and August you're welcome to go in for a swim\". K is wrong: \"the water is actually very clean\"."
+    },
+    {
+      "id": "5",
+      "prompt": "Eagle Rock",
+      "answer": "H",
+      "explanation": "\"From the top, at nine hundred metres, you can see the whole park, because there's nowhere higher.\""
+    },
+    {
+      "id": "6",
+      "prompt": "The river path",
+      "answer": "E",
+      "explanation": "\"It's flat and wide ... so people in wheelchairs and families with pushchairs can use it without any problems.\""
+    },
+    {
+      "id": "7",
+      "prompt": "The waterfall",
+      "answer": "C",
+      "explanation": "\"After a lot of rain, the stones near the water become very slippery, and every year someone falls and gets hurt.\""
+    },
+    {
+      "id": "8",
+      "prompt": "The old mine",
+      "answer": "J",
+      "explanation": "\"Today, the building is a small museum where you can find out how the people of the valley lived and worked in the past.\""
+    },
+    {
+      "id": "9",
+      "prompt": "The flower meadow",
+      "answer": "I",
+      "explanation": "\"Please don't walk across the grass. We've put in a wooden path, and we ask everyone to keep to it\"."
+    },
+    {
+      "id": "10",
+      "prompt": "Willow Field",
+      "answer": "B",
+      "explanation": "\"If you've brought sandwiches, this is the ideal place to sit down and eat them.\""
+    }
+  ],
+  "properNouns": [
+    "Greenhill",
+    "National",
+    "Park",
+    "Tom",
+    "Black",
+    "Lake",
+    "Eagle",
+    "Rock",
+    "Willow",
+    "Field"
+  ],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Ranger",
+        "voice": "en_GB-vctk-medium:p258",
+        "text": "Hello, and welcome to Greenhill National Park. I'm Tom, one of the rangers here, and I'm going to tell you about ten places you can visit today."
+      },
+      {
+        "speaker": "Ranger",
+        "voice": "en_GB-vctk-medium:p258",
+        "text": "First, the visitor centre, where you are now. Here you can get maps, buy snacks and ask us anything. In summer we're open until seven, but from November to March we close at four, because it gets dark so early."
+      },
+      {
+        "speaker": "Ranger",
+        "voice": "en_GB-vctk-medium:p258",
+        "text": "Next, the caves. They go deep under the hill, and it's very easy to get lost inside. That's why you can't go in on your own. One of our team takes small groups in at eleven and at two every day."
+      },
+      {
+        "speaker": "Ranger",
+        "voice": "en_GB-vctk-medium:p258",
+        "text": "Number three is the old forest. Some of the trees here are over five hundred years old. If you arrive before eight in the morning and stay very quiet, you might see red squirrels and even wild cats, which are very hard to find anywhere else in the country."
+      },
+      {
+        "speaker": "Ranger",
+        "voice": "en_GB-vctk-medium:p258",
+        "text": "Then there's Black Lake. It looks dark, but the water is actually very clean. In July and August you're welcome to go in for a swim, and there's a lifeguard at weekends."
+      },
+      {
+        "speaker": "Ranger",
+        "voice": "en_GB-vctk-medium:p258",
+        "text": "Number five is Eagle Rock. It's a hard climb, but from the top, at nine hundred metres, you can see the whole park, because there's nowhere higher. Take water with you."
+      },
+      {
+        "speaker": "Ranger",
+        "voice": "en_GB-vctk-medium:p258",
+        "text": "The river path is our newest route. It's flat and wide, and the ground is smooth, so people in wheelchairs and families with pushchairs can use it without any problems."
+      },
+      {
+        "speaker": "Ranger",
+        "voice": "en_GB-vctk-medium:p258",
+        "text": "Number seven is the waterfall. It's beautiful at any time of year, but please be careful. After a lot of rain, the stones near the water become very slippery, and every year someone falls and gets hurt."
+      },
+      {
+        "speaker": "Ranger",
+        "voice": "en_GB-vctk-medium:p258",
+        "text": "Next, the old mine. Two hundred years ago, men worked here for coal. Today, the building is a small museum where you can find out how the people of the valley lived and worked in the past."
+      },
+      {
+        "speaker": "Ranger",
+        "voice": "en_GB-vctk-medium:p258",
+        "text": "Number nine is the flower meadow. In June it's full of colour, with wild flowers you won't see anywhere else. Please don't walk across the grass. We've put in a wooden path, and we ask everyone to keep to it so the flowers aren't damaged."
+      },
+      {
+        "speaker": "Ranger",
+        "voice": "en_GB-vctk-medium:p258",
+        "text": "And finally, Willow Field. There are tables, toilets and lots of shade under the trees. If you've brought sandwiches, this is the ideal place to sit down and eat them. Enjoy your day, and remember to take your rubbish home."
+      }
+    ],
+    "audio": "content-audio/b1/b1-listening-matching-0012.opus",
+    "durationSeconds": 147.8,
+    "scriptHash": "3df05fbc470dbd5f9c99803ddf8e4f6e2f1dbee1be73fcce5cd88c1f5e0c05ba"
+  }
+}

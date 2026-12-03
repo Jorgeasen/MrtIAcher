@@ -1,0 +1,217 @@
+{
+  "id": "b1-listening-matching-0011",
+  "level": "B1",
+  "activity": "listening",
+  "slot": "listening-2",
+  "topic": "camping",
+  "title": "Ten campsites for the summer",
+  "instructions": "You will hear two podcast presenters talking about ten campsites. Match each campsite (1-10) with the sentence (A-K) that is true about it. There is one sentence you do not need. Use each sentence only once. You will hear the recording twice.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    {
+      "id": "A",
+      "text": "You can sleep in a tent that is already up."
+    },
+    {
+      "id": "B",
+      "text": "Dogs are not allowed."
+    },
+    {
+      "id": "C",
+      "text": "Cars cannot get there."
+    },
+    {
+      "id": "D",
+      "text": "Guests cannot have a shower there."
+    },
+    {
+      "id": "E",
+      "text": "It is closed for part of the year."
+    },
+    {
+      "id": "F",
+      "text": "You can hire something to go on the water."
+    },
+    {
+      "id": "G",
+      "text": "It is a good place to watch birds."
+    },
+    {
+      "id": "H",
+      "text": "Guests can buy food that is produced there."
+    },
+    {
+      "id": "I",
+      "text": "There are rules to keep it quiet at night."
+    },
+    {
+      "id": "J",
+      "text": "Children can join organised activities."
+    },
+    {
+      "id": "K",
+      "text": "It is easy to get there by public transport."
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Pine Valley",
+      "answer": "E",
+      "explanation": "\"It closes at the end of September and doesn't open again until April\"."
+    },
+    {
+      "id": "2",
+      "prompt": "Rocky Bay",
+      "answer": "G",
+      "explanation": "\"The cliffs next to the site are home to thousands of seabirds in spring. Bring a pair of binoculars and you can spend hours looking at them.\""
+    },
+    {
+      "id": "3",
+      "prompt": "Riverside Park",
+      "answer": "H",
+      "explanation": "The owners \"keep chickens and grow vegetables, and every morning they sell eggs, milk and bread from their own kitchen\"."
+    },
+    {
+      "id": "4",
+      "prompt": "Bluebell Wood",
+      "answer": "C",
+      "explanation": "\"There's no road to the site, so you leave your car in the village and walk the last two kilometres\"."
+    },
+    {
+      "id": "5",
+      "prompt": "Hilltop Fields",
+      "answer": "K",
+      "explanation": "\"It's only five minutes' walk from the railway station, and trains from the city stop there every hour.\""
+    },
+    {
+      "id": "6",
+      "prompt": "Mill Green",
+      "answer": "F",
+      "explanation": "\"You can rent a canoe for a few pounds an hour\"."
+    },
+    {
+      "id": "7",
+      "prompt": "Sandy Point",
+      "answer": "J",
+      "explanation": "\"Every day in the summer holidays there's a programme for kids, like beach games, painting and treasure hunts\"."
+    },
+    {
+      "id": "8",
+      "prompt": "Oak Tree Meadow",
+      "answer": "A",
+      "explanation": "\"They have ten large tents ready for you, with real beds inside.\""
+    },
+    {
+      "id": "9",
+      "prompt": "Stone Bridge",
+      "answer": "D",
+      "explanation": "\"There are toilets and a tap for drinking water, but nowhere to wash properly\". B is wrong: \"you can bring your dog.\""
+    },
+    {
+      "id": "10",
+      "prompt": "Moorland View",
+      "answer": "I",
+      "explanation": "\"The owners are very strict: after ten o'clock, no music and no loud voices.\""
+    }
+  ],
+  "properNouns": [
+    "Greg",
+    "Helen",
+    "Outdoor",
+    "Hour",
+    "Pine",
+    "Valley",
+    "Rocky",
+    "Bay",
+    "Riverside",
+    "Bluebell",
+    "Wood",
+    "Hilltop",
+    "Fields",
+    "Mill",
+    "Green",
+    "Sandy",
+    "Point",
+    "Oak",
+    "Tree",
+    "Meadow",
+    "Stone",
+    "Bridge",
+    "Moorland",
+    "View"
+  ],
+  "stimulus": {
+    "kind": "audio",
+    "script": [
+      {
+        "speaker": "Greg",
+        "voice": "en_GB-vctk-medium:p347",
+        "text": "Hi, I'm Greg, and welcome to The Outdoor Hour. Summer's nearly here, so Helen and I have chosen our ten favourite campsites for you."
+      },
+      {
+        "speaker": "Helen",
+        "voice": "en_GB-vctk-medium:p229",
+        "text": "Let's start with Pine Valley. It's surrounded by tall trees and has lovely clean showers. Just remember that it closes at the end of September and doesn't open again until April, so it's no good for a winter trip."
+      },
+      {
+        "speaker": "Greg",
+        "voice": "en_GB-vctk-medium:p347",
+        "text": "Number two is Rocky Bay, on the coast. The places for tents are quite basic, but the cliffs next to the site are home to thousands of seabirds in spring. Bring a pair of binoculars and you can spend hours looking at them."
+      },
+      {
+        "speaker": "Helen",
+        "voice": "en_GB-vctk-medium:p229",
+        "text": "Third, Riverside Park. The owners keep chickens and grow vegetables, and every morning they sell eggs, milk and bread from their own kitchen at a little shop by the gate. Breakfast doesn't get any fresher than that."
+      },
+      {
+        "speaker": "Greg",
+        "voice": "en_GB-vctk-medium:p347",
+        "text": "Number four, Bluebell Wood, is for people who really want to get away from it all. There's no road to the site, so you leave your car in the village and walk the last two kilometres with your bags. It's worth it, though."
+      },
+      {
+        "speaker": "Helen",
+        "voice": "en_GB-vctk-medium:p229",
+        "text": "Hilltop Fields is perfect if you don't drive. It's only five minutes' walk from the railway station, and trains from the city stop there every hour."
+      },
+      {
+        "speaker": "Greg",
+        "voice": "en_GB-vctk-medium:p347",
+        "text": "Number six, Mill Green, has its own small lake. You can rent a canoe for a few pounds an hour, and there are life jackets for everyone."
+      },
+      {
+        "speaker": "Helen",
+        "voice": "en_GB-vctk-medium:p229",
+        "text": "Sandy Point is great for families. Every day in the summer holidays there's a programme for kids, like beach games, painting and treasure hunts, so the parents get a few hours of peace."
+      },
+      {
+        "speaker": "Greg",
+        "voice": "en_GB-vctk-medium:p347",
+        "text": "Number eight is Oak Tree Meadow. If you haven't got a tent, or you just don't want to spend an hour putting one up, they have ten large tents ready for you, with real beds inside."
+      },
+      {
+        "speaker": "Helen",
+        "voice": "en_GB-vctk-medium:p229",
+        "text": "Stone Bridge is very simple and very cheap. There are toilets and a tap for drinking water, but nowhere to wash properly, so it's best for one or two nights only. Oh, and you can bring your dog."
+      },
+      {
+        "speaker": "Greg",
+        "voice": "en_GB-vctk-medium:p347",
+        "text": "And finally, Moorland View. The owners are very strict: after ten o'clock, no music and no loud voices. So if you want a good night's sleep under the stars, this is the place."
+      },
+      {
+        "speaker": "Helen",
+        "voice": "en_GB-vctk-medium:p229",
+        "text": "You'll find all ten on our website. Happy camping!"
+      }
+    ],
+    "audio": "content-audio/b1/b1-listening-matching-0011.opus",
+    "durationSeconds": 160.5,
+    "scriptHash": "bb1b1699e5eeee412431bb4dc690eb228afe22980a54593dae85b2b7360053b9"
+  }
+}

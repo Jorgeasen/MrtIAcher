@@ -33,16 +33,36 @@ En el campo `voice` de cada turno: `<modelo>:<hablante>`, por ejemplo `en_GB-vct
 
 La atribución aparece en: este documento, la sección «Credits» del `README.md` y la sección «Credits/Créditos» de la página de Ajustes de la aplicación. No se indica que los autores respalden el proyecto. Las modificaciones (síntesis y compresión a Opus) están descritas en este documento.
 
-### Hablantes usados en el primer lote B1
+### Hablantes usados en las tareas B1
 
-| Tarea                                   | Hablantes (`modelo:hablante`)                                |
-| --------------------------------------- | ------------------------------------------------------------ |
-| `b1-listening-matching-0001`            | `en_GB-vctk-medium:p226`, `en_GB-vctk-medium:p239`           |
-| `b1-listening-matching-0002`            | `en_US-libritts_r-medium:101`, `en_US-libritts_r-medium:337` |
-| `b1-listening-matching-0003`            | `en_GB-vctk-medium:p228`, `en_US-libritts_r-medium:439`      |
-| `b1-listening-matching-0004`            | `en_GB-vctk-medium:p243`                                     |
-| `b1-listening-sentence-completion-0001` | `en_US-libritts_r-medium:278`                                |
-| `b1-listening-sentence-completion-0002` | `en_GB-vctk-medium:p225`, `en_US-libritts_r-medium:329`      |
+| Tarea                                   | Hablantes (`modelo:hablante`)                                                                                                                                   |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `b1-listening-matching-0001`            | `en_GB-vctk-medium:p226`, `en_GB-vctk-medium:p239`                                                                                                              |
+| `b1-listening-matching-0002`            | `en_US-libritts_r-medium:101`, `en_US-libritts_r-medium:337`                                                                                                    |
+| `b1-listening-matching-0003`            | `en_GB-vctk-medium:p228`, `en_US-libritts_r-medium:439`                                                                                                         |
+| `b1-listening-matching-0004`            | `en_GB-vctk-medium:p243`                                                                                                                                        |
+| `b1-listening-sentence-completion-0001` | `en_US-libritts_r-medium:278`                                                                                                                                   |
+| `b1-listening-sentence-completion-0002` | `en_GB-vctk-medium:p225`, `en_US-libritts_r-medium:329`                                                                                                         |
+| `b1-listening-matching-0005`            | `en_GB-vctk-medium:p240`, `en_GB-vctk-medium:p287`                                                                                                              |
+| `b1-listening-matching-0006`            | `en_GB-vctk-medium:p326`                                                                                                                                        |
+| `b1-listening-matching-0007`            | `en_GB-vctk-medium:p233`, `en_GB-vctk-medium:p245`, `en_GB-vctk-medium:p297`, `en_GB-vctk-medium:p335`, `en_GB-vctk-medium:p376`, `en_US-libritts_r-medium:439` |
+| `b1-listening-matching-0008`            | `en_GB-vctk-medium:p266`, `en_GB-vctk-medium:p360`                                                                                                              |
+| `b1-listening-matching-0009`            | `en_GB-vctk-medium:p250`, `en_US-libritts_r-medium:329`                                                                                                         |
+| `b1-listening-matching-0010`            | `en_GB-vctk-medium:p240`, `en_GB-vctk-medium:p254`, `en_GB-vctk-medium:p298`, `en_GB-vctk-medium:p314`, `en_GB-vctk-medium:p360`, `en_US-libritts_r-medium:278` |
+| `b1-listening-matching-0011`            | `en_GB-vctk-medium:p229`, `en_GB-vctk-medium:p347`                                                                                                              |
+| `b1-listening-matching-0012`            | `en_GB-vctk-medium:p258`                                                                                                                                        |
+| `b1-listening-matching-0013`            | `en_GB-vctk-medium:p236`                                                                                                                                        |
+| `b1-listening-matching-0014`            | `en_GB-vctk-medium:p231`, `en_GB-vctk-medium:p374`                                                                                                              |
+| `b1-listening-matching-0015`            | `en_GB-vctk-medium:p244`, `en_GB-vctk-medium:p278`                                                                                                              |
+| `b1-listening-matching-0016`            | `en_GB-vctk-medium:p294`, `en_GB-vctk-medium:p345`                                                                                                              |
+| `b1-listening-sentence-completion-0003` | `en_GB-vctk-medium:p244`, `en_GB-vctk-medium:p254`                                                                                                              |
+| `b1-listening-sentence-completion-0004` | `en_GB-vctk-medium:p270`                                                                                                                                        |
+| `b1-listening-sentence-completion-0005` | `en_GB-vctk-medium:p243`                                                                                                                                        |
+| `b1-listening-sentence-completion-0006` | `en_GB-vctk-medium:p232`, `en_GB-vctk-medium:p248`                                                                                                              |
+| `b1-listening-sentence-completion-0007` | `en_GB-vctk-medium:p266`                                                                                                                                        |
+| `b1-listening-sentence-completion-0008` | `en_GB-vctk-medium:p236`, `en_GB-vctk-medium:p298`                                                                                                              |
+
+Acentos de VCTK en el segundo lote (según la ficha de hablantes del corpus): australiano (p326, p374), neozelandés (p335), sudafricano (p314, p347), irlandés (p245, p266, p298), indio (p248, p376) y estadounidense (p294, p297, p345, p360), además del inglés de Inglaterra.
 
 ## Herramientas
 
