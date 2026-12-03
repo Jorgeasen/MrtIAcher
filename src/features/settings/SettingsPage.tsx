@@ -1,9 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSettings } from '../../app/settings/SettingsProvider';
 import {
   DISPLAY_NAME_MAX_LENGTH,
+  EXAM_YEAR_MAX,
+  EXAM_YEAR_MIN,
   UI_LANGUAGES,
+  sanitizeSettings,
   VOCAB_NEW_PER_DAY_MAX,
   VOCAB_NEW_PER_DAY_MIN,
   type UiLanguage,
@@ -28,10 +31,43 @@ const CREDIT_LINKS = [
   { key: 'settings.creditsCefrj', href: 'https://github.com/openlanguageprofiles/olp-en-cefrj' },
 ] as const;
 
-/** Saved on blur so spaces typed mid-name survive; keyed by the saved value to resync it. */
+const NAME_SAVE_DELAY_MS = 300;
+
+/**
+ * The raw text stays local (so typed spaces survive) and is saved shortly after typing stops and
+ * when the field goes away (iOS does not reliably blur, and React fires no onBlur on unmount).
+ */
 function DisplayNameInput() {
-  const { settings, update: persist } = useSettings();
-  const [name, setName] = useState(settings.displayName ?? '');
+  const { settings, update } = useSettings();
+  const saved = settings.displayName;
+  const [name, setName] = useState(saved ?? '');
+  // The last value we saved, to tell our own write from a change made elsewhere (a backup import).
+  const [sent, setSent] = useState(saved);
+  const [seen, setSeen] = useState(saved);
+  if (saved !== seen) {
+    setSeen(saved);
+    if (saved !== sent) {
+      setSent(saved);
+      setName(saved ?? '');
+    }
+  }
+  const pending = useRef<string | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const persist = useRef(update);
+  useEffect(() => {
+    persist.current = update;
+  });
+
+  function flush() {
+    clearTimeout(timer.current);
+    if (pending.current === null) return;
+    const value = pending.current;
+    pending.current = null;
+    setSent(sanitizeSettings({ displayName: value }).displayName);
+    void persist.current({ displayName: value });
+  }
+  useEffect(() => flush, []);
+
   return (
     <input
       id="display-name"
@@ -40,8 +76,13 @@ function DisplayNameInput() {
       aria-describedby="personal-hint"
       className="rounded border border-slate-300 bg-white px-2 py-2"
       value={name}
-      onChange={(e) => setName(e.target.value)}
-      onBlur={() => void persist({ displayName: name })}
+      onChange={(e) => {
+        setName(e.target.value);
+        pending.current = e.target.value;
+        clearTimeout(timer.current);
+        timer.current = setTimeout(flush, NAME_SAVE_DELAY_MS);
+      }}
+      onBlur={flush}
     />
   );
 }
@@ -75,7 +116,7 @@ export function SettingsPage() {
         <label htmlFor="display-name" className="text-sm font-medium">
           {t('settings.displayName')}
         </label>
-        <DisplayNameInput key={settings.displayName ?? ''} />
+        <DisplayNameInput />
       </div>
       <div className="flex flex-col gap-1">
         <label htmlFor="exam-date" className="text-sm font-medium">
@@ -84,6 +125,8 @@ export function SettingsPage() {
         <input
           id="exam-date"
           type="date"
+          min={`${EXAM_YEAR_MIN}-01-01`}
+          max={`${EXAM_YEAR_MAX}-12-31`}
           aria-describedby="personal-hint"
           className="rounded border border-slate-300 bg-white px-2 py-2"
           value={settings.examDate ?? ''}

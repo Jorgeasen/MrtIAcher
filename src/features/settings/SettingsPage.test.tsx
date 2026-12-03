@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 import { createMemoryRepositories } from '../../data/memory/createMemoryRepositories';
-import { SettingsProvider } from '../../app/settings/SettingsProvider';
+import { SettingsProvider, useSettings } from '../../app/settings/SettingsProvider';
 import { RepositoryProvider } from '../../data/RepositoryProvider';
 import { SettingsPage } from './SettingsPage';
 
@@ -158,4 +158,42 @@ it('shows the personal fields in Spanish', async () => {
   await user.selectOptions(screen.getByLabelText('Language'), 'Español');
   expect(await screen.findByLabelText('Tu nombre')).toBeInTheDocument();
   expect(screen.getByLabelText('Fecha del examen')).toBeInTheDocument();
+  expect(
+    screen.getByText('Los dos son opcionales y no salen de este dispositivo.'),
+  ).toBeInTheDocument();
+});
+
+it('saves the name typed without leaving the field when the page goes away', async () => {
+  const user = userEvent.setup();
+  const repos = createMemoryRepositories();
+  const view = render(
+    <RepositoryProvider repos={repos}>
+      <SettingsProvider>
+        <SettingsPage />
+      </SettingsProvider>
+    </RepositoryProvider>,
+  );
+  await user.type(screen.getByLabelText('Your name'), 'Ana María');
+  expect(screen.getByLabelText('Your name')).toHaveValue('Ana María');
+  view.unmount();
+  await vi.waitFor(async () => expect((await repos.settings.get()).displayName).toBe('Ana María'));
+});
+
+it('shows a name changed from outside (like a backup import) in the field', async () => {
+  const repos = createMemoryRepositories();
+  const Reloader = () => {
+    const { reload } = useSettings();
+    return <button onClick={() => void reload()}>reload</button>;
+  };
+  render(
+    <RepositoryProvider repos={repos}>
+      <SettingsProvider>
+        <SettingsPage />
+        <Reloader />
+      </SettingsProvider>
+    </RepositoryProvider>,
+  );
+  await repos.settings.update({ displayName: 'Imported' });
+  await userEvent.setup().click(screen.getByRole('button', { name: 'reload' }));
+  await vi.waitFor(() => expect(screen.getByLabelText('Your name')).toHaveValue('Imported'));
 });
