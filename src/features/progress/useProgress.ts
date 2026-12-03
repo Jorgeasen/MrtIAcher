@@ -1,13 +1,12 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSettings } from '../../app/settings/SettingsProvider';
 import { useContent } from '../../content/ContentProvider';
 import type { Attempt } from '../../data/attempts';
 import { useRepositories } from '../../data/RepositoryProvider';
-import { estimatedResult } from '../../domain/progress/estimate';
+import { estimatedResult, type Estimate } from '../../domain/progress/estimate';
 import { markHistory, type MarkPoint } from '../../domain/progress/history';
 import type { MarkContext } from '../../domain/progress/marks';
 import { practiceDays, streak } from '../../domain/progress/streak';
-import type { ExamResult } from '../../domain/scoring';
 import type { Activity, Level } from '../../domain/types';
 import { useVocabOverview } from '../vocabulary/useVocabOverview';
 import { buildMarkContext } from './markContext';
@@ -18,7 +17,7 @@ const ACTIVITY_LIST = ['reading', 'listening', 'writing', 'speaking'] as const;
 
 export type ProgressView =
   | { phase: 'loading' }
-  | { phase: 'error' }
+  | { phase: 'error'; retry: () => void }
   | {
       phase: 'ready';
       level: Level;
@@ -26,7 +25,7 @@ export type ProgressView =
       ctx: MarkContext;
       /** Completed attempts of the target level. */
       attemptCount: number;
-      estimate: { result: ExamResult; newerPending: Partial<Record<Activity, boolean>> };
+      estimate: Estimate;
       history: Record<Activity, MarkPoint[]>;
       days: Set<number>;
       streak: number;
@@ -55,6 +54,8 @@ export function useProgress(): ProgressView {
   const [raw, setRaw] = useState<
     { attempts: Attempt[]; logs: { reviewedAt: number }[]; at: number } | 'error' | undefined
   >();
+  const [version, setVersion] = useState(0);
+  const { reload: reloadVocab } = overview;
 
   useEffect(() => {
     let active = true;
@@ -76,12 +77,23 @@ export function useProgress(): ProgressView {
     return () => {
       active = false;
     };
-  }, [repos]);
+  }, [repos, version]);
+
+  // Reads again only what failed: the attempts and logs, the stored vocabulary, or both.
+  const rawFailed = raw === 'error';
+  const vocabFailed = overview.error;
+  const retry = useCallback(() => {
+    if (rawFailed) {
+      setRaw(undefined);
+      setVersion((v) => v + 1);
+    }
+    if (vocabFailed) reloadVocab();
+  }, [rawFailed, vocabFailed, reloadVocab]);
 
   const ctx = useMemo(() => buildMarkContext(level, content), [level, content]);
 
   return useMemo<ProgressView>(() => {
-    if (raw === 'error' || overview.error) return { phase: 'error' };
+    if (raw === 'error' || overview.error) return { phase: 'error', retry };
     if (!raw || !loaded || !overview.data) return { phase: 'loading' };
     const { attempts, logs, at } = raw;
     const ofLevel = attempts.filter((a) => a.level === level);
@@ -115,5 +127,15 @@ export function useProgress(): ProgressView {
       streak: streak(days, at),
       vocab,
     };
-  }, [raw, overview.data, overview.error, overview.dueCount, overview.decks, loaded, level, ctx]);
+  }, [
+    raw,
+    overview.data,
+    overview.error,
+    overview.dueCount,
+    overview.decks,
+    loaded,
+    level,
+    ctx,
+    retry,
+  ]);
 }

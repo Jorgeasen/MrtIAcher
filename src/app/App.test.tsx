@@ -4,9 +4,11 @@ import { deckFixture } from '../test/fixtures/vocabulary/decks';
 import { vocabularyOf } from '../test/fixtures/vocabulary/vocabulary';
 import { renderApp } from '../test/renderApp';
 
-it('renders the app title', () => {
+it('opens Home with its greeting', () => {
   renderApp();
-  expect(screen.getByRole('heading', { level: 1, name: 'MrtIAcher' })).toBeInTheDocument();
+  expect(
+    screen.getByRole('heading', { level: 1, name: /^Good (morning|afternoon|evening)$/ }),
+  ).toBeInTheDocument();
 });
 
 it('opens a writing attempt at /writing/attempt/:attemptId', async () => {

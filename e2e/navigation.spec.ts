@@ -1,8 +1,10 @@
 import { expect, test } from '@playwright/test';
 
-test('home loads with title', async ({ page }) => {
+test('home loads with its greeting', async ({ page }) => {
   await page.goto('./');
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { level: 1, name: /^Good (morning|afternoon|evening)$/ }),
+  ).toBeVisible();
   // Without viewport-fit=cover iOS reports every env(safe-area-inset-*) as 0.
   await expect(page.locator('meta[name="viewport"]')).toHaveAttribute(
     'content',
@@ -17,7 +19,7 @@ test('deep link opens the page', async ({ page }) => {
     'page',
   );
   await expect(page.getByRole('heading', { level: 1, name: 'Progress' })).toBeVisible();
-  await expect(page.getByRole('heading', { level: 1, name: 'MrtIAcher' })).toBeHidden();
+  await expect(page.getByRole('heading', { level: 1, name: /^Good / })).toBeHidden();
 });
 
 test('a skill route marks Practice', async ({ page }) => {
@@ -104,4 +106,32 @@ test.describe('no horizontal scroll at 360px', () => {
       expect(overflow).toBeLessThanOrEqual(0);
     });
   }
+});
+
+test.describe('Progress in Spanish at 360px', () => {
+  test.use({ viewport: { width: 360, height: 740 } });
+
+  test('a skill not practised yet fits without horizontal scroll', async ({ page }) => {
+    // One reading section, so the estimate table shows the other skills as not practised yet.
+    await page.goto('#/reading/section');
+    await page.getByRole('button', { name: 'Start section' }).click();
+    await expect(page.getByText(/Task 1 of 3/)).toBeVisible();
+    await page.getByRole('combobox').first().selectOption({ index: 1 });
+    await page.getByRole('button', { name: 'Next' }).click();
+    await page.getByRole('button', { name: 'Next' }).click();
+    await page.getByRole('button', { name: 'Submit section' }).click();
+    await page.getByRole('button', { name: 'Yes, submit' }).click();
+    await expect(page.getByRole('heading', { name: 'Section result' })).toBeVisible();
+
+    await page.goto('#/settings');
+    await page.getByLabel('Language').selectOption({ label: 'Español' });
+    await expect(page.getByRole('heading', { level: 1, name: 'Ajustes' })).toBeVisible();
+    await page.goto('#/progress');
+    const row = page.getByRole('row', { name: /^Comprensión oral/ });
+    await expect(row.getByText('Aún sin practicar')).toBeVisible();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
 });

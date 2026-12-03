@@ -121,7 +121,10 @@
     "transcriptionNotice": "Off by default. When it is on, what you say while practising is sent to Google's or Apple's servers to be transcribed (by your browser's speech recognition). It needs an internet connection and does not work in every browser (not in Firefox; limited in Safari on iOS).",
     "transcriptionUnsupported": "This browser cannot transcribe speech: your practice is recorded without a transcript.",
     "newPerDay": "New words per day",
-    "newPerDayHint": "How many new cards your daily vocabulary review adds."
+    "newPerDayHint": "How many new cards your daily vocabulary review adds.",
+    "displayName": "Your name",
+    "examDate": "Exam date",
+    "personalHint": "Both are optional and never leave this device."
   },
   "backup": {
     "title": "Backup",
@@ -593,8 +596,10 @@
       "today": "Today you'd be: {{outcome}}",
       "holdingBack": "Holding you back: {{activity}}",
       "waitingFor": "Waiting for marks: {{activity}}",
+      "notPractised": "Not practised yet: {{activity}}",
       "newerPending": "There is a newer section waiting for its marks",
       "pending": "Pending",
+      "untried": "Not practised yet",
       "reached": "Reached",
       "toValue": "To {{value}}"
     },
@@ -638,5 +643,40 @@
     "writing": "Written production and mediation",
     "speaking": "Monologue and dialogue",
     "mediation": "Spoken mediation from an infographic"
+  },
+  "home": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
+    "greetingName": "{{greeting}}, {{name}}",
+    "daysLeft_one": "1 day until your exam",
+    "daysLeft_other": "{{count}} days until your exam",
+    "examToday": "Your exam is today",
+    "today": {
+      "title": "For today",
+      "due_one": "1 card to review",
+      "due_other": "{{count}} cards to review",
+      "review": "Review",
+      "nothingDue": "Nothing to review today",
+      "dueError": "Could not load the cards for today.",
+      "weakest": "Weakest skill",
+      "waitingFor": "Waiting for marks",
+      "untried": "Not practised yet",
+      "noData": "Do a first task to see how you are doing",
+      "firstTask": "Start practising",
+      "allGood": "You are above the pass mark in every skill",
+      "lastMock": "Last mock exam",
+      "mockInProgress": "In progress",
+      "continueMock": "Continue",
+      "mockPending": "Marks pending",
+      "startMock": "Start a mock exam"
+    },
+    "skills": {
+      "title": "Your skills",
+      "mark": "{{mark}} / 10",
+      "untried": "Not practised yet"
+    }
   }
 }

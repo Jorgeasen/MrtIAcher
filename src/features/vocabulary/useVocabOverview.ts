@@ -56,8 +56,3 @@ export function useVocabOverview(): VocabOverview {
   }
   return { data, error, dueCount, reload, decks };
 }
-
-/** Cards for today's vocabulary session; undefined while loading. */
-export function useDueCount(): number | undefined {
-  return useVocabOverview().dueCount;
-}

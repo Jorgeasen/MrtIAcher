@@ -121,7 +121,10 @@
     "transcriptionNotice": "Desactivado por defecto. Si lo activas, lo que dices al practicar se envía a los servidores de Google o de Apple para transcribirlo (con el reconocimiento de voz del navegador). Necesita conexión a internet y no funciona en todos los navegadores (no en Firefox; limitado en Safari en iOS).",
     "transcriptionUnsupported": "Este navegador no puede transcribir la voz: tu práctica se graba sin transcripción.",
     "newPerDay": "Palabras nuevas al día",
-    "newPerDayHint": "Cuántas tarjetas nuevas añade cada día tu repaso de vocabulario."
+    "newPerDayHint": "Cuántas tarjetas nuevas añade cada día tu repaso de vocabulario.",
+    "displayName": "Tu nombre",
+    "examDate": "Fecha del examen",
+    "personalHint": "Los dos son opcionales y no salen de este dispositivo."
   },
   "backup": {
     "title": "Copia de seguridad",
@@ -592,9 +595,11 @@
       "empty": "Haz una sección o un simulacro para ver tu resultado estimado.",
       "today": "Hoy serías: {{outcome}}",
       "holdingBack": "Te frena: {{activity}}",
-      "waitingFor": "Esperando notas: {{activity}}",
+      "waitingFor": "Pendiente de nota: {{activity}}",
+      "notPractised": "Aún sin practicar: {{activity}}",
       "newerPending": "Hay una sección más reciente esperando sus notas",
       "pending": "Pendiente",
+      "untried": "Aún sin practicar",
       "reached": "Alcanzado",
       "toValue": "Hasta {{value}}"
     },
@@ -638,5 +643,40 @@
     "writing": "Producción y mediación escrita",
     "speaking": "Monólogo y diálogo",
     "mediation": "Mediación oral a partir de una infografía"
+  },
+  "home": {
+    "greeting": {
+      "morning": "Buenos días",
+      "afternoon": "Buenas tardes",
+      "evening": "Buenas noches"
+    },
+    "greetingName": "{{greeting}}, {{name}}",
+    "daysLeft_one": "Te queda 1 día para el examen",
+    "daysLeft_other": "Te quedan {{count}} días para el examen",
+    "examToday": "El examen es hoy",
+    "today": {
+      "title": "Para hoy",
+      "due_one": "1 tarjeta para repasar",
+      "due_other": "{{count}} tarjetas para repasar",
+      "review": "Repasar",
+      "nothingDue": "Hoy no tienes nada que repasar",
+      "dueError": "No se pudieron cargar las tarjetas de hoy.",
+      "weakest": "Lo que más flojea",
+      "waitingFor": "Pendiente de nota",
+      "untried": "Aún sin practicar",
+      "noData": "Haz una primera tarea para ver cómo vas",
+      "firstTask": "Empezar a practicar",
+      "allGood": "Vas por encima del aprobado en todo",
+      "lastMock": "Último simulacro",
+      "mockInProgress": "En curso",
+      "continueMock": "Continuar",
+      "mockPending": "Faltan notas",
+      "startMock": "Empezar un simulacro"
+    },
+    "skills": {
+      "title": "Tus destrezas",
+      "mark": "{{mark}} / 10",
+      "untried": "Aún sin practicar"
+    }
   }
 }

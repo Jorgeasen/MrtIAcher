@@ -1,7 +1,12 @@
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSettings } from '../../app/settings/SettingsProvider';
 import {
+  DISPLAY_NAME_MAX_LENGTH,
+  EXAM_YEAR_MAX,
+  EXAM_YEAR_MIN,
   UI_LANGUAGES,
+  sanitizeSettings,
   VOCAB_NEW_PER_DAY_MAX,
   VOCAB_NEW_PER_DAY_MIN,
   type UiLanguage,
@@ -25,6 +30,102 @@ const CREDIT_LINKS = [
   { key: 'settings.creditsLibritts', href: 'https://www.openslr.org/141/' },
   { key: 'settings.creditsCefrj', href: 'https://github.com/openlanguageprofiles/olp-en-cefrj' },
 ] as const;
+
+const NAME_SAVE_DELAY_MS = 300;
+
+/**
+ * The raw text stays local (so typed spaces survive) and is saved shortly after typing stops and
+ * when the field goes away (iOS does not reliably blur, and React fires no onBlur on unmount).
+ */
+function DisplayNameInput() {
+  const { settings, update } = useSettings();
+  const saved = settings.displayName;
+  const [name, setName] = useState(saved ?? '');
+  // The last value we saved, to tell our own write from a change made elsewhere (a backup import).
+  const [sent, setSent] = useState(saved);
+  const [seen, setSeen] = useState(saved);
+  if (saved !== seen) {
+    setSeen(saved);
+    if (saved !== sent) {
+      setSent(saved);
+      setName(saved ?? '');
+    }
+  }
+  const pending = useRef<string | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const persist = useRef(update);
+  useEffect(() => {
+    persist.current = update;
+  });
+
+  function flush() {
+    clearTimeout(timer.current);
+    if (pending.current === null) return;
+    const value = pending.current;
+    pending.current = null;
+    setSent(sanitizeSettings({ displayName: value }).displayName);
+    void persist.current({ displayName: value });
+  }
+  useEffect(() => flush, []);
+
+  return (
+    <input
+      id="display-name"
+      type="text"
+      maxLength={DISPLAY_NAME_MAX_LENGTH}
+      aria-describedby="personal-hint"
+      className="rounded border border-slate-300 bg-white px-2 py-2"
+      value={name}
+      onChange={(e) => {
+        setName(e.target.value);
+        pending.current = e.target.value;
+        clearTimeout(timer.current);
+        timer.current = setTimeout(flush, NAME_SAVE_DELAY_MS);
+      }}
+      onBlur={flush}
+    />
+  );
+}
+
+/**
+ * The raw value stays local: while the year is typed Chrome reports partial dates (0002-02-10),
+ * which the settings would drop, erasing the saved date and resetting the field mid-typing. Only a
+ * cleared field or a valid date is saved; a change made elsewhere (a backup import) shows up.
+ */
+function ExamDateInput() {
+  const { settings, update } = useSettings();
+  const saved = settings.examDate;
+  const [value, setValue] = useState(saved ?? '');
+  const [sent, setSent] = useState(saved);
+  const [seen, setSeen] = useState(saved);
+  if (saved !== seen) {
+    setSeen(saved);
+    if (saved !== sent) {
+      setSent(saved);
+      setValue(saved ?? '');
+    }
+  }
+
+  return (
+    <input
+      id="exam-date"
+      type="date"
+      min={`${EXAM_YEAR_MIN}-01-01`}
+      max={`${EXAM_YEAR_MAX}-12-31`}
+      aria-describedby="personal-hint"
+      className="rounded border border-slate-300 bg-white px-2 py-2"
+      value={value}
+      onChange={(e) => {
+        const next = e.target.value;
+        setValue(next);
+        const valid = sanitizeSettings({ examDate: next }).examDate;
+        if (next !== '' && valid === undefined) return;
+        setSent(valid);
+        void update({ examDate: next });
+      }}
+    />
+  );
+}
 
 export function SettingsPage() {
   const { t } = useTranslation();
@@ -51,6 +152,21 @@ export function SettingsPage() {
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">{t('nav.settings')}</h1>
+      <div className="flex flex-col gap-1">
+        <label htmlFor="display-name" className="text-sm font-medium">
+          {t('settings.displayName')}
+        </label>
+        <DisplayNameInput />
+      </div>
+      <div className="flex flex-col gap-1">
+        <label htmlFor="exam-date" className="text-sm font-medium">
+          {t('settings.examDate')}
+        </label>
+        <ExamDateInput />
+        <p id="personal-hint" className="text-sm text-slate-600">
+          {t('settings.personalHint')}
+        </p>
+      </div>
       <div className="flex flex-col gap-1">
         <label htmlFor="ui-language" className="text-sm font-medium">
           {t('settings.language')}
