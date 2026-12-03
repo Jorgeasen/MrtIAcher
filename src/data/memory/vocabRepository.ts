@@ -22,10 +22,17 @@ function write(apply: () => void): Promise<void> {
   });
 }
 
-export function createMemoryVocabRepository(): VocabRepository {
-  const cards = new Map<string, VocabCard>();
-  const words = new Map<string, OwnWord>();
-  const logs = new Map<string, ReviewLog>();
+/** The maps behind the memory vocabulary repository (shared with the memory backup). */
+export interface MemoryVocabStore {
+  cards: Map<string, VocabCard>;
+  words: Map<string, OwnWord>;
+  logs: Map<string, ReviewLog>;
+}
+
+export function createMemoryVocabRepository(
+  store: MemoryVocabStore = { cards: new Map(), words: new Map(), logs: new Map() },
+): VocabRepository {
+  const { cards, words, logs } = store;
   return {
     listCards: () =>
       Promise.resolve([...cards.values()].sort(compareById).map((c) => structuredClone(c))),

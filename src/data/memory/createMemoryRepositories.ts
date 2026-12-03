@@ -1,21 +1,27 @@
 import { newestCompleted, taskIdsNewestFirst, type Attempt } from '../attempts';
 import type { Repositories } from '../repositories';
 import { createMemoryRecordingRepository } from './recordingRepository';
-import { mergeSettings, sanitizeSettings, type Settings } from '../settings';
+import { mergeSettings, sanitizeSettings } from '../settings';
+import { createMemoryBackupRepository, type MemoryState } from './backupRepository';
 import { createMemoryMockExamRepository } from './mockExamRepository';
 import { createMemoryVocabRepository } from './vocabRepository';
 
 export function createMemoryRepositories(): Repositories {
-  let current: Settings = sanitizeSettings(undefined);
-  const attempts = new Map<string, Attempt>();
+  const state: MemoryState = {
+    settings: sanitizeSettings(undefined),
+    attempts: new Map<string, Attempt>(),
+    mockExams: new Map(),
+    vocab: { cards: new Map(), words: new Map(), logs: new Map() },
+  };
+  const { attempts } = state;
   const ofActivity = (activity: string) =>
     [...attempts.values()].filter((a) => a.activity === activity);
   return {
     settings: {
-      get: () => Promise.resolve(structuredClone(current)),
+      get: () => Promise.resolve(structuredClone(state.settings)),
       update: (patch) => {
-        current = mergeSettings(current, patch);
-        return Promise.resolve(structuredClone(current));
+        state.settings = mergeSettings(state.settings, patch);
+        return Promise.resolve(structuredClone(state.settings));
       },
     },
     attempts: {
@@ -50,7 +56,8 @@ export function createMemoryRepositories(): Repositories {
         ),
     },
     recordings: createMemoryRecordingRepository(),
-    vocab: createMemoryVocabRepository(),
-    mockExams: createMemoryMockExamRepository(),
+    vocab: createMemoryVocabRepository(state.vocab),
+    mockExams: createMemoryMockExamRepository(state.mockExams),
+    backup: createMemoryBackupRepository(state),
   };
 }

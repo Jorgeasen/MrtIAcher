@@ -109,6 +109,43 @@
     "newPerDay": "New words per day",
     "newPerDayHint": "How many new cards your daily vocabulary review adds."
   },
+  "backup": {
+    "title": "Backup",
+    "intro": "Save all your progress to a file, or bring in the progress from your other device. Recordings are not included.",
+    "export": "Export my progress",
+    "exportError": "Could not export your progress. Try again.",
+    "import": "Import",
+    "reading": "Reading the file…",
+    "summaryTitle": "What this file adds to this device",
+    "colType": "Type",
+    "colAdded": "New",
+    "colUpdated": "Updated",
+    "types": {
+      "settings": "Settings (vocabulary topics)",
+      "attempts": "Practice attempts",
+      "mockExams": "Mock exams",
+      "vocabCards": "Vocabulary cards",
+      "ownWords": "Own words",
+      "reviewLogs": "Review history"
+    },
+    "keepsLocal": "Your language, target level and other settings on this device are kept; only the vocabulary topics are joined.",
+    "deletedNote": "Own words you deleted on this device will come back if the file still has them.",
+    "confirm": "Import these changes",
+    "cancel": "Cancel",
+    "applying": "Importing…",
+    "nothing": "This file has nothing new for this device.",
+    "close": "Close",
+    "done": "Progress imported.",
+    "applyError": "The import failed. Nothing has been changed.",
+    "readError": "Could not read the file.",
+    "tooLarge": "This file is too large to be a MrtIAcher backup.",
+    "errors": {
+      "invalid-json": "This file is not a valid backup: it is not JSON.",
+      "not-mrtiacher": "This file is not a MrtIAcher backup.",
+      "unknown-format": "This backup comes from a newer version of MrtIAcher. Update the app and try again.",
+      "invalid-data": "This backup is damaged. Nothing has been imported."
+    }
+  },
   "taskType": {
     "matching": "Matching",
     "gapped-text": "Gapped text",

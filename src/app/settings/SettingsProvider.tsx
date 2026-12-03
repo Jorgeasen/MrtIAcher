@@ -19,6 +19,8 @@ interface SettingsContextValue {
   error: boolean;
   /** Optimistic: shows the patch, persists, and rolls back (returning false) on failure. */
   update: (patch: SettingsPatch) => Promise<boolean>;
+  /** Re-reads the stored settings (after something else wrote them, e.g. an import). */
+  reload: () => Promise<void>;
 }
 
 const SettingsContext = createContext<SettingsContextValue | null>(null);
@@ -67,8 +69,17 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     }
   }
 
+  async function reload(): Promise<void> {
+    try {
+      setSettings(await repo.get());
+      setError(false);
+    } catch (error) {
+      console.error('Could not read settings', error);
+    }
+  }
+
   return (
-    <SettingsContext.Provider value={{ settings, loaded, error, update }}>
+    <SettingsContext.Provider value={{ settings, loaded, error, update, reload }}>
       {children}
     </SettingsContext.Provider>
   );

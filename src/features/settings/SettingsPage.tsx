@@ -10,6 +10,7 @@ import { LEVELS } from '../../domain/types';
 import { initI18n } from '../../i18n';
 import { resolveInitialLanguage } from '../../i18n/resolveInitialLanguage';
 import { useSpeech } from '../../speech/SpeechProvider';
+import { BackupSection } from './BackupSection';
 
 const AUTO = 'auto';
 
@@ -121,6 +122,7 @@ export function SettingsPage() {
           <p className="text-sm text-amber-800">{t('settings.transcriptionUnsupported')}</p>
         )}
       </div>
+      <BackupSection />
       <section aria-labelledby="credits-title" className="space-y-1 text-sm text-slate-600">
         <h2 id="credits-title" className="text-base font-semibold text-slate-900">
           {t('settings.creditsTitle')}

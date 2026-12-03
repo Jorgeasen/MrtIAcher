@@ -95,3 +95,31 @@ it('reports a failed read: loaded with the defaults, and error set', async () =>
   );
   expect(await screen.findByText('true/true')).toBeInTheDocument();
 });
+
+function Reloader() {
+  const { settings, reload } = useSettings();
+  return (
+    <div>
+      <output aria-label="topics">{(settings.vocab.activeTopics.B1 ?? []).join(',')}</output>
+      <button onClick={() => void reload()}>reload</button>
+    </div>
+  );
+}
+
+it('reload re-reads the stored settings (e.g. after an import)', async () => {
+  const user = userEvent.setup();
+  const repos = createMemoryRepositories();
+  render(
+    <RepositoryProvider repos={repos}>
+      <SettingsProvider>
+        <Reloader />
+      </SettingsProvider>
+    </RepositoryProvider>,
+  );
+  await screen.findByLabelText('topics');
+  // Written behind the provider's back, as an import does.
+  await repos.settings.update({ vocab: { activeTopics: { B1: ['food', 'work'] } } });
+  expect(screen.getByLabelText('topics')).toHaveTextContent('');
+  await user.click(screen.getByRole('button', { name: 'reload' }));
+  expect(await screen.findByText('food,work')).toBeInTheDocument();
+});

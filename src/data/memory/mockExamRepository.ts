@@ -2,8 +2,9 @@ import { isOpenMock, newestMocks, sanitizeMockExam, type MockExam } from '../moc
 import type { MockExamRepository } from '../mockExams';
 import { requireValid } from '../vocab';
 
-export function createMemoryMockExamRepository(): MockExamRepository {
-  const mocks = new Map<string, MockExam>();
+export function createMemoryMockExamRepository(
+  mocks: Map<string, MockExam> = new Map(),
+): MockExamRepository {
   return {
     save: (mock) =>
       new Promise((resolve) => {

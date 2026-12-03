@@ -1,6 +1,7 @@
 import { newestCompleted, sanitizeAttempt, taskIdsNewestFirst, type Attempt } from '../attempts';
 import type { Repositories } from '../repositories';
 import { mergeSettings, sanitizeSettings } from '../settings';
+import { createDexieBackupRepository } from './backupRepository';
 import { createDexieRecordingRepository } from './recordingRepository';
 import { createDexieMockExamRepository } from './mockExamRepository';
 import { createDexieVocabRepository } from './vocabRepository';
@@ -61,5 +62,6 @@ export function createDexieRepositories(db: MrtIAcherDB): Repositories {
     recordings: createDexieRecordingRepository(db),
     vocab: createDexieVocabRepository(db),
     mockExams: createDexieMockExamRepository(db),
+    backup: createDexieBackupRepository(db),
   };
 }

@@ -109,6 +109,43 @@
     "newPerDay": "Palabras nuevas al día",
     "newPerDayHint": "Cuántas tarjetas nuevas añade cada día tu repaso de vocabulario."
   },
+  "backup": {
+    "title": "Copia de seguridad",
+    "intro": "Guarda todo tu progreso en un archivo o trae el progreso de tu otro dispositivo. No incluye las grabaciones.",
+    "export": "Exportar mi progreso",
+    "exportError": "No se ha podido exportar tu progreso. Inténtalo de nuevo.",
+    "import": "Importar",
+    "reading": "Leyendo el archivo…",
+    "summaryTitle": "Lo que este archivo añade a este dispositivo",
+    "colType": "Tipo",
+    "colAdded": "Nuevos",
+    "colUpdated": "Actualizados",
+    "types": {
+      "settings": "Ajustes (temas de vocabulario)",
+      "attempts": "Intentos de práctica",
+      "mockExams": "Simulacros",
+      "vocabCards": "Tarjetas de vocabulario",
+      "ownWords": "Palabras propias",
+      "reviewLogs": "Historial de repasos"
+    },
+    "keepsLocal": "Se conservan el idioma, el nivel objetivo y los demás ajustes de este dispositivo; solo se unen los temas de vocabulario.",
+    "deletedNote": "Las palabras propias que borraste en este dispositivo volverán si el archivo aún las tiene.",
+    "confirm": "Importar estos cambios",
+    "cancel": "Cancelar",
+    "applying": "Importando…",
+    "nothing": "Este archivo no trae nada nuevo para este dispositivo.",
+    "close": "Cerrar",
+    "done": "Progreso importado.",
+    "applyError": "La importación ha fallado. No se ha cambiado nada.",
+    "readError": "No se ha podido leer el archivo.",
+    "tooLarge": "Este archivo es demasiado grande para ser una copia de MrtIAcher.",
+    "errors": {
+      "invalid-json": "Este archivo no es una copia válida: no es JSON.",
+      "not-mrtiacher": "Este archivo no es una copia de seguridad de MrtIAcher.",
+      "unknown-format": "Esta copia viene de una versión más nueva de MrtIAcher. Actualiza la aplicación y vuelve a intentarlo.",
+      "invalid-data": "Esta copia está dañada. No se ha importado nada."
+    }
+  },
   "taskType": {
     "matching": "Emparejar",
     "gapped-text": "Huecos",
