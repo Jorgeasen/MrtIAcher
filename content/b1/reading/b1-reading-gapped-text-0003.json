@@ -1,0 +1,129 @@
+{
+  "id": "b1-reading-gapped-text-0003",
+  "level": "B1",
+  "activity": "reading",
+  "slot": "reading-2",
+  "topic": "pets",
+  "title": "How a rescue dog changed our family",
+  "instructions": "Read the blog post about a family and their dog. Complete gaps 1-10 with the sentences (A-L). There are two sentences that you do not need. Use each sentence only once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "properNouns": ["Bruno"],
+  "type": "gapped-text",
+  "stimulus": {
+    "kind": "text",
+    "title": "How a rescue dog changed our family",
+    "paragraphs": [
+      {
+        "text": "For years my children asked for a dog, and for years I said no. We lived in a small flat, my husband and I both worked full time, and I was sure that I would end up doing all the walking. {{gap:1}} When we moved to a house with a garden last spring, I finally ran out of excuses."
+      },
+      {
+        "text": "Instead of buying a puppy, we decided to visit the rescue centre on the edge of town. {{gap:2}} The staff asked us lots of questions about our home, our working hours and the ages of our children. They wanted to be sure that the right dog went to the right family."
+      },
+      {
+        "text": "That is how we met Bruno, a four-year-old brown dog with one white ear. {{gap:3}} He had been found alone next to a motorway, very thin and frightened, and nobody knew where he came from. When my daughter sat on the floor next to him, he put his head on her knee and stayed there. {{gap:4}}"
+      },
+      {
+        "text": "The first weeks were not easy. Bruno was afraid of the washing machine, of men in hats and, strangely, of the stairs. {{gap:5}} One night he ate half of my son's school shoes. We began to wonder if we had made a mistake."
+      },
+      {
+        "text": "Things changed when we started going to a training class on Saturday mornings. {{gap:6}} The trainer explained that Bruno was not being naughty; he was simply nervous, and he needed rules and a fixed routine to feel safe. {{gap:7}}"
+      },
+      {
+        "text": "Now, a year later, Bruno is a different dog. He sleeps at the bottom of the stairs, which he now climbs happily, and at half past three he waits by the door for the children to come home from school. {{gap:8}}"
+      },
+      {
+        "text": "The biggest surprise is how much he has changed us. {{gap:9}} My husband, who used to spend his evenings in front of the television, now takes Bruno for long walks and has made friends with half the dog owners in the neighbourhood. And yes, I was right: I do most of the morning walks. {{gap:10}}"
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "id": "A",
+      "text": "To be honest, I think the class was more useful for us than for him."
+    },
+    {
+      "id": "B",
+      "text": "Besides, I had never had a pet myself, so I had no idea how to look after one."
+    },
+    { "id": "C", "text": "After a few weeks, we decided to take him back to the rescue centre." },
+    {
+      "id": "D",
+      "text": "If they are late, he goes to the window and watches the street until they appear."
+    },
+    { "id": "E", "text": "The volunteer who looked after him told us his story." },
+    {
+      "id": "F",
+      "text": "But I would not change those quiet early hours with him for anything."
+    },
+    { "id": "G", "text": "He also cried every time we left the house, even for five minutes." },
+    {
+      "id": "H",
+      "text": "I expected to choose a dog in ten minutes, but it was not like that at all."
+    },
+    { "id": "I", "text": "The children soon got bored of him and stopped playing with him." },
+    { "id": "J", "text": "We all spend much more time outside than we used to." },
+    {
+      "id": "K",
+      "text": "So we started feeding him and walking him at the same times every day."
+    },
+    {
+      "id": "L",
+      "text": "From that moment, there was no question about which dog we would take home."
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "answer": "B",
+      "explanation": "\"Besides\" adds one more reason to the writer's list of reasons for saying no (a small flat, full-time jobs, the walking). The next sentence, \"I finally ran out of excuses\", shows these were all reasons against a dog."
+    },
+    {
+      "id": "2",
+      "answer": "H",
+      "explanation": "The sentence prepares the description of a long process: \"The staff asked us lots of questions\". This is why choosing a dog did not take \"ten minutes\"."
+    },
+    {
+      "id": "3",
+      "answer": "E",
+      "explanation": "\"his story\" is told in the next sentence: \"He had been found alone next to a motorway, very thin and frightened\"."
+    },
+    {
+      "id": "4",
+      "answer": "L",
+      "explanation": "\"From that moment\" refers to the moment when Bruno \"put his head on her knee\": the family knew he was the right dog."
+    },
+    {
+      "id": "5",
+      "answer": "G",
+      "explanation": "\"also\" adds another problem to the list of things Bruno was afraid of, and the paragraph continues with more problems (the shoes)."
+    },
+    {
+      "id": "6",
+      "answer": "A",
+      "explanation": "\"the class\" refers to \"a training class\" in the sentence before; in the next sentence the trainer explains things to the family, which is why it was useful \"for us\"."
+    },
+    {
+      "id": "7",
+      "answer": "K",
+      "explanation": "\"So\" shows the result of the trainer's advice that Bruno \"needed rules and a fixed routine\": the family began to feed and walk him \"at the same times every day\"."
+    },
+    {
+      "id": "8",
+      "answer": "D",
+      "explanation": "\"they\" refers to \"the children\", who Bruno waits for at half past three."
+    },
+    {
+      "id": "9",
+      "answer": "J",
+      "explanation": "The sentence explains how Bruno \"has changed us\", and the next sentence gives an example: the husband now \"takes Bruno for long walks\". I is wrong because the dog has made the family more active, not bored."
+    },
+    {
+      "id": "10",
+      "answer": "F",
+      "explanation": "\"those quiet early hours\" refers to \"the morning walks\". \"But\" shows that the writer enjoys them even though she was right about doing most of the walking."
+    }
+  ]
+}

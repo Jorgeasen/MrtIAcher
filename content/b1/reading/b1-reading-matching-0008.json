@@ -1,0 +1,64 @@
+{
+  "id": "b1-reading-matching-0008",
+  "level": "B1",
+  "activity": "reading",
+  "slot": "reading-1",
+  "topic": "hobbies",
+  "title": "Never too late for a new hobby",
+  "instructions": "Read the article in which six readers talk about a hobby they started as adults. Match each person (1-6) with the heading (A-H) that best summarises what they say. There are two headings you do not need. Use each heading only once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "properNouns": ["Pilar", "Tom", "Ana", "Luis", "Hannah", "Kevin"],
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    { "id": "A", "text": "It started as a present" },
+    { "id": "B", "text": "It is a family activity now" },
+    { "id": "C", "text": "It helps me forget about my job" },
+    { "id": "D", "text": "I was told I was bad at it" },
+    { "id": "E", "text": "It has brought in some money" },
+    { "id": "F", "text": "I learned it on the internet" },
+    { "id": "G", "text": "I gave it up after a month" },
+    { "id": "H", "text": "My doctor told me to try it" }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Pilar, 52: At school, my art teacher said that I could not even draw a straight line, and I believed her for forty years. Last autumn a neighbour asked me to join her painting class at the local arts centre. My first pictures were terrible, but I have improved a lot. Now there are three of my paintings on the walls at home, and nobody laughs at them.",
+      "answer": "D",
+      "explanation": "Pilar's art teacher \"said that I could not even draw a straight line\". The neighbour only invited her to a class; it was not a present, so A is wrong."
+    },
+    {
+      "id": "2",
+      "prompt": "Tom, 34: For my birthday, my sister gave me three bread-making classes. To be honest, I thought it was a strange thing to give someone. But from the first class, I loved it: the smell, the work with my hands, the waiting. Now I bake every Sunday, and I have not bought bread from a shop since March.",
+      "answer": "A",
+      "explanation": "Tom's sister gave him the classes \"For my birthday\", so the hobby started as a present."
+    },
+    {
+      "id": "3",
+      "prompt": "Ana, 41: I work in a busy hospital, and my days are full of noise and pressure. Twice a week I go to a chess club in a café near my house. For two hours I think only about the next move, and everything else disappears. When I leave, I feel calm again, as if somebody had cleaned the inside of my head.",
+      "answer": "C",
+      "explanation": "Ana's job is stressful, and at the chess club \"everything else disappears\". She works in a hospital, but she never says a doctor told her to play, so H is wrong."
+    },
+    {
+      "id": "4",
+      "prompt": "Luis, 45: My son had to do a school project on birds, so one Saturday we went down to the river with an old book about birds. We counted fourteen different kinds in one morning. That was two years ago. Now my daughter comes too, and every weekend the three of us go out early with a notebook to see what we can find.",
+      "answer": "B",
+      "explanation": "Luis started with his son and \"Now my daughter comes too, and every weekend the three of us go out\"."
+    },
+    {
+      "id": "5",
+      "prompt": "Hannah, 29: I learned to make my own clothes with videos on the internet during a long, wet winter. There are thousands of free lessons online, and you can stop and repeat the difficult parts as many times as you like. I started with a simple skirt. Now I make dresses and jackets, and I follow people who make clothes all over the world.",
+      "answer": "F",
+      "explanation": "\"I learned to make my own clothes with videos on the internet.\""
+    },
+    {
+      "id": "6",
+      "prompt": "Kevin, 60: When I stopped working, I started making small wooden toys in my garage, just to keep busy. My grandchildren loved them, and soon their friends' parents were asking me to make some for them too. Last Christmas I had a table at the town market and sold everything in one morning. I don't do it for the money, but it pays for the wood.",
+      "answer": "E",
+      "explanation": "Kevin \"sold everything in one morning\" at the market, and the money \"pays for the wood\"."
+    }
+  ]
+}

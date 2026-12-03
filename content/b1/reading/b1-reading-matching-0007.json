@@ -1,0 +1,63 @@
+{
+  "id": "b1-reading-matching-0007",
+  "level": "B1",
+  "activity": "reading",
+  "slot": "reading-1",
+  "topic": "friendship",
+  "title": "Keeping your friends when life gets busy",
+  "instructions": "Read the magazine article 'Keeping your friends when life gets busy'. Match each paragraph (1-6) with the heading (A-H) that best summarises it. There are two headings you do not need. Use each heading only once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "matching",
+  "reusableOptions": false,
+  "options": [
+    { "id": "A", "text": "Little messages count" },
+    { "id": "B", "text": "Keep a fixed date" },
+    { "id": "C", "text": "Some friendships end, and that is fine" },
+    { "id": "D", "text": "Be there in difficult times" },
+    { "id": "E", "text": "Say yes more often" },
+    { "id": "F", "text": "Listen more than you talk" },
+    { "id": "G", "text": "Make new friends at work" },
+    { "id": "H", "text": "Go on holiday together" }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "prompt": "You do not need to spend hours on the phone to stay close to someone. A quick message saying 'I saw this and thought of you', with a photo of a song or a place you both love, takes thirty seconds. These little signs tell your friends that they are still part of your life, even in the weeks when you cannot see them.",
+      "answer": "A",
+      "explanation": "\"A quick message... takes thirty seconds\", and \"These little signs\" show friends that they are still important to you."
+    },
+    {
+      "id": "2",
+      "prompt": "Since they had children, Marta and her three best friends from school found it almost impossible to meet. Every plan was cancelled at the last minute. Two years ago, they decided to have dinner together on the first Thursday of every month, whatever happens. 'Nobody has to organise anything,' says Marta. 'We just know the date, and we keep it free.'",
+      "answer": "B",
+      "explanation": "The friends meet \"on the first Thursday of every month, whatever happens\". It is a regular dinner in their town, not a trip, so H is wrong."
+    },
+    {
+      "id": "3",
+      "prompt": "Friendship is tested in difficult moments. When a friend loses a job, gets divorced or has a parent in hospital, they will remember who called and who did not. You do not always need to know the right thing to say. Arriving with a meal or simply asking 'How are you, really?' can mean more than any present.",
+      "answer": "D",
+      "explanation": "The paragraph is about helping friends with problems: \"Friendship is tested in difficult moments.\""
+    },
+    {
+      "id": "4",
+      "prompt": "In conversation, many of us are just waiting for our turn to speak. Next time you meet a friend, try to ask more questions and give fewer opinions. Ask about the things they told you last time. People feel important when they realise that you have remembered the name of their new boss or the date of their exam.",
+      "answer": "F",
+      "explanation": "\"try to ask more questions and give fewer opinions\" and remember what your friend told you. The \"new boss\" is only an example, so G is wrong."
+    },
+    {
+      "id": "5",
+      "prompt": "When you are tired after a long week, staying at home is always the easy choice. But if you refuse every invitation, people slowly stop inviting you. Of course you cannot go to everything, but try to accept at least some plans, even the ones that sound a bit boring. Often they are more fun than you expected.",
+      "answer": "E",
+      "explanation": "\"if you refuse every invitation, people slowly stop inviting you\", so you should \"try to accept at least some plans\"."
+    },
+    {
+      "id": "6",
+      "prompt": "Finally, do not feel guilty if some friendships do not last for ever. People move to other cities, find new interests or simply become different people. That is normal. A friend who was very important at eighteen may not be the person you need at forty, and that does not mean the friendship was a mistake. Enjoy the memories and make space for new people.",
+      "answer": "C",
+      "explanation": "\"do not feel guilty if some friendships do not last for ever... That is normal.\""
+    }
+  ]
+}

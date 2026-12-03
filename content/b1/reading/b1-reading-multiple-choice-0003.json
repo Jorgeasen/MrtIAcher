@@ -1,0 +1,154 @@
+{
+  "id": "b1-reading-multiple-choice-0003",
+  "level": "B1",
+  "activity": "reading",
+  "slot": "reading-3",
+  "topic": "education",
+  "title": "Back to school at forty-five",
+  "instructions": "Read the article written by a reader of a magazine. For questions 1-10, choose the correct answer (A, B or C).",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "properNouns": ["Ortega"],
+  "type": "multiple-choice",
+  "stimulus": {
+    "kind": "text",
+    "title": "Back to school at forty-five",
+    "paragraphs": [
+      {
+        "text": "I left school at sixteen. My parents had a small bakery, and when my father became ill, I started working there full time. I always told myself that I would go back to my studies one day, but the years passed. I got married, had two children and helped to run the business. By the time I was forty, I had almost forgotten the idea."
+      },
+      {
+        "text": "What changed my mind was my daughter. When she was fifteen, she was having problems with maths, and one evening she asked me for help. I looked at her homework and could not understand a single exercise. I felt embarrassed, but I also felt something else: I wanted to know how to do it."
+      },
+      {
+        "text": "That September I signed up for evening classes at an adult education centre, two streets from the bakery. The course prepared students for the official exam to get the secondary school certificate. There were about twenty of us in the class, aged from nineteen to sixty-three. On the first night, I nearly went home before the lesson started, because I was sure that everyone else would be cleverer than me."
+      },
+      {
+        "text": "The teachers were wonderful. They understood that we all had jobs and families, and they never made us feel stupid for asking questions. Our English teacher, Mr Ortega, used to say that adults learn more slowly than children, but they understand more deeply. I don't know if that is true, but it made me feel better."
+      },
+      {
+        "text": "The hardest part was finding time. I worked at the bakery from six in the morning until two, had lunch with the family and then studied while the children did their homework. We sat at the same kitchen table, and sometimes they explained things to me. My son, who was twelve, was especially proud when he could help me with a computer exercise."
+      },
+      {
+        "text": "After two years, I passed the exam with good marks in every subject except one: physics. I had to take it again in September, and this time I passed it too. My whole family came with me when I received my certificate, and my mother, who is now eighty, cried more than anyone."
+      },
+      {
+        "text": "Now I am in my second year of an online university course in business studies. I study in the evenings, and I hope that one day it will help us to make the bakery bigger. People sometimes ask me if it is worth it at my age. My answer is always the same: you are never too old to learn, but you can easily become too afraid to start."
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Why did the writer leave school at sixteen?",
+      "options": [
+        { "id": "A", "text": "The writer failed the final exams." },
+        { "id": "B", "text": "The family business needed the writer's help." },
+        { "id": "C", "text": "The writer wanted to earn money to get married." }
+      ],
+      "answer": "B",
+      "explanation": "\"My parents had a small bakery, and when my father became ill, I started working there full time.\" The writer got married later, so C is wrong."
+    },
+    {
+      "id": "2",
+      "prompt": "What made the writer decide to study again?",
+      "options": [
+        { "id": "A", "text": "The writer's daughter said it was a good idea." },
+        { "id": "B", "text": "The writer could not help the daughter with her maths." },
+        { "id": "C", "text": "The daughter's teacher suggested it." }
+      ],
+      "answer": "B",
+      "explanation": "The daughter asked for help with maths, but the writer \"could not understand a single exercise\" and wanted \"to know how to do it\". The daughter asked for help, not for the writer to study, so A is wrong."
+    },
+    {
+      "id": "3",
+      "prompt": "How did the writer feel on the first night of the course?",
+      "options": [
+        { "id": "A", "text": "Worried that the other students would be better" },
+        { "id": "B", "text": "Excited about meeting new people" },
+        { "id": "C", "text": "Unhappy because the centre was far from home" }
+      ],
+      "answer": "A",
+      "explanation": "\"I was sure that everyone else would be cleverer than me.\" C is wrong: the centre was \"two streets from the bakery\"."
+    },
+    {
+      "id": "4",
+      "prompt": "The students in the writer's class were",
+      "options": [
+        { "id": "A", "text": "all about the same age as the writer." },
+        { "id": "B", "text": "of very different ages." },
+        { "id": "C", "text": "mostly young people." }
+      ],
+      "answer": "B",
+      "explanation": "The students were \"aged from nineteen to sixty-three\"."
+    },
+    {
+      "id": "5",
+      "prompt": "What does the writer say about the teachers?",
+      "options": [
+        { "id": "A", "text": "They were patient when students asked questions." },
+        { "id": "B", "text": "They expected the adults to learn quickly." },
+        { "id": "C", "text": "They gave the students too much homework." }
+      ],
+      "answer": "A",
+      "explanation": "\"they never made us feel stupid for asking questions.\" B is wrong: Mr Ortega said that adults \"learn more slowly than children\"."
+    },
+    {
+      "id": "6",
+      "prompt": "According to Mr Ortega, adults",
+      "options": [
+        { "id": "A", "text": "learn faster than children." },
+        { "id": "B", "text": "understand things better than children." },
+        { "id": "C", "text": "should not try to learn languages." }
+      ],
+      "answer": "B",
+      "explanation": "He \"used to say that adults learn more slowly than children, but they understand more deeply\". A is the opposite of what he said."
+    },
+    {
+      "id": "7",
+      "prompt": "In the afternoons, the writer",
+      "options": [
+        { "id": "A", "text": "studied at home with the children." },
+        { "id": "B", "text": "went back to work at the bakery." },
+        { "id": "C", "text": "had lessons at the adult education centre." }
+      ],
+      "answer": "A",
+      "explanation": "After work and lunch, the writer \"studied while the children did their homework. We sat at the same kitchen table\". The classes were in the evening, so C is wrong, and work finished at two, so B is wrong."
+    },
+    {
+      "id": "8",
+      "prompt": "What happened with the physics exam?",
+      "options": [
+        { "id": "A", "text": "The writer decided not to take it." },
+        { "id": "B", "text": "The writer passed it at the second try." },
+        { "id": "C", "text": "The writer got the best mark in it." }
+      ],
+      "answer": "B",
+      "explanation": "The writer passed every subject \"except one: physics. I had to take it again in September, and this time I passed it too.\""
+    },
+    {
+      "id": "9",
+      "prompt": "What is the writer doing now?",
+      "options": [
+        { "id": "A", "text": "Taking a university course on the internet" },
+        { "id": "B", "text": "Teaching at an adult education centre" },
+        { "id": "C", "text": "Running a much bigger bakery" }
+      ],
+      "answer": "A",
+      "explanation": "\"Now I am in my second year of an online university course in business studies.\" C is wrong: the writer only hopes the course \"will help us to make the bakery bigger\" one day."
+    },
+    {
+      "id": "10",
+      "prompt": "What is the main message of the last paragraph?",
+      "options": [
+        { "id": "A", "text": "Studying is easier for older people." },
+        { "id": "B", "text": "Fear is a bigger problem than age." },
+        { "id": "C", "text": "Everyone should go to university." }
+      ],
+      "answer": "B",
+      "explanation": "\"you are never too old to learn, but you can easily become too afraid to start.\" The problem is being afraid, not being old."
+    }
+  ]
+}

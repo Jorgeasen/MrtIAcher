@@ -1,0 +1,126 @@
+{
+  "id": "b1-reading-gapped-text-0004",
+  "level": "B1",
+  "activity": "reading",
+  "slot": "reading-2",
+  "topic": "music",
+  "title": "The choir that anyone can join",
+  "instructions": "Read the article from a local newspaper. Complete gaps 1-10 with the sentences (A-L). There are two sentences that you do not need. Use each sentence only once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "properNouns": ["Open Voices", "Elena", "Ruiz", "Javier", "Lucía"],
+  "type": "gapped-text",
+  "stimulus": {
+    "kind": "text",
+    "title": "The choir that anyone can join",
+    "paragraphs": [
+      {
+        "text": "Every Tuesday evening, about sixty people meet in the hall of a primary school in the centre of town to sing together. There are teenagers and grandparents, nurses and taxi drivers, and a few people who had never sung in front of anyone before. {{gap:1}} The only rule of the Open Voices choir is that you do not need to be good."
+      },
+      {
+        "text": "The choir was started four years ago by Elena Ruiz, a music teacher who was tired of hearing adults say 'I can't sing'. {{gap:2}} 'Most of them were told as children to just move their lips at the school concert,' she says. 'Forty years later, they still believe it.'"
+      },
+      {
+        "text": "Nobody has to pass a test to join. {{gap:3}} Elena teaches every song by ear, line by line, so it does not matter if you cannot read music. Beginners stand next to more experienced singers and simply copy them."
+      },
+      {
+        "text": "The songs come from everywhere: old pop hits, African songs, film music and even a few Spanish songs from the 1960s. {{gap:4}} 'If the members enjoy a song, we sing it,' Elena explains. 'If they don't, we stop singing it, however beautiful it is.'"
+      },
+      {
+        "text": "For many members, the choir has become much more than a hobby. Javier, 67, joined after his wife died. {{gap:5}} 'On Tuesdays I have somewhere to go and people who notice if I am not there,' he says. Others talk about the way singing makes them feel. {{gap:6}}"
+      },
+      {
+        "text": "Twice a year the choir gives a concert. {{gap:7}} Last summer they sang in the main square in front of nearly a thousand people. {{gap:8}} 'My legs were shaking,' says Lucía, a shop assistant who joined in January, 'but I loved every second.'"
+      },
+      {
+        "text": "The choir is now so popular that there is a waiting list. {{gap:9}} Elena hopes to start a second group on Thursday evenings next year, but first she needs to find another room. {{gap:10}}"
+      }
+    ]
+  },
+  "candidates": [
+    { "id": "A", "text": "Many of them are suggested by the members themselves." },
+    { "id": "B", "text": "Until then, anyone who wants to join will have to be patient." },
+    {
+      "id": "C",
+      "text": "Because of this, only people who can read music are accepted."
+    },
+    {
+      "id": "D",
+      "text": "For some members, it was the first time they had ever been on a stage."
+    },
+    { "id": "E", "text": "What brings them together is simply a love of singing." },
+    {
+      "id": "F",
+      "text": "Several say they arrive feeling tired and leave two hours later full of energy."
+    },
+    {
+      "id": "G",
+      "text": "New members just turn up on a Tuesday, write their name on a list and find a seat."
+    },
+    { "id": "H", "text": "Unfortunately, the choir had to stop meeting for most of last year." },
+    {
+      "id": "I",
+      "text": "She believes that almost everyone can learn to sing well with a little practice."
+    },
+    { "id": "J", "text": "At that time he hardly left the house and spoke to almost nobody." },
+    {
+      "id": "K",
+      "text": "The members choose a local charity, and all the money from the tickets goes to it."
+    },
+    { "id": "L", "text": "Sixty singers is all that the school hall can hold." }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "answer": "E",
+      "explanation": "\"them\" refers to the very different people in the list (teenagers, grandparents, nurses, taxi drivers): the one thing they share is \"a love of singing\"."
+    },
+    {
+      "id": "2",
+      "answer": "I",
+      "explanation": "\"She\" is Elena Ruiz. Her belief explains why she started the choir after hearing adults say \"I can't sing\"."
+    },
+    {
+      "id": "3",
+      "answer": "G",
+      "explanation": "The paragraph explains how easy it is to join: there is no test, and new members \"just turn up\". C is wrong because the text says \"it does not matter if you cannot read music\"."
+    },
+    {
+      "id": "4",
+      "answer": "A",
+      "explanation": "\"Many of them\" refers to \"The songs\", and the next sentence, \"If the members enjoy a song, we sing it\", shows that the members decide."
+    },
+    {
+      "id": "5",
+      "answer": "J",
+      "explanation": "\"At that time\" refers to the time after Javier's wife died; the choir changed this, because now he has \"somewhere to go\"."
+    },
+    {
+      "id": "6",
+      "answer": "F",
+      "explanation": "The sentence before introduces \"the way singing makes them feel\", and this sentence describes that feeling: \"full of energy\"."
+    },
+    {
+      "id": "7",
+      "answer": "K",
+      "explanation": "The sentence gives information about the concerts mentioned just before it: the money from the tickets goes to a charity."
+    },
+    {
+      "id": "8",
+      "answer": "D",
+      "explanation": "\"it\" refers to the concert in the main square, and Lucía's words, \"My legs were shaking\", show how new it was for her to be on a stage."
+    },
+    {
+      "id": "9",
+      "answer": "L",
+      "explanation": "The sentence explains why there is \"a waiting list\": the hall is full with sixty singers, so Elena needs \"another room\". H is wrong because the choir sang in the square \"Last summer\" and is \"now so popular\"."
+    },
+    {
+      "id": "10",
+      "answer": "B",
+      "explanation": "\"Until then\" refers to the time before the second group starts \"next year\"; until that happens, people on the waiting list have to wait."
+    }
+  ]
+}

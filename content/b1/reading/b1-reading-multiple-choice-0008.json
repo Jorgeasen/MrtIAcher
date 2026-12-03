@@ -1,0 +1,154 @@
+{
+  "id": "b1-reading-multiple-choice-0008",
+  "level": "B1",
+  "activity": "reading",
+  "slot": "reading-3",
+  "topic": "community",
+  "title": "The street that shares everything",
+  "instructions": "Read the article from a city magazine. For questions 1-10, choose the correct answer (A, B or C).",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "properNouns": ["Calle", "Jazmín", "Inés", "Romero", "Pilar"],
+  "type": "multiple-choice",
+  "stimulus": {
+    "kind": "text",
+    "title": "The street that shares everything",
+    "paragraphs": [
+      {
+        "text": "Until three years ago, Calle Jazmín was like many streets in our city. People said a quick 'hello' on the stairs, but most neighbours did not know each other's names. Then, one winter evening, the electricity went off for several hours, and everyone came out into the street with candles and torches. 'We stood there for two hours, talking and laughing,' remembers Inés Romero, who has lived on the street for fifteen years. 'I realised I had never had a real conversation with most of them.'"
+      },
+      {
+        "text": "The next day, Inés put a note through every door inviting neighbours to join a group chat. Within a week, sixty-five people had joined. At first it was used mainly to share information: a lost cat, a broken street light, a parcel left at the wrong door. But soon people started using it in another way."
+      },
+      {
+        "text": "One man asked if anyone had a ladder he could borrow for an afternoon. Three people offered one. A few days later, someone asked for a sewing machine, then for a tent for a weekend in the mountains. Inés had an idea: why not make a list of all the useful things that people own but hardly ever use?"
+      },
+      {
+        "text": "Today the list has more than 300 objects, from tools and camping equipment to board games, a wedding dress and even a pasta machine. Anyone on the street can borrow anything for up to a week, for free. There are only two rules: give it back clean, and if you break something, you repair it or replace it. 'In three years, we have had only two problems,' says Inés, 'and both were solved with a conversation.'"
+      },
+      {
+        "text": "The group soon went beyond objects. Neighbours now offer their time and skills too. A retired electrician repairs lamps, a university student gives maths lessons to children on the street, and an elderly woman, Pilar, teaches anyone who is interested how to make bread. In return, younger neighbours do her shopping when her back hurts."
+      },
+      {
+        "text": "Not everyone has joined, of course. Some neighbours prefer to keep their private lives private, and Inés says that is completely fine. 'Nobody has to take part,' she explains. 'The only thing we ask is that people are kind to each other in the street, whether they are in the group or not.'"
+      },
+      {
+        "text": "The idea has started to spread. Two streets nearby have created their own lists, and Inés has been invited to talk about the project at a meeting in the town hall. She is surprised by all the attention. 'We didn't invent anything,' she says. 'Our grandparents did this all the time. They just didn't need a phone to do it.'"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "1",
+      "prompt": "What was Calle Jazmín like before the group started?",
+      "options": [
+        { "id": "A", "text": "Neighbours often had parties together." },
+        { "id": "B", "text": "Most neighbours hardly knew each other." },
+        { "id": "C", "text": "There were many arguments between neighbours." }
+      ],
+      "answer": "B",
+      "explanation": "\"most neighbours did not know each other's names.\""
+    },
+    {
+      "id": "2",
+      "prompt": "What happened when the electricity went off?",
+      "options": [
+        { "id": "A", "text": "Neighbours spent time talking together in the street." },
+        { "id": "B", "text": "Inés helped an old neighbour who was alone." },
+        { "id": "C", "text": "Neighbours complained to the electricity company." }
+      ],
+      "answer": "A",
+      "explanation": "\"We stood there for two hours, talking and laughing.\""
+    },
+    {
+      "id": "3",
+      "prompt": "How did Inés invite people to join the group?",
+      "options": [
+        { "id": "A", "text": "She knocked on every door." },
+        { "id": "B", "text": "She left a written message for every home." },
+        { "id": "C", "text": "She put a poster up in the street." }
+      ],
+      "answer": "B",
+      "explanation": "\"Inés put a note through every door inviting neighbours to join a group chat.\" She did not knock or speak to them, so A is wrong."
+    },
+    {
+      "id": "4",
+      "prompt": "At first, the group chat was mostly used for",
+      "options": [
+        { "id": "A", "text": "borrowing things." },
+        { "id": "B", "text": "sharing news about the street." },
+        { "id": "C", "text": "organising parties." }
+      ],
+      "answer": "B",
+      "explanation": "\"At first it was used mainly to share information: a lost cat, a broken street light, a parcel\". Borrowing came later (\"But soon people started using it in another way\"), so A is wrong."
+    },
+    {
+      "id": "5",
+      "prompt": "Where did the idea for the list come from?",
+      "options": [
+        { "id": "A", "text": "Neighbours started asking to borrow things." },
+        { "id": "B", "text": "Inés saw a list in another street." },
+        { "id": "C", "text": "The town hall suggested it." }
+      ],
+      "answer": "A",
+      "explanation": "After people asked for a ladder, a sewing machine and a tent, \"Inés had an idea\". Other streets copied the idea later, so B is wrong."
+    },
+    {
+      "id": "6",
+      "prompt": "What must people do if they break something they have borrowed?",
+      "options": [
+        { "id": "A", "text": "Pay the owner twice the price" },
+        { "id": "B", "text": "Repair it or get a new one" },
+        { "id": "C", "text": "Leave the group" }
+      ],
+      "answer": "B",
+      "explanation": "\"if you break something, you repair it or replace it.\""
+    },
+    {
+      "id": "7",
+      "prompt": "What does Pilar do for her neighbours?",
+      "options": [
+        { "id": "A", "text": "She teaches them to make bread." },
+        { "id": "B", "text": "She does their shopping." },
+        { "id": "C", "text": "She repairs their lamps." }
+      ],
+      "answer": "A",
+      "explanation": "Pilar \"teaches anyone who is interested how to make bread\". B is wrong: the younger neighbours do her shopping, not the other way round. C is wrong: the retired electrician repairs lamps."
+    },
+    {
+      "id": "8",
+      "prompt": "What does Inés say about neighbours who have not joined?",
+      "options": [
+        { "id": "A", "text": "They should join as soon as possible." },
+        { "id": "B", "text": "It is their choice." },
+        { "id": "C", "text": "They are not very kind." }
+      ],
+      "answer": "B",
+      "explanation": "Inés \"says that is completely fine\": \"Nobody has to take part.\""
+    },
+    {
+      "id": "9",
+      "prompt": "What has happened recently?",
+      "options": [
+        { "id": "A", "text": "Other streets have started doing the same." },
+        { "id": "B", "text": "The town hall has made its own list." },
+        { "id": "C", "text": "Inés has stopped organising the group." }
+      ],
+      "answer": "A",
+      "explanation": "\"Two streets nearby have created their own lists.\" The town hall only invited Inés to talk at a meeting, so B is wrong."
+    },
+    {
+      "id": "10",
+      "prompt": "What does Inés think about the project?",
+      "options": [
+        { "id": "A", "text": "It is a completely new idea." },
+        { "id": "B", "text": "It is an old way of living with a modern tool." },
+        { "id": "C", "text": "It could only work in a small street." }
+      ],
+      "answer": "B",
+      "explanation": "\"We didn't invent anything... Our grandparents did this all the time. They just didn't need a phone to do it.\" A is the opposite of what she says."
+    }
+  ]
+}

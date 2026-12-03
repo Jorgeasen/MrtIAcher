@@ -1,0 +1,153 @@
+{
+  "id": "b1-reading-multiple-choice-0004",
+  "level": "B1",
+  "activity": "reading",
+  "slot": "reading-3",
+  "topic": "festivals",
+  "title": "Behind the scenes of our street festival",
+  "instructions": "Read the article written by one of the organisers of a street festival. For questions 1-10, choose the correct answer (A, B or C).",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "multiple-choice",
+  "stimulus": {
+    "kind": "text",
+    "title": "Behind the scenes of our street festival",
+    "paragraphs": [
+      {
+        "text": "Every year, on the last weekend of June, our neighbourhood holds a street festival. For three days, the main street is closed to traffic and filled with music, food and games for children. Thousands of people come, many of them from other parts of the city. What most of them don't know is that the whole festival is organised by a small group of volunteers, and this year I was one of them."
+      },
+      {
+        "text": "I joined the organising team in January, after a neighbour told me they needed more people. I imagined a few meetings over coffee. In fact, we met every Wednesday evening for six months, and in the last few weeks almost every night. There were twelve of us, including a retired teacher, two students, a hairdresser and the man who owns the bakery on the corner."
+      },
+      {
+        "text": "The first job was money. The festival costs about 25,000 euros, and the city council gives us only a third of that. The rest comes from local businesses, which pay to have their name on our posters, and from the people who sell food, who pay a small amount for their space. I spent many afternoons visiting shops and asking for help. Some owners said no, but most were happy to give something, because the festival brings them a lot of customers."
+      },
+      {
+        "text": "Then there was the programme. Everybody had different ideas: the students wanted rock bands until three in the morning, while the older members wanted traditional dancing. In the end we agreed on a mix: concerts in the evening, with the music stopping at midnight, and dancing, games and a cooking competition during the day. Not everyone was completely happy, but that is probably a sign of a fair agreement."
+      },
+      {
+        "text": "We also had to think about the people who live on the street. Every year, some of them complain about noise and rubbish. This time we wrote a letter to every home two months before the festival, explaining the plans and giving a phone number they could call during the weekend. We also paid for extra cleaners every morning. The number of complaints fell from about forty last year to just six."
+      },
+      {
+        "text": "The weekend itself went very quickly. On Friday afternoon a storm nearly ruined everything: the wind blew down two of the tents, and we had to move the first concert inside the sports centre. But on Saturday and Sunday the sun came out, and the street was fuller than ever. My favourite moment was the cooking competition, which was won by an eighty-year-old woman with her grandmother's recipe for rice."
+      },
+      {
+        "text": "Was it worth all the work? I was exhausted by Monday, and I had hardly seen my family for weeks. But I have met more neighbours this year than in the previous ten, and when I walk down the street now, people stop to say hello. I have already said yes to next year."
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "1",
+      "prompt": "According to the writer, most people who go to the festival",
+      "options": [
+        { "id": "A", "text": "live in the same street." },
+        { "id": "B", "text": "do not know who organises it." },
+        { "id": "C", "text": "help with the organisation." }
+      ],
+      "answer": "B",
+      "explanation": "\"What most of them don't know is that the whole festival is organised by a small group of volunteers.\" A is wrong because many come \"from other parts of the city\"."
+    },
+    {
+      "id": "2",
+      "prompt": "What did the writer expect when joining the team?",
+      "options": [
+        { "id": "A", "text": "Less work than there really was" },
+        { "id": "B", "text": "To know all the other members already" },
+        { "id": "C", "text": "To be in charge of the music" }
+      ],
+      "answer": "A",
+      "explanation": "\"I imagined a few meetings over coffee. In fact, we met every Wednesday evening for six months.\""
+    },
+    {
+      "id": "3",
+      "prompt": "Where does most of the money for the festival come from?",
+      "options": [
+        { "id": "A", "text": "The city council" },
+        { "id": "B", "text": "Local businesses and people who sell food" },
+        { "id": "C", "text": "The people who live on the street" }
+      ],
+      "answer": "B",
+      "explanation": "The council gives \"only a third\", and \"The rest comes from local businesses... and from the people who sell food\"."
+    },
+    {
+      "id": "4",
+      "prompt": "Why did most shop owners agree to help?",
+      "options": [
+        { "id": "A", "text": "The festival is good for their business." },
+        { "id": "B", "text": "The city council asked them to." },
+        { "id": "C", "text": "They always give money to local events." }
+      ],
+      "answer": "A",
+      "explanation": "Most were happy to give something \"because the festival brings them a lot of customers\"."
+    },
+    {
+      "id": "5",
+      "prompt": "The team's discussion about the programme ended with",
+      "options": [
+        { "id": "A", "text": "the students getting everything they wanted." },
+        { "id": "B", "text": "a plan that made everyone completely happy." },
+        { "id": "C", "text": "an agreement that mixed different ideas." }
+      ],
+      "answer": "C",
+      "explanation": "\"In the end we agreed on a mix\". B is wrong: \"Not everyone was completely happy\". A is wrong because the music stopped at midnight, not at three."
+    },
+    {
+      "id": "6",
+      "prompt": "What did the team do differently this year to help the people living on the street?",
+      "options": [
+        { "id": "A", "text": "They moved the festival to another street." },
+        { "id": "B", "text": "They told people about the plans before the festival." },
+        { "id": "C", "text": "They stopped the music earlier on Sunday." }
+      ],
+      "answer": "B",
+      "explanation": "\"This time we wrote a letter to every home two months before the festival, explaining the plans.\" Nothing is said about Sunday or a different street."
+    },
+    {
+      "id": "7",
+      "prompt": "This year the number of complaints",
+      "options": [
+        { "id": "A", "text": "was about the same as last year." },
+        { "id": "B", "text": "went down a lot." },
+        { "id": "C", "text": "went up because of the storm." }
+      ],
+      "answer": "B",
+      "explanation": "\"The number of complaints fell from about forty last year to just six.\""
+    },
+    {
+      "id": "8",
+      "prompt": "What happened on Friday?",
+      "options": [
+        { "id": "A", "text": "The weather made the team change its plans." },
+        { "id": "B", "text": "All the concerts were cancelled." },
+        { "id": "C", "text": "Fewer people came than on the other days because of the cold." }
+      ],
+      "answer": "A",
+      "explanation": "Because of the storm, \"we had to move the first concert inside the sports centre\". The concert was moved, not cancelled, so B is wrong."
+    },
+    {
+      "id": "9",
+      "prompt": "The cooking competition was won by",
+      "options": [
+        { "id": "A", "text": "a professional cook." },
+        { "id": "B", "text": "an old woman." },
+        { "id": "C", "text": "a member of the organising team." }
+      ],
+      "answer": "B",
+      "explanation": "It \"was won by an eighty-year-old woman with her grandmother's recipe for rice\"."
+    },
+    {
+      "id": "10",
+      "prompt": "How does the writer feel about the experience?",
+      "options": [
+        { "id": "A", "text": "Too tired to do it again" },
+        { "id": "B", "text": "Closer to the people in the neighbourhood" },
+        { "id": "C", "text": "Sorry for spending so little time with the family" }
+      ],
+      "answer": "B",
+      "explanation": "\"I have met more neighbours this year than in the previous ten... people stop to say hello.\" A is wrong: \"I have already said yes to next year.\" The writer mentions the family but does not say they are sorry, so C is wrong."
+    }
+  ]
+}

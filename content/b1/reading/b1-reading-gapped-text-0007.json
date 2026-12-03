@@ -1,0 +1,134 @@
+{
+  "id": "b1-reading-gapped-text-0007",
+  "level": "B1",
+  "activity": "reading",
+  "slot": "reading-2",
+  "topic": "gardening",
+  "title": "From car park to school garden",
+  "instructions": "Read the article written by a teacher for a school magazine. Complete gaps 1-10 with the sentences (A-L). There are two sentences that you do not need. Use each sentence only once.",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "type": "gapped-text",
+  "stimulus": {
+    "kind": "text",
+    "title": "From car park to school garden",
+    "paragraphs": [
+      {
+        "text": "Three years ago, the space behind our school was just a grey car park for teachers. Today it is full of tomatoes, beans, strawberries and sunflowers. {{gap:1}} As the science teacher who started the project, I am often asked how we did it."
+      },
+      {
+        "text": "The idea came from a group of twelve-year-olds. {{gap:2}} When they found out that some of their classmates had never seen a carrot growing in the ground, they decided that the school needed a garden. They wrote a letter to the head teacher, and to my surprise she said yes, on one condition: the students had to do most of the work themselves."
+      },
+      {
+        "text": "Of course, we could not simply break up the car park. {{gap:3}} We put them in rows, filled them with soil and planted our first seeds in March. The teachers who used to park there were not very happy, but most of them now walk to school or leave their cars in the street."
+      },
+      {
+        "text": "The first year was full of mistakes. {{gap:4}} Birds ate almost all of the strawberries, and in July, when everyone was on holiday, half of the plants died because nobody watered them. {{gap:5}}"
+      },
+      {
+        "text": "In the second year, we got better organised. {{gap:6}} Every class is now responsible for one or two boxes, and in summer families take turns to come in and water the garden. {{gap:7}} We also put a large tank in one corner that collects rain from the roof of the sports hall."
+      },
+      {
+        "text": "Many people think that the garden is only used in science lessons. {{gap:8}} In maths, students measure how fast the sunflowers grow; in English, they write instructions for planting seeds; in art, they draw the plants."
+      },
+      {
+        "text": "Best of all, the food does not go to waste. {{gap:9}} Last June, the students also sold the extra vegetables at a small market at the school gate and made 300 euros for new tools. {{gap:10}}"
+      },
+      {
+        "text": "If your school has a piece of ground that nobody uses, my advice is to start small. You do not need much money, just a few boxes, some seeds and a group of students who are not afraid to get their hands dirty."
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "id": "A",
+      "text": "The students were very disappointed when they came back in September and saw the dead plants."
+    },
+    {
+      "id": "B",
+      "text": "Because of these problems, we decided to stop the project after the first year."
+    },
+    {
+      "id": "C",
+      "text": "We made a timetable so that everyone knew exactly what to do and when."
+    },
+    { "id": "D", "text": "In fact, almost every subject uses it in some way." },
+    {
+      "id": "E",
+      "text": "They were studying where our food comes from as part of a science project."
+    },
+    {
+      "id": "F",
+      "text": "The school kitchen uses our vegetables to prepare lunch several times a month."
+    },
+    { "id": "G", "text": "Only the oldest students are allowed to work in the garden." },
+    {
+      "id": "H",
+      "text": "It is also, according to the students, the best place in the whole school."
+    },
+    {
+      "id": "I",
+      "text": "Some parents enjoy it so much that they come even when it is not their turn."
+    },
+    { "id": "J", "text": "They are already planning a bigger market for this summer." },
+    {
+      "id": "K",
+      "text": "To start with, we planted far too many seeds too close together, so the plants were small and weak."
+    },
+    { "id": "L", "text": "Instead, a local company gave us twenty large wooden boxes for free." }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "answer": "H",
+      "explanation": "\"also\" adds a second point about the garden after the list of plants: the students love it."
+    },
+    {
+      "id": "2",
+      "answer": "E",
+      "explanation": "\"They\" refers to \"a group of twelve-year-olds\"; their science project explains why they \"found out\" about their classmates and the carrot."
+    },
+    {
+      "id": "3",
+      "answer": "L",
+      "explanation": "\"Instead\" shows the solution to the problem that they \"could not simply break up the car park\", and \"them\" in the next sentence refers to the wooden boxes."
+    },
+    {
+      "id": "4",
+      "answer": "K",
+      "explanation": "\"To start with\" introduces the first of the \"mistakes\"; the next sentence adds more problems (the birds and the plants that died)."
+    },
+    {
+      "id": "5",
+      "answer": "A",
+      "explanation": "The plants died in July while everyone was on holiday, so the students saw them \"when they came back in September\". B is wrong because the next paragraph talks about \"the second year\"."
+    },
+    {
+      "id": "6",
+      "answer": "C",
+      "explanation": "The timetable is how they \"got better organised\", and the next sentence explains who does what: each class has boxes and families take turns."
+    },
+    {
+      "id": "7",
+      "answer": "I",
+      "explanation": "\"it\" refers to watering the garden, and \"their turn\" refers to the families who \"take turns\". G is wrong because \"Every class\" has boxes."
+    },
+    {
+      "id": "8",
+      "answer": "D",
+      "explanation": "\"In fact\" corrects the idea that the garden is \"only used in science lessons\", and the next sentence lists maths, English and art."
+    },
+    {
+      "id": "9",
+      "answer": "F",
+      "explanation": "The sentence explains how \"the food does not go to waste\"; the next sentence adds another use of the vegetables with \"also\"."
+    },
+    {
+      "id": "10",
+      "answer": "J",
+      "explanation": "\"They\" refers to the students, and after the success of last June's market they want \"a bigger market\" this summer."
+    }
+  ]
+}

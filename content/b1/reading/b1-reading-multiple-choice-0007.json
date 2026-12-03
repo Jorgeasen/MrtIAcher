@@ -1,0 +1,154 @@
+{
+  "id": "b1-reading-multiple-choice-0007",
+  "level": "B1",
+  "activity": "reading",
+  "slot": "reading-3",
+  "topic": "photography",
+  "title": "The same square, every morning",
+  "instructions": "Read the article from a local newspaper. For questions 1-10, choose the correct answer (A, B or C).",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "properNouns": ["Andrés", "Molina", "Carmen"],
+  "type": "multiple-choice",
+  "stimulus": {
+    "kind": "text",
+    "title": "The same square, every morning",
+    "paragraphs": [
+      {
+        "text": "Every morning at exactly eight o'clock, Andrés Molina, 71, stands in the same corner of the main square of his town and takes one photograph. He has done this every day for the last twenty-two years, in rain, wind and the terrible heat of August. He now has more than 8,000 pictures of the same view: the fountain, the church, the bank and the little bakery on the corner."
+      },
+      {
+        "text": "It all started by accident. In 2004, Andrés, who worked as a postman, bought his first digital camera to take pictures of his new granddaughter. One morning, on his way to work, he took a photo of the square just to test it. The next day he took another one from the same place, to compare the light. 'After a week, I could not stop,' he says, laughing."
+      },
+      {
+        "text": "At first, his family thought it was a strange habit. His wife, Carmen, used to joke that he loved the square more than her. But slowly people began to understand that his photos were showing something important. Together, they tell the story of how the town has changed: shops that closed, trees that grew, fashions that came and went."
+      },
+      {
+        "text": "Some changes are easy to see. The old cinema on the left side of the square became a supermarket in 2011, and the cars disappeared in 2015, when they were no longer allowed in the square. Others are much smaller and only appear when you look at the photos one after another: the colour of a door, a bench that was moved, a new sign on the bank."
+      },
+      {
+        "text": "The people in the pictures are perhaps the most interesting part. Because he takes the photo at the same time every day, the same faces often appear for years: a woman walking her dog, children on their way to school, the baker opening his shop. Andrés has watched some of those children grow up and later walk past with their own children."
+      },
+      {
+        "text": "Last year a local teacher saw some of the photos on social media and asked Andrés if he would show them in an exhibition at the town hall. He agreed, and more than 5,000 people came in two months, many from other towns. Visitors spent hours looking for themselves, their parents or their old shops in the pictures. 'One man found his father, who died ten years ago, crossing the square,' Andrés remembers. 'He cried in front of me.'"
+      },
+      {
+        "text": "Andrés has no plans to stop. He has never missed a day, not even when he was in hospital with a broken leg: his son took the photo for him. The town library has now agreed to keep a copy of every picture, so that everyone will be able to see them in the future. 'I am not an artist,' Andrés says. 'I just pressed a button every morning. The square did the rest.'"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "1",
+      "prompt": "What does Andrés do every morning?",
+      "options": [
+        { "id": "A", "text": "He takes a photo of the same view." },
+        { "id": "B", "text": "He walks around the town taking photos." },
+        { "id": "C", "text": "He sells his photos in the square." }
+      ],
+      "answer": "A",
+      "explanation": "He \"stands in the same corner of the main square of his town and takes one photograph\"."
+    },
+    {
+      "id": "2",
+      "prompt": "Why did Andrés buy a camera in 2004?",
+      "options": [
+        { "id": "A", "text": "To take photos of the square" },
+        { "id": "B", "text": "To photograph a new member of his family" },
+        { "id": "C", "text": "Because he needed it for his job" }
+      ],
+      "answer": "B",
+      "explanation": "He bought it \"to take pictures of his new granddaughter\". The first photo of the square was only a test, so A is wrong."
+    },
+    {
+      "id": "3",
+      "prompt": "How did he start photographing the square?",
+      "options": [
+        { "id": "A", "text": "He wanted to see if his new camera worked well." },
+        { "id": "B", "text": "A friend suggested the idea." },
+        { "id": "C", "text": "The town hall asked him to do it." }
+      ],
+      "answer": "A",
+      "explanation": "\"he took a photo of the square just to test it.\""
+    },
+    {
+      "id": "4",
+      "prompt": "What did his family think of the photos at first?",
+      "options": [
+        { "id": "A", "text": "They thought it was a strange thing to do." },
+        { "id": "B", "text": "They thought the photos were very important." },
+        { "id": "C", "text": "They wanted him to sell them." }
+      ],
+      "answer": "A",
+      "explanation": "\"At first, his family thought it was a strange habit.\" People understood that the photos were important only later (\"But slowly\"), so B is wrong."
+    },
+    {
+      "id": "5",
+      "prompt": "According to the text, some of the changes in the square",
+      "options": [
+        { "id": "A", "text": "can only be seen by looking at many photos in order." },
+        { "id": "B", "text": "happened because of Andrés's photos." },
+        { "id": "C", "text": "all happened in the same year." }
+      ],
+      "answer": "A",
+      "explanation": "Some changes \"only appear when you look at the photos one after another\". C is wrong: the text gives two different years, 2011 and 2015."
+    },
+    {
+      "id": "6",
+      "prompt": "Why do the same people often appear in the photos?",
+      "options": [
+        { "id": "A", "text": "Andrés asks them to stand in the picture." },
+        { "id": "B", "text": "He always takes the photo at the same time." },
+        { "id": "C", "text": "They are all members of his family." }
+      ],
+      "answer": "B",
+      "explanation": "\"Because he takes the photo at the same time every day, the same faces often appear for years.\""
+    },
+    {
+      "id": "7",
+      "prompt": "How did the exhibition happen?",
+      "options": [
+        { "id": "A", "text": "Andrés organised it himself." },
+        { "id": "B", "text": "A teacher saw the photos online and suggested it." },
+        { "id": "C", "text": "The town hall bought all the photos." }
+      ],
+      "answer": "B",
+      "explanation": "\"a local teacher saw some of the photos on social media and asked Andrés if he would show them in an exhibition\"."
+    },
+    {
+      "id": "8",
+      "prompt": "The exhibition",
+      "options": [
+        { "id": "A", "text": "was only open to people from the town." },
+        { "id": "B", "text": "was very popular." },
+        { "id": "C", "text": "lasted only one weekend." }
+      ],
+      "answer": "B",
+      "explanation": "\"more than 5,000 people came in two months, many from other towns.\" This also shows that A and C are wrong."
+    },
+    {
+      "id": "9",
+      "prompt": "What happened when Andrés was in hospital?",
+      "options": [
+        { "id": "A", "text": "He missed his first day." },
+        { "id": "B", "text": "Someone else took the photo for him." },
+        { "id": "C", "text": "He took a photo from his hospital window." }
+      ],
+      "answer": "B",
+      "explanation": "\"He has never missed a day, not even when he was in hospital with a broken leg: his son took the photo for him.\""
+    },
+    {
+      "id": "10",
+      "prompt": "How does Andrés see himself?",
+      "options": [
+        { "id": "A", "text": "As a great artist" },
+        { "id": "B", "text": "As an ordinary man who just took photos" },
+        { "id": "C", "text": "As an expert on the history of the town" }
+      ],
+      "answer": "B",
+      "explanation": "\"I am not an artist... I just pressed a button every morning. The square did the rest.\""
+    }
+  ]
+}

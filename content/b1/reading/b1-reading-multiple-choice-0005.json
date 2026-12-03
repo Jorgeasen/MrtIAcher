@@ -1,0 +1,154 @@
+{
+  "id": "b1-reading-multiple-choice-0005",
+  "level": "B1",
+  "activity": "reading",
+  "slot": "reading-3",
+  "topic": "books",
+  "title": "What a book club taught me",
+  "instructions": "Read the blog post about a book club. For questions 1-10, choose the correct answer (A, B or C).",
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  },
+  "properNouns": ["Paula", "Rafa", "Lin"],
+  "type": "multiple-choice",
+  "stimulus": {
+    "kind": "text",
+    "title": "What a book club taught me",
+    "paragraphs": [
+      {
+        "text": "I have always loved reading, but for most of my adult life I read alone. I would finish a book, put it on the shelf and never talk about it with anyone. So when I saw a notice in my local library about a new book club, I thought about it for a whole week before I wrote my name on the list. I was worried that the other members would be university teachers or writers who would laugh at my opinions."
+      },
+      {
+        "text": "I need not have worried. At the first meeting there were nine of us: a nurse, two retired men, a student, a taxi driver, a mother with a baby and a few others. The librarian, Paula, who runs the club, told us there was only one rule: everyone has to finish the book, or at least try. You are allowed to hate it, she said, but you have to be able to explain why."
+      },
+      {
+        "text": "We meet on the first Monday of every month and take turns choosing the book. This means I have read many things I would never have picked up myself: a science fiction novel, the life story of a famous footballer, a collection of poems and even a cookbook. Not all of them were good, but almost every one surprised me in some way."
+      },
+      {
+        "text": "The best discussions often happen when we disagree. Last spring we read a novel about a family who move to a farm. I thought it was slow and boring, but the taxi driver, Rafa, said it was the best book he had read in years, because it reminded him of his grandparents. Listening to him, I started to see things in the book that I had missed. Now, when I read, I often ask myself what the others will think."
+      },
+      {
+        "text": "The club has also changed the way I read. I used to read very fast, just to find out what happens at the end. Now I read more slowly, and I make notes in a small notebook: sentences I like, questions I want to ask, words I don't know. My first notebook is almost full, and I have already bought a second one."
+      },
+      {
+        "text": "There are practical advantages too. Because we borrow the books from the library, the club costs nothing. Paula orders ten copies of each book from other libraries in the region, so nobody has to wait. And when the meeting is over, a few of us usually go to the café across the road to continue the conversation."
+      },
+      {
+        "text": "After three years, the group feels almost like a family. We have celebrated birthdays together, and when the student, Lin, went back to China last year, we all wrote her a message in a copy of her favourite book. If you are thinking about joining a book club, my advice is simple: do it. The worst thing that can happen is that you read a book you don't like, and even that can be interesting."
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "1",
+      "prompt": "Before joining the club, the writer",
+      "options": [
+        { "id": "A", "text": "hardly ever read books." },
+        { "id": "B", "text": "never discussed books with other people." },
+        { "id": "C", "text": "only read books from the library." }
+      ],
+      "answer": "B",
+      "explanation": "The writer would finish a book \"and never talk about it with anyone\". A is wrong: \"I have always loved reading\"."
+    },
+    {
+      "id": "2",
+      "prompt": "Why did the writer wait before joining?",
+      "options": [
+        { "id": "A", "text": "The writer was afraid the other members would know more." },
+        { "id": "B", "text": "The writer did not have enough free time." },
+        { "id": "C", "text": "The list of members was already full." }
+      ],
+      "answer": "A",
+      "explanation": "\"I was worried that the other members would be university teachers or writers who would laugh at my opinions.\""
+    },
+    {
+      "id": "3",
+      "prompt": "What is the only rule of the club?",
+      "options": [
+        { "id": "A", "text": "Members must like the book." },
+        { "id": "B", "text": "Members must try to read the whole book." },
+        { "id": "C", "text": "Members must buy their own copy." }
+      ],
+      "answer": "B",
+      "explanation": "\"everyone has to finish the book, or at least try.\" A is wrong: \"You are allowed to hate it\"."
+    },
+    {
+      "id": "4",
+      "prompt": "How are the books chosen?",
+      "options": [
+        { "id": "A", "text": "The librarian chooses them." },
+        { "id": "B", "text": "Each member chooses one in turn." },
+        { "id": "C", "text": "The members vote for them." }
+      ],
+      "answer": "B",
+      "explanation": "\"We meet on the first Monday of every month and take turns choosing the book.\""
+    },
+    {
+      "id": "5",
+      "prompt": "What does the writer say about the books read in the club?",
+      "options": [
+        { "id": "A", "text": "The writer enjoyed all of them." },
+        { "id": "B", "text": "Many were books the writer would not normally choose." },
+        { "id": "C", "text": "Most of them were novels." }
+      ],
+      "answer": "B",
+      "explanation": "\"I have read many things I would never have picked up myself.\" A is wrong: \"Not all of them were good\"."
+    },
+    {
+      "id": "6",
+      "prompt": "Why did Rafa love the novel about the farm?",
+      "options": [
+        { "id": "A", "text": "It made him think of his grandparents." },
+        { "id": "B", "text": "It was short and easy to read." },
+        { "id": "C", "text": "He grew up on a farm himself." }
+      ],
+      "answer": "A",
+      "explanation": "He liked it \"because it reminded him of his grandparents\". The text does not say that Rafa lived on a farm, so C is wrong."
+    },
+    {
+      "id": "7",
+      "prompt": "What happened when the writer listened to Rafa?",
+      "options": [
+        { "id": "A", "text": "The writer decided it was the best book of the year." },
+        { "id": "B", "text": "The writer noticed new things in the book." },
+        { "id": "C", "text": "The writer and Rafa had an argument." }
+      ],
+      "answer": "B",
+      "explanation": "\"Listening to him, I started to see things in the book that I had missed.\" They disagreed, but the writer learned from it; there was no argument."
+    },
+    {
+      "id": "8",
+      "prompt": "How does the writer read now?",
+      "options": [
+        { "id": "A", "text": "Faster than before" },
+        { "id": "B", "text": "More slowly, taking notes" },
+        { "id": "C", "text": "Only on Mondays" }
+      ],
+      "answer": "B",
+      "explanation": "\"Now I read more slowly, and I make notes in a small notebook.\" A is the opposite: \"I used to read very fast\"."
+    },
+    {
+      "id": "9",
+      "prompt": "Why does the club cost nothing?",
+      "options": [
+        { "id": "A", "text": "The members borrow the books from the library." },
+        { "id": "B", "text": "The library pays for the coffee after the meetings." },
+        { "id": "C", "text": "Paula buys the books with her own money." }
+      ],
+      "answer": "A",
+      "explanation": "\"Because we borrow the books from the library, the club costs nothing.\" Paula orders copies \"from other libraries\"; she does not buy them."
+    },
+    {
+      "id": "10",
+      "prompt": "What does the writer suggest to readers?",
+      "options": [
+        { "id": "A", "text": "Join a book club." },
+        { "id": "B", "text": "Only read books you like." },
+        { "id": "C", "text": "Start a reading group with your family." }
+      ],
+      "answer": "A",
+      "explanation": "\"If you are thinking about joining a book club, my advice is simple: do it.\" B is wrong: even a book you don't like \"can be interesting\"."
+    }
+  ]
+}
