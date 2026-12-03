@@ -1,0 +1,54 @@
+{
+  "id": "b1-writing-written-coproduction-mediation-0003",
+  "level": "B1",
+  "activity": "writing",
+  "type": "written-coproduction-mediation",
+  "slot": "writing-2",
+  "topic": "transport",
+  "title": "Getting from the airport",
+  "instructions": "Your English friend Tom is coming to visit you and has sent you a message. Read his message and the information from the airport website. Then write a reply to Tom's message.",
+  "points": [
+    "Tell Tom how you feel about his visit and say what you have planned for his first weekend.",
+    "Tell him the best way to get to the city centre when he arrives and how much it costs.",
+    "Explain where and at what time you will meet him."
+  ],
+  "input": {
+    "kind": "chat",
+    "from": "Tom",
+    "body": "Hi! I've just booked my flight. I land at 23:15 on Friday 14 June, so it will be quite late. I'm staying for two weeks, so I'll have a big suitcase. I don't want to spend a lot of money on a taxi, but I don't want to wait for hours at the airport either. How can I get to your place? See you soon!"
+  },
+  "infographic": {
+    "title": "Getting to the city centre",
+    "source": "Riverton Airport website",
+    "sections": [
+      {
+        "heading": "Airport bus (line A1)",
+        "facts": [
+          "Every 20 minutes from 6:00 to 22:00, then every 40 minutes until 1:30.",
+          "The journey to Central Station takes 35 minutes.",
+          "Tickets cost 4 euros. You can buy them from the driver.",
+          "There is space for large bags."
+        ]
+      },
+      {
+        "heading": "Train",
+        "facts": [
+          "Every 30 minutes from 6:15 to 22:45.",
+          "The journey to Central Station takes 20 minutes.",
+          "Tickets cost 6 euros from the machines in the station."
+        ]
+      },
+      {
+        "heading": "Taxi",
+        "facts": [
+          "Taxis wait outside Exit 2, day and night.",
+          "Fixed price to the city centre: 30 euros, or 35 euros after 22:00."
+        ]
+      }
+    ]
+  },
+  "mediationFocus": "Tom needs to know how to get from the airport to the city centre late at night with a big suitcase. Pass on only the information from the website that is useful for him, in your own words.",
+  "mediationKey": "Expected selection: the airport bus A1, because it still runs after 22:00 (every 40 minutes: 22:40, 23:20, 0:00, 0:40 and so on until 1:30), so he will never wait more than 40 minutes; he lands at 23:15 and must collect his suitcase, so he cannot catch the 23:20 bus, but he can catch the 0:00 bus (or the 0:40) and arrive at Central Station at about 0:35 (or 1:15); it costs 4 euros paid to the driver and has space for large bags; for point 3, a natural plan is to meet him at Central Station at about 0:35. Not relevant: the train (the last one leaves at 22:45, before he lands) and the daytime times of the bus. Also acceptable: a taxi from Exit 2 at 35 euros (the night price), if the candidate explains why it is worth it, for example because it is quicker or goes to the door, and compares it with the bus.",
+  "properNouns": ["Tom", "Riverton"],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

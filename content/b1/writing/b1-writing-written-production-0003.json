@@ -1,0 +1,19 @@
+{
+  "id": "b1-writing-written-production-0003",
+  "level": "B1",
+  "activity": "writing",
+  "type": "written-production",
+  "slot": "writing-1",
+  "topic": "travel",
+  "title": "A trip I will never forget",
+  "instructions": "A travel website for learners of English is collecting stories from its readers. Write a blog post about a trip that you will never forget.",
+  "points": [
+    "Say where you went and who you went with.",
+    "Describe the best moment of the trip and one thing that went wrong.",
+    "Explain why this trip is special to you and give some advice to someone who wants to go there."
+  ],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}

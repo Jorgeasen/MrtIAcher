@@ -1,0 +1,16 @@
+{
+  "id": "b1-writing-written-production-0006",
+  "level": "B1",
+  "activity": "writing",
+  "type": "written-production",
+  "slot": "writing-1",
+  "topic": "work",
+  "title": "A job I know about",
+  "instructions": "The English magazine at your language school is preparing a special issue about work. Write an article about a job you have done, or a job you would like to do in the future.",
+  "points": [
+    "Describe the job and what you do, or would do, on a normal working day.",
+    "Explain what is good about this job and what is difficult about it.",
+    "Give some advice to young people who are looking for their first job."
+  ],
+  "source": { "origin": "original", "author": "Claude Code" }
+}

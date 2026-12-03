@@ -1,0 +1,19 @@
+{
+  "id": "b1-writing-written-production-0007",
+  "level": "B1",
+  "activity": "writing",
+  "type": "written-production",
+  "slot": "writing-1",
+  "topic": "home",
+  "title": "My new home",
+  "instructions": "An English-language website about living in Spain is asking readers to write about moving house. Write a blog post about your new home.",
+  "points": [
+    "Describe your new home and the area around it.",
+    "Explain why you decided to move and how the moving day went.",
+    "Give some advice to readers who are going to move."
+  ],
+  "source": {
+    "origin": "original",
+    "author": "Claude Code"
+  }
+}
