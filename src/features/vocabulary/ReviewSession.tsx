@@ -49,7 +49,7 @@ export function ReviewSession() {
           {t('vocabulary.loadError')}
         </p>
         <div className="flex flex-wrap items-center gap-3">
-          <Button size="sm" onClick={retry}>
+          <Button variant="secondary" size="sm" onClick={retry}>
             {t('common.retry')}
           </Button>
           <BackLink />

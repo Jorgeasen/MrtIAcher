@@ -259,7 +259,7 @@ export function SettingsPage() {
           aria-labelledby="credits-title"
           className="space-y-1 text-sm text-ink/75"
         >
-          <h2 id="credits-title" className="text-base leading-snug font-extrabold text-ink">
+          <h2 id="credits-title" className="text-lg leading-snug font-extrabold text-ink">
             {t('settings.creditsTitle')}
           </h2>
           <p>{t('settings.creditsVoices')}</p>

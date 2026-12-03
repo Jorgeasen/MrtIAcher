@@ -123,7 +123,7 @@ export function BackupSection() {
           {t('backup.export')}
         </button>
         <label
-          className={`${secondary} cursor-pointer focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-cobalt ${busy ? 'pointer-events-none opacity-60' : ''}`}
+          className={`${secondary} cursor-pointer has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-cobalt ${busy ? 'pointer-events-none opacity-60' : ''}`}
         >
           {t('backup.import')}
           <input

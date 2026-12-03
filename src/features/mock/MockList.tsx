@@ -60,7 +60,7 @@ export function MockList({ limit = 5, level }: { limit?: number; level?: Level }
   }, [repos, limit, level]);
 
   return (
-    <section className="space-y-2">
+    <Card as="section" className="space-y-2">
       <h2 className="text-lg leading-snug font-extrabold">{t('mock.listTitle')}</h2>
       {state.phase === 'loading' && <p>{t('practice.loading')}</p>}
       {state.phase === 'error' && (
@@ -72,14 +72,12 @@ export function MockList({ limit = 5, level }: { limit?: number; level?: Level }
         (state.mocks.length === 0 ? (
           <p className="text-ink/75">{t('mock.listEmpty')}</p>
         ) : (
-          <Card>
-            <ul aria-label={t('mock.listTitle')} className="divide-y divide-line">
-              {state.mocks.map((mock) => (
-                <MockRow key={mock.id} mock={mock} />
-              ))}
-            </ul>
-          </Card>
+          <ul aria-label={t('mock.listTitle')} className="divide-y divide-line">
+            {state.mocks.map((mock) => (
+              <MockRow key={mock.id} mock={mock} />
+            ))}
+          </ul>
         ))}
-    </section>
+    </Card>
   );
 }

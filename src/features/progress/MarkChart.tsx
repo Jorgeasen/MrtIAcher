@@ -18,20 +18,21 @@ const TOP = 8;
 const BOTTOM = 24;
 
 /**
- * The skill's accent colour (as Tailwind stroke and fill classes) and a dash per activity, so the
- * lines differ even without colour vision.
+ * The skill's accent colour (as Tailwind stroke and fill classes) and a clearly different line per
+ * activity (solid, long dash, dotted, dash-dot, short dash), so they differ even without colour
+ * vision. Reading and writing have close colours: one is solid and the other dotted.
  */
 const STYLE: Record<Activity, { stroke: string; fill: string; dash?: string }> = {
   reading: { stroke: 'stroke-skill-reading-accent', fill: 'fill-skill-reading-accent' },
   listening: {
     stroke: 'stroke-skill-listening-accent',
     fill: 'fill-skill-listening-accent',
-    dash: '6 3',
+    dash: '9 4',
   },
   writing: {
     stroke: 'stroke-skill-writing-accent',
     fill: 'fill-skill-writing-accent',
-    dash: '2 3',
+    dash: '0.5 4',
   },
   speaking: {
     stroke: 'stroke-skill-speaking-accent',
@@ -41,7 +42,7 @@ const STYLE: Record<Activity, { stroke: string; fill: string; dash?: string }> =
   mediation: {
     stroke: 'stroke-skill-mediation-accent',
     fill: 'fill-skill-mediation-accent',
-    dash: '1 4',
+    dash: '4 3',
   },
 };
 
@@ -118,6 +119,7 @@ export function MarkChart({ view }: { view: Ready }) {
                     className={STYLE[activity].stroke}
                     strokeWidth={2}
                     strokeDasharray={STYLE[activity].dash}
+                    strokeLinecap="round"
                     points={points.map((p) => `${x(p.at)},${y(p.mark)}`).join(' ')}
                   />
                 )}
@@ -148,6 +150,7 @@ export function MarkChart({ view }: { view: Ready }) {
                     className={STYLE[activity].stroke}
                     strokeWidth={2}
                     strokeDasharray={STYLE[activity].dash}
+                    strokeLinecap="round"
                   />
                 </svg>
                 {t(`nav.${activity}`)}

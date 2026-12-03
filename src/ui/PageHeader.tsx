@@ -30,12 +30,13 @@ function colours(skill: HeaderSkill): { strip: string; accent: string } {
 
 function SettingsLink({ className }: { className: string }) {
   const { t } = useTranslation();
+  // On Settings itself the gear would only link to the page that is open.
   const { pathname } = useLocation();
+  if (pathname === '/settings') return null;
   return (
     <Link
       to="/settings"
       aria-label={t('nav.settings')}
-      aria-current={pathname === '/settings' ? 'page' : undefined}
       className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${className}`}
     >
       <IconSettings className="h-6 w-6" />

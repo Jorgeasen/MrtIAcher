@@ -81,7 +81,8 @@ export function EstimateCard({ view }: { view: Ready }) {
                   <tr key={activity} className="border-t border-line align-top">
                     <th scope="row" className="py-2 pr-3 font-normal">
                       <span className="block font-narrow font-bold">{name(activity)}</span>
-                      <span className="mt-1.5 block">
+                      {/* The mark and the distances are in the other cells: the bar only draws them. */}
+                      <span aria-hidden="true" className="mt-1.5 block">
                         <MarkBar
                           mark={
                             typeof mark === 'number' ? mark : untried[activity] ? null : 'pending'
