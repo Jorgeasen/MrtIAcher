@@ -246,7 +246,7 @@ export function validateContent(options: ValidateOptions): ValidateResult {
           if (!existsSync(join(publicDir, audio))) {
             fail(`stimulus.audio — audio file '${audio}' not found in ${publicDir}`);
           }
-          if (audioScriptHash(script) !== hash) {
+          if (audioScriptHash(level, script) !== hash) {
             fail('stimulus.scriptHash — does not match the script (regenerate the audio)');
           }
           const slot = spec.activities.listening.tasks.find((t) => t.id === task.slot);

@@ -51,17 +51,19 @@ describe('buildTurnPlan', () => {
 });
 
 describe('needsGeneration', () => {
-  const hash = audioScriptHash(script);
+  const hash = audioScriptHash('B1', script);
   it('is false when audio exists and hash matches', () => {
-    expect(needsGeneration({ script, scriptHash: hash }, true, false)).toBe(false);
+    expect(needsGeneration('B1', { script, scriptHash: hash }, true, false)).toBe(false);
   });
   it('is true when audio is missing, hash differs or force is set', () => {
-    expect(needsGeneration({ script, scriptHash: hash }, false, false)).toBe(true);
-    expect(needsGeneration({ script, scriptHash: 'x' }, true, false)).toBe(true);
-    expect(needsGeneration({ script, scriptHash: hash }, true, true)).toBe(true);
+    expect(needsGeneration('B1', { script, scriptHash: hash }, false, false)).toBe(true);
+    expect(needsGeneration('B1', { script, scriptHash: 'x' }, true, false)).toBe(true);
+    expect(needsGeneration('B1', { script, scriptHash: hash }, true, true)).toBe(true);
   });
   it('is true when the stored hash was made without the current length scales', () => {
-    expect(needsGeneration({ script, scriptHash: scriptHash(script) }, true, false)).toBe(true);
+    expect(needsGeneration('B1', { script, scriptHash: scriptHash(script) }, true, false)).toBe(
+      true,
+    );
   });
 });
 
@@ -69,7 +71,7 @@ describe('applyGenerated', () => {
   it('updates audio, durationSeconds and scriptHash without touching the rest', () => {
     const task = {
       id: 'b1-listening-matching-0002',
-      level: 'B1',
+      level: 'B1' as const,
       title: 'T',
       stimulus: {
         kind: 'audio' as const,
@@ -85,7 +87,7 @@ describe('applyGenerated', () => {
       script,
       audio: 'content-audio/b1/b1-listening-matching-0002.opus',
       durationSeconds: 12.4,
-      scriptHash: audioScriptHash(script),
+      scriptHash: audioScriptHash('B1', script),
     });
     expect(updated.title).toBe('T');
     expect(task.stimulus.audio).toBe('old.opus');
@@ -113,6 +115,7 @@ describe('piperArgs', () => {
   it('passes the per-model length scale from LENGTH_SCALE', () => {
     expect(
       piperArgs({
+        level: 'B1',
         model: 'en_GB-vctk-medium',
         modelPath: 'm.onnx',
         speakerId: 3,
@@ -124,43 +127,75 @@ describe('piperArgs', () => {
       '-s',
       '3',
       '--length_scale',
-      String(LENGTH_SCALE['en_GB-vctk-medium']),
+      String(LENGTH_SCALE.B1['en_GB-vctk-medium']),
       '-f',
       'o.wav',
       '-q',
     ]);
     expect(
-      piperArgs({ model: 'en_US-libritts_r-medium', modelPath: 'u.onnx', outFile: 'o.wav' }),
+      piperArgs({
+        level: 'B1',
+        model: 'en_US-libritts_r-medium',
+        modelPath: 'u.onnx',
+        outFile: 'o.wav',
+      }),
     ).toEqual([
       '-m',
       'u.onnx',
       '--length_scale',
-      String(LENGTH_SCALE['en_US-libritts_r-medium']),
+      String(LENGTH_SCALE.B1['en_US-libritts_r-medium']),
       '-f',
       'o.wav',
       '-q',
     ]);
   });
   it('slows both installed models down compared with their Piper defaults', () => {
-    expect(LENGTH_SCALE['en_GB-vctk-medium']).toBeGreaterThan(1.4);
-    expect(LENGTH_SCALE['en_US-libritts_r-medium']).toBeGreaterThan(1);
+    expect(LENGTH_SCALE.B1['en_GB-vctk-medium']).toBeGreaterThan(1.4);
+    expect(LENGTH_SCALE.B1['en_US-libritts_r-medium']).toBeGreaterThan(1);
   });
   it('keeps the model default for a model without an entry', () => {
-    expect(piperArgs({ model: 'other', modelPath: 'x.onnx', outFile: 'o.wav' })).toEqual([
-      '-m',
-      'x.onnx',
-      '-f',
-      'o.wav',
-      '-q',
-    ]);
+    expect(
+      piperArgs({ level: 'B1', model: 'other', modelPath: 'x.onnx', outFile: 'o.wav' }),
+    ).toEqual(['-m', 'x.onnx', '-f', 'o.wav', '-q']);
   });
 });
 
 describe('audioScriptHash', () => {
   it('hashes the script together with the length scale of each turn model', () => {
-    expect(audioScriptHash(script)).toBe(
-      scriptHash(script, (voice) => LENGTH_SCALE[parseVoice(voice).model]),
+    expect(audioScriptHash('B1', script)).toBe(
+      scriptHash(script, (voice) => LENGTH_SCALE.B1[parseVoice(voice).model]),
     );
-    expect(audioScriptHash(script)).not.toBe(scriptHash(script));
+    expect(audioScriptHash('B1', script)).not.toBe(scriptHash(script));
+  });
+  it('keeps the B1 hash it had before scales depended on the level', () => {
+    expect(audioScriptHash('B1', script)).toBe(
+      '0ab6833e49afe4cc4e033b37824064ced1e989c034e46c4f2f1f19ad9fd88d1f',
+    );
+  });
+  it('differs between levels', () => {
+    expect(audioScriptHash('B2', script)).not.toBe(audioScriptHash('B1', script));
+  });
+});
+
+describe('LENGTH_SCALE per level', () => {
+  it('B1 length scales are unchanged', () => {
+    expect(LENGTH_SCALE.B1).toEqual({ 'en_GB-vctk-medium': 1.9, 'en_US-libritts_r-medium': 1.6 });
+  });
+  it('B2 scales are faster than B1', () => {
+    for (const [model, scale] of Object.entries(LENGTH_SCALE.B2)) {
+      expect(scale).toBeLessThan(LENGTH_SCALE.B1[model]);
+    }
+    expect(Object.keys(LENGTH_SCALE.B2).sort()).toEqual(Object.keys(LENGTH_SCALE.B1).sort());
+  });
+  it('piperArgs uses the scale of the given level', () => {
+    const args = piperArgs({
+      level: 'B2',
+      model: 'en_GB-vctk-medium',
+      modelPath: 'g.onnx',
+      outFile: 'o.wav',
+    });
+    expect(args[args.indexOf('--length_scale') + 1]).toBe(
+      String(LENGTH_SCALE.B2['en_GB-vctk-medium']),
+    );
   });
 });
