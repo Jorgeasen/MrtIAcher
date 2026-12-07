@@ -51,3 +51,80 @@ Documento de diseño: [docs/superpowers/specs/2026-12-01-mrtiacher-design.md](do
 ## Licencia
 
 [MIT](LICENSE)
+
+## Arquitectura y tecnologías
+
+### Lenguajes
+
+TypeScript ~99 % · CSS ~0,6 % · JavaScript ~0,4 % · HTML <0,1 % (según GitHub).
+
+### Stack
+
+| Capa                        | Tecnología                                                                                       |
+| --------------------------- | ------------------------------------------------------------------------------------------------ |
+| Runtime y build             | Node ≥ 24 · pnpm 12 · Vite 8 (Rolldown) · TypeScript 6 (`strict`)                                |
+| UI                          | React 19.3 · React Router 8 (`HashRouter`) · Tailwind CSS 4.3 · tipografías Fontsource           |
+| Idiomas                     | i18next 27 + react-i18next 18 (interfaz en `en` y `es`)                                          |
+| Contenido                   | JSON en `content/` validado con Zod 4 · índice virtual `virtual:content-index` generado en build |
+| Persistencia                | IndexedDB con Dexie 4.4 (repositorios con implementación en memoria para tests)                  |
+| Vocabulario                 | ts-fsrs 6.0.0 (repetición espaciada FSRS)                                                        |
+| Voz                         | `MediaRecorder` + `getUserMedia` (grabación) · Web Speech API (transcripción opcional)           |
+| PWA / offline               | vite-plugin-pwa 2 + Workbox (precaché del app shell y caché `CacheFirst` del audio)              |
+| Generación de audio (local) | Piper + ffmpeg mediante scripts `tsx` (no se ejecuta en CI)                                      |
+| Despliegue                  | GitHub Pages (workflow `deploy.yml`)                                                             |
+
+### Arquitectura
+
+```mermaid
+flowchart LR
+    C[content/*.json] -- build: índice + chunks perezosos --> CP[src/content<br/>catálogo + Zod]
+    subgraph PWA[Navegador · PWA offline]
+        F[src/features<br/>pantallas] --> CP
+        F --> D[src/domain<br/>lógica pura]
+        F -- useRepositories --> R[src/data<br/>interfaces]
+        R --> DX[(Dexie / IndexedDB)]
+        F --> S[src/speech<br/>grabación y transcripción]
+        F --> P[src/prompts<br/>paquetes para Claude]
+    end
+    P -. copiar / pegar .-> CL[claude.ai]
+```
+
+Aplicación 100 % en el cliente, sin backend ni llamadas a IA en tiempo de ejecución. Se organiza en capas: las
+pantallas de `src/features` (una carpeta por módulo) y los componentes de `src/ui` consumen la lógica pura de
+`src/domain` (puntuación, calendario, progreso, vocabulario, fusión de copias de seguridad) y acceden a los datos
+solo a través de `useRepositories()`; ESLint prohíbe importar Dexie desde la UI. Cada repositorio de `src/data` tiene
+dos implementaciones, `memory/` y `dexie/`, verificadas con el mismo test de contrato, y el esquema de IndexedDB se
+versiona con migraciones. El contenido de examen vive como JSON fuera de `src/`: en el build se genera un índice
+ligero para las listas y el cuerpo de cada tarea o mazo se carga bajo demanda; el audio de listening se sirve desde
+`public/content-audio/` y queda cacheado para uso sin conexión. La corrección de writing y speaking se hace fuera de
+la app: `src/prompts` prepara el texto que el usuario pega en claude.ai y la nota devuelta se vuelve a pegar.
+
+### Estructura del repositorio
+
+```
+src/
+  app/        # Arranque, layout, rutas y ajustes de la app
+  features/   # Una carpeta por pantalla o módulo (reading, listening, writing, speaking, vocabulary, mock, progress…)
+  domain/     # Tipos y lógica pura, sin React ni APIs del navegador
+  content/    # Esquemas Zod y catálogo de contenido (sin contenido)
+  data/       # Interfaces de repositorio e implementaciones memory/ y dexie/
+  speech/     # Grabación y transcripción en el dispositivo
+  prompts/    # Textos para la corrección externa con Claude
+  i18n/       # Configuración de i18next y locales en/es
+  ui/         # Componentes compartidos
+  test/       # Setup, fakes y fixtures de los tests
+content/      # Especificaciones de examen, rúbricas, tareas y mazos B1/B2 en JSON
+public/       # Iconos y audio de listening (.opus)
+scripts/      # Validación de contenido, generación de audio, comprobación de la build PWA
+e2e/          # Tests de Playwright
+docs/         # Diseño, planes, formato de examen y notas de contenido
+```
+
+### Calidad
+
+- **Tests**: Vitest 5 + Testing Library (jsdom, `fake-indexeddb`) junto al código, con tests de contrato de
+  repositorios y de migraciones de Dexie; Playwright 1.65 (Chromium) para extremo a extremo, incluido el modo offline.
+- **Lint y formato**: ESLint 10 con typescript-eslint, reglas de hooks y restricciones de imports; Prettier 3.
+- **CI (GitHub Actions)**: `ci.yml` ejecuta formato, lint, typecheck, validación de contenido (incluido el nivel
+  CEFR de los textos), tests unitarios, build, comprobación de la PWA y e2e; `deploy.yml` publica en GitHub Pages al
+  hacer push a `main`.
